@@ -27,7 +27,7 @@
 | `docs/rules/` | 長期守門原則與本次交付檢查。 |
 | `docs/guide/` | 作者與維護者可重複執行的操作流程。 |
 | `docs/tech/` | 已實作的技術棧、排查資訊與效能紀錄。 |
-| `docs/author/` | 作者的寫作、測試與演進筆記。 |
+| `docs/author/` | 作者的寫作、測試、演進筆記與工程設計哲學（`philosophy/`）。 |
 | `docs/agents/` | 工具無關的 Agent 工作流、軟硬護欄邊界、踩坑紀錄與 Eval-first 自動化規範。 |
 | `docs/miscellaneous/` | 暫時不屬於以上類別的參考資料。 |
 
