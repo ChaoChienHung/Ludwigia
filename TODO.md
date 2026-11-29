@@ -370,3 +370,27 @@
     - 方向：聚焦 evidence reasoning、信心校準與可重現的 verifier 評估；是否加入檢索／controller，等獨立 baseline 完成後再決定。
     - 起步：另建新 repo，依自己的設計重新實作並重跑需要引用的實驗；先盤點團隊程式、資料、權重與實驗紀錄的授權和貢獻來源，再決定哪些內容能公開。
     - 交付條件：形成獨立的問題定義、資料與程式來源清單、可重現 baseline，以及公開前的授權檢查結果。
+
+- [ ] 個人心理健康導向的 User-Side 推薦重排系統（Personal Wellbeing-Aware Re-ranker / Algorithmic Sovereignty Layer）。
+    - 問題與目標：針對 Threads 等以互動率（engagement）為唯一最佳化目標的社群平台，建立本機端個人重排層，將排序目標從「挑起情緒互動」轉向「心理健康、實質收穫與理性探索」。
+    - 系統架構（Adapter + Local Core）：以瀏覽器擴充功能／本機 middleware 實作，所有資料僅存於本機（IndexedDB／SQLite）；平台 Adapter（先做 Threads 網頁版回應／DOM 擷取，後續可擴充至 X、Reddit、HN、RSS）輸出統一 schema `{post_id, text, author, timestamp, interaction_type}` 交由與平台解耦的排序核心處理。
+    - 候選池與 Bounded Backfill：單批 15–20 篇貼文容易受限於原排序品質上限，採用有上限的補抓機制（Bounded Backfill，每次最多額外補抓 `K = 2–3` 頁並加上 cooldown／rate-limit 控制，避免無限迴圈觸發平台限流或風控，先湊出 40–60 篇候選池）；若候選池仍普遍低品質，採 soft fallback（將高引戰／低價值貼文折疊為可展開條，或溫和提示先休息）。
+    - 使用者行為序列與三維內容標註：記錄完整個人互動序列（曝光、按讚、留言內容、被留言文章、自身發文）；超越單維正負情感分析，以本機小模型（Ollama／輕量分類器）標註三維屬性：`Valence`（正／中／負）、`Arousal / Rage-bait`（平靜理性 vs. 引戰焦慮）、`Substance`（有收穫／療癒 vs. 低價值雜訊）。
+    - 互動語意消歧（Feedback Disambiguation）：不將「留言／停留」自動視為正向標籤（避免把吵架引戰文誤判為喜歡），結合留言情感分析與極輕量顯性回饋（例如 `舒服 / 有收穫 / 內耗`），對「高互動、低幸福感」內容進行降權。
+    - 可控多目標重排與情緒調節：使用可調權重公式 `Score = w_rel * Rel + w_mood * MoodFit + w_val * Substance - w_rage * Rage + w_exp * Explore`；Explore vs. Exploit 以 Contextual Bandit（LinUCB／Thompson Sampling）或 MMR 保留約 15–20% 低引戰探索名額；情緒調節採 Iso-Principle（漸進引導而非強行塞入反差過大的正向內容）與 Constructive Diversity（低引戰的多元觀點）。
+    - 分階段 MVP 路線：Phase 1 先做本機觀測與三維標註儀表板（無侵入式紀錄曝光與互動，量化平台 feed 結構並累積個人資料集）；Phase 2 再上線可控重排與折疊干預 UI（同時具備日常個人工具與開源／研究專案潛力）。
+    - 依賴關係：內容三維標註與留言情感消歧模組直接複用共用的 `Multi-Dimensional Sentiment & Stance Engine`。
+    - 交付條件：完成獨立專案 repo 與問題定義、Threads Adapter 最小資料擷取原型、三維標註 prompt／分類器基線與本機資料 schema，並驗證 Phase 1 個人 feed 組成分析報告與 Bounded Backfill 的安全頻率上限。
+
+- [ ] 共用多維情感與立場分析核心引擎（Multi-Dimensional Sentiment & Stance Engine）。
+    - 定位與依賴：作為底層共用 NLP 模組（library／本機 API service），同時支撐「User-Side 個人推薦重排系統」與「Topic-Based 網路輿情／民調引擎」，避免重複實作並共用評測基準。
+    - 多維輸出定義（區分 Sentiment 與 Stance）：不限於單維正負情感，支援 Target-Aware／Aspect-Based 分析（ABSA + Stance Detection），針對給定目標輸出 `Stance(target)`（支持／反對／中立／無關）、`Valence`（正／中／負）、`Arousal / Toxicity / Rage-bait`（平靜理性 vs. 引戰仇恨）與 `Substance / Aspect`（討論面向與資訊價值），並納入中文社群常見的反諷（sarcasm）處理。
+    - 模型與部署策略：支援本機輕量部署（例如小參數微調分類器、DeBERTa／多語 encoder 或 Ollama 本機小模型蒸餾），兼顧單篇即時推論（重排場景）與大批量離線推論（爬蟲輿情場景）。
+    - 交付條件：完成統一輸入／輸出 JSON schema、至少 1 組含反諷與立場區分的繁中／跨語評估集（eval set）、可重現 baseline（含 F1／calibration 指標），以及可供兩個下游專案直接呼叫的 CLI／local API。
+
+- [ ] 基於主題爬蟲與情感立場分析的網路輿情／民調引擎（Topic-Based Sentiment Polling Engine）。
+    - 問題與目標：給定任意主題（topic／產品／議題），自動自網路抓取相關討論，呼叫共用的 `Sentiment & Stance Engine` 產出用戶偏好、立場分布、主要論點聚類與時間趨勢報告。
+    - 資料來源分層（Adapter 架構）：採與平台解耦的 crawler adapter 設計；MVP 先接公開、結構化、低阻力的第一梯隊來源（Reddit、Hacker News、YouTube 留言、Bluesky、公開新聞／PTT 網頁版），後續再按需擴充反爬較嚴的社群平台（Threads、X、Dcard）。
+    - 去偏差與反失真設計（避免把聲量誤當母體民調）：針對抽樣偏差、同溫層與洗版／網軍干擾，必須同時輸出 `post-level`（總聲量）與 `unique-author`（不重複帳號去重）兩種口徑、提供跨平台對比（cross-platform breakdown）與事件前後時間序列變化曲線，並加入基本洗版／協同異常偵測。
+    - 輸出與應用：產出結構化 polling 報告（立場比例、跨平台差異、正反代表性論點摘要與信心區間／樣本限制說明）。
+    - 交付條件：完成至少 2 個第一梯隊平台 adapter、端對端「輸入 topic -> 爬蟲去重 -> 立場與情感標註 -> 產出跨平台趨勢與論點報告」的最小可跑 pipeline，以及 1–2 個真實議題的試跑報告與偏差檢討。
