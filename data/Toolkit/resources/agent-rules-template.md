@@ -41,12 +41,12 @@ Run the smallest relevant check first; run the full gate before handoff or cross
 
 Delegate detailed subsystem rules to focused files so every rule is preserved without bloating the root prompt:
 
-| Area / path | Contract file |
-| --- | --- |
-| `[subsystem-a/]` ([what it covers]) | `[subsystem-a/AGENTS.md or docs/rules/subsystem-a-contracts.md]` |
-| `[subsystem-b/]` ([what it covers]) | `[docs/rules/subsystem-b-contracts.md]` |
-| Agent workflows, guardrails & evals | `docs/agents/` (`guardrails.md`, `provenance.md`, `evals.md`, `workflows.md`) |
-| Feature-to-folder routes and specs | `[docs/README.md]` |
+| Subsystem | Scope | Contract |
+| --- | --- | --- |
+| [Subsystem A] | `[subsystem-a/]` ([what it covers]) | `[subsystem-a/AGENTS.md or docs/rules/subsystem-a-contracts.md]` |
+| [Subsystem B] | `[subsystem-b/]` ([what it covers]) | `[docs/rules/subsystem-b-contracts.md]` |
+| Agent Engineering | Guardrails, provenance, evals & workflows | `docs/agents/` (`guardrails.md`, `provenance.md`, `evals.md`, `workflows.md`) |
+| Feature Navigation | Feature-to-folder routes & specs | `[docs/README.md]` |
 
 ## Repo-wide non-regression invariants
 
