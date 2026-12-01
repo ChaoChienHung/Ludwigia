@@ -6,6 +6,8 @@ Explicit acceptance criteria and verification gates for agent-driven edits and a
 
 ## Baseline Engineering Gates
 
+If root `AGENTS.md` already has a `Commands` section, name the full gate here and link to it for per-check commands instead of copying the list.
+
 - `[test command]` — All unit and integration tests pass without relaxed assertions.
 - `[typecheck / lint command]` — Zero static check or schema errors.
 - `[build / index command]` — Generated outputs rebuild cleanly from source.

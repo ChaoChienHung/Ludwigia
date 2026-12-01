@@ -1,15 +1,13 @@
-# Agent 驗收與評測標準（Evals）
+# Agent 驗收與評測標準（Agent Evals）
 
 在把內容建置、翻譯或巡檢交給批次／排程工作流之前，先定義可驗證的驗收標準（Eval）與回歸門檻。
 
-## 全站基礎守門
+## 全站基礎守門（Baseline Engineering Gates）
 
-- **完整守門**：`python3 cli.py test`
-- **Shell 與 Preload 同步**：`python3 cli.py build-pages --check`、`python3 -m unittest tests.test_page_shell`
-- **文件與交接體積**：`python3 -m unittest tests.test_handoff`
-- **Toolkit 契約**：`python3 -m unittest tests.test_toolkit_data`
+- **完整守門**：`python3 cli.py test`，會執行 `tests/` 下全部單元測試（含 `test_handoff`、`test_toolkit_data`、`test_page_shell`、`test_doc_templates`）與內容 self-test。
+- 逐項的小範圍檢查命令以 [AGENTS.md](../../AGENTS.md) 的 `Commands` 為準，這裡不另列一份。
 
-## 內容與資料工作流 Eval 指標
+## 內容與資料工作流 Eval 指標（Workflow Eval Criteria）
 
 1. **標籤與本體覆蓋率**：`python3 cli.py check-tags` 確認新增／翻譯文章皆對齊 `data/Ontology/`，無遺漏或孤立標籤。
 2. **生成物再現性**：重跑 `cli.py build` / `cli.py index` 後僅影響預期頁面與部署白名單，不污染 `core/` 或未授權檔案。

@@ -2,8 +2,6 @@
 
 Ludwigia 是結合個人作品集、知識花園與互動探索空間的靜態網站。知識筆記、長文和視覺內容從 Markdown source 生成，讀者可以透過搜尋、標籤與 Garden 發現內容；Portals、Pensieve 和 Labs 則提供不同的探索方式。網站不需要後端或資料庫，日常內容維護以 Python 和靜態檔案完成。
 
-英文一句話版：A static personal site, digital garden, and interactive space built from source-driven content.
-
 ## 功能與特色
 
 - **個人作品與經歷**：首頁展示作品、Timeline、Skills 與 Credentials；Projects 頁提供作品入口。Timeline、Skills 與 Credentials 皆由各自 source JSON 維護。
@@ -70,7 +68,7 @@ Ludwigia/
 │   ├── Toolkit/               # 通用工具庫與 Grimoire 魔導書（toolkit.json、resources/、prompts/）
 │   └── Ontology/              # 標籤與詞彙本體知識庫（tags-ontology.json、information-ontology.json）
 │
-├── skills/                    # 可重用的 Agent Skills（依 SKILL.md 標準封裝）
+├── skills/                    # 可攜的 Agent Skills；本 repo 專屬流程在 docs/workflows/（入口：skills/README.md）
 ├── labs/                      # 原型實驗室與 Toolkit（Grimoire）展示入口
 ├── portals/                   # 境域導覽樞紐（Portals）、Realms 與子系統 AGENTS.md
 │   ├── realms/garden/         # 數位花園（Digital Garden）境域
@@ -80,7 +78,7 @@ Ludwigia/
 ├── assets/                    # 全站靜態資源（CSS Design Tokens、共用 JS、字型與圖片）
 ├── search/                    # 搜尋索引生成器（indexer.py）與快照（search-index.json/js）
 ├── tools/                     # Python 建置工具鏈（create_content.py、build_pages.py 等）
-├── docs/                      # 專案文件庫（specs/、design/、rules/、guide/、tech/、author/、agents/）
+├── docs/                      # 專案文件庫（specs/、rules/、workflows/、guide/、templates/、design/、tech/、agents/）
 │   └── README.md              # 依功能查閱文件的起點（功能導覽）
 │
 ├── tests/                     # 單元測試與自動化品質守門腳本
@@ -100,24 +98,51 @@ Ludwigia/
 - **Tag-first & Progressive Enhancement**：用 tags 形成知識群聚（找 vs 逛互補）；先確保檢索與聚合一致可用，再疊加 Garden / Portals 等互動層。
 - **Layered Scaffolding & Frictionless Progression**：知識傳遞採「底層成群鋪墊、逐層向上堆疊、零跳步、零割裂」，降低讀者心智負荷。
 
-設計脈絡見 [docs/design/design.md](./docs/design/design.md)，系統規格見 [docs/specs/system-spec.md](./docs/specs/system-spec.md)，作者雜談見 [docs/author/dev-notes.md](./docs/author/dev-notes.md)。
+設計脈絡見 [docs/design/README.md](./docs/design/README.md)，系統規格見 [docs/specs/system-spec.md](./docs/specs/system-spec.md)，設計日誌見 [docs/design/design-journal.md](./docs/design/design-journal.md)。
 
 ### 文件分工
 
-- `README.md`：所有人共用的專案入口（術語、地圖、快速開始與常用指令）。
-- `docs/README.md`：按功能查規格、指南與實作資料夾的導覽入口。
-- `AGENTS.md`（及分流契約 `docs/rules/content-authoring-contracts.md`、`docs/rules/ui-and-data-contracts.md`、`portals/AGENTS.md`）：給 Agent 的執行指引與不可退化契約。
-- `docs/agents/`：工具無關的 Agent 工作流、軟硬護欄邊界、演進踩坑紀錄（Provenance）與 Eval-first 自動化規範。
-- `docs/specs/`、`docs/design/`、`docs/rules/`、`docs/guide/`、`docs/tech/`、`docs/author/`：分別承接精確規格、設計理由、守門清單、操作步驟、技術現況與寫作筆記。
-- `HANDOFF.md` / `TODO.md` / `REVIEW.md`：短期停點、待辦與待審清單（不作為網站資產部署）。
+- **專案與文件入口**
+  - `README.md`：共用的專案入口，包含術語、地圖、快速開始與常用指令。
+  - [docs/README.md](./docs/README.md)：文件分類，以及按任務查找規格、指南與實作資料夾。
+  - [skills/README.md](./skills/README.md)：可攜 Skills 的用途與入口；各 skill 的 `SKILL.md` 承載執行流程；本 repo 專屬流程在 `docs/workflows/`。
+
+- **Agent 指引與詳細文件**
+  - `AGENTS.md`：Agent 必要指引、全站不可退化契約與文件入口。
+  - 子系統契約：`docs/rules/content-authoring-contracts.md`、`docs/rules/ui-and-data-contracts.md` 與 `portals/AGENTS.md`。
+  - `docs/agents/`：工具無關的 Agent 工作流、護欄、Provenance 與 Eval 規範。
+  - `docs/specs/`、`docs/rules/`、`docs/workflows/`、`docs/guide/`、`docs/templates/`、`docs/design/`、`docs/tech/`：分別承接精確規格、必須遵守的規則、依序執行的流程、判斷用的指南、填寫範本、設計理由與技術現況；分類與放置規則見文件導覽。
+
+- **工作追蹤**
+  - `HANDOFF.md`：最近停點。
+  - `TODO.md`：未完成工作。
+  - `REVIEW.md`：已完成、待作者驗收的工作。
+  - 以上三份不作為網站資產部署。
 
 ## 系統連接概覽（Site Map）
 
-- **內容來源與索引**：`notes/`、`writing/`、`canvas/` 的單篇頁於 `<head>` 提供 `site:tags`、`site:summary`（以及可選的 `site:tag_concepts`、`site:pinned`、`site:priority`、`site:status` 與日期欄位）；`search/indexer.py` 掃描生成 `search/search-index.{json,js}`（掛載 `window.SITE_SEARCH_INDEX`）。
-- **列表、搜尋與新鮮度**：`notes/index.html`、`writing/index.html`、`canvas/index.html`、`pages/search.html`、`tag/index.html` 與單篇推薦皆透過 `core/search-core.js` 消費索引，並採 freshness guard 優先抓 `search/search-index.json`（`cache: "no-store"`），失敗再退回 `search-index.js`。未指定 cover 時使用預設縮圖（`assets/images/Notes.png`、`assets/images/Writing.png`）。
-- **Tag Detail 與 Ontology**：`tag/index.html` 為穩定 tag 詳情頁（支援 `?concept=...&tag=...` 並相容 `?tag=...`）；篩選與顯示優先依 ontology `concept_id` 對應目前語系 label。
-- **Theme / Palette / Settings**：Dark / Light / Deep Sea / Galaxy / Sky / Garden 六主題搭配多組 Palette，設定以 navbar gear modal 為主（`pages/settings.html` 為 fallback），偏好存於 `localStorage`；詳見 [docs/guide/theme-palette-guide.md](./docs/guide/theme-palette-guide.md) 與 [docs/rules/ui-and-data-contracts.md](./docs/rules/ui-and-data-contracts.md)。
-- **Portals 與 Realms**：`portals/index.html` 串接獨立探索境域——**Digital Garden**（`portals/realms/garden/`，只讀全站索引）與 **Pensieve（儲思盆）**（`portals/realms/pensieve/`，2.5D 等軸測記憶空間，詳見 [portals/realms/pensieve/README.md](./portals/realms/pensieve/README.md) 與 [portals/AGENTS.md](./portals/AGENTS.md)）。
+- **內容來源與索引**
+  - `notes/`、`writing/`、`canvas/` 的單篇頁在 `<head>` 提供 `site:tags`、`site:summary`，以及選填的 `site:tag_concepts`、`site:pinned`、`site:priority`、`site:status` 和日期欄位。
+  - `search/indexer.py` 掃描內容並生成 `search/search-index.{json,js}`；JS 版本提供 `window.SITE_SEARCH_INDEX`。
+
+- **列表、搜尋與新鮮度**
+  - Notes、Writing、Canvas 列表、`pages/search.html`、`tag/index.html` 與單篇推薦透過 `core/search-core.js` 消費索引。
+  - 優先以 `cache: "no-store"` 讀取 `search/search-index.json`，失敗時退回 `search-index.js`。
+  - 未指定 cover 時使用 `assets/images/Notes.png` 或 `assets/images/Writing.png` 作為預設縮圖。
+
+- **Tag Detail 與 Ontology**
+  - `tag/index.html` 是穩定的 tag 詳情頁，支援 `?concept=...&tag=...` 並相容 `?tag=...`。
+  - 篩選與顯示優先依 ontology 的 `concept_id` 對應目前語系 label。
+
+- **Theme / Palette / Settings**
+  - Dark、Light、Deep Sea、Galaxy、Sky、Garden 六個 Theme 可搭配多組 Palette。
+  - 設定主要透過 navbar gear modal；`pages/settings.html` 是 fallback，偏好保存在 `localStorage`。
+  - 詳見 [Theme / Palette 指南](./docs/guide/theme-palette-guide.md)與 [UI 契約](./docs/rules/ui-and-data-contracts.md)。
+
+- **Portals 與 Realms**
+  - `portals/index.html` 是探索境域的入口。
+  - Digital Garden（`portals/realms/garden/`）只讀取全站索引。
+  - Pensieve（`portals/realms/pensieve/`）是 2.5D 等軸測記憶空間；詳見 [Pensieve README](./portals/realms/pensieve/README.md) 與 [Portals 契約](./portals/AGENTS.md)。
 
 ## 日常工作流與 CLI
 
@@ -146,4 +171,4 @@ python3 cli.py serve --port 8000                             # 啟動本機預�
 python3 cli.py clean                                         # 清理本機暫存產物
 ```
 
-完整的起稿流程、寫作 Workflow、`<meta>` / `<draft>` 範例、`tools/create_content.py` 低階用法、手動 HTML、翻譯憑證與 Git Hooks 細則，請見 **[docs/guide/content-workflow-guide.md](./docs/guide/content-workflow-guide.md)**。
+完整的起稿流程、寫作 Workflow、`<meta>` / `<draft>` 範例、`tools/create_content.py` 低階用法、手動 HTML、翻譯憑證與 Git Hooks 細則，請見 **[docs/workflows/content-publishing-workflow.md](./docs/workflows/content-publishing-workflow.md)**。

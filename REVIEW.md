@@ -4,13 +4,22 @@
 
 ## 待作者驗收
 
+- [ ] 文件與 Skills 入口分工整理、`docs/` 分類軸統一
+    - 已完成：`AGENTS.md` 保留全站契約並以分類指向 `docs/README.md`、`skills/README.md`；文件導覽加入任務入口、文件規則與同步流程，根 README 與 skills 入口同步；設計文件建立導覽，將文件體系與 Agent 工程理念按主題分流。
+    - 已完成（分類軸）：`docs/README.md` 新增「文件分類與放置規則」（用途 + 約束力表、步驟 vs 條件、排查、寫作、要求 vs 由來的判斷，`docs/agents/` 為唯一可攜例外）。拆除 `docs/author/`：`writing-notes.md` → `guide/writing-guide.md`（`<draft>` 骨架標為必要）＋ `templates/writing-templates.md`（逆向拆解、模板、種子文章）；`dev-notes.md` → `design/design-journal.md`（刪除與 docs 導覽重複的「Docs」一節）；`takeaways.md` → `design/principles.md`；`testing-notes.md` → `guide/testing-guide.md`。其餘內容整段保留，全 repo 引用已改新路徑；`tech/README.md` 移除 spec 項目並註明排查屬 guide。
+    - 已完成（agents）：`docs/agents/` 四檔與 `AGENTS.md`、`rules/guardrails.md` 重複處改為連結，標題帶 Toolkit 範本的英文章節名；新增 `tests/test_doc_templates.py` 檢查範本與實例的章節對應、範本註記與未填佔位符；範本補「已有根文件就連結」說明；provenance 補一列。
+    - 已完成（workflows／templates）：`content-workflow-guide`、`documentation-sync-guide`、`language-guide` 移到 `docs/workflows/`（`content-publishing-workflow.md`、`documentation-sync-workflow.md`、`language-expansion-workflow.md`）；`writing-templates.md` 移到 `docs/templates/`；分類表與放置判斷同步，引用全部更新。
+    - 已完成（skills 分界）：`skills/` 只收可攜 skill；4 個 Ludwigia 專屬 skill 轉成 `docs/workflows/` 的 `markdown-import-workflow.md`、`html-to-md-sync-workflow.md`、`release-workflow.md`，內容完整保留並修正過時的 Garden 路徑、`<section>` 與 `<reviewkit>` 描述；移除 Toolkit 的 `markdown-to-note` 條目；分界規則寫進 `docs/README.md`，`AGENTS.md`、`README.md`、`skills/README.md` 指向。
+    - 驗證：`python3 cli.py test`（79 項及內容 self-test、ontology 檢查）、`git diff --check` 與 repo 內相對連結掃描通過；非視覺文件變更。
+    - Review 重點：分類表與放置判斷是否符合預期；寫作指南／模板的切分點；設計日誌刪去「Docs」一節是否可接受。
+
 - [ ] 2026-11-27 已發布文章的 `<draft>` 統一骨架
-    - 已完成：盤點 19 篇明確 `Status: published` 的 source，全部採用 `TLDR / NarrativeArc / Scope`、選填 `FollowUps`、空行後接文章專屬章節骨架；移除 `OutOfScope`，保留既有長篇素材。《結果偏誤》誤包在引子下的章節已提回同級。依作者最新要求，章節標題統一成 `- 段落角色｜核心主張：內容`，移除 `- 1.` 等重複編號，逐篇補有內容的 `開頭／承先／啟後／結尾` 與適用的 `證據`（英文稿用英文對應標記）；更新 `docs/author/writing-notes.md`、內容契約與結構守門。
+    - 已完成：盤點 19 篇明確 `Status: published` 的 source，全部採用 `TLDR / NarrativeArc / Scope`、選填 `FollowUps`、空行後接文章專屬章節骨架；移除 `OutOfScope`，保留既有長篇素材。《結果偏誤》誤包在引子下的章節已提回同級。依作者最新要求，章節標題統一成 `- 段落角色｜核心主張：內容`，移除 `- 1.` 等重複編號，逐篇補有內容的 `開頭／承先／啟後／結尾` 與適用的 `證據`（英文稿用英文對應標記）；更新 `docs/guide/writing-guide.md`、內容契約與結構守門。
     - 驗證：19 篇已發布 source 均編譯至暫存輸出；逐檔比對確認 `<draft>` 外的內容未變，`python3 cli.py test`（77 項，包含 published draft 結構守門）與 `git diff --check` 通過。
     - Review 重點：抽讀 19 篇 `<draft>` 的 TLDR、敘事弧線，以及承先／啟後是否符合作者自己的寫作判斷；這輪只改 author-only 草稿，正文與公開生成頁未改。
 
 - [ ] 2026-11-27 四篇推薦與排序內容（均為 `published`，本機可從站內入口閱讀）
-    - 已完成：新增 `notes/dcgr-gmv-decision-chain/`、`notes/discriminative-scoring-to-autoregressive-recommendation/`、`writing/pairwise-vs-listwise-ranking/`，並重寫 `notes/from-cascade-to-generative-recommendation-paradigm-shift/`；重建內容 HTML 與搜尋索引。DCGR 再依作者確認的定位重寫為「前情提要 → 介紹 → 白話原理 → 自行分析的局限 → 對範式與未來的理解」；公開機制與實驗以 OneTrans-V2 為準，詳細多路召回、Offline RL 與偏置推導引用九老師文章，局限與展望明確標為待驗證推論，`<draft>` 同步重排。寫作方法同步到 `docs/author/writing-notes.md`，`AGENTS.md` 補寫作前閱讀規則。其餘三篇仍待逐篇修訂。
+    - 已完成：新增 `notes/dcgr-gmv-decision-chain/`、`notes/discriminative-scoring-to-autoregressive-recommendation/`、`writing/pairwise-vs-listwise-ranking/`，並重寫 `notes/from-cascade-to-generative-recommendation-paradigm-shift/`；重建內容 HTML 與搜尋索引。DCGR 再依作者確認的定位重寫為「前情提要 → 介紹 → 白話原理 → 自行分析的局限 → 對範式與未來的理解」；公開機制與實驗以 OneTrans-V2 為準，詳細多路召回、Offline RL 與偏置推導引用九老師文章，局限與展望明確標為待驗證推論，`<draft>` 同步重排。寫作方法同步到 `docs/guide/writing-guide.md`，`AGENTS.md` 補寫作前閱讀規則。其餘三篇仍待逐篇修訂。
     - 驗證：DCGR 已重生 HTML 與搜尋索引；`python3 cli.py test` 77 項、`python3 cli.py check-tags --content-dir all` 與 `git diff --check` 通過；DCGR 數字與架構以 OneTrans-V2 公開論文核對。
     - Review 重點：先通讀 DCGR 的作者語氣、篇幅、論文數字與公開邊界；對外部署或履歷引用前依既定流程給主管確認。其餘三篇需按作者風格逐篇審閱；級聯篇既有封面圖是否仍符合雙路線敘述。人工全盤 proofread 尚待作者完成。
 
@@ -89,8 +98,8 @@
   - [x] 已完成什麼：
     - **非退化硬契約**：在 `AGENTS.md` 加入「知識邏輯與閱讀流暢度契約（階層化鷹架與零割裂推進原則）」，定調「底層成群鋪墊、逐層向上堆疊、零跳躍、零割裂」，徹底消除認知斷崖。
     - **Backlog 寫作指南**：在 `ARTICLES.md` 頂部確立所有未來待辦長文與技術筆記必須嚴格遵守此原則。
-    - **寫作技巧與自檢清單**：在 `docs/author/writing-notes.md` 新增「階層化鷹架與零割裂知識堆疊」技巧，詳述三層鷹架模型、三大割裂反模式（空中樓閣、板塊孤島拼貼、概念倒置）與自檢清單。
-    - **第一視角演進與設計決策**：在 `docs/author/dev-notes.md`、`docs/design/design.md` 補齊作者對閱讀難度、心智模型自然生長與心智摩擦力最小化的設計脈絡。
+    - **寫作技巧與自檢清單**：在 `docs/guide/writing-guide.md` 新增「階層化鷹架與零割裂知識堆疊」技巧，詳述三層鷹架模型、三大割裂反模式（空中樓閣、板塊孤島拼貼、概念倒置）與自檢清單。
+    - **第一視角演進與設計決策**：在 `docs/design/design-journal.md`、`docs/design/design.md` 補齊作者對閱讀難度、心智模型自然生長與心智摩擦力最小化的設計脈絡。
     - **品質守門與交付驗收**：在 `docs/rules/guardrails.md`、`docs/rules/checklist.md` 與 `README.md` 同步補全守門條目。
   - [x] Review 重點：確認各文檔對「底層成群鋪墊、逐層向上堆疊」的闡述一致、切中痛點，並作為後續文章生成與重構的不可動搖規範。
 
@@ -112,7 +121,7 @@
   - [x] Review 重點：確認手機版首頁 Accolades 區塊預覽/下載按鈕排版舒展不擁擠、底部導覽列圖示常駐、Portfolio 頁面卡片完整保留。
 
 - [ ] Standardize `<draft>` block authoring structure: Update documentation with `<draft>` outline patterns & Outcome Bias example
-  - [x] 已完成什麼：已更新 `AGENTS.md`、`docs/author/writing-notes.md`（新增 `## Draft 骨架編寫規範` 及《結果偏誤》文章範例）、`docs/specs/parser-spec.md`、`docs/specs/content-metadata-spec.md`、`docs/design/design.md`、`docs/rules/checklist.md` 與 `docs/rules/guardrails.md`
+  - [x] 已完成什麼：已更新 `AGENTS.md`、`docs/guide/writing-guide.md`（新增 `## Draft 骨架編寫規範` 及《結果偏誤》文章範例）、`docs/specs/parser-spec.md`、`docs/specs/content-metadata-spec.md`、`docs/design/design.md`、`docs/rules/checklist.md` 與 `docs/rules/guardrails.md`
   - [x] Review 重點：確認各份文檔中的 `<draft>` 骨架約定（`重點：內容` 或層級化清單）與範例是否完整且與現有規格保持一致
 
 - [ ] SMR and Paxos Notes: Add State Machine Replication and Paxos Structured Notes

@@ -270,5 +270,5 @@ python3 cli.py test
 
 - `README.md`：日常工作流與 `check-tags` 命令說明
 - `docs/specs/system-spec.md`：tag schema / concept contract
-- `docs/guide/language-guide.md`：多語與 locale-aware tag 擴充清單
+- `docs/workflows/language-expansion-workflow.md`：多語與 locale-aware tag 擴充清單
 - `docs/rules/checklist.md`：交付前檢查項

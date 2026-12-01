@@ -396,27 +396,6 @@
       "replaced_by": null
     },
     {
-      "id": "markdown-to-note",
-      "kind": "skill",
-      "category": "workflow",
-      "title": {
-        "en": "Markdown to note",
-        "zh-Hant": "Markdown 轉筆記",
-        "zh-Hans": "Markdown 转笔记"
-      },
-      "summary": {
-        "en": "Restructures a plain Markdown article into Ludwigia's note format and generates the indexed HTML page.",
-        "zh-Hant": "把一般 Markdown 文章整理成 Ludwigia 的筆記格式，並生成可被索引的 HTML 頁面。",
-        "zh-Hans": "把一般 Markdown 文章整理成 Ludwigia 的笔记格式，并生成可被索引的 HTML 页面。"
-      },
-      "source": "skills/markdown-to-note/SKILL.md",
-      "reference": "Ludwig",
-      "verified_with": null,
-      "verified_at": null,
-      "status": "active",
-      "replaced_by": null
-    },
-    {
       "id": "verify-and-complete",
       "kind": "skill",
       "category": "workflow",

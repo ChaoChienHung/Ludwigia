@@ -63,10 +63,10 @@
   - [ ] `docs/specs/system-spec.md`
   - [ ] `docs/specs/timeline-design-spec.md`（若本次改動涉及 timeline data / projection / scale contract）
   - [ ] `docs/design/design.md`
-  - [ ] `docs/author/dev-notes.md`
+  - [ ] `docs/design/design-journal.md`
   - [ ] `AGENTS.md`
   - [ ] `docs/rules/guardrails.md`（若影響到守門項目）
-  - [ ] `docs/guide/language-guide.md`（若本次改動涉及多語 / locale expansion）
+  - [ ] `docs/workflows/language-expansion-workflow.md`（若本次改動涉及多語 / locale expansion）
   - [ ] `docs/guide/ontology-guide.md`（若本次改動涉及 tag ontology 維護流程）
 
 - [ ] 若本次是一批已完成但尚待作者確認的 agent batch task：

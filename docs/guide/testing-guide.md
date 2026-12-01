@@ -1,6 +1,6 @@
-# Testing Notes
+# 測試指南
 
-這份文件是作者自己的測試筆記，用來整理常見測試術語、它們在 Ludwigia repo 內比較接近什麼意思，以及每次改動時怎麼決定要跑到哪一層。
+這份指南整理常見測試術語、它們在 Ludwigia repo 內比較接近什麼意思，以及每次改動時怎麼決定要跑到哪一層。
 
 它不是正式測試規格；正式的交付檢查與守門項目，仍以 `docs/rules/checklist.md`、`docs/rules/guardrails.md` 與相關 spec / guide 文件為準。
 

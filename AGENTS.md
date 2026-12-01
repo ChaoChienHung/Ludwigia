@@ -1,6 +1,6 @@
 # AGENTS
 
-Root instructions and **site-wide non-regression invariants** for **Ludwigia** (`12 KiB` UTF-8 limit enforced by `tests/test_handoff.py`; design rationale in `docs/design/design.md` §17). Subsystem rules live in the delegated contracts below; shared terminology, workflows, and Repository Map live in `README.md`; feature routing lives in `docs/README.md`.
+Root instructions and **site-wide non-regression invariants** for **Ludwigia** (`12 KiB` UTF-8 limit enforced by `tests/test_handoff.py`; design rationale in `docs/design/documentation/documentation-design.md`). Shared terminology, workflows, and Repository Map live in `README.md`; detailed contracts and task routing live in `docs/README.md`.
 
 ## Commands
 
@@ -22,9 +22,9 @@ For visual and interactive changes, also verify affected pages on desktop and mo
 ### Always
 
 - **Align first**: Read `README.md` (`Terminology` and `Repository Map`) and `docs/README.md` (`功能導覽`) to locate entrypoints and scope. When resuming work, read `HANDOFF.md` and reconcile against the user's latest request, `git status --short`, and current source.
-- **Read contracts before editing**: Read the matching subsystem contract below and adjacent code; keep edits focused and reuse existing components, data flows, and design tokens.
-- **Match site writing style**: Before drafting or heavily rewriting `notes/`, `writing/`, or `canvas/`, read `docs/author/writing-notes.md` (`<draft>` scaffold & authoring principles), consult linked `docs/guide/` and `docs/specs/` contracts via `docs/README.md`, and inspect adjacent published articles' depth and flow—never expand an outline into a bulleted summary.
-- **Keep docs coherent**: When editing any doc (`README.md`, `AGENTS.md`, `HANDOFF.md`, specs), read surrounding context to avoid contradictions, duplication, or local-attach patches.
+- **Read contracts before editing**: Read the matching subsystem contract via `docs/README.md` and adjacent code; keep edits focused and reuse existing components, data flows, and design tokens.
+- **Match site writing style**: Before drafting or heavily rewriting `notes/`, `writing/`, or `canvas/`, read `docs/guide/writing-guide.md` (`<draft>` scaffold & authoring principles), consult linked `docs/guide/` and `docs/specs/` contracts via `docs/README.md`, and inspect adjacent published articles' depth and flow—never expand an outline into a bulleted summary.
+- **Keep docs coherent**: When editing docs, read surrounding context and the documentation rules via `docs/README.md`; after changes, follow the documentation sync workflow there.
 - **Review before handoff**: Confirm diffs only include intended sources, required artifacts, and updated docs; report exact changes, checks run, and unverified areas. Summarize scope and checks in PR titles/descriptions.
 - **Maintain handoff snapshot**: Update `HANDOFF.md` on pause, handoff, or substantive status changes (state `None` explicitly when nothing remains). Use short headings with `Background / Status / Open Issues / Next Steps` (+ `Blockers` if external), keeping only verified facts within `<= 2,000` tokens and `<= 6 KiB` UTF-8 (`tests/test_handoff.py`).
 
@@ -41,17 +41,22 @@ For visual and interactive changes, also verify affected pages on desktop and mo
 - Treat unassigned items in `TODO.md` or `REVIEW.md` as active work to resume.
 - Store generated build outputs (e.g., search indexes) inside `core/`, or introduce parallel state or hard-coded palettes for local fixes.
 
-## On-demand subsystem contracts
+## Documentation & Skills
 
-Read the matching contract before editing files in that area rather than duplicating subsystem rules here:
+`docs/` contains:
 
-| Subsystem | Scope | Contract |
-| --- | --- | --- |
-| Content & Search | `notes/`, `writing/`, `canvas/`, `tools/create_content.py`, `tools/translate_content.py`, `search/indexer.py` (metadata, tags, syntax, scaffolds, Markdown) | `docs/rules/content-authoring-contracts.md` |
-| UI, Data & i18n | `data/` (Timeline, Skills, Credentials), `assets/css/`, `i18n/`, themes, palettes, reading mode, settings, responsive & mobile IA | `docs/rules/ui-and-data-contracts.md` |
-| Portals | `portals/` (Portals hub, Digital Garden, Pensieve 2.5D geometry, perf & character data) | `portals/AGENTS.md` |
-| Agent Engineering | Tool-agnostic guardrails, provenance logs, evals & workflows | `docs/agents/` (`guardrails.md`, `provenance.md`, `evals.md`, `workflows.md`) |
-| Feature Navigation | All other feature specs, design rationale & implementation scopes | `docs/README.md` |
+- Specs and architecture (`specs/`), must-follow contracts and guardrails (`rules/`)
+- Repo-specific step-by-step procedures (`workflows/`), judgment guides (`guide/`), and fill-in templates (`templates/`)
+- Design rationale (`design/`), implementation notes (`tech/`), and the portable agent pack (`agents/`)
+
+Use `docs/README.md` to find the relevant documents and task-specific contracts before editing. For `portals/`, also read `portals/AGENTS.md`.
+
+`skills/` contains:
+
+- Portable, self-contained skills usable in any repo (`SKILL.md`, optional `references/`, `scripts/`, `assets/`)
+- Never repo-specific procedures: put those in `docs/workflows/` (placement rules in `docs/README.md`)
+
+Use `skills/README.md` to find applicable skills and their `SKILL.md` entrypoints.
 
 ## Site-wide non-regression invariants
 
@@ -60,6 +65,7 @@ Read the matching contract before editing files in that area rather than duplica
   - `pages/_shared/` is the sole SSOT for shared site chrome (`tools/content_styles/_shared/` stays limited to content generation partials). Hand-authored pages are assembled via `cli.py build-pages` with static `<title>` derived from `i18n/` `title.en` via `data-i18n-page` (`tests/test_page_shell.py`).
   - First-paint Theme/Palette classes are applied only by `core/theme-preload.js`, loaded via `<script src>` before the first stylesheet—no inline copies (`tests/test_page_shell.py`).
   - Shared runtime scripts load sequentially as classic `<script>` tags (`core/site/NN-*.js`) listed solely in `pages/_shared/runtime.html`; top-level declarations must be defined before use without cross-file hoisting (`tests/js/runtime_smoke.cjs`, `tests/test_page_shell.py`).
+
 - **Entrypoints & preference state**: `Labs` hosts prototypes and reusable resources; `Portals` routes Garden/Pensieve realms; FAB reaches Portals/Labs. Toolkit categories live solely in `data/Toolkit/toolkit.json`, and the Ludwig passphrase only toggles Grimoire copy. Language/Theme/Palette remain client-side (`localStorage`) with backward-compatible legacy aliases.
 - **Minimal toolchain & asset layering**: Core workflows (authoring/updating content and indexing) run on Python stdlib without backend/DB dependencies. Cross-page assets live in `assets/`; subsystem build outputs must never couple back into `core/`.
 - **Generated artifact whitelist**: Gitignore non-essential build outputs (e.g., `portals/realms/garden/_floral_dist/`). Whitelisted committed artifacts are strictly: `search/search-index.json`, `search/search-index.js`, `portals/realms/garden/floral-assets/`, `portals/assets/`, and `portals/realms/pensieve/data/characters.json`.
@@ -69,5 +75,5 @@ Read the matching contract before editing files in that area rather than duplica
 
 - **Turn repeated mistakes into executable constraints**: On recurring regressions or review feedback, isolate the root cause and repro, tighten data flows/APIs/module boundaries, and add automated tests; reserve prose rules in `AGENTS.md` or subsystem contracts for judgments that cannot be checked reliably.
 - **Targeted exploration & tech-debt control**: Avoid reading the entire repo unnecessarily; narrow scope via `docs/README.md` and adjacent code, then sync affected docs afterward. Flag overly coupled code (`big ball of mud` / `god object`) with reproducible issues and split proposals.
-- **Documentation ownership**: `README.md` (terminology, map, workflows), `docs/README.md` (feature navigation), `AGENTS.md` + delegated contracts (hard invariants), `HANDOFF.md` (stopping point), `TODO.md` (backlog), `REVIEW.md` (awaiting sign-off). Never duplicate file-by-file maps or backlogs; update `docs/README.md` only when feature ownership changes and `README.md` Repository Map only when folder responsibility changes.
+- **Documentation ownership**: `README.md` (terminology, map, workflows), `docs/README.md` (documentation and feature navigation), `AGENTS.md` + delegated contracts (hard invariants), `HANDOFF.md` (stopping point), `TODO.md` (backlog), `REVIEW.md` (awaiting sign-off). Never duplicate file-by-file maps or backlogs; update `docs/README.md` when its routing or documentation responsibilities change and `README.md` Repository Map only when folder responsibility changes.
 - **Task lifecycle**: Record agreed tasks in `TODO.md` using checkboxes with scope, expected behavior, and acceptance criteria (`交付條件`); once implemented and ready for review, move to `REVIEW.md` (top-level `[ ]` pending review, completed sub-steps may stay `[x]`, plus summary, verification proof, and review focus); remove after author confirmation and file follow-ups as new `TODO.md` tasks.

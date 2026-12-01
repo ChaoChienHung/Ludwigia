@@ -1,6 +1,6 @@
-# Takeaways
+# 設計原則（Takeaways）
 
-這份文件收斂「做 Ludwigia 過程中反覆出現、值得保留」的工程 takeaways。
+這份文件收斂「做 Ludwigia 過程中反覆出現、值得保留」的工程 takeaways，是 [設計日誌](design-journal.md) 的濃縮版；它說明設計方向，不是正式契約。
 
 ## Single Source of Truth
 

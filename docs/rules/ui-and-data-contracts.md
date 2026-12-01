@@ -68,5 +68,5 @@
 ## 延伸閱讀
 
 - Theme / Palette 擴充指南：`docs/guide/theme-palette-guide.md`
-- 資料檔編寫與多語指南：`docs/guide/data-authoring-guide.md`、`docs/guide/language-guide.md`
+- 資料檔編寫與多語指南：`docs/guide/data-authoring-guide.md`、`docs/workflows/language-expansion-workflow.md`
 - 規格參考：`docs/specs/timeline-design-spec.md`、`docs/specs/skills-credentials-spec.md`、`docs/specs/layout-spec.md`

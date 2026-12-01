@@ -1,6 +1,6 @@
 # Skills
 
-這個資料夾放的是「給人或 AI 助手使用的操作手冊（Skill）」，每一份 Skill 都描述一個可重複的工作流，讓輸入與輸出保持一致與高可靠性。Labs Toolkit 直接讀這裡的 `SKILL.md`，目錄文案與引用來源由 `data/Toolkit/toolkit.json` 維護，不在這裡複製第二份。
+這個資料夾放的是「給人或 AI 助手使用的操作手冊（Skill）」，每一份 Skill 都描述一個可重複的工作流，讓輸入與輸出保持一致與高可靠性。**只收可攜的 skill**：能帶到其他 repo 使用、可單獨觸發執行；只在 Ludwigia 有意義的流程放 `docs/workflows/`（分界見 [docs/README.md](../docs/README.md) 的放置規則）。是否附 `references/`、`scripts/`、`assets/` 不影響歸屬。Labs Toolkit 直接讀這裡的 `SKILL.md`，目錄文案與引用來源由 `data/Toolkit/toolkit.json` 維護，不在這裡複製第二份。依下列用途找到適合的 skill，再讀其 `SKILL.md`；內容契約與專案文件入口見 [docs/README.md](../docs/README.md)。
 
 ## 目錄結構標準
 
@@ -18,11 +18,7 @@
 
 - [article-structure-extractor](./article-structure-extractor/SKILL.md)：給一篇好文章，逆向拆出骨架、每節功能、細項與可重用模板。
 - [article-structure-writer](./article-structure-writer/SKILL.md)：給一個既定結構、每節細項與素材，轉寫成一篇完整文章。
-- [markdown-to-note](./markdown-to-note/SKILL.md)：把一般 Markdown 文章整理成符合 rulebook 的 pseudo-markdown，並用 `tools/create_content.py` 生成可被 Garden 索引的 note。
-- [markdown-to-writing](./markdown-to-writing/SKILL.md)：同上，生成 `writing/**.html`。
 - [nus-soc-slurm](./nus-soc-slurm/SKILL.md)：在 NUS SoC Slurm 叢集提交、監看與排解 GPU job，含節點故障判斷、透過 Git 交換 log、同時跑多個 job。
-- [release-checklist](./release-checklist/SKILL.md)：提交前的固定檢查清單（測試、索引一致性、生成物檢查）。
-- [sync-md-from-html](./sync-md-from-html/SKILL.md)：當現有 HTML 是 ground truth 時，回寫 `.md` 並重生 `.html` 的流程。
 
 ## 引用 Skills
 

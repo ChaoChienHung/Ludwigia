@@ -15,5 +15,7 @@ Keep judgment-based preferences in Markdown prose; enforce non-negotiable invari
 
 ## Non-Negotiable Boundaries
 
+If root `AGENTS.md` already lists repo-wide invariants, link to that section here instead of copying it; only add boundaries specific to agent collaboration and automation.
+
 - **[Boundary 1 — e.g., SSOT & Generated Outputs]**: [Edit only source files; regenerate outputs via `[build command]`.]
 - **[Boundary 2 — e.g., Data / Vault Isolation]**: [Keep private or read-only sources isolated from automated writes.]

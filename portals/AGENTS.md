@@ -1,6 +1,6 @@
 # AGENTS — Portals & Realms
 
-本文件承接根目錄 `AGENTS.md` 在 `portals/` 子系統（Portals 樞紐、Digital Garden 與 Pensieve 儲思盆）的專屬契約與驗證指令（依 `docs/design/design.md` §17 無損分流原則獨立維護，避免膨脹根目錄上限）。修改此目錄下的程式、樣式或資料前，請先遵守本文件與根目錄 `AGENTS.md`。
+本文件承接根目錄 `AGENTS.md` 在 `portals/` 子系統（Portals 樞紐、Digital Garden 與 Pensieve 儲思盆）的專屬契約與驗證指令（依 `docs/design/documentation/documentation-design.md` 無損分流原則獨立維護，避免膨脹根目錄上限）。修改此目錄下的程式、樣式或資料前，請先遵守本文件與根目錄 `AGENTS.md`。
 
 ## 常用指令
 

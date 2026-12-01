@@ -2,8 +2,9 @@
 
 持續追加的紀錄檔：每次把重複錯誤轉成自動化測試或調整 Agent 工作流邊界時，記錄「原本怎麼做、哪裡踩坑、最後確立什麼護欄」，讓不同模型或新對話接手時都能快速理解規範由來。
 
-| 日期 | 工作流／改動 | 發生過的問題或漂移 | 解法／確立的護欄 |
+| 日期（Date） | 工作流／改動（Workflow / Change） | 發生過的問題或漂移（What was tried / failed） | 解法／確立的護欄（Durable fix / Guardrail） |
 | --- | --- | --- | --- |
+| 2026-12-01 | `docs/agents/` 與 Toolkit 範本 | repo 內的 `docs/agents/` 與 `data/Toolkit/resources/docs-agents/` 各自修改，章節與內容分歧；實例也重複抄寫 `AGENTS.md` 的命令與不可退化條件。 | 範本為源頭；實例標題保留範本的英文章節名，由 `tests/test_doc_templates.py` 檢查章節對應、範本註記與未填佔位符；重複內容改為連結。 |
 | 2026-11-27 | `AGENTS.md` 規模控制與分流 | 根目錄 `AGENTS.md` 若持續累積細則，容易超過工具讀取上限而遭截斷。 | 透過 `tests/test_handoff.py` 強制限制根目錄 `AGENTS.md <= 12 KiB`、`HANDOFF.md <= 6 KiB`，詳細契約分流至 `docs/rules/`、`portals/AGENTS.md` 與 `docs/agents/`。 |
 | 2026-11-27 | `Toolkit` 多語與欄位契約 | `data/Toolkit/toolkit.json` 若漏掉三語欄位、對應檔案或 `verified_at`/`verified_with` 成對設定，前台篩選與下載會靜默壞掉。 | 由 `tests/test_toolkit_data.py` 在測試階段直接檢查 schema、檔案存在與 `{{...}}` slot 格式。 |
 

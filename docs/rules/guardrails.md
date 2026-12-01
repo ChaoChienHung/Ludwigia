@@ -294,7 +294,7 @@
   - [ ] `docs/specs/citation-spec.md`（若本次改動涉及參考文獻結構、引用格式或驗證標準）
   - [ ] `docs/specs/timeline-design-spec.md`（若本次改動涉及 timeline data / projection / scale contract）
   - [ ] `docs/design/design.md`
-  - [ ] `docs/author/dev-notes.md`
+  - [ ] `docs/design/design-journal.md`
   - [ ] `docs/rules/checklist.md`
   - [ ] `README.md`
 

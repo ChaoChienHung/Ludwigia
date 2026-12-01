@@ -1,29 +1,8 @@
-# DevNotes
+# 設計日誌（Design Journal）
 
-這份文件用第一視角記錄我在做 Ludwigia 時的想法：設計動機、取捨、以及我希望這個系統長期演進成什麼樣子。
+這份文件用第一視角記錄我在做 Ludwigia 時的想法：設計動機、取捨、以及我希望這個系統長期演進成什麼樣子。它保留思考的演進過程；濃縮後的原則見 [principles.md](principles.md)，已定案的重大決策見 [design.md](design.md)。
 
-它不是使用手冊，也不是不可退化契約。
-
-## Docs（文件分工）
-
-- `AGENTS.md`：不可退化契約與精簡的 Agent 工作指引（repo root）
-- `HANDOFF.md`：上一個 Agent 的短期停點與進行中工作（repo root；不複製長期待辦）
-- `README.md`：專案術語、Repository Map 與使用入口（repo root；所有讀者共用）
-- `TODO.md`：總體與長期任務追蹤（repo root）
-- `REVIEW.md`：Agent 已完成、等待我驗收的工作（repo root）
-- `docs/README.md`：按功能查起始文件與主要實作資料夾，不維護逐檔清單
-- `docs/specs/system-spec.md`：系統設計與可驗證約定（schema / data flow / guardrails）
-- `docs/design/design.md`：設計理由、UI/UX 取捨與重大決策脈絡
-- `docs/author/dev-notes.md`：心得、雜談與演進方向（偏「我在想什麼」）
-- `docs/specs/layout-spec.md`：共用 responsive layout baseline（breakpoints/container/grid）
-- `docs/rules/checklist.md`：feature 完成後的交付/檢查清單
-- `docs/rules/guardrails.md`：把不可退化精神轉成可勾選的守門清單
-
-原則：
-
-- 任何「必須永遠成立」的規則只寫在 `AGENTS.md`；實際使用教學與長篇理由仍放在各自文件
-- 其餘文件以引用與對齊為主，避免同一件事寫成多份規格；只有功能歸屬或資料夾責任改變時才更新導覽
-- Agent 的重複失誤應優先回到程式結構與自動檢查處理；只有無法機械判定的原則才繼續留在文字指引，具體順序見 `AGENTS.md`
+它不是使用手冊，也不是不可退化契約；文件分工見 [docs/README.md](../README.md)，寫作時要遵守的做法見 [寫作指南](../guide/writing-guide.md)。
 
 ## 我想把它做成什麼（高層視角）
 
@@ -152,7 +131,7 @@ navbar 這件事最近也想清楚了：`tools/content_styles/_shared/` 不該�
 
 最近我又更明確了一點：光有 `main flow` 還不夠，最好連 `TL;DR`、`Scope`、`OutOfScope` 都先寫出來。這樣在文章還沒長大之前，就能先知道它到底是在做 overview、single-method deep dive，還是 comparison。對我來說，這幾個欄位更像作者自己的 drafting rails，而不是給讀者看的正式 UI；也因此它們更適合放在 source 的 `<draft>...</draft>`，不要混進 `<meta>`。
 
-這段保留當時的思考紀錄；目前統一採用的欄位與間距規則以 `docs/author/writing-notes.md` 的「統一的 `<draft>` 骨架」為準。
+這段保留當時的思考紀錄；目前統一採用的欄位與間距規則以 [寫作指南](../guide/writing-guide.md) 的「統一的 `<draft>` 骨架」為準。
 
 像 clustering 那篇就是一個很典型的提醒：如果一篇文章一邊在講「clustering 這個家族在解什麼問題」、一邊又完整展開 `K-Means` 和 `DBSCAN`，再一路寫到各自 limitation，後半段的 flow 很容易開始鬆掉。更自然的切法通常是把 overview 與單一方法頁解耦：overview 留在地圖層，`K-Means` / `DBSCAN` / `Hierarchical Clustering` / `AGNES` / `DIANA` / `HDBSCAN` 這些再各自承接出去。這樣 limitation 也比較不會像突然插進來的附錄，而是回到各方法自己的主線裡。
 
@@ -265,7 +244,7 @@ estimated reading time 這件事我也開始覺得不能太天真。一般網頁
 
 ## 重大決策
 
-- 重大決策的背景/選項/取捨/後果，集中在 `docs/design/design.md`，避免 `docs/author/dev-notes.md` 變成規格來源或決策散落。
+- 重大決策的背景/選項/取捨/後果，集中在 `docs/design/design.md`，避免本日誌變成規格來源或決策散落。
 
 ## Canvas vs Writing（我希望怎麼分）
 

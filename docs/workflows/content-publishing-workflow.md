@@ -1,11 +1,11 @@
 # Content Authoring & CLI Workflow Guide
 
-本指南整理 Ludwigia 新增、修改、建置、翻譯與檢查內容（`notes/`、`writing/`、`canvas/`）的完整操作步驟與命令範例。精確欄位與不可退化契約見 `docs/rules/content-authoring-contracts.md`、`docs/specs/content-metadata-spec.md` 與 `docs/specs/parser-spec.md`。
+本指南整理 Ludwigia 新增、修改、建置、翻譯與檢查內容（`notes/`、`writing/`、`canvas/`）的完整操作步驟與命令範例。精確欄位與不可退化契約見 `docs/rules/content-authoring-contracts.md`、`docs/specs/content-metadata-spec.md` 與 `docs/specs/parser-spec.md`。相關的專門流程：把一般 Markdown 轉成 note／writing 見 [markdown-import-workflow.md](markdown-import-workflow.md)；以既有 HTML 為準回寫 `.md` 見 [html-to-md-sync-workflow.md](html-to-md-sync-workflow.md)；提交前依序檢查見 [release-workflow.md](release-workflow.md)。
 
 ## 1. 新增／修改內容（從起稿到發布）
 
 1. **寫內容（先不管 UI）**
-   - 起稿前先依 `docs/author/writing-notes.md` 寫 `TLDR`、`NarrativeArc`、`Scope` 與文章專屬的章節骨架，確認本篇只回答少數核心主題。
+   - 起稿前先依 `docs/guide/writing-guide.md` 寫 `TLDR`、`NarrativeArc`、`Scope` 與文章專屬的章節骨架，確認本篇只回答少數核心主題。
    - 先把想記的知識寫完整（定義、重點、例子、結論），優先追求可讀、可掃讀（標題／小節／清單），再進入版型與互動。
    - 篇幅建議：overview / survey 類控制在 **8–12 分鐘**；單一方法或觀點 deep dive 控制在 **10–15 分鐘**。超過時拆成獨立文章（各自放資料夾），每篇有合理開頭（如 Guiding Questions）。
    - 若一篇同時在做「技術家族 overview」與「單一方法 deep dive」，優先拆成 overview + follow-up pages；定位為 overview 時，不應把篇幅重心長時間停在 `K-Means` 這類單一子方法的細部流程，而應建立地圖讓更多技術自然納入。
@@ -50,7 +50,7 @@
 
 ## 2. 長文寫作 Workflow（架構先行 + Agent 補稿 + 人工全盤 Proofread）
 
-1. **先定架構**：先讀 `docs/author/writing-notes.md`，在 `<draft>...</draft>` 補 `TLDR`、`NarrativeArc`、`Scope`（必填）與 `FollowUps`（選填），再用 `- 段落角色｜核心主張：內容` 列各節，標明開頭、承先、證據、啟後與結尾；正文的 `# / ## / ###` 須與之對齊。
+1. **先定架構**：先讀 `docs/guide/writing-guide.md`，在 `<draft>...</draft>` 補 `TLDR`、`NarrativeArc`、`Scope`（必填）與 `FollowUps`（選填），再用 `- 段落角色｜核心主張：內容` 列各節，標明開頭、承先、證據、啟後與結尾；正文的 `# / ## / ###` 須與之對齊。
 2. **整理 raw info**：把觀察、例子、碎念、反例、問題丟進對應段落，追求不漏而非文句漂亮。
 3. **交給 Agent / LLM 補第一版**：依既有架構填段落、理順措辭與補例子，產出可 refine 的草稿。
 4. **用結構反向 refine**：檢視過空、過長、重複或偏離問題的段落，必要時重排、拆小節、補反例。

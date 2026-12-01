@@ -5,7 +5,7 @@ description: Reverse-engineer a well-written article into its skeleton, the purp
 
 # Article Structure Extractor
 
-目標：當使用者提供一篇「覺得寫得很好」的文章時，幫他逆向整理出文章骨架、每一節的目的、每節細項、轉場方式，以及一份可重用的模板，方便沉澱到 `docs/author/writing-notes.md` 或直接在之後套用。
+目標：當使用者提供一篇「覺得寫得很好」的文章時，幫他逆向整理出文章骨架、每一節的目的、每節細項、轉場方式，以及一份可重用的模板，方便沉澱到 `docs/templates/writing-templates.md` 或直接在之後套用。
 
 ## 何時使用
 
@@ -28,7 +28,7 @@ description: Reverse-engineer a well-written article into its skeleton, the purp
   - 每一節細項
   - 轉場與節奏
   - 可重用模板
-- 若適合，也可順手補進 `docs/author/writing-notes.md`
+- 若適合，也可順手補進 `docs/templates/writing-templates.md`
 
 ## 標準輸出格式
 
@@ -81,7 +81,7 @@ description: Reverse-engineer a well-written article into its skeleton, the purp
 - 不要把「摘要」誤當成「結構分析」
 - 不只列標題，還要說明每一節的功能
 - 若文章有明顯 writer-specific 材料，要區分哪些是可複用骨架、哪些只是作者個人素材
-- 若這篇文章值得沉澱成長期模板，優先建議補進 `docs/author/writing-notes.md`
+- 若這篇文章值得沉澱成長期模板，優先建議補進 `docs/templates/writing-templates.md`
 
 ## 例子
 
@@ -102,4 +102,4 @@ description: Reverse-engineer a well-written article into its skeleton, the purp
 ## 與其它技能的關係
 
 - 如果目標是「把既有結構與素材轉寫成文章」，請改用 `article-structure-writer`
-- 如果目標是「把分析結果沉澱成模板庫」，可在結束時建議更新 `docs/author/writing-notes.md`
+- 如果目標是「把分析結果沉澱成模板庫」，可在結束時建議更新 `docs/templates/writing-templates.md`
