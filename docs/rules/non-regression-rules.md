@@ -4,7 +4,7 @@
 
 - 硬契約（必須永遠成立）以 `AGENTS.md` 為準
 - 這裡管的是長期守門原則、責任邊界與不可退化底線
-- 本次改動要跑什麼命令、打開哪些頁面、觀察哪些可見結果，請看 `docs/rules/checklist.md`
+- 本次改動要跑什麼命令、打開哪些頁面、觀察哪些可見結果，請看 `docs/rules/delivery-checklist-rules.md`
 
 - Agent 修改前先找 source of truth，沿用現有資料流與 design tokens；只在影響到的子系統內做聚焦驗證，跨模組時再擴大檢查
 - 同類錯誤反覆發生時，先找根因與重現方式，再優先改結構並補可執行檢查；文字規則只承接無法可靠自動判定的判斷，不把每次 review 意見都堆進 `AGENTS.md`
@@ -293,9 +293,9 @@
   - [ ] `docs/specs/system-spec.md`
   - [ ] `docs/specs/citation-spec.md`（若本次改動涉及參考文獻結構、引用格式或驗證標準）
   - [ ] `docs/specs/timeline-design-spec.md`（若本次改動涉及 timeline data / projection / scale contract）
-  - [ ] `docs/design/design.md`
+  - [ ] `docs/design/site-design.md`
   - [ ] `docs/design/design-journal.md`
-  - [ ] `docs/rules/checklist.md`
+  - [ ] `docs/rules/delivery-checklist-rules.md`
   - [ ] `README.md`
 
 ## References & Citations（參考文獻與真實性守門）

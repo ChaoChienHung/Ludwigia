@@ -6,11 +6,12 @@
 
 - [ ] 文件與 Skills 入口分工整理、`docs/` 分類軸統一
     - 已完成：`AGENTS.md` 保留全站契約並以分類指向 `docs/README.md`、`skills/README.md`；文件導覽加入任務入口、文件規則與同步流程，根 README 與 skills 入口同步；設計文件建立導覽，將文件體系與 Agent 工程理念按主題分流。
-    - 已完成（分類軸）：`docs/README.md` 新增「文件分類與放置規則」（用途 + 約束力表、步驟 vs 條件、排查、寫作、要求 vs 由來的判斷，`docs/agents/` 為唯一可攜例外）。拆除 `docs/author/`：`writing-notes.md` → `guide/writing-guide.md`（`<draft>` 骨架標為必要）＋ `templates/writing-templates.md`（逆向拆解、模板、種子文章）；`dev-notes.md` → `design/design-journal.md`（刪除與 docs 導覽重複的「Docs」一節）；`takeaways.md` → `design/principles.md`；`testing-notes.md` → `guide/testing-guide.md`。其餘內容整段保留，全 repo 引用已改新路徑；`tech/README.md` 移除 spec 項目並註明排查屬 guide。
-    - 已完成（agents）：`docs/agents/` 四檔與 `AGENTS.md`、`rules/guardrails.md` 重複處改為連結，標題帶 Toolkit 範本的英文章節名；新增 `tests/test_doc_templates.py` 檢查範本與實例的章節對應、範本註記與未填佔位符；範本補「已有根文件就連結」說明；provenance 補一列。
+    - 已完成（分類軸）：`docs/README.md` 新增「文件分類與放置規則」（用途 + 約束力表、步驟 vs 條件、排查、寫作、要求 vs 由來的判斷，`docs/agents/` 為唯一可攜例外）。拆除 `docs/author/`：`writing-notes.md` → `guide/writing-guide.md`（`<draft>` 骨架標為必要）＋ `templates/writing-templates.md`（逆向拆解、模板、種子文章）；`dev-notes.md` → `design/design-journal.md`（刪除與 docs 導覽重複的「Docs」一節）；`takeaways.md` → `design/design-principles.md`；`testing-notes.md` → `guide/testing-guide.md`。其餘內容整段保留，全 repo 引用已改新路徑；`tech/README.md` 移除 spec 項目並註明排查屬 guide。
+    - 已完成（agents）：`docs/agents/` 四檔與 `AGENTS.md`、`rules/non-regression-rules.md` 重複處改為連結，標題帶 Toolkit 範本的英文章節名；新增 `tests/test_doc_templates.py` 檢查範本與實例的章節對應、範本註記與未填佔位符；範本補「已有根文件就連結」說明；provenance 補一列。
     - 已完成（workflows／templates）：`content-workflow-guide`、`documentation-sync-guide`、`language-guide` 移到 `docs/workflows/`（`content-publishing-workflow.md`、`documentation-sync-workflow.md`、`language-expansion-workflow.md`）；`writing-templates.md` 移到 `docs/templates/`；分類表與放置判斷同步，引用全部更新。
     - 已完成（skills 分界）：`skills/` 只收可攜 skill；4 個 Ludwigia 專屬 skill 轉成 `docs/workflows/` 的 `markdown-import-workflow.md`、`html-to-md-sync-workflow.md`、`release-workflow.md`，內容完整保留並修正過時的 Garden 路徑、`<section>` 與 `<reviewkit>` 描述；移除 Toolkit 的 `markdown-to-note` 條目；分界規則寫進 `docs/README.md`，`AGENTS.md`、`README.md`、`skills/README.md` 指向。
-    - 驗證：`python3 cli.py test`（79 項及內容 self-test、ontology 檢查）、`git diff --check` 與 repo 內相對連結掃描通過；非視覺文件變更。
+    - 已完成（命名）：`design/` 與 `rules/` 檔名改用類別後綴：`site-design.md`、`design-principles.md`、`agent-environment-verification-design.md`、`agent-orchestration-design.md`、`content-authoring-rules.md`、`ui-and-data-rules.md`、`non-regression-rules.md`（原 guardrails）、`delivery-checklist-rules.md`（原 checklist）；命名規則寫進 `docs/README.md`，新增 `tests/test_doc_naming.py`；Toolkit AGENTS 範本的佔位路徑同步改為 `-rules.md`。
+    - 驗證：`python3 cli.py test`（81 項及內容 self-test、ontology 檢查）、`git diff --check` 與 repo 內相對連結掃描通過；非視覺文件變更。
     - Review 重點：分類表與放置判斷是否符合預期；寫作指南／模板的切分點；設計日誌刪去「Docs」一節是否可接受。
 
 - [ ] 2026-11-27 已發布文章的 `<draft>` 統一骨架
@@ -99,8 +100,8 @@
     - **非退化硬契約**：在 `AGENTS.md` 加入「知識邏輯與閱讀流暢度契約（階層化鷹架與零割裂推進原則）」，定調「底層成群鋪墊、逐層向上堆疊、零跳躍、零割裂」，徹底消除認知斷崖。
     - **Backlog 寫作指南**：在 `ARTICLES.md` 頂部確立所有未來待辦長文與技術筆記必須嚴格遵守此原則。
     - **寫作技巧與自檢清單**：在 `docs/guide/writing-guide.md` 新增「階層化鷹架與零割裂知識堆疊」技巧，詳述三層鷹架模型、三大割裂反模式（空中樓閣、板塊孤島拼貼、概念倒置）與自檢清單。
-    - **第一視角演進與設計決策**：在 `docs/design/design-journal.md`、`docs/design/design.md` 補齊作者對閱讀難度、心智模型自然生長與心智摩擦力最小化的設計脈絡。
-    - **品質守門與交付驗收**：在 `docs/rules/guardrails.md`、`docs/rules/checklist.md` 與 `README.md` 同步補全守門條目。
+    - **第一視角演進與設計決策**：在 `docs/design/design-journal.md`、`docs/design/site-design.md` 補齊作者對閱讀難度、心智模型自然生長與心智摩擦力最小化的設計脈絡。
+    - **品質守門與交付驗收**：在 `docs/rules/non-regression-rules.md`、`docs/rules/delivery-checklist-rules.md` 與 `README.md` 同步補全守門條目。
   - [x] Review 重點：確認各文檔對「底層成群鋪墊、逐層向上堆疊」的闡述一致、切中痛點，並作為後續文章生成與重構的不可動搖規範。
 
 - [ ] Mobile Inset Grouped Settings: 手機端設定體驗重構為原生 iOS 分組卡片流（Inset Grouped Cards）
@@ -117,11 +118,11 @@
     - **無損響應式雙態標籤**：`Credentials` 的放大預覽與下載按鈕導入宣告式雙態標籤（桌機端 `Full Preview` / `Download Document`，行動端自動切換為 `Preview` / `Download`），由純 CSS media query 控制顯示，徹底防止圖示被吃掉與版面超寬問題。
     - **選擇器作用域隔離**：`i18n/navbar.json` 與 `core/i18n.js` 全面加上 `.custom-nav` 與 `footer` 容器作用域，行動端底部導覽列改採微觀子元素多語更新（`.mobile-bottom-nav-item span`），杜絕全域選擇器污染卡片與按鈕。
     - **自動化契約守門**：在 `tests/test_skills_credentials_data.py` 新增 i18n 字典鍵值完整性與全域選擇器容器作用域測試（46 項測試全數 PASS）。
-    - **非退化架構文檔**：將響應式分層架構、雙態標籤模式與選擇器隔離原則寫入 `AGENTS.md`、`docs/specs/system-spec.md`、`docs/rules/guardrails.md` 及 `docs/specs/skills-credentials-spec.md`。
+    - **非退化架構文檔**：將響應式分層架構、雙態標籤模式與選擇器隔離原則寫入 `AGENTS.md`、`docs/specs/system-spec.md`、`docs/rules/non-regression-rules.md` 及 `docs/specs/skills-credentials-spec.md`。
   - [x] Review 重點：確認手機版首頁 Accolades 區塊預覽/下載按鈕排版舒展不擁擠、底部導覽列圖示常駐、Portfolio 頁面卡片完整保留。
 
 - [ ] Standardize `<draft>` block authoring structure: Update documentation with `<draft>` outline patterns & Outcome Bias example
-  - [x] 已完成什麼：已更新 `AGENTS.md`、`docs/guide/writing-guide.md`（新增 `## Draft 骨架編寫規範` 及《結果偏誤》文章範例）、`docs/specs/parser-spec.md`、`docs/specs/content-metadata-spec.md`、`docs/design/design.md`、`docs/rules/checklist.md` 與 `docs/rules/guardrails.md`
+  - [x] 已完成什麼：已更新 `AGENTS.md`、`docs/guide/writing-guide.md`（新增 `## Draft 骨架編寫規範` 及《結果偏誤》文章範例）、`docs/specs/parser-spec.md`、`docs/specs/content-metadata-spec.md`、`docs/design/site-design.md`、`docs/rules/delivery-checklist-rules.md` 與 `docs/rules/non-regression-rules.md`
   - [x] Review 重點：確認各份文檔中的 `<draft>` 骨架約定（`重點：內容` 或層級化清單）與範例是否完整且與現有規格保持一致
 
 - [ ] SMR and Paxos Notes: Add State Machine Replication and Paxos Structured Notes
@@ -134,7 +135,7 @@
 
 - [ ] Search / Sorting：收斂 Search 與 section landing 的 sorting UI，並把 relevance 相容語意補回文件
   - [x] 已完成什麼：桌機 sort 改成 icon trigger + viewport-level popover，mobile 維持 drawer；Search 保留 `Default` 作為 relevance / search engine ranking 的 UI 入口，手動 sort 則覆寫目前結果集合排序
-  - [x] 文件同步：已更新 `docs/specs/system-spec.md`、`docs/tech/search-and-recommendation.md`、`docs/design/design.md`
+  - [x] 文件同步：已更新 `docs/specs/system-spec.md`、`docs/tech/search-and-recommendation.md`、`docs/design/site-design.md`
   - [x] Review 重點：確認 dropdown 不再被 results 蓋住、trigger icon 會隨升降方向變化、`Default` 顯示成 tag 形式且 Search / landing 的排序心智一致
 
 - [ ] Companion placeholder：先拿掉目前 companion avatar 圖，但保留 runtime 邏輯與未來擴充文檔

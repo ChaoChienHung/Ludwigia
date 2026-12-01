@@ -2,7 +2,7 @@
 
 把一篇「一般 Markdown 文章」（Markdown、純文字或大綱）整理成符合 Ludwigia rulebook 的 pseudo-markdown，並用 `tools/create_content.py` 生成可被索引的 HTML 頁面。本流程原為 `markdown-to-note` 與 `markdown-to-writing` 兩個 skill；兩者只差輸出資料夾與驗證入口，合併於此。下文以 `<section>` 代表 `notes` 或 `writing`。
 
-完整的發布步驟見 [content-publishing-workflow.md](content-publishing-workflow.md)；欄位與語法契約見 [content-authoring-contracts.md](../rules/content-authoring-contracts.md)、[content-metadata-spec.md](../specs/content-metadata-spec.md) 與 [parser-spec.md](../specs/parser-spec.md)。
+完整的發布步驟見 [content-publishing-workflow.md](content-publishing-workflow.md)；欄位與語法契約見 [content-authoring-rules.md](../rules/content-authoring-rules.md)、[content-metadata-spec.md](../specs/content-metadata-spec.md) 與 [parser-spec.md](../specs/parser-spec.md)。
 
 ## 目標
 

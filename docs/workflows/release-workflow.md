@@ -1,6 +1,6 @@
 # 提交前流程（Release Workflow）
 
-確保改動不會破壞 Ludwigia 的不可退化契約，並確保生成物一致性（特別是 `search/search-index.*`）。本流程原為 `release-checklist` skill，只負責「依序跑什麼」；每次改動要檢查哪些項目以 [checklist.md](../rules/checklist.md) 為準，不可退化條件以 `AGENTS.md` 為準。
+確保改動不會破壞 Ludwigia 的不可退化契約，並確保生成物一致性（特別是 `search/search-index.*`）。本流程原為 `release-checklist` skill，只負責「依序跑什麼」；每次改動要檢查哪些項目以 [delivery-checklist-rules.md](../rules/delivery-checklist-rules.md) 為準，不可退化條件以 `AGENTS.md` 為準。
 
 ## 0) 清理測試產物（可選）
 

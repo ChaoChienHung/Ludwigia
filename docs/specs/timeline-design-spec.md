@@ -13,7 +13,7 @@
 
 - `AGENTS.md`
 - `docs/specs/system-spec.md`
-- `docs/design/design.md`
+- `docs/design/site-design.md`
 - `docs/miscellaneous/visual-sources.md`
 
 ## 1. 目標

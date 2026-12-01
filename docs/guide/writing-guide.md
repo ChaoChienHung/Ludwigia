@@ -1,6 +1,6 @@
 # 寫作指南
 
-撰寫或大幅改寫 `notes/`、`writing/`、`canvas/` 前必讀：本文件記錄每篇都必須有的 `<draft>` 骨架與寫法，以及這個網站一貫的寫作原則。`<draft>` 欄位與格式的可驗證契約以 [content-authoring-contracts.md](../rules/content-authoring-contracts.md) 為準；文章模板、逆向拆解流程與種子參考文章見 [writing-templates.md](../templates/writing-templates.md)；這些偏好的形成脈絡見 [design-journal.md](../design/design-journal.md)。
+撰寫或大幅改寫 `notes/`、`writing/`、`canvas/` 前必讀：本文件記錄每篇都必須有的 `<draft>` 骨架與寫法，以及這個網站一貫的寫作原則。`<draft>` 欄位與格式的可驗證契約以 [content-authoring-rules.md](../rules/content-authoring-rules.md) 為準；文章模板、逆向拆解流程與種子參考文章見 [writing-templates.md](../templates/writing-templates.md)；這些偏好的形成脈絡見 [design-journal.md](../design/design-journal.md)。
 
 ## 使用方式
 

@@ -7,10 +7,11 @@
 - 背景：作者要把文件分工整理成可攜範式：Toolkit（`data/Toolkit/resources/`）是框架與範本的源頭，Ludwigia 是第一個實例，其他 repo 之後照同一套範式。
 - 現況：`docs/README.md` 已有「文件分類與放置規則」（用途 + 約束力）。`docs/author/` 已拆除：寫作指南／模板、測試指南移到 `guide/`，設計日誌與設計原則移到 `design/`；`docs/agents/` 確定保留為唯一可攜例外。待作者驗收，見 `REVIEW.md`。
 - 驗證：`python3 cli.py test` 通過；`git diff --check` 乾淨；相對連結掃描無新斷鏈。
-- 已完成（agents）：`docs/agents/` 與 `AGENTS.md`、`rules/guardrails.md` 重複處改為連結；實例標題帶範本英文章節名；新增 `tests/test_doc_templates.py` 檢查範本與實例的章節對應及殘留佔位符（79 項測試通過）；範本補「已有根文件就連結」的說明；provenance 補一列。
+- 已完成（agents）：`docs/agents/` 與 `AGENTS.md`、`rules/non-regression-rules.md` 重複處改為連結；實例標題帶範本英文章節名；新增 `tests/test_doc_templates.py` 檢查範本與實例的章節對應及殘留佔位符（79 項測試通過）；範本補「已有根文件就連結」的說明；provenance 補一列。
 - 已完成（workflows／templates）：新增 `docs/workflows/`（內容發布、文件同步、新增語言三份流程，自 `guide/` 移入並改名 `-workflow.md`）與 `docs/templates/`（寫作模板）；`docs/README.md` 補流程／知識／條件與 workflow／skill 判斷。Toolkit 對外範本留在 `data/Toolkit/resources/`，因為 `.assetsignore` 排除 `docs/`。
 - 已完成（skills 分界）：分界定為「能否帶到其他 repo 用」。`markdown-to-note`／`-writing` 合併為 `docs/workflows/markdown-import-workflow.md`，`sync-md-from-html` → `html-to-md-sync-workflow.md`，`release-checklist` → `release-workflow.md`（順手修正 Garden 路徑、已廢止的 `<section>` 與 `<reviewkit>` 描述）；刪除 4 個 skill 與 Toolkit 的 `markdown-to-note` 條目（瀏覽器確認 Toolkit 頁正常）。規則寫在 `docs/README.md`，`AGENTS.md`、`README.md`、`skills/README.md` 各一行指向。
-- 待解問題：讓非 Claude 的 Agent 也能發現 skills 的作法未定（目前靠 `AGENTS.md` → `skills/README.md`）。Toolkit 缺 `docs/README` 範本，一致性測試只涵蓋 `docs/agents/`。`design.md`（43 KB）依功能拆分、`tech/refactor-roadmap.md` 歸屬、`guide`／`specs` 中寫死的 `file:///Users/...` 絕對連結均未處理。
+- 已完成（命名）：`design/`、`rules/` 改用類別後綴，`tests/test_doc_naming.py` 檢查 docs 各資料夾的後綴；已推到分支 `docs/portable-doc-paradigm`。
+- 待解問題：讓非 Claude 的 Agent 也能發現 skills 的作法未定（目前靠 `AGENTS.md` → `skills/README.md`）。Toolkit 缺 `docs/README` 範本，一致性測試只涵蓋 `docs/agents/`。`site-design.md`（43 KB）依功能拆分、`tech/refactor-roadmap.md` 歸屬、`guide`／`specs` 中寫死的 `file:///Users/...` 絕對連結均未處理。
 - 下一步：與作者討論跨 Agent 的 skill 發現機制；再補 `docs/README` 等範本，把一致性測試擴到根目錄文件。保留工作區既有文章變更，不自行延伸到其他 repo。
 
 ## 2026-11-27 文章寫作與 `<draft>` 骨架

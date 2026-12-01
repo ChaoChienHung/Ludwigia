@@ -1,6 +1,6 @@
 # 寫作模板與參考文章
 
-選文章骨架、逆向拆解好文章時查閱。起稿前必讀的原則與 `<draft>` 寫法見 [writing-guide.md](../guide/writing-guide.md)；`<draft>` 的格式契約以 [content-authoring-contracts.md](../rules/content-authoring-contracts.md) 為準。
+選文章骨架、逆向拆解好文章時查閱。起稿前必讀的原則與 `<draft>` 寫法見 [writing-guide.md](../guide/writing-guide.md)；`<draft>` 的格式契約以 [content-authoring-rules.md](../rules/content-authoring-rules.md) 為準。
 
 ## Reverse Engineering 流程
 

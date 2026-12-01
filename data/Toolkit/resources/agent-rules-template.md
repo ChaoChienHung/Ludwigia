@@ -43,8 +43,8 @@ Delegate detailed subsystem rules to focused files so every rule is preserved wi
 
 | Subsystem | Scope | Contract |
 | --- | --- | --- |
-| [Subsystem A] | `[subsystem-a/]` ([what it covers]) | `[subsystem-a/AGENTS.md or docs/rules/subsystem-a-contracts.md]` |
-| [Subsystem B] | `[subsystem-b/]` ([what it covers]) | `[docs/rules/subsystem-b-contracts.md]` |
+| [Subsystem A] | `[subsystem-a/]` ([what it covers]) | `[subsystem-a/AGENTS.md or docs/rules/subsystem-a-rules.md]` |
+| [Subsystem B] | `[subsystem-b/]` ([what it covers]) | `[docs/rules/subsystem-b-rules.md]` |
 | Agent Engineering | Guardrails, provenance, evals & workflows | `docs/agents/` (`guardrails.md`, `provenance.md`, `evals.md`, `workflows.md`) |
 | Feature Navigation | Feature-to-folder routes & specs | `[docs/README.md]` |
 

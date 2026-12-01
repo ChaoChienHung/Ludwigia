@@ -6,9 +6,9 @@
 
 - 不可退化底線：`AGENTS.md`
 - 系統 contract / state / fallback 策略：`docs/specs/system-spec.md`
-- Theme vs Palette 的 UX 分工：`docs/design/design.md`
-- 驗收與手動檢查：`docs/rules/checklist.md`
-- 守門原則：`docs/rules/guardrails.md`
+- Theme vs Palette 的 UX 分工：`docs/design/site-design.md`
+- 驗收與手動檢查：`docs/rules/delivery-checklist-rules.md`
+- 守門原則：`docs/rules/non-regression-rules.md`
 - 外部視覺來源與 attribution：`docs/miscellaneous/visual-sources.md`
 
 目標不是把所有視覺一次講死，而是避免之後新增一個 theme / palette 時漏改一半，造成：
@@ -29,7 +29,7 @@
 - theme ambience 應區分 landing 與 content page 成本等級
 - modal settings 與 `pages/settings.html` fallback 必須共用同一套 data attrs / JS API / labels
 
-更完整的原則與契約，請回看 `AGENTS.md`、`docs/specs/system-spec.md`、`docs/design/design.md`、`docs/rules/guardrails.md`。
+更完整的原則與契約，請回看 `AGENTS.md`、`docs/specs/system-spec.md`、`docs/design/site-design.md`、`docs/rules/non-regression-rules.md`。
 
 ## 什麼時候需要打開這份
 

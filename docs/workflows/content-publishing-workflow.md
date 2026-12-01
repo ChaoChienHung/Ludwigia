@@ -1,6 +1,6 @@
 # Content Authoring & CLI Workflow Guide
 
-本指南整理 Ludwigia 新增、修改、建置、翻譯與檢查內容（`notes/`、`writing/`、`canvas/`）的完整操作步驟與命令範例。精確欄位與不可退化契約見 `docs/rules/content-authoring-contracts.md`、`docs/specs/content-metadata-spec.md` 與 `docs/specs/parser-spec.md`。相關的專門流程：把一般 Markdown 轉成 note／writing 見 [markdown-import-workflow.md](markdown-import-workflow.md)；以既有 HTML 為準回寫 `.md` 見 [html-to-md-sync-workflow.md](html-to-md-sync-workflow.md)；提交前依序檢查見 [release-workflow.md](release-workflow.md)。
+本指南整理 Ludwigia 新增、修改、建置、翻譯與檢查內容（`notes/`、`writing/`、`canvas/`）的完整操作步驟與命令範例。精確欄位與不可退化契約見 `docs/rules/content-authoring-rules.md`、`docs/specs/content-metadata-spec.md` 與 `docs/specs/parser-spec.md`。相關的專門流程：把一般 Markdown 轉成 note／writing 見 [markdown-import-workflow.md](markdown-import-workflow.md)；以既有 HTML 為準回寫 `.md` 見 [html-to-md-sync-workflow.md](html-to-md-sync-workflow.md)；提交前依序檢查見 [release-workflow.md](release-workflow.md)。
 
 ## 1. 新增／修改內容（從起稿到發布）
 

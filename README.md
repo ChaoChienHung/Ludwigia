@@ -109,7 +109,7 @@ Ludwigia/
 
 - **Agent 指引與詳細文件**
   - `AGENTS.md`：Agent 必要指引、全站不可退化契約與文件入口。
-  - 子系統契約：`docs/rules/content-authoring-contracts.md`、`docs/rules/ui-and-data-contracts.md` 與 `portals/AGENTS.md`。
+  - 子系統契約：`docs/rules/content-authoring-rules.md`、`docs/rules/ui-and-data-rules.md` 與 `portals/AGENTS.md`。
   - `docs/agents/`：工具無關的 Agent 工作流、護欄、Provenance 與 Eval 規範。
   - `docs/specs/`、`docs/rules/`、`docs/workflows/`、`docs/guide/`、`docs/templates/`、`docs/design/`、`docs/tech/`：分別承接精確規格、必須遵守的規則、依序執行的流程、判斷用的指南、填寫範本、設計理由與技術現況；分類與放置規則見文件導覽。
 
@@ -137,7 +137,7 @@ Ludwigia/
 - **Theme / Palette / Settings**
   - Dark、Light、Deep Sea、Galaxy、Sky、Garden 六個 Theme 可搭配多組 Palette。
   - 設定主要透過 navbar gear modal；`pages/settings.html` 是 fallback，偏好保存在 `localStorage`。
-  - 詳見 [Theme / Palette 指南](./docs/guide/theme-palette-guide.md)與 [UI 契約](./docs/rules/ui-and-data-contracts.md)。
+  - 詳見 [Theme / Palette 指南](./docs/guide/theme-palette-guide.md)與 [UI 契約](./docs/rules/ui-and-data-rules.md)。
 
 - **Portals 與 Realms**
   - `portals/index.html` 是探索境域的入口。

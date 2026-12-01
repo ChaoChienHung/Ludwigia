@@ -1,6 +1,6 @@
 # 從 HTML 回寫 Markdown 的流程
 
-當現有 `notes/**.html` 是 ground truth（已經手刻或調過 DOM），希望 `notes/**.md` 也能生成出一致的 HTML 時，依此流程把差異回寫到 `.md`，再用 `tools/create_content.py` 重生 `.html`。本流程原為 `sync-md-from-html` skill；語法契約見 [content-authoring-contracts.md](../rules/content-authoring-contracts.md) 與 [parser-spec.md](../specs/parser-spec.md)。
+當現有 `notes/**.html` 是 ground truth（已經手刻或調過 DOM），希望 `notes/**.md` 也能生成出一致的 HTML 時，依此流程把差異回寫到 `.md`，再用 `tools/create_content.py` 重生 `.html`。本流程原為 `sync-md-from-html` skill；語法契約見 [content-authoring-rules.md](../rules/content-authoring-rules.md) 與 [parser-spec.md](../specs/parser-spec.md)。
 
 ## 0) 先鎖定驗收口徑
 
@@ -39,7 +39,7 @@
 
 - Callout：回寫成 `<callout>`（含 `id/toc/icon/style/title/content`）
 - Block：回寫成 `<block>`
-- Summary Quiz：回寫成 `<reviewkit>`；它是容器，內部組成依 [content-authoring-contracts.md](../rules/content-authoring-contracts.md) 的 `<reviewkit>` 規則
+- Summary Quiz：回寫成 `<reviewkit>`；它是容器，內部組成依 [content-authoring-rules.md](../rules/content-authoring-rules.md) 的 `<reviewkit>` 規則
 - Prompt：回寫成 `<qprompt>`（SSOT，解析後插 `<qprompt/>`）
 - Images：回寫成 `<image>`（或 placeholder）
 

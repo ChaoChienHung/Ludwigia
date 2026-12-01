@@ -16,13 +16,13 @@
 
 | 功能／工作範圍 | 主要資料夾 | 從這裡開始讀 |
 | --- | --- | --- |
-| 內容撰寫、生成、翻譯與引用 | `notes/`、`writing/`、`canvas/`、`tools/`、`search/` | [workflows/content-publishing-workflow.md](workflows/content-publishing-workflow.md)、[rules/content-authoring-contracts.md](rules/content-authoring-contracts.md)、[specs/parser-spec.md](specs/parser-spec.md)、[specs/content-metadata-spec.md](specs/content-metadata-spec.md)；寫作前必讀 [guide/writing-guide.md](guide/writing-guide.md)，模板見 [templates/writing-templates.md](templates/writing-templates.md)。 |
+| 內容撰寫、生成、翻譯與引用 | `notes/`、`writing/`、`canvas/`、`tools/`、`search/` | [workflows/content-publishing-workflow.md](workflows/content-publishing-workflow.md)、[rules/content-authoring-rules.md](rules/content-authoring-rules.md)、[specs/parser-spec.md](specs/parser-spec.md)、[specs/content-metadata-spec.md](specs/content-metadata-spec.md)；寫作前必讀 [guide/writing-guide.md](guide/writing-guide.md)，模板見 [templates/writing-templates.md](templates/writing-templates.md)。 |
 | 搜尋、tag 與 Garden 探索 | `search/`、`core/`、`pages/`、`tag/`、`portals/realms/garden/` | [tech/search-and-recommendation.md](tech/search-and-recommendation.md)、[specs/system-spec.md](specs/system-spec.md)。 |
-| 首頁 Timeline、Skills、Credentials | `data/`、`assets/` | [guide/data-authoring-guide.md](guide/data-authoring-guide.md)、[rules/ui-and-data-contracts.md](rules/ui-and-data-contracts.md)；契約見 [specs/timeline-design-spec.md](specs/timeline-design-spec.md)、[specs/skills-credentials-spec.md](specs/skills-credentials-spec.md)。 |
-| 主站外觀、設定、導覽與助手 | `core/`、`assets/`、`i18n/`、`pages/` | [rules/ui-and-data-contracts.md](rules/ui-and-data-contracts.md)、[guide/theme-palette-guide.md](guide/theme-palette-guide.md)、[specs/layout-spec.md](specs/layout-spec.md)；助手入口見 [specs/copilot-entry-spec.md](specs/copilot-entry-spec.md)。 |
+| 首頁 Timeline、Skills、Credentials | `data/`、`assets/` | [guide/data-authoring-guide.md](guide/data-authoring-guide.md)、[rules/ui-and-data-rules.md](rules/ui-and-data-rules.md)；契約見 [specs/timeline-design-spec.md](specs/timeline-design-spec.md)、[specs/skills-credentials-spec.md](specs/skills-credentials-spec.md)。 |
+| 主站外觀、設定、導覽與助手 | `core/`、`assets/`、`i18n/`、`pages/` | [rules/ui-and-data-rules.md](rules/ui-and-data-rules.md)、[guide/theme-palette-guide.md](guide/theme-palette-guide.md)、[specs/layout-spec.md](specs/layout-spec.md)；助手入口見 [specs/copilot-entry-spec.md](specs/copilot-entry-spec.md)。 |
 | Portals、Realms 與 Pensieve | `portals/` | `portals/AGENTS.md`、[specs/realm-spec.md](specs/realm-spec.md)、[specs/isometric-world-spec.md](specs/isometric-world-spec.md)；Pensieve 簡介見 `portals/realms/pensieve/README.md`；效能現況見 [tech/portals-world-performance.md](tech/portals-world-performance.md)。 |
-| Labs、Toolkit 與可重用 Skills | `labs/`、`data/Toolkit/`、`skills/` | [specs/system-spec.md](specs/system-spec.md) 的 Toolkit 契約、[design/design.md](design/design.md) 的入口分工與 [skills/README.md](../skills/README.md)。 |
-| 建置、測試與交付 | `tools/`、`tests/`、各子系統 source | [tech/tech-stack.md](tech/tech-stack.md)、[rules/checklist.md](rules/checklist.md)、[rules/guardrails.md](rules/guardrails.md)。 |
+| Labs、Toolkit 與可重用 Skills | `labs/`、`data/Toolkit/`、`skills/` | [specs/system-spec.md](specs/system-spec.md) 的 Toolkit 契約、[design/site-design.md](design/site-design.md) 的入口分工與 [skills/README.md](../skills/README.md)。 |
+| 建置、測試與交付 | `tools/`、`tests/`、各子系統 source | [tech/tech-stack.md](tech/tech-stack.md)、[rules/delivery-checklist-rules.md](rules/delivery-checklist-rules.md)、[rules/non-regression-rules.md](rules/non-regression-rules.md)。 |
 | Agent 工作交接、任務追蹤與自動化規範 | repo root、`docs/agents/`、`data/Toolkit/` | `AGENTS.md` 管根級規則與契約分流；`docs/agents/`（[guardrails.md](agents/guardrails.md)、[provenance.md](agents/provenance.md)、[evals.md](agents/evals.md)、[workflows.md](agents/workflows.md)）管工具無關的護欄、踩坑紀錄、Eval 與工作流；`HANDOFF.md` 管最近停點；`TODO.md` 管未完成與長期待辦；`REVIEW.md` 管已完成待作者驗收。Toolkit 範本在 `data/Toolkit/resources/`。 |
 
 ## 文件分類與放置規則
@@ -55,7 +55,7 @@
 
 - **排查**：症狀、原因與處理要點屬於判斷知識，放 `guide/`；`tech/` 只描述技術棧與現行實作。
 - **寫作**：
-  - 可被測試或必須一致的格式（例如 `<draft>` 欄位與章節格式）放 [rules/content-authoring-contracts.md](rules/content-authoring-contracts.md)。
+  - 可被測試或必須一致的格式（例如 `<draft>` 欄位與章節格式）放 [rules/content-authoring-rules.md](rules/content-authoring-rules.md)。
   - 每篇必備的 `<draft>` 寫法與寫作原則放 [guide/writing-guide.md](guide/writing-guide.md)，起稿前必讀。
   - 文章模板、逆向拆解流程與種子參考文章放 [templates/writing-templates.md](templates/writing-templates.md)。
 
@@ -71,4 +71,4 @@
 
 - 新增或修改一般檔案時，只更新實際受影響的文件；不維護完整逐檔索引。
 - 文件責任、任務入口或功能的主要歸屬改變時，更新本頁相應導覽；資料夾責任改變時，同步更新根目錄 `README.md` 的 Repository Map。
-- `docs/` 內文件使用 kebab-case；spec 以 `-spec.md`、guide 以 `-guide.md`、workflow 以 `-workflow.md`、範本以 `-templates.md` 結尾。
+- `docs/` 內文件使用 kebab-case，檔名後綴標明所屬類別（`README.md` 除外，由 `tests/test_doc_naming.py` 檢查）：`specs/` 用 `-spec.md`、`rules/` 用 `-rules.md`、`workflows/` 用 `-workflow.md`、`guide/` 用 `-guide.md`、`templates/` 用 `-templates.md`、`design/` 用 `-design.md`。`design/` 裡跨主題的原則與日誌以 `design-` 開頭（`design-principles.md`、`design-journal.md`）。`tech/`、`miscellaneous/` 不設後綴；`agents/` 的檔名跟隨 Toolkit 範本。

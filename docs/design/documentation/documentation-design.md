@@ -40,4 +40,4 @@
 因此，我們對 system-prompt 相關文件採取兩條互補原則：
 
 - **設定明確的體積上限並以測試守門**：`HANDOFF.md` 維持 UTF-8 不超過 6 KiB，根目錄 `AGENTS.md` 維持 UTF-8 不超過 12 KiB（均由 `tests/test_handoff.py` 守門），確保核心指令與安全紅線永遠完整載入、不被截斷。
-- **靠「無損分流」而非「有損壓縮」控制體積**：觸及上限時，絕不透過刪減規則或含糊化敘述來硬縮篇幅，而是把子系統專屬契約分流到獨立文件（如 `portals/AGENTS.md`、`docs/rules/content-authoring-contracts.md`、`docs/rules/ui-and-data-contracts.md`）；`README.md` 同理將長篇操作步驟抽離至 `docs/workflows/content-publishing-workflow.md`。根文件專注承擔「高優先級命令、操作邊界、全站核心不退化契約與按需查詢入口」，既保住完整資訊，又把常駐上下文留在安全預算內。
+- **靠「無損分流」而非「有損壓縮」控制體積**：觸及上限時，絕不透過刪減規則或含糊化敘述來硬縮篇幅，而是把子系統專屬契約分流到獨立文件（如 `portals/AGENTS.md`、`docs/rules/content-authoring-rules.md`、`docs/rules/ui-and-data-rules.md`）；`README.md` 同理將長篇操作步驟抽離至 `docs/workflows/content-publishing-workflow.md`。根文件專注承擔「高優先級命令、操作邊界、全站核心不退化契約與按需查詢入口」，既保住完整資訊，又把常駐上下文留在安全預算內。

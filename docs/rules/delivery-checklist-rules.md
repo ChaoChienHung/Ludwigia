@@ -2,9 +2,9 @@
 
 這份 checklist 用來在完成一個 feature / refactor 後做 reassurance：有些項目可以自動化成測試，有些不適合（UI/互動/可讀性/`file://` 行為）。能寫進 test 的，優先寫進 test；寫不進 test 的，留在這裡。
 
-- `docs/rules/guardrails.md` 管的是長期守門原則與底線
+- `docs/rules/non-regression-rules.md` 管的是長期守門原則與底線
 - 這裡管的是本次改動要跑什麼、看哪裡、怎麼驗
-- 若某條 checklist 涉及 parser / theme / source contract / agent-assisted workflow 等原則，預設先對照 `docs/rules/guardrails.md` 的對應段落
+- 若某條 checklist 涉及 parser / theme / source contract / agent-assisted workflow 等原則，預設先對照 `docs/rules/non-regression-rules.md` 的對應段落
 
 ## Feature 完成後（每次都過）
 
@@ -16,10 +16,10 @@
 - [ ] 已從 `README.md` 的 Repository Map 與 `docs/README.md` 的功能導覽找到受影響範圍；只在資料夾責任、功能歸屬或起始文件改變時更新導覽
 - [ ] 若這次修的是反覆出現的錯誤：已記錄可重現案例，檢查是否能用資料流／API／模組邊界或相鄰自動測試防止再犯；超出任務範圍的重構已列出證據與影響
 
-- [ ] 不破壞不可退化契約（對照 `AGENTS.md` 與 `docs/rules/guardrails.md` 的對應段落）
+- [ ] 不破壞不可退化契約（對照 `AGENTS.md` 與 `docs/rules/non-regression-rules.md` 的對應段落）
   - [ ] 沒有引入第二份手動維護資料（例如 tags / summary / related 仍維持衍生）
   - [ ] 若本次改動涉及 parser / generator / source contract：`tools/create_content.py` 的標準生成器邊界仍成立
-  - [ ] 若本次改動涉及語法擴充（例如 `<information>`、markdown table、`<takeaways>`）：已對照 `docs/rules/guardrails.md` 的 `Generators / Parser` 與相關條目，並在下方內容頁檢查做對應 smoke check
+  - [ ] 若本次改動涉及語法擴充（例如 `<information>`、markdown table、`<takeaways>`）：已對照 `docs/rules/non-regression-rules.md` 的 `Generators / Parser` 與相關條目，並在下方內容頁檢查做對應 smoke check
 
 - [ ] 變更影響到索引內容或 schema 時：
   - [ ] `search/search-index.json` / `search/search-index.js` 已重新生成
@@ -53,7 +53,7 @@
 
 - [ ] `file://` 與本機靜態伺服器（`python3 -m http.server`）至少一種情境可用（依該變更影響範圍挑一種確認）
 
-- [ ] 若本次改動涉及 Theme / Palette / Settings / note surface：已對照 `docs/rules/guardrails.md` 的 `UI / UX` 段落，且下方相關人工檢查已覆蓋本次影響範圍
+- [ ] 若本次改動涉及 Theme / Palette / Settings / note surface：已對照 `docs/rules/non-regression-rules.md` 的 `UI / UX` 段落，且下方相關人工檢查已覆蓋本次影響範圍
   - [ ] Theme / Palette 偏好狀態相容（舊 localStorage 值不會讓 UI 壞掉）
   - [ ] 若本次改動涉及 theme surface：`callout / block / takeaways` 的 theme variables 仍完整且可分別調整，不靠 scattered overrides 撐畫面
 
@@ -62,10 +62,10 @@
   - [ ] `README.md`
   - [ ] `docs/specs/system-spec.md`
   - [ ] `docs/specs/timeline-design-spec.md`（若本次改動涉及 timeline data / projection / scale contract）
-  - [ ] `docs/design/design.md`
+  - [ ] `docs/design/site-design.md`
   - [ ] `docs/design/design-journal.md`
   - [ ] `AGENTS.md`
-  - [ ] `docs/rules/guardrails.md`（若影響到守門項目）
+  - [ ] `docs/rules/non-regression-rules.md`（若影響到守門項目）
   - [ ] `docs/workflows/language-expansion-workflow.md`（若本次改動涉及多語 / locale expansion）
   - [ ] `docs/guide/ontology-guide.md`（若本次改動涉及 tag ontology 維護流程）
 
@@ -152,7 +152,7 @@
   - [ ] 若本次改動涉及 `reviewkit / qprompt / qquiz`：確認 `reviewkit` 內同時有 quiz + prompt 時會組成 tabs；只有其中一個時不會產生空 tab；`qprompt` 獨立存在時也能正常顯示與 copy
   - [ ] Reading Mode / Copy Markdown 不包含互動附加區塊（若有）
 
-- [ ] 若本次改動涉及 Agent-assisted 寫作 workflow：已對照 `docs/rules/guardrails.md` 的 `Agent-assisted 寫作 workflow 不退化` 與相關 source contract 條目
+- [ ] 若本次改動涉及 Agent-assisted 寫作 workflow：已對照 `docs/rules/non-regression-rules.md` 的 `Agent-assisted 寫作 workflow 不退化` 與相關 source contract 條目
   - [ ] README / AGENTS / docs 已同步說明「架構先行 + Agent 補內容 + 最後全盤 proofread」
   - [ ] 發布前至少做過一次從頭到尾的人類 full proofread
   - [ ] 依本次改動範圍抽驗相關內容條目：

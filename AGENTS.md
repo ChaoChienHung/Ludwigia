@@ -15,7 +15,7 @@ python3 cli.py build-pensieve --check         # Pensieve character cache sync ch
 python3 cli.py test                           # Full site-wide verification suite
 ```
 
-For visual and interactive changes, also verify affected pages on desktop and mobile per `docs/rules/checklist.md`.
+For visual and interactive changes, also verify affected pages on desktop and mobile per `docs/rules/delivery-checklist-rules.md`.
 
 ## Boundaries
 

@@ -2,7 +2,7 @@
 
 這份指南整理常見測試術語、它們在 Ludwigia repo 內比較接近什麼意思，以及每次改動時怎麼決定要跑到哪一層。
 
-它不是正式測試規格；正式的交付檢查與守門項目，仍以 `docs/rules/checklist.md`、`docs/rules/guardrails.md` 與相關 spec / guide 文件為準。
+它不是正式測試規格；正式的交付檢查與守門項目，仍以 `docs/rules/delivery-checklist-rules.md`、`docs/rules/non-regression-rules.md` 與相關 spec / guide 文件為準。
 
 ## 為什麼記這份
 
@@ -46,7 +46,7 @@
   - nested path / `file://` / 本機靜態伺服器之間的路徑行為
   - tag detail、search filter、section landing 的資料流
   - theme / settings / reading mode 這種容易互相影響的 runtime
-- 若某個 bug 已知很容易回來，優先補自動化測試或至少把它寫進 `docs/rules/checklist.md`
+- 若某個 bug 已知很容易回來，優先補自動化測試或至少把它寫進 `docs/rules/delivery-checklist-rules.md`
 
 ### Full Test
 
@@ -61,7 +61,7 @@
   - `python3 -m unittest`
   - `python3 cli.py test`
   - 視情況補 `python3 cli.py check-tags`
-  - 再加上 `docs/rules/checklist.md` 裡與本次改動直接相關的人工檢查
+  - 再加上 `docs/rules/delivery-checklist-rules.md` 裡與本次改動直接相關的人工檢查
 
 ## 和現有命令的對照
 
