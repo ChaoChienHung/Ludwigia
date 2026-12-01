@@ -10,7 +10,7 @@
     - 已完成（agents）：`docs/agents/` 四檔與 `AGENTS.md`、`rules/non-regression-rules.md` 重複處改為連結，標題帶 Toolkit 範本的英文章節名；新增 `tests/test_doc_templates.py` 檢查範本與實例的章節對應、範本註記與未填佔位符；範本補「已有根文件就連結」說明；provenance 補一列。
     - 已完成（workflows／templates）：`content-workflow-guide`、`documentation-sync-guide`、`language-guide` 移到 `docs/workflows/`（`content-publishing-workflow.md`、`documentation-sync-workflow.md`、`language-expansion-workflow.md`）；`writing-templates.md` 移到 `docs/templates/`；分類表與放置判斷同步，引用全部更新。
     - 已完成（skills 分界）：`skills/` 只收可攜 skill；4 個 Ludwigia 專屬 skill 轉成 `docs/workflows/` 的 `markdown-import-workflow.md`、`html-to-md-sync-workflow.md`、`release-workflow.md`，內容完整保留並修正過時的 Garden 路徑、`<section>` 與 `<reviewkit>` 描述；移除 Toolkit 的 `markdown-to-note` 條目；分界規則寫進 `docs/README.md`，`AGENTS.md`、`README.md`、`skills/README.md` 指向。
-    - 已完成（命名）：`design/` 與 `rules/` 檔名改用類別後綴：`site-design.md`、`design-principles.md`、`agent-environment-verification-design.md`、`agent-orchestration-design.md`、`content-authoring-rules.md`、`ui-and-data-rules.md`、`non-regression-rules.md`（原 guardrails）、`delivery-checklist-rules.md`（原 checklist）；命名規則寫進 `docs/README.md`，新增 `tests/test_doc_naming.py`；Toolkit AGENTS 範本的佔位路徑同步改為 `-rules.md`。
+    - 已完成（命名）：`design/` 與 `rules/` 檔名改用類別後綴：`site-design.md`、`design-principles.md`、`agent-environment-verification-design.md`、`agent-orchestration-design.md`、`content-authoring-rules.md`、`ui-and-data-rules.md`、`non-regression-rules.md`（原 guardrails）、`verification-rules.md`（原 checklist）；命名規則寫進 `docs/README.md`，新增 `tests/test_doc_naming.py`；Toolkit AGENTS 範本的佔位路徑同步改為 `-rules.md`。
     - 驗證：`python3 cli.py test`（81 項及內容 self-test、ontology 檢查）、`git diff --check` 與 repo 內相對連結掃描通過；非視覺文件變更。
     - Review 重點：分類表與放置判斷是否符合預期；寫作指南／模板的切分點；設計日誌刪去「Docs」一節是否可接受。
 
@@ -101,7 +101,7 @@
     - **Backlog 寫作指南**：在 `ARTICLES.md` 頂部確立所有未來待辦長文與技術筆記必須嚴格遵守此原則。
     - **寫作技巧與自檢清單**：在 `docs/guide/writing-guide.md` 新增「階層化鷹架與零割裂知識堆疊」技巧，詳述三層鷹架模型、三大割裂反模式（空中樓閣、板塊孤島拼貼、概念倒置）與自檢清單。
     - **第一視角演進與設計決策**：在 `docs/design/design-journal.md`、`docs/design/site-design.md` 補齊作者對閱讀難度、心智模型自然生長與心智摩擦力最小化的設計脈絡。
-    - **品質守門與交付驗收**：在 `docs/rules/non-regression-rules.md`、`docs/rules/delivery-checklist-rules.md` 與 `README.md` 同步補全守門條目。
+    - **品質守門與交付驗收**：在 `docs/rules/non-regression-rules.md`、`docs/rules/verification-rules.md` 與 `README.md` 同步補全守門條目。
   - [x] Review 重點：確認各文檔對「底層成群鋪墊、逐層向上堆疊」的闡述一致、切中痛點，並作為後續文章生成與重構的不可動搖規範。
 
 - [ ] Mobile Inset Grouped Settings: 手機端設定體驗重構為原生 iOS 分組卡片流（Inset Grouped Cards）
@@ -122,7 +122,7 @@
   - [x] Review 重點：確認手機版首頁 Accolades 區塊預覽/下載按鈕排版舒展不擁擠、底部導覽列圖示常駐、Portfolio 頁面卡片完整保留。
 
 - [ ] Standardize `<draft>` block authoring structure: Update documentation with `<draft>` outline patterns & Outcome Bias example
-  - [x] 已完成什麼：已更新 `AGENTS.md`、`docs/guide/writing-guide.md`（新增 `## Draft 骨架編寫規範` 及《結果偏誤》文章範例）、`docs/specs/parser-spec.md`、`docs/specs/content-metadata-spec.md`、`docs/design/site-design.md`、`docs/rules/delivery-checklist-rules.md` 與 `docs/rules/non-regression-rules.md`
+  - [x] 已完成什麼：已更新 `AGENTS.md`、`docs/guide/writing-guide.md`（新增 `## Draft 骨架編寫規範` 及《結果偏誤》文章範例）、`docs/specs/parser-spec.md`、`docs/specs/content-metadata-spec.md`、`docs/design/site-design.md`、`docs/rules/verification-rules.md` 與 `docs/rules/non-regression-rules.md`
   - [x] Review 重點：確認各份文檔中的 `<draft>` 骨架約定（`重點：內容` 或層級化清單）與範例是否完整且與現有規格保持一致
 
 - [ ] SMR and Paxos Notes: Add State Machine Replication and Paxos Structured Notes

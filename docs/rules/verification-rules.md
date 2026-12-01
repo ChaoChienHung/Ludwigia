@@ -1,4 +1,4 @@
-# Checklist
+# 驗證規則（Verification Checklist）
 
 這份 checklist 用來在完成一個 feature / refactor 後做 reassurance：有些項目可以自動化成測試，有些不適合（UI/互動/可讀性/`file://` 行為）。能寫進 test 的，優先寫進 test；寫不進 test 的，留在這裡。
 

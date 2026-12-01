@@ -7,7 +7,7 @@
 - 不可退化底線：`AGENTS.md`
 - 系統 contract / state / fallback 策略：`docs/specs/system-spec.md`
 - Theme vs Palette 的 UX 分工：`docs/design/site-design.md`
-- 驗收與手動檢查：`docs/rules/delivery-checklist-rules.md`
+- 驗收與手動檢查：`docs/rules/verification-rules.md`
 - 守門原則：`docs/rules/non-regression-rules.md`
 - 外部視覺來源與 attribution：`docs/miscellaneous/visual-sources.md`
 

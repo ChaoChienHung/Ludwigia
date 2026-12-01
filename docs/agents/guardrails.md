@@ -10,7 +10,7 @@
 
 | 層級 | 適用內容 | 在 Ludwigia 的落點 |
 | --- | --- | --- |
-| **軟規則（文字規範）** | 寫作視角與篇幅對齊、探索節奏、取捨與溝通風格 | `AGENTS.md`、`docs/guide/writing-guide.md`、`docs/rules/delivery-checklist-rules.md` |
+| **軟規則（文字規範）** | 寫作視角與篇幅對齊、探索節奏、取捨與溝通風格 | `AGENTS.md`、`docs/guide/writing-guide.md`、`docs/rules/verification-rules.md` |
 | **硬護欄（確定性檢查）** | 頁面 shell 同步、Toolkit JSON 契約、`AGENTS.md`/`HANDOFF.md` 大小上限、文件範本一致性、Git hooks 與全站回歸測試 | `python3 cli.py test`、`tests/test_page_shell.py`、`tests/test_toolkit_data.py`、`tests/test_handoff.py`、`tests/test_doc_templates.py`、`python3 cli.py build-pages --check`、`python3 cli.py install-hooks` |
 
 ## 不可退化邊界（Non-Negotiable Boundaries）

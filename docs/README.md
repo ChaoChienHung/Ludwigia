@@ -22,7 +22,7 @@
 | 主站外觀、設定、導覽與助手 | `core/`、`assets/`、`i18n/`、`pages/` | [rules/ui-and-data-rules.md](rules/ui-and-data-rules.md)、[guide/theme-palette-guide.md](guide/theme-palette-guide.md)、[specs/layout-spec.md](specs/layout-spec.md)；助手入口見 [specs/copilot-entry-spec.md](specs/copilot-entry-spec.md)。 |
 | Portals、Realms 與 Pensieve | `portals/` | `portals/AGENTS.md`、[specs/realm-spec.md](specs/realm-spec.md)、[specs/isometric-world-spec.md](specs/isometric-world-spec.md)；Pensieve 簡介見 `portals/realms/pensieve/README.md`；效能現況見 [tech/portals-world-performance.md](tech/portals-world-performance.md)。 |
 | Labs、Toolkit 與可重用 Skills | `labs/`、`data/Toolkit/`、`skills/` | [specs/system-spec.md](specs/system-spec.md) 的 Toolkit 契約、[design/site-design.md](design/site-design.md) 的入口分工與 [skills/README.md](../skills/README.md)。 |
-| 建置、測試與交付 | `tools/`、`tests/`、各子系統 source | [tech/tech-stack.md](tech/tech-stack.md)、[rules/delivery-checklist-rules.md](rules/delivery-checklist-rules.md)、[rules/non-regression-rules.md](rules/non-regression-rules.md)。 |
+| 建置、測試與交付 | `tools/`、`tests/`、各子系統 source | [tech/tech-stack.md](tech/tech-stack.md)、[rules/verification-rules.md](rules/verification-rules.md)、[rules/non-regression-rules.md](rules/non-regression-rules.md)。 |
 | Agent 工作交接、任務追蹤與自動化規範 | repo root、`docs/agents/`、`data/Toolkit/` | `AGENTS.md` 管根級規則與契約分流；`docs/agents/`（[guardrails.md](agents/guardrails.md)、[provenance.md](agents/provenance.md)、[evals.md](agents/evals.md)、[workflows.md](agents/workflows.md)）管工具無關的護欄、踩坑紀錄、Eval 與工作流；`HANDOFF.md` 管最近停點；`TODO.md` 管未完成與長期待辦；`REVIEW.md` 管已完成待作者驗收。Toolkit 範本在 `data/Toolkit/resources/`。 |
 
 ## 文件分類與放置規則
