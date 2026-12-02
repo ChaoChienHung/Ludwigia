@@ -21,7 +21,7 @@ For visual and interactive changes, also verify affected pages on desktop and mo
 
 ### Always
 
-- **Align first**: Read `README.md` (`Terminology` and `Repository Map`) and `docs/README.md` (`功能導覽`) to locate entrypoints and scope. When resuming work, read `HANDOFF.md` and reconcile against the user's latest request, `git status --short`, and current source.
+- **Align first**: Read `README.md` (`Terminology`, `Repository Map`, and `文件分工` for which file owns what) and `docs/README.md` (`功能導覽`) to locate entrypoints and scope. When resuming work, read `HANDOFF.md` and reconcile against the user's latest request, `git status --short`, and current source.
 - **Read contracts before editing**: Read the matching subsystem contract via `docs/README.md` and adjacent code; keep edits focused and reuse existing components, data flows, and design tokens.
 - **Match site writing style**: Before drafting or heavily rewriting `notes/`, `writing/`, or `canvas/`, read `docs/guide/writing-guide.md` (`<draft>` scaffold & authoring principles), consult linked `docs/guide/` and `docs/specs/` contracts via `docs/README.md`, and inspect adjacent published articles' depth and flow—never expand an outline into a bulleted summary.
 - **Keep docs coherent**: When editing docs, read surrounding context and the documentation rules via `docs/README.md`; after changes, follow the documentation sync workflow there.
@@ -58,7 +58,7 @@ Use `docs/README.md` to find the relevant documents and task-specific contracts 
 
 Use `skills/README.md` to find applicable skills and their `SKILL.md` entrypoints.
 
-## Site-wide non-regression invariants
+## Repo-wide non-regression invariants
 
 - **SSOT & search index**: `search/indexer.py` deterministically compiles `notes/`, `writing/`, and `canvas/` into `search/search-index.json` and `search/search-index.js` (`window.SITE_SEARCH_INDEX`). Search and browse entrypoints read only the index (never maintain a second tags/summary/related store); nested content folders (`notes/**/<slug>.html`) and `file://` index loading must continue working.
 - **Page shell & load order**:
@@ -75,5 +75,5 @@ Use `skills/README.md` to find applicable skills and their `SKILL.md` entrypoint
 
 - **Turn repeated mistakes into executable constraints**: On recurring regressions or review feedback, isolate the root cause and repro, tighten data flows/APIs/module boundaries, and add automated tests; reserve prose rules in `AGENTS.md` or subsystem contracts for judgments that cannot be checked reliably.
 - **Targeted exploration & tech-debt control**: Avoid reading the entire repo unnecessarily; narrow scope via `docs/README.md` and adjacent code, then sync affected docs afterward. Flag overly coupled code (`big ball of mud` / `god object`) with reproducible issues and split proposals.
-- **Documentation ownership**: `README.md` (terminology, map, workflows), `docs/README.md` (documentation and feature navigation), `AGENTS.md` + delegated contracts (hard invariants), `HANDOFF.md` (stopping point), `TODO.md` (backlog), `REVIEW.md` (awaiting sign-off). Never duplicate file-by-file maps or backlogs; update `docs/README.md` when its routing or documentation responsibilities change and `README.md` Repository Map only when folder responsibility changes.
+- **Documentation ownership**: `README.md` (`文件分工`) is the only full map of which file owns what; elsewhere, link to it in one line. Never duplicate file-by-file maps or backlogs; update `docs/README.md` when its routing or documentation responsibilities change and `README.md` Repository Map only when folder responsibility changes.
 - **Task lifecycle**: Record agreed tasks in `TODO.md` using checkboxes with scope, expected behavior, and acceptance criteria (`交付條件`); once implemented and ready for review, move to `REVIEW.md` (top-level `[ ]` pending review, completed sub-steps may stay `[x]`, plus summary, verification proof, and review focus); remove after author confirmation and file follow-ups as new `TODO.md` tasks.

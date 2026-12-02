@@ -2,7 +2,7 @@
 
 > (Template note — remove before saving `AGENTS.md`: Replace bracketed placeholders with your project's actual paths, commands, and contracts. Keep this root file under ~150 lines / ~12 KiB so agent tools never truncate it. Instead of dropping rules to save space, delegate subsystem-specific contracts to nested `AGENTS.md` or focused `docs/rules/` files and route to them below.)
 
-Root instructions and **repo-wide non-regression invariants** for [Project name] ([tech stack with versions, e.g., Python 3.11 + static HTML/JS]). Shared terminology, repository map, and everyday workflows live in `README.md`; feature-to-doc routes live in [feature guide path, e.g., `docs/README.md`].
+Root instructions and **repo-wide non-regression invariants** for [Project name] ([tech stack with versions, e.g., Python 3.11 + static HTML/JS]). Shared terminology, repository map, everyday workflows, and the only full documentation-ownership map live in `README.md`; `docs/` classification and feature-to-doc routes live in `docs/README.md`.
 
 ## Commands
 
@@ -19,8 +19,8 @@ Run the smallest relevant check first; run the full gate before handoff or cross
 
 ### Always
 
-- Read `README.md` ([Terminology] and [Repository Map]) and [feature guide path] before editing; check `HANDOFF.md` and `git status --short` when resuming work.
-- Read the matching subsystem contract (see table below) before editing files in that area; reuse existing components, clients, and design tokens from [token source].
+- Read `README.md` (Terminology, Repository Map, and Documentation ownership) and `docs/README.md` (feature navigation) before editing; check `HANDOFF.md` and `git status --short` when resuming work.
+- Read the matching subsystem contract (routed from `docs/README.md`) before editing files in that area; reuse existing components, clients, and design tokens from [token source].
 - Keep documentation coherent as a whole: when editing any doc, read surrounding sections to prevent contradictions, duplication, or awkward local patches.
 - Review your diff, relevant tests, generated outputs, and user-visible behavior (desktop and mobile when UI changes) before finishing; report what was verified and what was not.
 - Update `HANDOFF.md` when in-progress state changes or when no work remains (target <= 2,000 tokens, hard limit 6 KiB UTF-8); never copy the backlog from `TODO.md`.
@@ -37,16 +37,24 @@ Run the smallest relevant check first; run the full gate before handoff or cross
 - Treat unassigned items in `TODO.md` or `REVIEW.md` as active work to resume.
 - Hard-code [colors, URLs, or duplicated data] or bypass [shared client / data layer].
 
-## On-demand subsystem contracts
+## Documentation & Skills
 
-Delegate detailed subsystem rules to focused files so every rule is preserved without bloating the root prompt:
+Delegate detailed rules to focused files so every rule is preserved without bloating the root prompt.
 
-| Subsystem | Scope | Contract |
-| --- | --- | --- |
-| [Subsystem A] | `[subsystem-a/]` ([what it covers]) | `[subsystem-a/AGENTS.md or docs/rules/subsystem-a-rules.md]` |
-| [Subsystem B] | `[subsystem-b/]` ([what it covers]) | `[docs/rules/subsystem-b-rules.md]` |
-| Agent Engineering | Guardrails, provenance, evals & workflows | `docs/agents/` (`guardrails.md`, `provenance.md`, `evals.md`, `workflows.md`) |
-| Feature Navigation | Feature-to-folder routes & specs | `[docs/README.md]` |
+`docs/` contains:
+
+- Specs and architecture (`specs/`), must-follow contracts and guardrails (`rules/`)
+- Repo-specific step-by-step procedures (`workflows/`), judgment guides (`guide/`), and fill-in templates (`templates/`)
+- Design rationale (`design/`), implementation notes (`tech/`), and the portable agent pack (`agents/`)
+
+Use `docs/README.md` to find the relevant documents and subsystem contracts before editing. For [subsystem with its own rules], also read `[subsystem/AGENTS.md]`.
+
+`skills/` contains:
+
+- Portable, self-contained skills usable in any repo (`SKILL.md`, optional `references/`, `scripts/`, `assets/`)
+- Never repo-specific procedures: put those in `docs/workflows/` (placement rules in `docs/README.md`)
+
+Use `skills/README.md` to find applicable skills and their `SKILL.md` entrypoints.
 
 ## Repo-wide non-regression invariants
 
@@ -59,6 +67,6 @@ Delegate detailed subsystem rules to focused files so every rule is preserved wi
 ## Engineering discipline & tracking
 
 - **Turn repeated mistakes into executable constraints**: Reproduce recurring bugs or review findings, tighten [API or module boundary] where feasible, and add a targeted automated check. Reserve prose rules for judgments that cannot be checked reliably.
-- **Documentation ownership**: Keep `README.md` for humans and shared navigation, `AGENTS.md` + delegated contract files for invariants, `HANDOFF.md` for the latest stopping point, `TODO.md` for unfinished tasks with acceptance criteria, and `REVIEW.md` for completed work awaiting human review. Do not duplicate file-by-file maps across files.
+- **Documentation ownership**: `README.md` (Documentation ownership) is the only full map of which file owns what; elsewhere, link to it in one line. Do not duplicate file-by-file maps or backlogs; update `docs/README.md` when routing changes and the `README.md` Repository Map only when a folder's responsibility changes.
 
-> (Template note — remove before saving: If a subsystem grows distinct rules, add a nested `AGENTS.md` in that directory or a dedicated file in `docs/rules/` and link it in the table above. Never let the root file grow past tool truncation limits.)
+> (Template note — remove before saving: If a subsystem grows distinct rules, add a nested `AGENTS.md` in that directory or a dedicated `docs/rules/*-rules.md` file and route to it from `docs/README.md`. Never let the root file grow past tool truncation limits.)

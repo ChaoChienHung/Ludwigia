@@ -8,20 +8,27 @@
 - Record scope and dependencies only when they affect implementation.
 - Keep long-term ideas here until they are accepted, rejected, or completed.
 
-## Agent-ready
+## Task classification
+
+- `P0..P4` describe importance and impact, not implementation cost.
+- `Agent-friendly`: clear rules and acceptance; can be delegated with little confirmation.
+- `Author-driven`: depends on the owner's judgment, taste, naming, direction, or writing intent.
+- Quick test: if the core is "build it", it leans Agent-friendly; if the core is "decide what it should be or say", it leans Author-driven. High priority does not imply Author-driven.
+
+## Agent-friendly
 
 - [ ] [Task title]
   - **Context:** [problem or reason]
   - **Scope:** [affected feature or files]
   - **Acceptance:** [observable result or check]
 
-## Owner-led
+## Author-driven
 
 - [ ] [Task title requiring a product, writing, or design decision]
   - **Decision needed:** [specific choice]
   - **Acceptance:** [how the result will be judged]
 
-## Ideas to discuss
+## Discussion
 
 - [Question or option that is not yet an approved task]
 

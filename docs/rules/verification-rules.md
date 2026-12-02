@@ -62,7 +62,7 @@
   - [ ] `README.md`
   - [ ] `docs/specs/system-spec.md`
   - [ ] `docs/specs/timeline-design-spec.md`（若本次改動涉及 timeline data / projection / scale contract）
-  - [ ] `docs/design/site-design.md`
+  - [ ] `docs/design/` 中受影響的主題設計文件（入口見 `docs/design/README.md`）
   - [ ] `docs/design/design-journal.md`
   - [ ] `AGENTS.md`
   - [ ] `docs/rules/non-regression-rules.md`（若影響到守門項目）

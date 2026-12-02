@@ -1,6 +1,6 @@
 # [Project name]
 
-> (Template note — remove before saving `README.md`: Replace bracketed placeholders with project-specific facts. Delete sections that do not apply. Keep this root README scannable — put deep tutorials, long command recipes, and exhaustive specs in linked `docs/guide/` or `docs/specs/` files rather than growing a single monolithic file.)
+> (Template note — remove before saving `README.md`: Replace bracketed placeholders with project-specific facts. Delete sections that do not apply. Keep this root README scannable — put step-by-step procedures in `docs/workflows/`, judgment guides in `docs/guide/`, and exact contracts in `docs/specs/` or `docs/rules/` rather than growing a single monolithic file. Sections marked `<!-- optional -->` may be deleted.)
 
 [One or two sentences describing what the project is, who it serves, and its core architecture.]
 
@@ -30,9 +30,10 @@ Shared folder-level map for readers and agents. Describe directory responsibilit
 ├── [data-or-config]/          # Structured data and configuration
 ├── [generated-output]/        # Generated outputs (produced by `[build command]`)
 ├── [tools-or-scripts]/        # Build, migration, and helper scripts
-├── docs/                      # Specs, guides, rules, design decisions, agent workflows, and feature guide
-│   ├── agents/                # Tool-agnostic agent workflows, guardrails, failure log, and Evals
-│   └── README.md              # Feature-to-folder routing entry point
+├── docs/                      # specs/, rules/, workflows/, guide/, templates/, design/, tech/, agents/
+│   ├── agents/                # Portable agent pack: guardrails, failure log, Evals, workflows
+│   └── README.md              # docs/ classification, placement rules, and feature navigation
+├── skills/                    # Portable agent skills (repo-specific procedures live in docs/workflows/)
 │
 ├── tests/                     # Automated tests (`[test command]`)
 ├── AGENTS.md                  # Root agent instructions and repo-wide invariants
@@ -42,7 +43,7 @@ Shared folder-level map for readers and agents. Describe directory responsibilit
 └── README.md                  # Project entry point and everyday workflow
 ```
 
-## Make one change
+## Everyday workflow
 
 1. Edit [single source of truth].
 2. Run `[build command]`.
@@ -58,9 +59,10 @@ Shared folder-level map for readers and agents. Describe directory responsibilit
 [serve command]     # Run local preview
 ```
 
-For full authoring workflows, advanced CLI options, and edge cases, see `[docs/guide/workflow-guide.md]`.
+For full procedures, advanced CLI options, and edge cases, see `[docs/workflows/<name>-workflow.md]`.
 
 ## Deploy
+<!-- optional -->
 
 - Deployment target: [host]
 - Trigger: [push or manual command]
@@ -68,11 +70,22 @@ For full authoring workflows, advanced CLI options, and edge cases, see `[docs/g
 
 ## Documentation ownership
 
-- `README.md`: Shared entry point (quick start, terminology, repository map, everyday commands).
-- `docs/README.md`: Feature-to-folder routes and starting documentation.
-- `AGENTS.md` (and delegated subsystem contracts in nested `AGENTS.md` / `docs/rules/`): Agent rules and non-regression invariants.
-- `docs/agents/`: Tool-agnostic agent workflows, soft-rule vs. hard-guardrail boundaries, provenance/failure logs, and Eval-first automation checklists.
-- `docs/specs/`, `docs/guide/`, `docs/design/`: Exact contracts, step-by-step guides, and design rationale.
-- `HANDOFF.md` / `TODO.md` / `REVIEW.md`: Stopping point, backlog, and completed items awaiting review.
+This is the only full map of which file owns what; other files link here in one line instead of copying it. `docs/` internal classification lives in `docs/README.md`.
+
+- **Project and documentation entry points**
+  - `README.md`: Shared entry point (quick start, terminology, repository map, everyday workflow, this map).
+  - `docs/README.md`: `docs/` classification, placement rules, and feature-to-doc navigation.
+  - `skills/README.md`: Portable skills index; each `SKILL.md` holds its own procedure.
+
+- **Agent guidance and detailed docs**
+  - `AGENTS.md`: Agent essentials, repo-wide invariants, and entry points.
+  - Subsystem contracts: `docs/rules/*-rules.md` and nested `AGENTS.md` files.
+  - `docs/agents/`: Portable agent pack (guardrails, provenance, Evals, workflows).
+  - `docs/specs/`, `docs/rules/`, `docs/workflows/`, `docs/guide/`, `docs/templates/`, `docs/design/`, `docs/tech/`: Exact specs, must-follow rules, step-by-step procedures, judgment guides, fill-in templates, design rationale, and implementation notes.
+
+- **Work tracking**
+  - `HANDOFF.md`: Latest stopping point.
+  - `TODO.md`: Unfinished and long-term tasks.
+  - `REVIEW.md`: Completed work awaiting human review.
 
 > (Template note — remove before saving: Link instead of duplicating. When a README section grows past a quick reference, extract it into `docs/guide/` and leave a concise summary plus link here.)

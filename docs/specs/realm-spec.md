@@ -130,7 +130,7 @@ python3 cli.py build-portals
 - [ ] 3. **測試建立**：建立 `portals/realms/<realm-id>/tests/test_<realm-id>_data.py`，驗證該世界的必要資產、資料與標記結構。
 - [ ] 4. **門戶登錄**：在 `portals/src/data/portalsData.ts` 註冊門戶（或接上一座封印門），填好三語 `name` / `destination` 與 `targetUrl: './realms/<realm-id>/index.html'`；可另外附上 `preview.webp` 縮圖。
 - [ ] 5. **傳送門編譯**：執行 `python3 cli.py build-portals` 重編大廳產物。
-- [ ] 6. **版控白名單（若有）**：若該 Realm 含有需被靜態站直接引用的 build 產物目錄，請在 `AGENTS.md` 與 `docs/specs/system-spec.md` 的白名單中登記。
+- [ ] 6. **版控白名單（若有）**：若該 Realm 含有需被靜態站直接引用的 build 產物目錄，請在 `AGENTS.md` 的 `Generated artifact whitelist` 中登記（`system-spec.md` 只說明理由並連到該清單）。
 - [ ] 7. **全站驗證**：執行 `python3 cli.py test`，確認新測試被自動發現並全數 PASS。
 - [ ] 8. **效能檢核**：對照下方 §6 的效能契約，確認新 Realm 或新增的建築、角色沒有引入每幀全量運算、每幀 DOM 寫入或常駐的大型合成圖層。
 

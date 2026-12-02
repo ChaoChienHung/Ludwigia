@@ -17,6 +17,6 @@
 
 本節不另寫一份清單，以免與根文件分歧：
 
-- 全站不可退化條件與工程紀律（SSOT 與生成物分離、把重複錯誤變成可執行檢查等）：見 [AGENTS.md](../../AGENTS.md) 的 `Site-wide non-regression invariants` 與 `Engineering discipline & tracking`。
+- 全站不可退化條件與工程紀律（SSOT 與生成物分離、把重複錯誤變成可執行檢查等）：見 [AGENTS.md](../../AGENTS.md) 的 `Repo-wide non-regression invariants` 與 `Engineering discipline & tracking`。
 - 產品、UI 與資料的逐項守門：見 [docs/rules/non-regression-rules.md](../rules/non-regression-rules.md)。
 - 子系統契約：見 [docs/README.md](../README.md) 的功能導覽。

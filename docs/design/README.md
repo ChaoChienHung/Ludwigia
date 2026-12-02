@@ -8,7 +8,16 @@
   - [編排與可複用元件](agent-engineering/agent-orchestration-design.md)：多 Agent 系統設計的參考觀點。
   - 兩篇保留原有來源與論述；參考案例不是 Ludwigia 的執行契約。實際護欄與流程見 [docs/agents/](../agents/guardrails.md)。
 
-- [網站與系統設計、決策脈絡](site-design.md)：專案原則、介面、內容、搜尋及其他尚未按主題拆分的設計。
+- 網站設計，依功能導覽拆分；重大決策沿用拆分前的全域編號：
+  - [網站整體設計](site-design.md)：跨專案一致性、可執行驗證、assets 與 `core/` 邊界（決策 3、4）。
+  - [導覽與介面設計](navigation-and-ui-design.md)：入口分層、手機導覽與互動、Settings、Typography、Theme／Palette、Image Viewer（決策 11）。
+  - [多語言設計](i18n-design.md)：i18n UX、多語文章提示、tag 語言、語言切換（決策 7、9、10）。
+  - [內容設計](content-design.md)：Draft、ReviewKit、日期、心智鷹架、Notes Extras、Reading Mode、Standard Page（決策 5、6、12）。
+  - [搜尋與 Garden 設計](search-and-garden-design.md)：Garden 理念、tag 呈現、Cluster／Patch、Garden Markdown（決策 1、2）。
+  - [首頁資料區塊設計](homepage-data-design.md)：Timeline、Skills、Credentials（決策 8、13）。
+  - [Portals 與 World 設計](portals-design.md)：對話與色盤邊界、效能（決策 14、15）。
+  - [Labs 與 Toolkit 設計](labs-and-toolkit-design.md)：Question Bank facet、入口分工與 Toolkit 命名（決策 16）。
+
 - [設計原則](design-principles.md)：反覆出現、值得保留的工程結論，是設計日誌的濃縮版。
 - [設計日誌](design-journal.md)：作者第一視角的設計動機、取捨與演進紀錄，包括寫作偏好的形成脈絡。
 - 寫作要求本身是指南，見 [寫作指南](../guide/writing-guide.md) 與 [寫作模板](../templates/writing-templates.md)。

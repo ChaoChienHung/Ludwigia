@@ -2,7 +2,16 @@
 
 已完成、等待作者驗收的工作集中在此。頂層 `[ ]` 表示尚待審閱；項目內的 `[x]` 仍表示已完成的實作步驟。驗收後移除該項；若發現新工作，另立 `TODO.md` task。只記可核對的成果與 Review 重點，不把未開始的待辦搬進來。
 
-## 待作者驗收
+## 待作者驗收（Awaiting review）
+
+- [ ] 2026-12-01 文件整併批次與 Toolkit 資料夾樹（未 commit）
+    - 已完成：
+        - specs／rules：`system-spec.md` 的翻譯、parser 邊界、Core Markdown、information tooltip、timeline references 細節先補進專題 spec，再改為連結；白名單只留在 `AGENTS.md`（原 system-spec 清單漏了 Pensieve `characters.json`）；`<draft>` 格式只留在 `content-authoring-rules.md`；`docs/README.md` 補 spec vs rules 判斷。
+        - 設計文件：`site-design.md` 拆成 `site-`、`navigation-and-ui-`、`i18n-`、`content-`、`search-and-garden-`、`homepage-data-`、`portals-`、`labs-and-toolkit-design.md`，決策沿用全域編號；逐行比對原檔，只有標題與導言改寫。
+        - 範本：AGENTS、README、TODO 範本改成目前範式（Documentation & Skills、Everyday workflow、Agent-friendly／Author-driven、唯一分工表）；新增 `docs-readme-template.md`；根文件與 `docs/README.md` 標題附上範本英文章節名，HANDOFF 改為 Snapshot／In-progress work 結構，`tests/test_doc_templates.py` 擴大涵蓋。
+        - Toolkit：多資料夾資源改為可收合資料夾樹（手機由「檔案」按鈕展開），skill `files` 補齊並新增測試；`.assetsignore` 放行 skill 的 `scripts/` 與 `.py`（原本正式站 404）；修正手機卡片被共用 `.hub-card` 格線擠成 46px 欄的既有問題。
+    - 驗證：`python3 cli.py test` 全過、`build-pages --check`、`git diff --check`、相對連結掃描；`git check-ignore` 確認只放行 skill 檔案；瀏覽器桌機與 375px 手機檢查資料夾樹、程式碼顯示、語言分頁與平鋪分頁不受影響，console 無錯誤。
+    - Review 重點：`.assetsignore` 例外是否接受（會公開部署 skill 腳本，皆為 repo 內已公開檔案）；8 份設計文件的歸類；範本章節名稱；資料夾樹的預設展開規則（含目前檔案或 ≤6 檔才展開）。
 
 - [ ] 文件與 Skills 入口分工整理、`docs/` 分類軸統一
     - 已完成：`AGENTS.md` 保留全站契約並以分類指向 `docs/README.md`、`skills/README.md`；文件導覽加入任務入口、文件規則與同步流程，根 README 與 skills 入口同步；設計文件建立導覽，將文件體系與 Agent 工程理念按主題分流。
@@ -11,6 +20,7 @@
     - 已完成（workflows／templates）：`content-workflow-guide`、`documentation-sync-guide`、`language-guide` 移到 `docs/workflows/`（`content-publishing-workflow.md`、`documentation-sync-workflow.md`、`language-expansion-workflow.md`）；`writing-templates.md` 移到 `docs/templates/`；分類表與放置判斷同步，引用全部更新。
     - 已完成（skills 分界）：`skills/` 只收可攜 skill；4 個 Ludwigia 專屬 skill 轉成 `docs/workflows/` 的 `markdown-import-workflow.md`、`html-to-md-sync-workflow.md`、`release-workflow.md`，內容完整保留並修正過時的 Garden 路徑、`<section>` 與 `<reviewkit>` 描述；移除 Toolkit 的 `markdown-to-note` 條目；分界規則寫進 `docs/README.md`，`AGENTS.md`、`README.md`、`skills/README.md` 指向。
     - 已完成（命名）：`design/` 與 `rules/` 檔名改用類別後綴：`site-design.md`、`design-principles.md`、`agent-environment-verification-design.md`、`agent-orchestration-design.md`、`content-authoring-rules.md`、`ui-and-data-rules.md`、`non-regression-rules.md`（原 guardrails）、`verification-rules.md`（原 checklist）；命名規則寫進 `docs/README.md`，新增 `tests/test_doc_naming.py`；Toolkit AGENTS 範本的佔位路徑同步改為 `-rules.md`。
+    - 已完成（分工表收斂）：根 `README.md`「文件分工」為唯一完整分工表；`AGENTS.md`、`docs/README.md`、`rules/non-regression-rules.md`、`documentation-design.md`、`HANDOFF.md` 改成一句話指向它，只保留各自的規則或理由。
     - 驗證：`python3 cli.py test`（81 項及內容 self-test、ontology 檢查）、`git diff --check` 與 repo 內相對連結掃描通過；非視覺文件變更。
     - Review 重點：分類表與放置判斷是否符合預期；寫作指南／模板的切分點；設計日誌刪去「Docs」一節是否可接受。
 

@@ -42,3 +42,8 @@ REVIEW.md
 .githooks/**
 .claude/
 .claude/**
+
+# Toolkit shows every file in a skill folder (see tests/test_toolkit_data.py), so skill
+# scripts stay deployable even though repo-level scripts/ and *.py are excluded above.
+!skills/*/scripts/
+!skills/**/*.py

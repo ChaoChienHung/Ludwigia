@@ -47,6 +47,7 @@
       copyFailed: 'Copy failed',
       download: 'Download .md',
       source: 'View raw file',
+      fileTree: 'Files', filesCount: (n) => `${n} files`,
       loading: 'Turning the pages...',
       loadFailed: 'The grimoire could not be opened right now.',
       bodyFailed: 'This page could not be read right now.',
@@ -96,6 +97,7 @@
       copyFailed: '複製失敗',
       download: '下載 .md',
       source: '查看原始檔',
+      fileTree: '檔案', filesCount: (n) => `${n} 個檔案`,
       loading: '正在翻頁...',
       loadFailed: '目前無法翻開魔導書。',
       bodyFailed: '目前無法讀取這一頁。',
@@ -145,6 +147,7 @@
       copyFailed: '复制失败',
       download: '下载 .md',
       source: '查看原始文件',
+      fileTree: '文件', filesCount: (n) => `${n} 个文件`,
       loading: '正在翻页...',
       loadFailed: '目前无法翻开魔导书。',
       bodyFailed: '目前无法读取这一页。',
@@ -393,7 +396,8 @@
     if (ext === 'md') return 'fa-regular fa-file-lines';
     if (ext === 'py') return 'fa-brands fa-python';
     if (ext === 'sh' || ext === 'bash') return 'fa-solid fa-terminal';
-    if (ext === 'js' || ext === 'ts' || ext === 'json') return 'fa-regular fa-file-code';
+    if (['js', 'mjs', 'cjs', 'ts', 'json', 'yaml', 'yml', 'toml'].includes(ext)) return 'fa-regular fa-file-code';
+    if (ext === 'template' || ext === 'txt') return 'fa-regular fa-file-lines';
     return 'fa-regular fa-file';
   }
 
@@ -466,6 +470,66 @@
     return block;
   }
 
+  // Builds a collapsible folder tree from file paths such as "references/code.md".
+  // Folders holding the active file, or only a few files, start expanded.
+  function buildFileTree(files, activeIndex, onSelect, buttons) {
+    const root = { folders: new Map(), files: [] };
+    files.forEach((file, index) => {
+      const parts = file.label.split('/');
+      let node = root;
+      parts.slice(0, -1).forEach((part) => {
+        if (!node.folders.has(part)) node.folders.set(part, { folders: new Map(), files: [] });
+        node = node.folders.get(part);
+      });
+      node.files.push({ name: parts[parts.length - 1], file, index });
+    });
+
+    const countFiles = (node) => node.files.length + [...node.folders.values()].reduce((n, child) => n + countFiles(child), 0);
+    const hasActive = (node) => node.files.some((f) => f.index === activeIndex) || [...node.folders.values()].some(hasActive);
+
+    function renderNode(node) {
+      const list = el('ul', 'grimoire-tree-list');
+      node.files.forEach(({ name, file, index }) => {
+        const li = el('li', 'grimoire-tree-item');
+        const btn = el('button', `grimoire-tree-file${index === activeIndex ? ' is-active' : ''}`);
+        btn.type = 'button';
+        btn.dataset.tree = '1';
+        btn.title = file.label;
+        if (index === activeIndex) btn.setAttribute('aria-current', 'true');
+        btn.append(icon(getFileIcon(file.rawName)), el('span', '', name));
+        btn.addEventListener('click', () => onSelect(index));
+        buttons[index] = btn;
+        li.appendChild(btn);
+        list.appendChild(li);
+      });
+      [...node.folders.entries()].sort(([a], [b]) => a.localeCompare(b)).forEach(([name, child]) => {
+        const li = el('li', 'grimoire-tree-item');
+        const expanded = hasActive(child) || countFiles(child) <= 6;
+        const btn = el('button', 'grimoire-tree-folder');
+        btn.type = 'button';
+        btn.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+        const folderIcon = icon(expanded ? 'fa-regular fa-folder-open' : 'fa-regular fa-folder');
+        btn.append(icon('fa-solid fa-chevron-right grimoire-tree-chevron'), folderIcon, el('span', '', name));
+        const children = renderNode(child);
+        children.hidden = !expanded;
+        btn.addEventListener('click', () => {
+          const open = btn.getAttribute('aria-expanded') !== 'true';
+          btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+          folderIcon.className = open ? 'fa-regular fa-folder-open' : 'fa-regular fa-folder';
+          children.hidden = !open;
+        });
+        li.append(btn, children);
+        list.appendChild(li);
+      });
+      return list;
+    }
+
+    const nav = el('nav', 'grimoire-tree');
+    nav.setAttribute('aria-label', t().fileTree);
+    nav.appendChild(renderNode(root));
+    return nav;
+  }
+
   function renderDetail(item, sealInfo) {
     const txt = t();
     const detail = el('div', 'grimoire-detail');
@@ -481,8 +545,36 @@
     scroll.appendChild(el('p', 'grimoire-ledger-value', txt.loading));
 
     const tabButtons = [];
-    // Single-file prompts read as one sheet; language versions and multi-file resources get tabs.
-    if (item.kind !== 'prompt' || files.length > 1) {
+    // Resources with sub-folders (skills with references/, scripts/, ...) read as a folder tree;
+    // language versions and flat multi-file resources keep tabs; single-file prompts read as one sheet.
+    const useTree = files.length > 1 && !isLanguageSet && files.some((f) => f.label.includes('/'));
+    let treePath = null;
+    let treeToggle = null;
+    let tree = null;
+    if (useTree) {
+      sheet.classList.add('grimoire-sheet--tree');
+      const header = el('div', 'grimoire-sheet-header grimoire-sheet-header--tree');
+      treeToggle = el('button', 'grimoire-tree-toggle');
+      treeToggle.type = 'button';
+      treeToggle.setAttribute('aria-expanded', 'false');
+      treeToggle.append(icon('fa-regular fa-folder-open'), el('span', '', txt.fileTree));
+      treePath = el('span', 'grimoire-tree-path');
+      header.append(treeToggle, treePath, el('span', 'grimoire-sheet-badge', txt.filesCount(files.length)));
+      sheet.appendChild(header);
+
+      tree = buildFileTree(files, activeIndex, (index) => {
+        if (index !== activeIndex) switchTab(index);
+        sheet.classList.remove('is-tree-open');
+        treeToggle.setAttribute('aria-expanded', 'false');
+      }, tabButtons);
+      treeToggle.addEventListener('click', () => {
+        const open = sheet.classList.toggle('is-tree-open');
+        treeToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+      const body = el('div', 'grimoire-sheet-body');
+      body.append(tree, scroll);
+      sheet.appendChild(body);
+    } else if (item.kind !== 'prompt' || files.length > 1) {
       const header = el('div', 'grimoire-sheet-header');
       const tabsContainer = el('div', 'grimoire-sheet-tabs');
       tabsContainer.setAttribute('role', 'tablist');
@@ -503,12 +595,12 @@
 
       header.appendChild(tabsContainer);
       if (files.length > 1 && !isLanguageSet) {
-        const badge = el('span', 'grimoire-sheet-badge', `${files.length} files`);
+        const badge = el('span', 'grimoire-sheet-badge', txt.filesCount(files.length));
         header.appendChild(badge);
       }
       sheet.appendChild(header);
     }
-    sheet.appendChild(scroll);
+    if (!useTree) sheet.appendChild(scroll);
 
     const ledger = el('aside', 'grimoire-ledger');
     const statusValue = el('p', 'grimoire-ledger-value');
@@ -552,10 +644,16 @@
       activeIndex = index;
       tabButtons.forEach((btn, i) => {
         btn.classList.toggle('is-active', i === index);
-        btn.setAttribute('aria-selected', i === index ? 'true' : 'false');
+        if (btn.dataset.tree) {
+          if (i === index) btn.setAttribute('aria-current', 'true');
+          else btn.removeAttribute('aria-current');
+        } else {
+          btn.setAttribute('aria-selected', i === index ? 'true' : 'false');
+        }
       });
 
       const activeFile = files[activeIndex];
+      if (treePath) treePath.textContent = activeFile.label;
       sourceLink.href = basePath + activeFile.path;
       copyBtn.disabled = true;
       downloadBtn.disabled = true;

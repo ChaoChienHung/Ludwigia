@@ -32,6 +32,11 @@
 - `cli.py translate` 是上層包裝；日常使用優先走這層
 - 需要 debug 或較低層控制時，才直接呼叫 `tools/translate_content.py`
 
+典型指令：
+
+- 單篇：`python3 cli.py translate --source notes/<topic>/<topic>.md --target-lang en --backend gemini-api`
+- 批次：`python3 cli.py translate --batch-dir notes --recursive --target-lang en --backend gemini-api`（`--recursive` 會遞迴走訪 `--batch-dir`）
+
 ## Translation Contract
 
 翻譯 workflow 的核心原則：

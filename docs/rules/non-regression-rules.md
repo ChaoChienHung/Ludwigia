@@ -10,7 +10,7 @@
 - 同類錯誤反覆發生時，先找根因與重現方式，再優先改結構並補可執行檢查；文字規則只承接無法可靠自動判定的判斷，不把每次 review 意見都堆進 `AGENTS.md`
 - 專案用語以 `README.md` 的術語表為共用入口；需要精確判斷時讀對應 spec，不在守門清單複製另一份定義
 - 資料夾責任只在 `README.md` 的 Repository Map 維護；功能到主要實作區域與起始文件的路線只在 `docs/README.md` 維護，不在 `AGENTS.md` 平行維護逐檔地圖
-- `HANDOFF.md` 只保存可立即續作的最近停點，未完成與長期任務留在 `TODO.md`，已完成待作者驗收的工作放 `REVIEW.md`；交接快照須覆寫過期內容、維持短小並讓下一位 Agent 核對實際工作樹
+- 交接與任務追蹤文件各自負責什麼見 `README.md`「文件分工」；`HANDOFF.md` 須覆寫過期內容、維持短小，並讓下一位 Agent 核對實際工作樹
 
 ## Data / Index（Single Source of Truth）
 
@@ -293,7 +293,7 @@
   - [ ] `docs/specs/system-spec.md`
   - [ ] `docs/specs/citation-spec.md`（若本次改動涉及參考文獻結構、引用格式或驗證標準）
   - [ ] `docs/specs/timeline-design-spec.md`（若本次改動涉及 timeline data / projection / scale contract）
-  - [ ] `docs/design/site-design.md`
+  - [ ] `docs/design/` 中受影響的主題設計文件（入口見 `docs/design/README.md`）
   - [ ] `docs/design/design-journal.md`
   - [ ] `docs/rules/verification-rules.md`
   - [ ] `README.md`

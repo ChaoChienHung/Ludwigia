@@ -200,43 +200,9 @@ extras layer 的穩定降級規則：
 
 ## Translation Workflow Contract（source-driven）
 
-- 明確入口：`tools/translate_content.py`（`cli.py translate` 為上層包裝）
-- 典型指令（單篇）：
-  - `python3 cli.py translate --source notes/<topic>/<topic>.md --target-lang en --backend gemini-api`
-- 典型指令（批次）：
-  - `python3 cli.py translate --batch-dir notes --recursive --target-lang en --backend gemini-api`
-- 可覆寫既有目標檔：
-  - 加上 `--overwrite`
-- 可先預覽不落盤：
-  - 加上 `--dry-run`
-- Source contract：
-  - 可翻欄位：`<meta>` 的 `Title` / `Summary`、正文自然語言段落
-  - 不可翻欄位：`Tags`、`Slug`、`Output`、`Status`、`CanonicalId` 與自訂 block tag/骨架
-- Backend strategy：`gemini-api` / `local-model` / `pretrained-model` 都走同一策略介面
-- Model store（統一模型資料夾）：
-  - 預設為 `data/models`
-  - 可用 `--model-store <path>` 覆寫
-  - `local-model` 與 `pretrained-model` 會在此目錄下使用各自子資料夾（`local/`、`pretrain/`）
-  - `gemini-api` backend 不依賴本地模型，但仍共用同一參數面，避免 workflow 分裂
-- Credential source（API backend）：
-  - 優先讀 environment variables（`GEMINI_API_KEY` / `LUDWIGIA_GEMINI_API_KEY`）
-  - 缺值時讀 `secret.txt`
-  - `secret.txt` 必須排除在版本控制外
-- 輸出命名：
-  - 預設輸出到來源檔同資料夾，檔名為 `<stem>-<target-lang>.md`
-  - 若來源檔名已帶語系尾碼（例如 `foo-zh-Hant.md`），會先去尾碼再產生目標檔名（例如 `foo-en.md`）
-  - 可用 `--output-root` 指向另一棵輸出目錄，並保留來源相對路徑
+翻譯走 source-driven：`tools/translate_content.py`（`cli.py translate` 為上層包裝）只翻 `<meta>` 的 `Title` / `Summary` 與正文自然語言，不改 `Tags`、`Slug`、`Output`、`Status`、`CanonicalId` 與自訂 block 骨架；`secret.txt` 必須排除在版本控制外。入口、可翻欄位、credential、backend、model store、輸出命名與 dry-run 的完整契約見 [translation-spec.md](translation-spec.md)。
 
-更完整的翻譯契約請看 `docs/specs/translation-spec.md`；這裡只保留系統層 invariants。
-
-只要 source `.md` 的 `<meta>` 已提供必要欄位（至少 `Title` / `Tags` / `Summary`，以及可選的 `Output` / `Style` / `Status` / 日期欄位），標準內容頁就應能被再現性重生，不需要手動維護第二份 HTML metadata。
-
-目前可視為穩定的 parser 邊界：
-
-- Markdown 子集：heading / list / table / quote / code / hr / inline link / inline code / bold
-- 結構化 block：`<callout>`、`<block>`、`<takeaways>`、`<qquiz>`、`<reviewkit>`、`<qprompt>`、`<image>`
-- inline explanation：`<information context="...">term or phrase</information>`，或 `<information concept="concept.xxx">term or phrase</information>` / `<information concept="concept.xxx"/>`
-- 逃生門：`<rawhtml>`（預設禁用，需顯式開啟）
+只要 source `.md` 的 `<meta>` 已提供必要欄位（至少 `Title` / `Tags` / `Summary`，以及可選的 `Output` / `Style` / `Status` / 日期欄位），標準內容頁就應能被再現性重生，不需要手動維護第二份 HTML metadata。parser 的穩定邊界（Markdown 子集、結構化 block、inline explanation、`<rawhtml>` 逃生門、已移除的 `<section>` 語法）見 [parser-spec.md](parser-spec.md)。
 
 ## Page-scoped Source Data（非內容型 source contract）
 
@@ -249,26 +215,14 @@ extras layer 的穩定降級規則：
 - runtime 可以 parse 並投影成 UI 需要的 shape，但 projection 不應回寫成新的手動維護資料
 - 若同一份資料存在多個資訊尺度，應由 source metadata 表達 visibility contract，而不是靠 view 層硬編碼過濾規則
 
-Timeline 是第一個明確採這條路的 page-scoped source data：
-
-- source of truth：`data/Timeline/timeline.json`
-- source event type：`point` / `period`
-- visibility facet：`scale = macro | meso | micro`
-- `macro -> Macro + Meso + Micro`
-- `meso -> Meso + Micro`
-- `micro -> Micro only`
-- `period` 先由 runtime 投影成 `period-start / period-end`
-- `start_*` / `end_*` 欄位若缺席，應 fallback 到共用 `title / summary / detail`
-- ongoing `period` 可用 `end = "present"`；runtime 應負責把它顯示成 `Present / 至今`，並投影成可排序的當下時間點
-- `references` 延伸連結：支援 `{ title, url }` 或 `{ title, canonical }`（亦支援 `canonical_id` / `canonicalId`）；前端 runtime 於渲染時依 `SITE_SEARCH_INDEX` 自動對接 `writing` / `notes` 文章路徑與標題，缺省標題時會自動從搜尋索引取文章 Title，無法 resolve 時則優雅退化為純文字標題
-- 延伸連結呈現：採用 `<ol class="timeline-detail-links-list">` 有序清單，樣式與 `notes/writings` 內的 linked text 保持一致（預設收斂、hover 時呈現 accent 亮彩與箭頭微動）
+Timeline 是第一個明確採這條路的 page-scoped source data：source of truth 為 `data/Timeline/timeline.json`，`point` / `period` 事件、`scale` 可見性、`period` 投影、`end = "present"` 與 `references` 解析見 [timeline-design-spec.md](timeline-design-spec.md)。
 
 Labs Toolkit 工具庫（`labs/grimoire/index.html`，密語模式顯示 Grimoire 魔導書）也採同一條路：
 
 - source of truth：`data/Toolkit/toolkit.json`（`version`、`stale_after_days`、`categories`、`items`）
 - item 欄位：`id`（kebab-case）、`kind = template | guide | prompt | skill`（種類）、`category`（用途）、三語 `title` / `summary`、`source`、`reference`、`verified_with`、`verified_at`（`YYYY-MM-DD` 或 null，兩者需同時設定或同時為 null）、`status = active | deprecated`、`replaced_by`。種類和用途是互不依賴的篩選維度；`reference` 對本站原創資源寫 `Ludwig`，外部引用／借鑑資源寫原始 HTTPS 網址，展開項目的資訊欄固定顯示 `Reference`
 - `kind = skill` 的 `source` 若為本站自建實作直接指向 `skills/<name>/SKILL.md`，不得複製第二份；外部或精選 Skill 的摘要/實體亦可收錄於 `skills/` 或 `data/Toolkit/`；Prompt 本體在 `data/Toolkit/prompts/`，通用範本與指南在 `data/Toolkit/resources/`，僅提煉可公開重用的內容
-- 可選 `files`：多檔資源以分頁呈現（字串或 `{ path, label, lang }`，相對 `source` 所在資料夾）。同一份內容的不同語言版本收斂為單一條目、每個檔案標上 `lang`（`en` / `zh-Hant` / `zh-Hans`），展開時預設顯示目前網站語言的版本，不另立平行條目
+- 可選 `files`：多檔資源（字串或 `{ path, label, lang }`，相對 `source` 所在資料夾）。路徑含子資料夾時（如 skill 的 `references/`、`scripts/`、`agents/`）以可收合的資料夾樹呈現：`.md` 以 Markdown 渲染，其他文字檔以原始碼顯示，手機版由「檔案」按鈕展開樹；平鋪的多檔資源與語言版本維持分頁。`kind = skill` 的 `files` 必須列出 skill 資料夾內所有檔案（`tests/test_toolkit_data.py` 守門），且 `.assetsignore` 對 `skills/*/scripts/` 與 `skills/**/*.py` 例外放行，確保正式站讀得到。同一份內容的不同語言版本收斂為單一條目、每個檔案標上 `lang`（`en` / `zh-Hant` / `zh-Hans`），展開時預設顯示目前網站語言的版本，不另立平行條目
 - Prompt 內的 `{{...}}` 是可替換欄位，頁面會高亮顯示：使用者貼入的輸入寫成 `{{在這裡貼上文章}}`；有預設值的參數（題數、題型、難度配比、讀者輪廓等）寫成 `{{名稱：預設值}}` / `{{name: default}}`，讓使用者知道可以直接改
 - Prompt / Skill 的驗證時效由 runtime 依 `verified_at` 與 `stale_after_days` 推導；Template / Guide 一律標示參考資料，不使用模型驗證狀態；密語模式只改呈現文案，不改資料來源或篩選語意
 - 外部 Skill 收錄為 Toolkit 的 Skill 條目，`reference` 指向原始 Skill 網址，保留可公開重用的流程與規範；本地名稱以資料夾為準：`SKILL.md` 的 `name`、標題、呼叫名稱與 Skill 間互相引用都使用本地名稱，上游名稱只留在 `reference` 與 `skills/README.md` 的來源連結
@@ -278,37 +232,9 @@ Labs Toolkit 工具庫（`labs/grimoire/index.html`，密語模式顯示 Grimoir
 - `project-todo-template` 與 `project-review-template` 分別提供未完成任務與已完成待作者驗收的範本；根目錄 `TODO.md` 與 `REVIEW.md` 各守職責，`REVIEW.md` 由 `.assetsignore` 排除於網站資產之外
 - `experiment-log-template` 與 `insight-template` 是一組研究紀錄範本，兩者放在所屬模型或元件旁，而非一律放在 repo root：`Experiment-log.md` 是依日期累積、最新一天置頂的實驗日誌（Motivation / Details / Settings / Expectation / Key Metrics / Results / Conclusion，預期在執行前寫定）；`INSIGHT.md` 收斂跨 run 仍成立的 Insights、Facts、Limitations 與編號 Hypothesis，並註明出自哪筆實驗。後續工作仍回到 `TODO.md`，兩者都不承接 backlog
 
-更完整的 parser 語法與各 block 欄位，請看 `docs/specs/parser-spec.md`；這裡只保留系統層依賴的穩定邊界。
-
-註：
-
-- 舊的 `<section>...</section>` source block 已移除，不再視為作者可用語法
-- section 的語意仍存在於輸出的 HTML 結構中，但由標準 heading / template 負責，不再要求作者在 source 內手動寫 `<section>`
-
 ## Core Markdown Extraction（給 Reading Mode / Garden）
 
-目前 Reading Mode / Garden 相關工作流直接讀 `.md` source 時，它們不需要理解整份 extended markdown。
-
-- metadata parser：必要時另行讀 `<meta>`
-- markdown extractor：只讀純 markdown 正文（heading / paragraph / list / table / quote / code / hr / inline link / inline code / bold）
-
-### Markdown Table
-
-- 目標：讓作者能直接用標準 pipe table 表達方法比較、欄位對照與 decision matrix
-- source 語法：header row + divider row + body rows
-- 例子：
-
-  ```text
-  | Aspect | K-Means | DBSCAN |
-  | --- | --- | --- |
-  | Cluster model | Centroid-based | Density-based |
-  ```
-
-- 邊界：
-  - 目前只支援欄數一致的標準 table
-  - table 屬於 core markdown，應可被內容頁正常渲染
-  - 若未來 Reading Mode / Garden 只抽 core markdown，table 也應屬於可保留內容，而不是 extras gadget
-- 可忽略：除正文外的所有自訂 block
+Reading Mode / Garden 直接讀 `.md` source 時，不需要理解整份 extended markdown：metadata parser 必要時另讀 `<meta>`，markdown extractor 只讀 core markdown 正文；標準 pipe table 屬於 core markdown。Core Markdown Subset 與 Markdown Table 的語法與邊界見 [parser-spec.md](parser-spec.md)。
 
 ## Image Viewer Contract（Canvas / Notes / Writing）
 
@@ -322,22 +248,7 @@ Labs Toolkit 工具庫（`labs/grimoire/index.html`，密語模式顯示 Grimoir
 
 ### Information Tooltip（inline explanation）
 
-- 目標：讓作者能對特定詞彙或片語補一段短說明，而不必把正文打斷成額外 block
-- source 語法：`<information context="...">term or phrase</information>`，或 `<information concept="concept.xxx">term or phrase</information>` / `<information concept="concept.xxx"/>`
-- ontology source：`data/Ontology/information-ontology.json`
-- `file://` 相容載入：`data/Ontology/information-ontology.js`
-- authoring helper：`python3 cli.py scan-information <source.md>` 可掃描單篇 source 裡命中 ontology 的詞，列出已標註 `<information>` 的項目與第一次出現但尚未標註的候選詞；它只提供提示，不會自動改寫 source
-- ontology context / glossary 類說明的文案順序，預設採「先回答它是什麼，再回答它拿來做什麼」：先給讀者概念本體的 category anchor，再補用途、角色或作用
-- UI 行為：
-  - 該詞彙或片語維持 inline
-  - 視覺上以虛線底線提示
-  - hover / focus-visible 時顯示 `context` 或 ontology context 內容
-  - pointer 移入 tooltip 本體時仍維持顯示；離開整個 explanation 區域後才收起
-- 邊界：
-  - `context` 或 ontology context 僅接受字串，不作 rich HTML 容器
-  - `context` 或 ontology context 不應一開頭只講用途卻不交代本體；應優先先說明它是狀態、機制、流程、路徑、節奏、指標、協議、任務、方法或其他哪一類概念
-  - 若使用 `concept=`，build 輸出的 HTML 可只保留 placeholder reference，不必把長 definition 重複展開進每篇 HTML
-  - tooltip 行為屬內容頁表現層；Garden / Reading Mode 不要求完整保留這種互動
+讓作者對特定詞彙或片語補一段短說明，而不必把正文打斷成額外 block。source 語法、ontology、`scan-information` helper、文案順序與 UI 行為見 [inline-enhancement-spec.md](inline-enhancement-spec.md) 的 Information Contract。
 
 ### Garden Markdown Rendering
 
@@ -415,37 +326,15 @@ Labs Toolkit 工具庫（`labs/grimoire/index.html`，密語模式顯示 Grimoir
 - `portals/realms/garden/index.html` 與 `portals/index.html` 直接引用這兩個資料夾的 build 產物
 - 不提交會導致 Garden 與 Portals 入口在別人的機器或純靜態 Pages 上不可用（除非他自己 build）
 
-### 目前白名單（必須 commit）
+### 目前白名單
 
-- `search/search-index.json`
-- `search/search-index.js`
-- `portals/realms/garden/floral-assets/`
-- `portals/assets/`
-
-### 其它生成物（必須 ignore）
-
-- 例：`portals/realms/garden/_floral_dist/`
+必須 commit 的生成物完整清單只維護在 `AGENTS.md` 的 `Generated artifact whitelist`；其餘生成物（例如 `portals/realms/garden/_floral_dist/`）必須 ignore。
 
 ## 響應式分層架構與 i18n 作用域契約（Responsive & i18n Architecture）
 
-### 1. 行動端與桌面端響應式分流原則
-
-- **資訊密度與漸進揭露（Progressive Disclosure）**：桌面端具備充裕水平視野，可容納完整描述、裝飾副標與長操作標籤；行動端（<= 767.98px）以架構清晰度與掃讀體驗為第一優先，非關鍵描述文本採用語意化類別（如 `d-none d-md-block` 或 `skill-description`）隱藏或折疊，避免破壞排版平衡與彈性容器寬度。
-- **無損響應式雙態標籤（Non-Destructive Dual-Span Label Pattern）**：當按鈕或操作標籤在手機與桌機需要長短文案分流（例如 `Full Preview` vs `Preview`、`Download Document` vs `Download`）時，結構上一律宣告雙態 `span`：
-  ```html
-  <button class="..."><i class="..."></i> <span class="*-text-desktop">Full Text</span><span class="*-text-mobile">Short Text</span></button>
-  ```
-  並由純 CSS media query（`display: inline` / `display: none`）接管切換。嚴禁在 JS 運行時透過 `resize` 監聽動態替換 innerHTML / textContent，以徹底杜絕圖示遺失、重排抖動與非同步狀態競爭。
-- **單一真相來源（SSOT Preservation）**：無論行動端與桌面端介面如何差異化，底層資料（`credentials.json`、`skills.json`、`timeline.json`、原始 `.md`）永遠維持同一份來源，禁止為行動端複製第二套資料源。
-
-### 2. 全站 i18n 選擇器作用域強隔離契約
-
-- **容器作用域前綴強制化**：全站共用字典（如 `i18n/navbar.json`）中的所有選擇器必須明確鎖定父層命名空間（例如 `.custom-nav a[href$="..."]` 或 `footer p`），嚴格禁止裸寫 `a[href$="..."]` 等全域標籤選擇器，防止全站多語切換時誤傷非導覽列元件（如 `pages/portfolio.html` 的 `.hub-card` 或 `#mobile-bottom-nav`）。
-- **微觀子節點更新原則**：動態元件多語更新（如行動端底部導覽列）必須只鎖定專屬文字節點（如 `.mobile-bottom-nav-item span`），絕不以 `el.textContent = ...` 覆蓋整個按鈕或父層節點，確保圖示與結構永遠安全。
+行動端與桌面端的資訊密度分流、無損雙態標籤（Dual-Span）、SSOT 不分裂，以及 i18n 選擇器的容器作用域與微觀子節點更新，屬於不可退化約束，見 [ui-and-data-rules.md](../rules/ui-and-data-rules.md) 的「小螢幕導覽、響應式標籤與 i18n 隔離」。
 
 ## CI / Guardrails（合併前自動擋壞）
-
-`portals/realms/pensieve/` 的社交內容以 `portals/realms/pensieve/data/characters.json` 為唯一來源：角色的 `dialogues.user` 是玩家主動對話序列，`dialogues.self` 是環境獨白，頂層 `npcDialogues` 是兩位現有角色的對話序列。三類皆須提供 `zh-TW` 與 `en`；環境排程只在獨白和 NPC 互聊間隨機選擇，缺席時退到另一類，不拿玩家對話冒充獨白。主站與 Pensieve 的 palette 基色共用 `assets/css/site/palette-tokens.css`，Pensieve 的 surface 差異仍由 `world.css` 管理。
 
 核心方向：
 

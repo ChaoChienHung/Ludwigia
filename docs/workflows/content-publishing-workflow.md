@@ -50,7 +50,7 @@
 
 ## 2. 長文寫作 Workflow（架構先行 + Agent 補稿 + 人工全盤 Proofread）
 
-1. **先定架構**：先讀 `docs/guide/writing-guide.md`，在 `<draft>...</draft>` 補 `TLDR`、`NarrativeArc`、`Scope`（必填）與 `FollowUps`（選填），再用 `- 段落角色｜核心主張：內容` 列各節，標明開頭、承先、證據、啟後與結尾；正文的 `# / ## / ###` 須與之對齊。
+1. **先定架構**：依 `docs/guide/writing-guide.md` 寫好 `<draft>`（必填欄位、章節骨架與開頭／承先／證據／啟後／結尾標記；格式契約見 `docs/rules/content-authoring-rules.md`）；正文的 `# / ## / ###` 須與之對齊。
 2. **整理 raw info**：把觀察、例子、碎念、反例、問題丟進對應段落，追求不漏而非文句漂亮。
 3. **交給 Agent / LLM 補第一版**：依既有架構填段落、理順措辭與補例子，產出可 refine 的草稿。
 4. **用結構反向 refine**：檢視過空、過長、重複或偏離問題的段落，必要時重排、拆小節、補反例。

@@ -13,7 +13,7 @@
 
 - `AGENTS.md`
 - `docs/specs/system-spec.md`
-- `docs/design/site-design.md`
+- `docs/design/homepage-data-design.md`
 - `docs/miscellaneous/visual-sources.md`
 
 ## 1. 目標
@@ -130,6 +130,12 @@ type TimelineBaseEvent = {
   category?: "education" | "internship" | "work";
 };
 ```
+
+`references` 延伸連結的解析：
+
+- 每筆支援 `{ title, url }` 或 `{ title, canonical }`（亦接受 `canonical_id` / `canonicalId`）
+- 前端 runtime 渲染時依 `SITE_SEARCH_INDEX` 把 canonical 對接到 `writing` / `notes` 文章路徑與標題；缺省標題時從搜尋索引取文章 Title，無法 resolve 時退化為純文字標題
+- 呈現採 `<ol class="timeline-detail-links-list">` 有序清單，樣式與 notes / writing 內的 linked text 一致（預設收斂，hover 時呈現 accent 亮彩與箭頭微動）
 
 日期欄位第一版先允許這些 sortable string：
 

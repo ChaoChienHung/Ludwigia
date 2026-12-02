@@ -11,7 +11,7 @@ Ludwigia 是結合個人作品集、知識花園與互動探索空間的靜態�
 - **實驗與可重用資源**：Labs 收錄 Shooting Mode、Question Bank 等實驗，以及 Toolkit 工具庫；Toolkit 可依 Template、Guide、Prompt、Skill 的種類與用途篩選，`Reference` 標明原創或外部來源；Ludwig 密語模式會顯示 Grimoire 文案。
 - **個人化介面**：Theme、Palette、語言與 Effects 可在設定中調整；手機使用獨立底部導覽與觸控入口；偏好保存在瀏覽器端。
 
-## 快速開始
+## 快速開始（Quick start）
 
 用 `file://` 直接開 HTML 可能受限於瀏覽器安全策略（特別是 `fetch`），建議啟動本機靜態伺服器：
 
@@ -46,7 +46,7 @@ python3 -m http.server 8000
 - **Site shell / Runtime**：`pages/_shared/` 是共用 navbar、footer 等頁面外框來源；`core/site/` 是主站共用 JS。手寫頁面透過 `cli.py build-pages` 組裝 shell。
 - **Theme / Palette / Effects**：Theme 管整體表面、氛圍與可讀性；Palette 管 accent 與互動狀態色；Effects 控制可關閉動效；偏好存在瀏覽器端。
 - **生成物白名單**：部署直接需要的少數輸出必須進版控（搜尋索引、Portals／Garden 資產、Pensieve 角色快取），完整清單見 `AGENTS.md`，其餘生成物一律忽略。
-- **AGENTS / HANDOFF / TODO / REVIEW**：`AGENTS.md` 是 Agent 長期指引與硬約束；`HANDOFF.md` 記最近停點；`TODO.md` 管未完成與長期待辦；`REVIEW.md` 管已完成待作者驗收的工作。
+- **AGENTS / HANDOFF / TODO / REVIEW**：Agent 指引與工作追蹤文件；各自負責什麼見下方「文件分工」。
 
 ## Repository Map（程式庫導覽）
 
@@ -90,9 +90,7 @@ Ludwigia/
 └── README.md                  # 專案首要入口與導覽
 ```
 
-## 核心理念與文件分工
-
-### 核心理念
+## 核心理念
 
 - **Single Source of Truth**：metadata 與正文各司其職；可索引 metadata 再現性生成，正文以 `.md` 內可攜核心內容為主，不維護第二份重複內容。
 - **Tag-first & Progressive Enhancement**：用 tags 形成知識群聚（找 vs 逛互補）；先確保檢索與聚合一致可用，再疊加 Garden / Portals 等互動層。
@@ -100,7 +98,9 @@ Ludwigia/
 
 設計脈絡見 [docs/design/README.md](./docs/design/README.md)，系統規格見 [docs/specs/system-spec.md](./docs/specs/system-spec.md)，設計日誌見 [docs/design/design-journal.md](./docs/design/design-journal.md)。
 
-### 文件分工
+## 文件分工（Documentation ownership）
+
+這是全 repo 唯一完整的文件分工表；其他文件只用一句話指向這裡，不另寫一份。`docs/` 內部的分類與放置規則見 [docs/README.md](./docs/README.md)。
 
 - **專案與文件入口**
   - `README.md`：共用的專案入口，包含術語、地圖、快速開始與常用指令。
@@ -115,7 +115,7 @@ Ludwigia/
 
 - **工作追蹤**
   - `HANDOFF.md`：最近停點。
-  - `TODO.md`：未完成工作。
+  - `TODO.md`：未完成與長期待辦。
   - `REVIEW.md`：已完成、待作者驗收的工作。
   - 以上三份不作為網站資產部署。
 
@@ -144,7 +144,7 @@ Ludwigia/
   - Digital Garden（`portals/realms/garden/`）只讀取全站索引。
   - Pensieve（`portals/realms/pensieve/`）是 2.5D 等軸測記憶空間；詳見 [Pensieve README](./portals/realms/pensieve/README.md) 與 [Portals 契約](./portals/AGENTS.md)。
 
-## 日常工作流與 CLI
+## 日常工作流與 CLI（Everyday workflow）
 
 日常內容與建置請優先走 `cli.py`（自動串聯索引與檢查）：
 

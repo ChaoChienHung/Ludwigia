@@ -1,6 +1,6 @@
 # 設計日誌（Design Journal）
 
-這份文件用第一視角記錄我在做 Ludwigia 時的想法：設計動機、取捨、以及我希望這個系統長期演進成什麼樣子。它保留思考的演進過程；濃縮後的原則見 [design-principles.md](design-principles.md)，已定案的重大決策見 [site-design.md](site-design.md)。
+這份文件用第一視角記錄我在做 Ludwigia 時的想法：設計動機、取捨、以及我希望這個系統長期演進成什麼樣子。它保留思考的演進過程；濃縮後的原則見 [design-principles.md](design-principles.md)，已定案的重大決策見各主題設計文件（入口見 [design/README.md](README.md)）。
 
 它不是使用手冊，也不是不可退化契約；文件分工見 [docs/README.md](../README.md)，寫作時要遵守的做法見 [寫作指南](../guide/writing-guide.md)。
 
@@ -244,14 +244,14 @@ estimated reading time 這件事我也開始覺得不能太天真。一般網頁
 
 ## 重大決策
 
-- 重大決策的背景/選項/取捨/後果，集中在 `docs/design/site-design.md`，避免本日誌變成規格來源或決策散落。
+- 重大決策的背景/選項/取捨/後果，集中在 `docs/design/` 的各主題設計文件（入口見 [design/README.md](README.md)），避免本日誌變成規格來源或決策散落。
 
 ## Canvas vs Writing（我希望怎麼分）
 
 這件事比我原本想的更容易膨脹成分類辯論，所以我現在更在意一個原則：不要讓底層 content type 承擔太多入口層的複雜度。
 
 - 如果某種差異只是 genre、mood、閱讀脈絡或首頁呈現方式的差異，優先交給 tags / collections / views
-- 真正的重大決策與命名取捨，集中寫在 `docs/design/site-design.md`，避免在這裡重複展開
+- 真正的重大決策與命名取捨，集中寫在 [content-design.md](content-design.md) 的決策 5，避免在這裡重複展開
 
 ## 我用來自我檢查的提醒
 

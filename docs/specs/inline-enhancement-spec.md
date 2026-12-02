@@ -62,6 +62,21 @@
 - tooltip 可在 pointer / focus 停留於本體或 tooltip 本體期間維持可見
 - tooltip 不應膨脹成萬用 rich panel 或可塞複雜互動的浮層
 
+### 3.1 Source、Ontology 與 Authoring Helper
+
+- source 語法：`<information context="...">term or phrase</information>`，或 `<information concept="concept.xxx">term or phrase</information>` / `<information concept="concept.xxx"/>`；完整語法見 [parser-spec.md](parser-spec.md)
+- ontology source：`data/Ontology/information-ontology.json`；`file://` 相容載入：`data/Ontology/information-ontology.js`
+- 若使用 `concept=`，build 輸出的 HTML 可只保留 placeholder reference，不必把長 definition 重複展開進每篇 HTML
+- authoring helper：`python3 cli.py scan-information <source.md>` 掃描單篇 source 裡命中 ontology 的詞，列出已標註 `<information>` 的項目與第一次出現但尚未標註的候選詞；它只提供提示，不會自動改寫 source
+
+### 3.2 Context 文案與 UI 行為
+
+- `context` 或 ontology context 僅接受字串，不作 rich HTML 容器
+- 文案順序預設「先回答它是什麼，再回答它拿來做什麼」：先給讀者概念本體的 category anchor（狀態、機制、流程、路徑、節奏、指標、協議、任務、方法等），再補用途、角色或作用；不應一開頭只講用途卻不交代本體
+- 詞彙或片語維持 inline，視覺上以虛線底線提示；hover / focus-visible 時顯示 `context` 或 ontology context
+- pointer 移入 tooltip 本體時仍維持顯示；離開整個 explanation 區域後才收起
+- tooltip 行為屬內容頁表現層；Garden / Reading Mode 不要求完整保留這種互動
+
 ## 4. Content-Link Contract
 
 `content-link` 的責任是正文內的跨內容導讀：

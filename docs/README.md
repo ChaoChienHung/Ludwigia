@@ -1,15 +1,15 @@
 # Docs（功能與文件導覽）
 
-這裡按功能指出「先讀什麼」與「實作大致在哪裡」。所有人共用的術語、日常工作流與資料夾責任，先看根目錄 `README.md` 的「專案術語（Terminology）」與「Repository Map（程式庫導覽）」；Agent 的長期約束看 `AGENTS.md`，最近停點看 `HANDOFF.md`，未完成任務看 `TODO.md`，已完成待驗收的工作看 `REVIEW.md`。本頁不是逐檔清單。
+這裡按功能指出「先讀什麼」與「實作大致在哪裡」。術語、資料夾責任與各份根文件（`AGENTS.md`、`HANDOFF.md`、`TODO.md`、`REVIEW.md` 等）負責什麼，見根目錄 `README.md` 的「專案術語」「Repository Map」與「文件分工」。本頁只管 `docs/` 內部的分類與功能導覽，不是逐檔清單。
 
-## 依任務查找
+## 依任務查找（Find by task）
 
 - 修改專案文件前：讀 [rules/documentation-rules.md](rules/documentation-rules.md)，並閱讀受影響文件的上下文。
 - 完成涉及行為、介面、資料、工作流程或文件的變更時：依 [workflows/documentation-sync-workflow.md](workflows/documentation-sync-workflow.md) 檢查需要同步的文件。
 - 修改功能或子系統前：依下方功能導覽閱讀對應契約；修改 `portals/` 時另讀 `portals/AGENTS.md`。
 - 尋找本 repo 的操作流程：查 `docs/workflows/`；尋找可攜的 skill：查 [skills/README.md](../skills/README.md)。
 
-## 功能導覽
+## 功能導覽（Feature navigation）
 
 先依功能找到相關資料夾與起始文件，再沿文件中的引用讀精確契約。表內列主要入口，不代表該功能只會修改這些位置。
 「主要資料夾」沿用根目錄 README 的 Repository Map 名稱；只有功能邊界確實落在子系統時才補到下一層目錄。
@@ -21,11 +21,11 @@
 | 首頁 Timeline、Skills、Credentials | `data/`、`assets/` | [guide/data-authoring-guide.md](guide/data-authoring-guide.md)、[rules/ui-and-data-rules.md](rules/ui-and-data-rules.md)；契約見 [specs/timeline-design-spec.md](specs/timeline-design-spec.md)、[specs/skills-credentials-spec.md](specs/skills-credentials-spec.md)。 |
 | 主站外觀、設定、導覽與助手 | `core/`、`assets/`、`i18n/`、`pages/` | [rules/ui-and-data-rules.md](rules/ui-and-data-rules.md)、[guide/theme-palette-guide.md](guide/theme-palette-guide.md)、[specs/layout-spec.md](specs/layout-spec.md)；助手入口見 [specs/copilot-entry-spec.md](specs/copilot-entry-spec.md)。 |
 | Portals、Realms 與 Pensieve | `portals/` | `portals/AGENTS.md`、[specs/realm-spec.md](specs/realm-spec.md)、[specs/isometric-world-spec.md](specs/isometric-world-spec.md)；Pensieve 簡介見 `portals/realms/pensieve/README.md`；效能現況見 [tech/portals-world-performance.md](tech/portals-world-performance.md)。 |
-| Labs、Toolkit 與可重用 Skills | `labs/`、`data/Toolkit/`、`skills/` | [specs/system-spec.md](specs/system-spec.md) 的 Toolkit 契約、[design/site-design.md](design/site-design.md) 的入口分工與 [skills/README.md](../skills/README.md)。 |
+| Labs、Toolkit 與可重用 Skills | `labs/`、`data/Toolkit/`、`skills/` | [specs/system-spec.md](specs/system-spec.md) 的 Toolkit 契約、[design/labs-and-toolkit-design.md](design/labs-and-toolkit-design.md) 的入口分工與 [skills/README.md](../skills/README.md)。 |
 | 建置、測試與交付 | `tools/`、`tests/`、各子系統 source | [tech/tech-stack.md](tech/tech-stack.md)、[rules/verification-rules.md](rules/verification-rules.md)、[rules/non-regression-rules.md](rules/non-regression-rules.md)。 |
-| Agent 工作交接、任務追蹤與自動化規範 | repo root、`docs/agents/`、`data/Toolkit/` | `AGENTS.md` 管根級規則與契約分流；`docs/agents/`（[guardrails.md](agents/guardrails.md)、[provenance.md](agents/provenance.md)、[evals.md](agents/evals.md)、[workflows.md](agents/workflows.md)）管工具無關的護欄、踩坑紀錄、Eval 與工作流；`HANDOFF.md` 管最近停點；`TODO.md` 管未完成與長期待辦；`REVIEW.md` 管已完成待作者驗收。Toolkit 範本在 `data/Toolkit/resources/`。 |
+| Agent 工作交接、任務追蹤與自動化規範 | repo root、`docs/agents/`、`data/Toolkit/` | 根文件分工見 `README.md`「文件分工」；`docs/agents/`（[guardrails.md](agents/guardrails.md)、[provenance.md](agents/provenance.md)、[evals.md](agents/evals.md)、[workflows.md](agents/workflows.md)）管工具無關的護欄、踩坑紀錄、Eval 與工作流。Toolkit 範本在 `data/Toolkit/resources/`。 |
 
-## 文件分類與放置規則
+## 文件分類與放置規則（Classification & placement rules）
 
 `docs/` 依「這份文件回答什麼問題」與「讀者是否必須遵守」分類，不依作者或讀者身分分類。新增、移動或拆分文件前，先用下表定位。
 
@@ -48,6 +48,7 @@
   - 主體是判斷原則、影響範圍或維護要點，步驟只是其中一部分（例如新增 Theme 要檢查哪些地方）→ `guide/`。
   - 結果必須符合的條件（schema、token、格式）→ `specs/` 或 `rules/`。workflow 和 guide 連到 spec，不抄寫 schema。
 
+- **spec vs rules**：定義（schema、欄位、資料流、行為）只寫在 `specs/`，各主題以專題 spec 為家，`system-spec.md` 只做架構總覽與連結；`rules/` 每條寫「什麼不能退化」，需要細節時連到 spec 的章節，不重寫定義。
 - **workflow vs skill**：分界看「能不能帶到其他 repo 用」，不看有沒有附件。
   - 可攜、可單獨觸發執行的任務 → `skills/`（只有 `SKILL.md` 也算）；Toolkit 只展示這一類。
   - 只在本 repo 有意義的流程（例如 Markdown 轉 note／writing、HTML 回寫 `.md`、提交前流程）→ `docs/workflows/`。
@@ -65,9 +66,7 @@
 - **第一人稱**：作者的設計思考依用途放 `design/`；作者對寫作的要求放 `guide/`。
 - **`docs/agents/` 例外**：它對應 Toolkit 的 `docs/agents/` 範本套組（`data/Toolkit/resources/docs-agents/`），內容本身跨專案通用、要能整包帶到其他 repo，所以保留為獨立目錄。包內各檔仍各自對應用途：`guardrails.md` 屬規則、`workflows.md` 屬指南、`evals.md` 屬驗收標準、`provenance.md` 屬紀錄；與 `AGENTS.md`、`rules/` 重複的內容以連結代替。
 
-跨層文件各守職責：`README.md` 回答「這是什麼、去哪裡找」；spec 回答「精確規則是什麼」；workflow 回答「依序怎麼做」；guide 回答「怎麼判斷」；tech 回答「目前怎麼實作」；`AGENTS.md` 回答「Agent 不能破壞什麼、執行時怎麼做」；`HANDOFF.md` 回答「上一個 Agent 剛停在哪裡」；`TODO.md` 與 `REVIEW.md` 分別追蹤待做與待驗收。
-
-## 維護方式
+## 維護方式（Maintenance）
 
 - 新增或修改一般檔案時，只更新實際受影響的文件；不維護完整逐檔索引。
 - 文件責任、任務入口或功能的主要歸屬改變時，更新本頁相應導覽；資料夾責任改變時，同步更新根目錄 `README.md` 的 Repository Map。

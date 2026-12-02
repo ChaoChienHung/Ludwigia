@@ -4,14 +4,14 @@
 > **寫作與筆記主題（Writing & Notes Backlog）** 已獨立收錄於 [ARTICLES.md](./ARTICLES.md)。
 > 本文件（`TODO.md`）專注於網站系統工程、UI/UX 設計、自動化工作流、效能與架構相關的未完任務；已完成但待作者驗收的工作見 [REVIEW.md](./REVIEW.md)。
 
-## 撰寫規則
+## 撰寫規則（Task rules）
 
 - 每個 task 至少包含一行 `交付條件：...`（可驗收、可勾選、可重現）
 - 優先寫「行為」與「影響範圍」（哪些入口頁/哪些工作流）
 - 若變更影響 index/schema，交付條件必須包含「search-index.{json,js} 已更新並納入版本控制」
 - 若變更影響使用方式/約定/寫作語法，交付條件必須包含「文件同步」（依 `README.md` Repository Map 與 `docs/README.md` 功能導覽找受影響文件）
 
-## 任務分類
+## 任務分類（Task classification）
 
 - `P0..P4` 表示重要性 / 影響範圍，不等於實作成本
 - `Agent-friendly` 表示規則清楚、驗收清楚、可在少量確認下委派完成

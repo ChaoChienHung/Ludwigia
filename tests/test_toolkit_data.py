@@ -121,5 +121,25 @@ class TestToolkitData(unittest.TestCase):
         self.assertIn(("guide", "workflow"), pairs)
 
 
+    def test_skill_items_list_every_file_in_their_folder(self):
+        # The Toolkit page shows a skill as a folder tree built from `files`, so the list
+        # must cover the whole skill folder (SKILL.md, references/, scripts/, assets/, agents/).
+        for item in self.data["items"]:
+            source = item.get("source", "")
+            if not source.startswith("skills/"):
+                continue
+            root = os.path.join(REPO_ROOT, os.path.dirname(source))
+            actual = sorted(
+                os.path.relpath(os.path.join(dirpath, name), root)
+                for dirpath, _, names in os.walk(root)
+                if "__pycache__" not in dirpath
+                for name in names
+                if not name.startswith(".")
+            )
+            listed = [f if isinstance(f, str) else f["path"] for f in item.get("files", [])] or [os.path.basename(source)]
+            with self.subTest(item=item["id"]):
+                self.assertEqual(sorted(listed), actual, f"{item['id']}: files must list every file in {os.path.dirname(source)}")
+
+
 if __name__ == "__main__":
     unittest.main()

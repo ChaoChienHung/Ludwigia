@@ -168,6 +168,27 @@
       "replaced_by": null
     },
     {
+      "id": "docs-readme-template",
+      "kind": "template",
+      "category": "site-building",
+      "title": {
+        "en": "docs/README.md",
+        "zh-Hant": "docs/README.md",
+        "zh-Hans": "docs/README.md"
+      },
+      "summary": {
+        "en": "A docs/ entry template: classification by purpose and binding strength, placement rules, naming suffixes, and feature navigation.",
+        "zh-Hant": "docs/ 入口範本：依用途與約束力分類、放置規則、檔名後綴與功能導覽。",
+        "zh-Hans": "docs/ 入口模板：按用途与约束力分类、放置规则、文件名后缀与功能导览。"
+      },
+      "source": "data/Toolkit/resources/docs-readme-template.md",
+      "reference": "Ludwig",
+      "verified_with": null,
+      "verified_at": null,
+      "status": "active",
+      "replaced_by": null
+    },
+    {
       "id": "agent-docs-pack-template",
       "kind": "template",
       "category": "workflow",
@@ -368,6 +389,9 @@
         "zh-Hans": "把一篇写得好的文章逆向拆成骨架、每节目的、转场方式与可重用模板。"
       },
       "source": "skills/article-structure-extractor/SKILL.md",
+      "files": [
+        "SKILL.md"
+      ],
       "reference": "Ludwig",
       "verified_with": null,
       "verified_at": null,
@@ -389,6 +413,9 @@
         "zh-Hans": "把既定骨架、每节细项与原始素材转写成可读的完整文章，而不是条列笔记。"
       },
       "source": "skills/article-structure-writer/SKILL.md",
+      "files": [
+        "SKILL.md"
+      ],
       "reference": "Ludwig",
       "verified_with": null,
       "verified_at": null,
@@ -417,7 +444,9 @@
         "references/ui.md",
         "references/release.md",
         "references/research.md",
-        "scripts/log_receipt.py"
+        "scripts/log_receipt.py",
+        "agents/openai.yaml",
+        "scripts/test_log_receipt.py"
       ],
       "reference": "https://github.com/lennoxsaint/Skills/tree/main/finish-work",
       "verified_with": null,
@@ -465,6 +494,10 @@
         "zh-Hans": "用明确准则与权重客观比较技术方案，挑战初步建议的盲点与隐性假设。"
       },
       "source": "skills/strategy-evaluator/SKILL.md",
+      "files": [
+        "SKILL.md",
+        "agents/openai.yaml"
+      ],
       "reference": "https://github.com/lennoxsaint/Skills/tree/main/strategy-prompt",
       "verified_with": null,
       "verified_at": null,
@@ -491,7 +524,12 @@
         "references/report.md",
         "references/crew.md",
         "references/judging.md",
-        "references/instruments.md"
+        "references/instruments.md",
+        "agents/openai.yaml",
+        "scripts/flight_check.mjs",
+        "scripts/judge.mjs",
+        "scripts/selftest.mjs",
+        "scripts/test_selftest.py"
       ],
       "reference": "https://github.com/lennoxsaint/Skills/tree/main/ambitious",
       "verified_with": null,
@@ -518,7 +556,17 @@
         "SKILL.md",
         "references/answer-key.md",
         "references/hill-json.md",
-        "references/safety.md"
+        "references/safety.md",
+        "agents/openai.yaml",
+        "scripts/board.mjs",
+        "scripts/climb.mjs",
+        "scripts/council.mjs",
+        "scripts/hill.mjs",
+        "scripts/lib.mjs",
+        "scripts/mine_tools.mjs",
+        "scripts/score.mjs",
+        "scripts/selftest.mjs",
+        "scripts/test_selftest.py"
       ],
       "reference": "https://github.com/lennoxsaint/Skills/tree/main/hill-climb",
       "verified_with": null,
@@ -546,7 +594,9 @@
         "references/cycle.md",
         "references/desk.md",
         "references/setup.md",
-        "scripts/desk.py"
+        "scripts/desk.py",
+        "agents/openai.yaml",
+        "scripts/test_desk.py"
       ],
       "reference": "https://github.com/lennoxsaint/Skills/tree/main/t3-code-conductor",
       "verified_with": null,
@@ -572,7 +622,8 @@
       "files": [
         "SKILL.md",
         "references/launch-prompt.md",
-        "references/operations.md"
+        "references/operations.md",
+        "agents/openai.yaml"
       ],
       "reference": "https://github.com/lennoxsaint/Skills/tree/main/claude-conductor",
       "verified_with": null,
@@ -597,7 +648,8 @@
       "source": "skills/draft-refiner/SKILL.md",
       "files": [
         "SKILL.md",
-        "references/rubric-adapters.md"
+        "references/rubric-adapters.md",
+        "agents/openai.yaml"
       ],
       "reference": "https://github.com/lennoxsaint/Skills/tree/main/loop",
       "verified_with": null,
@@ -627,7 +679,24 @@
         "references/evidence-policy.md",
         "references/execution-safety.md",
         "references/vendor-review.md",
-        "references/data-sources.md"
+        "references/data-sources.md",
+        "agents/openai.yaml",
+        "scripts/assess_coverage.py",
+        "scripts/assess_execution_capabilities.py",
+        "scripts/build_baseline.py",
+        "scripts/case_state.py",
+        "scripts/combine_sources.py",
+        "scripts/detect_recurring.py",
+        "scripts/normalize_transactions.py",
+        "scripts/optimize_batch.py",
+        "scripts/preflight_batch.py",
+        "scripts/reconcile_transactions.py",
+        "scripts/redact_and_cleanup.py",
+        "scripts/save10_core.py",
+        "scripts/score_usage.py",
+        "scripts/test_integration.py",
+        "scripts/test_save10.py",
+        "scripts/validate_manifest.py"
       ],
       "reference": "https://github.com/lennoxsaint/Skills/tree/main/save-10-percent",
       "verified_with": null,
@@ -654,7 +723,10 @@
         "SKILL.md",
         "assets/goal.md.template",
         "assets/progress.md.template",
-        "scripts/goal_slug.py"
+        "scripts/goal_slug.py",
+        "agents/openai.yaml",
+        "scripts/test_goal.py",
+        "scripts/validate_goal_skill.py"
       ],
       "reference": "https://github.com/lennoxsaint/Skills/tree/main/goal",
       "verified_with": null,
@@ -683,7 +755,8 @@
         "references/scheduling.md",
         "references/feedback-learning.md",
         "references/setup-chatgpt.md",
-        "references/setup-claude.md"
+        "references/setup-claude.md",
+        "agents/openai.yaml"
       ],
       "reference": "https://github.com/lennoxsaint/Skills/tree/main/email-triage-pro",
       "verified_with": null,
@@ -706,6 +779,9 @@
         "zh-Hans": "在 NUS SoC Slurm 集群提交、监看与排解 GPU job，包括判断坏掉的节点，以及通过 Git 把 log 交回给助手。"
       },
       "source": "skills/nus-soc-slurm/SKILL.md",
+      "files": [
+        "SKILL.md"
+      ],
       "reference": "Ludwig",
       "verified_with": null,
       "verified_at": null,
@@ -732,7 +808,8 @@
         "references/brief.md",
         "references/routes.md",
         "references/receipt.md",
-        "references/decide.md"
+        "references/decide.md",
+        "agents/openai.yaml"
       ],
       "reference": "https://github.com/lennoxsaint/Skills/tree/main/council",
       "verified_with": null,
@@ -755,6 +832,10 @@
         "zh-Hans": "完成工作、以受众视角验证、通过评审团，把寄送或合并准备到只差一步，交还由你按下最后确认。"
       },
       "source": "skills/ship-ready/SKILL.md",
+      "files": [
+        "SKILL.md",
+        "agents/openai.yaml"
+      ],
       "reference": "https://github.com/lennoxsaint/Skills/tree/main/ship-ready",
       "verified_with": null,
       "verified_at": null,
