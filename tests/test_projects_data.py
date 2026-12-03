@@ -108,8 +108,9 @@ class TestProjectsData(unittest.TestCase):
         self.assertNotIn("#sesame", nav_html)
 
     def test_carousel_assets_and_i18n_bundle(self):
-        mentorion_img = os.path.join(REPO_ROOT, "assets", "images", "projects", "Mentorion.png")
-        self.assertTrue(os.path.isfile(mentorion_img), f"Missing file: {mentorion_img}")
+        for filename in ("Mentorion.png", "Nexus.gif", "PiggyNest.gif"):
+            asset_path = os.path.join(REPO_ROOT, "assets", "images", "projects", filename)
+            self.assertTrue(os.path.isfile(asset_path), f"Missing file: {asset_path}")
 
         path = os.path.join(REPO_ROOT, "i18n", "projects.json")
         self.assertTrue(os.path.isfile(path), f"Missing file: {path}")
@@ -118,7 +119,7 @@ class TestProjectsData(unittest.TestCase):
 
         self._assert_localized(bundle.get("title"), "i18n/projects.json:title")
         entries = bundle.get("entries", [])
-        self.assertGreaterEqual(len(entries), 5)
+        self.assertGreaterEqual(len(entries), 7)
         for idx, entry in enumerate(entries):
             self.assertTrue(str(entry.get("selector", "") or "").strip())
             self._assert_localized(entry.get("text"), f"i18n/projects.json:entries[{idx}].text")

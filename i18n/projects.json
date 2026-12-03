@@ -32,13 +32,29 @@
     {
       "selector": "#projectCarousel .carousel-item:nth-of-type(2) .carousel-caption-below p",
       "text": {
+        "en": "A local-first Git knowledge base combining Markdown notes, a bilingual JSON ontology, and an auto-compiled Knowledge Graph.",
+        "zh-Hant": "結合 Markdown 筆記、雙語 JSON 本體與自動編譯知識圖譜的本地優先知識庫。",
+        "zh-Hans": "结合 Markdown 笔记、双语 JSON 本体与自动编译知识图谱的本地优先知识库。"
+      }
+    },
+    {
+      "selector": "#projectCarousel .carousel-item:nth-of-type(3) .carousel-caption-below p",
+      "text": {
         "en": "A local-first spaced repetition and active-recall learning platform with a multi-LLM AI Mentor.",
         "zh-Hant": "結合間隔重複排程、主動回憶測驗與多模型 AI 導師的本地優先學習系統。",
         "zh-Hans": "结合间隔重复排程、主动回忆测验与多模型 AI 导师的本地优先学习系统。"
       }
     },
     {
-      "selector": "#projectCarousel .carousel-item:nth-of-type(3) .carousel-caption-below p",
+      "selector": "#projectCarousel .carousel-item:nth-of-type(4) .carousel-caption-below p",
+      "text": {
+        "en": "A full-stack multi-currency personal finance tracker modeled around separate PiggyBanks with browser and CLI parity.",
+        "zh-Hant": "以多幣別撲滿為核心的全端個人記帳與資產管理系統，網頁與終端共享一致功能。",
+        "zh-Hans": "以多币种存钱罐为核心的全栈个人记账与资产管理系统，网页与终端共享一致功能。"
+      }
+    },
+    {
+      "selector": "#projectCarousel .carousel-item:nth-of-type(5) .carousel-caption-below p",
       "text": {
         "en": "A compact 32-bit x86 MASM assembly arcade shooter built around fast keyboard control and survival.",
         "zh-Hant": "以 32 位元 x86 MASM 組合語言撰寫的街機太空射擊遊戲，主打即時鍵盤操控與生存挑戰。",
