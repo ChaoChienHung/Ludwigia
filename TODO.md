@@ -383,7 +383,7 @@
     - 交付條件：完成獨立專案 repo 與問題定義、Threads Adapter 最小資料擷取原型、三維標註 prompt／分類器基線與本機資料 schema，並驗證 Phase 1 個人 feed 組成分析報告與 Bounded Backfill 的安全頻率上限。
 
 - [ ] 共用多維情感與立場分析核心引擎（Multi-Dimensional Sentiment & Stance Engine）。
-    - 對應專案庫：收斂至獨立 repo `Latent`（目前於 `feature/sentiment-stance-engine` 分支進行轉型規格與架構整理）。
+    - 對應專案庫：收斂至獨立 repo `Latent`（`main` 分支已完成核心引擎規格與轉型路線整理）。
     - 定位與依賴：作為底層共用 NLP 模組（library／本機 API service），同時支撐「User-Side 個人推薦重排系統」與「Topic-Based 網路輿情／民調引擎」，避免重複實作並共用評測基準。
     - 多維輸出定義（區分 Sentiment 與 Stance）：不限於單維正負情感，支援 Target-Aware／Aspect-Based 分析（ABSA + Stance Detection），針對給定目標輸出 `Stance(target)`（支持／反對／中立／無關）、`Valence`（正／中／負）、`Arousal / Toxicity / Rage-bait`（平靜理性 vs. 引戰仇恨）與 `Substance / Aspect`（討論面向與資訊價值），並納入中文社群常見的反諷（sarcasm）處理。
     - 模型與部署策略：支援本機輕量部署（例如小參數微調分類器、DeBERTa／多語 encoder 或 Ollama 本機小模型蒸餾），兼顧單篇即時推論（重排場景）與大批量離線推論（爬蟲輿情場景）。
