@@ -6,7 +6,6 @@
   const state = {
     data: null,
     activeCategory: 'all',
-    dropdownOpen: false,
     expandedIds: new Set(),
     isLoading: true,
     loadError: false,
@@ -20,8 +19,9 @@
       loadFailed: 'Unable to load projects data right now.',
       empty: 'No projects found in this category.',
       filterAria: 'Filter projects by category',
-      jumpLabel: 'Jump to project',
-      jumpListAria: 'Projects in current category',
+      jumpAria: 'Jump to a project',
+      prevProjects: 'Scroll projects left',
+      nextProjects: 'Scroll projects right',
       featuresHeading: 'Key Features',
       scopeHeading: 'Architecture & Scope',
       showDetails: 'Show details',
@@ -32,8 +32,9 @@
       loadFailed: '目前無法載入專案資料。',
       empty: '此分類下暫無專案。',
       filterAria: '依分類篩選專案',
-      jumpLabel: '跳轉專案',
-      jumpListAria: '目前分類內的專案清單',
+      jumpAria: '快速跳轉至指定專案',
+      prevProjects: '向左捲動專案列',
+      nextProjects: '向右捲動專案列',
       featuresHeading: '核心特色',
       scopeHeading: '架構與範圍',
       showDetails: '展開細節',
@@ -44,8 +45,9 @@
       loadFailed: '目前无法载入项目数据。',
       empty: '此分类下暂无项目。',
       filterAria: '按分类筛选项目',
-      jumpLabel: '跳转项目',
-      jumpListAria: '当前分类内的项目列表',
+      jumpAria: '快速跳转至指定项目',
+      prevProjects: '向左滚动项目栏',
+      nextProjects: '向右滚动项目栏',
       featuresHeading: '核心特色',
       scopeHeading: '架构与范围',
       showDetails: '展开详情',
@@ -132,44 +134,59 @@
     return null;
   }
 
-  function setDropdownOpen(container, open) {
-    state.dropdownOpen = Boolean(open);
-    const dropdown = container.querySelector('.projects-jump-dropdown');
-    const toggle = container.querySelector('[data-project-jump-toggle]');
-    const menu = container.querySelector('.projects-jump-menu');
-    if (dropdown) dropdown.classList.toggle('open', state.dropdownOpen);
-    if (toggle) toggle.setAttribute('aria-expanded', state.dropdownOpen ? 'true' : 'false');
-    if (menu) menu.hidden = !state.dropdownOpen;
+  function syncJumpArrows(container) {
+    const nav = container.querySelector('.projects-jump-nav');
+    const strip = container.querySelector('.projects-jump-strip');
+    const prevBtn = container.querySelector('[data-jump-scroll="prev"]');
+    const nextBtn = container.querySelector('[data-jump-scroll="next"]');
+    if (!nav || !strip || !prevBtn || !nextBtn) return;
+
+    const canScrollLeft = strip.scrollLeft > 2;
+    const canScrollRight = strip.scrollLeft + strip.clientWidth < strip.scrollWidth - 2;
+    const hasOverflow = strip.scrollWidth > strip.clientWidth + 2;
+
+    nav.classList.toggle('no-overflow', !hasOverflow);
+    prevBtn.disabled = !canScrollLeft;
+    nextBtn.disabled = !canScrollRight;
   }
 
-  function renderJumpMenu(container) {
-    const menu = container.querySelector('.projects-jump-menu');
-    if (!menu) return;
+  function renderJumpStrip(container, resetScroll = false) {
+    const strip = container.querySelector('.projects-jump-strip');
+    if (!strip) return;
 
     const lang = getLang();
     const items = state.data && Array.isArray(state.data.items) ? state.data.items : [];
     const visibleItems = getVisibleItems(items);
 
-    menu.innerHTML = visibleItems.map((item) => {
+    strip.innerHTML = visibleItems.map((item) => {
       const tagline = getLocalizedText(item.tagline, lang);
       return `
-        <a class="projects-jump-item" role="option" href="#${escapeHtml(item.id)}" data-project-jump="${escapeHtml(item.id)}">
-          <span class="projects-jump-item-name">${escapeHtml(item.name)}</span>
-          ${tagline ? `<span class="projects-jump-item-tagline">${escapeHtml(tagline)}</span>` : ''}
-        </a>
+        <a class="project-jump-chip"
+           href="#${escapeHtml(item.id)}"
+           data-project-jump="${escapeHtml(item.id)}"
+           ${tagline ? `title="${escapeHtml(tagline)}"` : ''}>${escapeHtml(item.name)}</a>
       `;
     }).join('');
 
-    menu.querySelectorAll('[data-project-jump]').forEach((link) => {
+    if (resetScroll) {
+      strip.scrollLeft = 0;
+    }
+
+    strip.querySelectorAll('[data-project-jump]').forEach((link) => {
       link.addEventListener('click', () => {
         const targetId = link.getAttribute('data-project-jump') || '';
-        setDropdownOpen(container, false);
         const currentHash = window.location.hash.replace(/^#/, '');
         if (targetId && currentHash === targetId) {
           focusHashTarget('smooth');
         }
       });
     });
+
+    if (typeof requestAnimationFrame === 'function') {
+      requestAnimationFrame(() => syncJumpArrows(container));
+    } else {
+      syncJumpArrows(container);
+    }
   }
 
   function renderList(container) {
@@ -337,25 +354,27 @@
       <section class="projects-controls-section">
         <div class="container">
           <div class="projects-controls-shell">
-            <div class="projects-controls-top">
-              <div class="projects-filter-pills" role="group" aria-label="${escapeHtml(txt.filterAria)}">
-                ${pillsHtml}
-              </div>
-              <div class="projects-jump-dropdown${state.dropdownOpen ? ' open' : ''}">
-                <button type="button"
-                        class="projects-jump-btn"
-                        data-project-jump-toggle
-                        aria-haspopup="listbox"
-                        aria-expanded="${state.dropdownOpen ? 'true' : 'false'}">
-                  <i class="fa-regular fa-compass" aria-hidden="true"></i>
-                  <span>${escapeHtml(txt.jumpLabel)}</span>
-                  <i class="fa-solid fa-chevron-down projects-jump-caret" aria-hidden="true"></i>
-                </button>
-                <div class="projects-jump-menu"
-                     role="listbox"
-                     aria-label="${escapeHtml(txt.jumpListAria)}"
-                     ${state.dropdownOpen ? '' : 'hidden'}></div>
-              </div>
+            <div class="projects-filter-pills" role="group" aria-label="${escapeHtml(txt.filterAria)}">
+              ${pillsHtml}
+            </div>
+            <div class="projects-jump-nav">
+              <button type="button"
+                      class="projects-jump-arrow"
+                      data-jump-scroll="prev"
+                      aria-label="${escapeHtml(txt.prevProjects)}"
+                      title="${escapeHtml(txt.prevProjects)}"
+                      disabled>
+                <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
+              </button>
+              <nav class="projects-jump-strip" aria-label="${escapeHtml(txt.jumpAria)}"></nav>
+              <button type="button"
+                      class="projects-jump-arrow"
+                      data-jump-scroll="next"
+                      aria-label="${escapeHtml(txt.nextProjects)}"
+                      title="${escapeHtml(txt.nextProjects)}"
+                      disabled>
+                <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+              </button>
             </div>
           </div>
         </div>
@@ -364,7 +383,7 @@
     `;
 
     bindControlEvents(container);
-    renderJumpMenu(container);
+    renderJumpStrip(container, true);
     renderList(container);
   }
 
@@ -374,19 +393,25 @@
         const catId = btn.getAttribute('data-project-category') || 'all';
         if (catId !== state.activeCategory) {
           state.activeCategory = catId;
-          setDropdownOpen(container, false);
           syncCategoryPills(container);
-          renderJumpMenu(container);
+          renderJumpStrip(container, true);
           renderList(container);
         }
       });
     });
 
-    const toggleBtn = container.querySelector('[data-project-jump-toggle]');
-    if (toggleBtn) {
-      toggleBtn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        setDropdownOpen(container, !state.dropdownOpen);
+    const strip = container.querySelector('.projects-jump-strip');
+    if (strip) {
+      strip.addEventListener('scroll', () => {
+        syncJumpArrows(container);
+      }, { passive: true });
+
+      container.querySelectorAll('[data-jump-scroll]').forEach((arrowBtn) => {
+        arrowBtn.addEventListener('click', () => {
+          const dir = arrowBtn.getAttribute('data-jump-scroll') === 'prev' ? -1 : 1;
+          const step = Math.max(200, Math.round(strip.clientWidth * 0.65));
+          strip.scrollBy({ left: dir * step, behavior: 'smooth' });
+        });
       });
     }
   }
@@ -407,12 +432,10 @@
     const container = document.querySelector(rootSelector);
     if (!container) return;
 
-    setDropdownOpen(container, false);
-
     if (state.activeCategory !== 'all' && matched.category !== state.activeCategory) {
       state.activeCategory = 'all';
       syncCategoryPills(container);
-      renderJumpMenu(container);
+      renderJumpStrip(container, true);
       renderList(container);
     }
 
@@ -438,18 +461,8 @@
     const container = document.querySelector(rootSelector);
     if (!container) return;
 
-    document.addEventListener('click', (e) => {
-      if (!state.dropdownOpen) return;
-      const dropdown = container.querySelector('.projects-jump-dropdown');
-      if (dropdown && !dropdown.contains(e.target)) {
-        setDropdownOpen(container, false);
-      }
-    });
-
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && state.dropdownOpen) {
-        setDropdownOpen(container, false);
-      }
+    window.addEventListener('resize', () => {
+      syncJumpArrows(container);
     });
 
     render(container);

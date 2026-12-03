@@ -108,8 +108,8 @@ class TestProjectsData(unittest.TestCase):
         self.assertNotIn("#sesame", nav_html)
 
     def test_carousel_assets_and_i18n_bundle(self):
-        mentorion_gif = os.path.join(REPO_ROOT, "assets", "images", "projects", "Mentorion.gif")
-        self.assertTrue(os.path.isfile(mentorion_gif), f"Missing file: {mentorion_gif}")
+        mentorion_img = os.path.join(REPO_ROOT, "assets", "images", "projects", "Mentorion.png")
+        self.assertTrue(os.path.isfile(mentorion_img), f"Missing file: {mentorion_img}")
 
         path = os.path.join(REPO_ROOT, "i18n", "projects.json")
         self.assertTrue(os.path.isfile(path), f"Missing file: {path}")
