@@ -253,6 +253,59 @@
       ]
     },
     {
+      "id": "latent",
+      "aliases": [],
+      "name": "Latent",
+      "category": "ai-ml",
+      "repo": "https://github.com/ChaoChienHung/Latent",
+      "stack": [
+        "Python",
+        "FastAPI",
+        "Pydantic",
+        "NLP",
+        "Stance Detection"
+      ],
+      "tagline": {
+        "en": "Multi-dimensional sentiment, target-aware stance, and sarcasm analysis engine.",
+        "zh-Hant": "多維度情感、目標立場與反諷識別的核心自然語言分析引擎。",
+        "zh-Hans": "多维度情感、目标立场与反讽识别的核心自然语言分析引擎。"
+      },
+      "summary": {
+        "en": "Latent is a local-first NLP core that separates target-directed stance, affective polarity, emotional arousal and rage-bait, informational substance, and sarcasm inversion into a single calibrated output. Designed as a shared library, CLI, and FastAPI service, it powers downstream feed re-ranking and multi-platform opinion polling workflows.",
+        "zh-Hant": "Latent 是一套本地優先的自然語言分析核心，將目標導向立場、情感極性、引戰情緒強度、內容實質價值與反諷識別拆解為統一且可校準的輸出。系統同時提供函式庫、命令列工具與本機 FastAPI 服務，支撐個人化動態重排與跨平台輿情分析。",
+        "zh-Hans": "Latent 是一套本地优先的自然语言分析核心，将目标导向立场、情感极性、引战情绪强度、内容实质价值与反讽识别拆解为统一且可校准的输出。系统同时提供函数库、命令行工具与本机 FastAPI 服务，支撑个性化动态重排与跨平台舆情分析。"
+      },
+      "features": [
+        {
+          "en": "Five decoupled analytical dimensions distinguishing target stance from valence, arousal, substance, and irony",
+          "zh-Hant": "五大解耦分析維度，精準區分目標立場、情緒極性、引戰程度、內容價值與反諷語境",
+          "zh-Hans": "五大解耦分析维度，精准区分目标立场、情绪极性、引战程度、内容价值与反讽语境"
+        },
+        {
+          "en": "Bilingual sarcasm guard preventing deadpan praise and rhetorical irony from inverting polarity or stance",
+          "zh-Hant": "雙語反諷防反轉機制，避免繁中與英文反話誤導模型將負評誤判為支持",
+          "zh-Hans": "双语反讽防反转机制，避免繁中与英文反话误导模型将负评误判为支持"
+        },
+        {
+          "en": "Built-in calibration and slice evaluation suite tracking macro-F1, ECE, Brier score, and inference latency",
+          "zh-Hant": "內建多維度與校準評測套件，自動化追蹤各維度表現、機率校準誤差與推論延遲",
+          "zh-Hans": "内置多维度与校准评测套件，自动化追踪各维度表现、概率校准误差与推理延迟"
+        }
+      ],
+      "scope": [
+        {
+          "en": "Strict Pydantic schema contracts unifying deterministic baselines, neural encoders, and local LLM backends",
+          "zh-Hant": "以嚴謹的結構化契約統一輕量基線、編碼器模型與本機小模型推論介面",
+          "zh-Hans": "以严谨的结构化契约统一轻量基线、编码器模型与本机小模型推理接口"
+        },
+        {
+          "en": "Dual real-time and batch inference endpoints tailored for local feed re-ranking and polling pipelines",
+          "zh-Hant": "兼顧低延遲單筆推論與高吞吐批次處理的服務架構，對接多元下游應用",
+          "zh-Hans": "兼顾低延迟单条推理与高吞吐批处理的服务架构，对接多元下游应用"
+        }
+      ]
+    },
+    {
       "id": "mentorion",
       "aliases": [],
       "name": "Mentorion",

@@ -28,7 +28,7 @@ class TestProjectsData(unittest.TestCase):
         items = data.get("items")
         self.assertIsInstance(categories, list)
         self.assertIsInstance(items, list)
-        self.assertEqual(len(items), 14)
+        self.assertEqual(len(items), 15)
 
         cat_ids = []
         for cat in categories:
