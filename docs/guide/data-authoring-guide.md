@@ -1,6 +1,6 @@
 # Timeline, Skills & Credentials 新增與維護指南 (Data Authoring Guide)
 
-本指南詳細說明 Ludwigia 網站中 **Timeline（時間軸）**、**Skills（專業能力與 Stack）** 與 **Credentials（學業資歷、檢定與榮譽）** 三大資料驅動區塊的 Schema 契約、寫作範例與自動化多語翻譯工作流。
+本指南詳細說明 Ludwigia 網站中 **Timeline（時間軸）**、**Skills（專業能力與 Stack）**、**Credentials（學業資歷、檢定與榮譽）** 與 **Projects（專案展示）** 四大資料驅動區塊的 Schema 契約、寫作範例與自動化多語翻譯工作流。
 
 ---
 
@@ -13,7 +13,8 @@ Ludwigia 的資料區塊採 **Data-Driven / Source-Driven** 架構設計：
      - Timeline: [data/Timeline/timeline.json](file:///Users/ludwigchao/Desktop/Ludwig/Projects/Ludwigia/data/Timeline/timeline.json)
      - Skills: [data/Skills/skills.json](file:///Users/ludwigchao/Desktop/Ludwig/Projects/Ludwigia/data/Skills/skills.json)
      - Credentials: [data/Credentials/credentials.json](file:///Users/ludwigchao/Desktop/Ludwig/Projects/Ludwigia/data/Credentials/credentials.json)
-   - 前端 Runtime (`about-timeline.js`, `about-skills.js`, `about-credentials.js`) 負責非同步載入 JSON、正規化、多語切換與 DOM 動態渲染。
+     - Projects: [data/Projects/projects.json](file:///Users/ludwigchao/Desktop/Ludwig/Projects/Ludwigia/data/Projects/projects.json)
+   - 前端 Runtime (`about-timeline.js`, `about-skills.js`, `about-credentials.js`, `projects.js`) 負責非同步載入 JSON、正規化、多語切換與 DOM 動態渲染。
 
 2. **高內聚 Inline 多語物件 (Localized Text Objects)**：
    - 所有文案欄位（如 `title`, `summary`, `detail`, `name`, `desc`, `issuer`）均支援 `{ "zh-Hant": "...", "en": "...", "zh-Hans": "..." }` 物件。
@@ -179,16 +180,27 @@ Ludwigia 的資料區塊採 **Data-Driven / Source-Driven** 架構設計：
 
 ---
 
-## 5. 自動化多語翻譯與驗證工作流 (Automated Workflow)
+## 5. Projects 專案展示維護 (`data/Projects/projects.json`)
+
+- `categories`：分類切換標籤（必須包含 `"all"`，每項含 `id`、`icon` 與三語 `label`）。
+- `items`：每個專案條目依陣列順序呈現，包含：
+  - `id`（主要 `#anchor`）與選填 `aliases`（保留既有 deep link，例如 `bookkeeping`、`commentDetoxifier`）
+  - `name`、`category`、`repo`（GitHub URL）、`stack`（技術標籤陣列）
+  - `tagline`、`summary`、`features`、`scope`：皆採用 `{ "en": "...", "zh-Hant": "...", "zh-Hans": "..." }` 多語物件
+- 前端 `assets/js/projects.js` 負責依語系渲染分類篩選列、快速跳轉錨點、專案卡片與既有 `#anchor`／別名捲動定位。
+
+---
+
+## 6. 自動化多語翻譯與驗證工作流 (Automated Workflow)
 
 ### 步驟一：手寫資料檔主語言
-在 `data/Timeline/timeline.json`、`data/Skills/skills.json` 或 `data/Credentials/credentials.json` 中加入新條目，**只需填寫 `zh-Hant`（繁體中文）**。
+在 `data/Timeline/timeline.json`、`data/Skills/skills.json`、`data/Credentials/credentials.json` 或 `data/Projects/projects.json` 中加入新條目，**只需填寫 `zh-Hant`（繁體中文）**。
 
 ### 步驟二：執行 CLI 自動補齊多語 (`cli.py translate-data`)
 利用整合好的翻譯 CLI 工具自動呼叫 Gemini API 補齊英文 (`en`) 與簡體中文 (`zh-Hans`)：
 
 ```bash
-# 自動補齊全站資料檔 (skills, credentials, timeline) 的缺語系
+# 自動補齊全站資料檔 (skills, credentials, timeline, projects) 的缺語系
 python3 cli.py translate-data --data-file all
 
 # 預覽翻譯結果（不安裝/不修改檔案）

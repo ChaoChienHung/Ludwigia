@@ -9,7 +9,7 @@
     { "selector": ".custom-nav a[href$=\"index.html#contact\"]", "text": { "en": "Contact", "zh-Hant": "聯絡方式", "zh-Hans": "联系方式" } },
     { "selector": ".custom-nav a[href$=\"portfolio.html\"]", "text": { "en": "Portfolio", "zh-Hant": "作品集", "zh-Hans": "作品集" } },
     { "selector": ".custom-nav a[href$=\"more.html\"]", "text": { "en": "More", "zh-Hant": "更多", "zh-Hans": "更多" } },
-    { "selector": ".custom-nav #projectsDropdown", "text": { "en": "Projects", "zh-Hant": "專案", "zh-Hans": "项目" } },
+    { "selector": ".custom-nav a[href$=\"pages/projects.html\"]", "text": { "en": "Projects", "zh-Hant": "專案", "zh-Hans": "项目" } },
     { "selector": ".custom-nav a[href$=\"notes/index.html\"]", "text": { "en": "Notes", "zh-Hant": "筆記", "zh-Hans": "笔记" }, "cipherText": { "en": "Notes", "zh-Hant": "日知", "zh-Hans": "日知" } },
     { "selector": ".custom-nav a[href$=\"writing/index.html\"]", "text": { "en": "Writing", "zh-Hant": "文章", "zh-Hans": "文章" }, "cipherText": { "en": "Writing", "zh-Hant": "求音", "zh-Hans": "求音" } },
     { "selector": ".custom-nav a[href$=\"canvas/index.html\"]", "text": { "en": "Canvas", "zh-Hant": "圖廊", "zh-Hans": "图廊" }, "cipherText": { "en": "Canvas", "zh-Hant": "視界", "zh-Hans": "视界" } },

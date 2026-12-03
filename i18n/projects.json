@@ -5,8 +5,45 @@
     "zh-Hans": "项目 — Ludwig"
   },
   "entries": [
-    { "selector": ".project-section .section-title", "text": { "en": "Project Showcase", "zh-Hant": "專案展示", "zh-Hans": "项目展示" } },
-    { "selector": "#projectCarousel .carousel-item:nth-of-type(1) .carousel-caption-below p", "text": { "en": "A compact, assembly-language-based spacecraft shooting game developed in MASM.", "zh-Hant": "使用 MASM 開發的小型組合語言太空射擊遊戲。", "zh-Hans": "使用 MASM 开发的小型汇编语言太空射击游戏。" } },
-    { "selector": "#projectCarousel .carousel-item:nth-of-type(2) .carousel-caption-below p", "text": { "en": "A personal website that serves as both a portfolio and a hands-on space for developing essential web development skills.", "zh-Hant": "一個同時作為作品集與練習場的個人網站，用來磨練重要的網頁開發能力。", "zh-Hans": "一个同时作为作品集与练习场的个人网站，用来磨练重要的网页开发能力。" } }
+    {
+      "selector": ".project-section .section-title",
+      "text": {
+        "en": "Project Showcase",
+        "zh-Hant": "專案展示",
+        "zh-Hans": "项目展示"
+      }
+    },
+    {
+      "selector": ".project-hero-intro",
+      "text": {
+        "en": "A quick tour of a few representative projects before the full write-ups below.",
+        "zh-Hant": "在進入下方完整專案介紹之前，先快速瀏覽幾項具代表性的作品預覽。",
+        "zh-Hans": "在进入下方完整项目介绍之前，先快速浏览几项具代表性的作品预览。"
+      }
+    },
+    {
+      "selector": "#projectCarousel .carousel-item:nth-of-type(1) .carousel-caption-below p",
+      "text": {
+        "en": "A personal website combining portfolio showcases, a digital garden, interactive Portals, and Labs.",
+        "zh-Hant": "結合個人作品集、數位花園、互動式 Portals 境域以及 Labs 實驗室的個人網站。",
+        "zh-Hans": "结合个人作品集、数字花园、互动式 Portals 境域以及 Labs 实验室的个人网站。"
+      }
+    },
+    {
+      "selector": "#projectCarousel .carousel-item:nth-of-type(2) .carousel-caption-below p",
+      "text": {
+        "en": "A local-first spaced repetition and active-recall learning platform with a multi-LLM AI Mentor.",
+        "zh-Hant": "結合間隔重複排程、主動回憶測驗與多模型 AI 導師的本地優先學習系統。",
+        "zh-Hans": "结合间隔重复排程、主动回忆测验与多模型 AI 导师的本地优先学习系统。"
+      }
+    },
+    {
+      "selector": "#projectCarousel .carousel-item:nth-of-type(3) .carousel-caption-below p",
+      "text": {
+        "en": "A compact 32-bit x86 MASM assembly arcade shooter built around fast keyboard control and survival.",
+        "zh-Hant": "以 32 位元 x86 MASM 組合語言撰寫的街機太空射擊遊戲，主打即時鍵盤操控與生存挑戰。",
+        "zh-Hans": "以 32 位元 x86 MASM 汇编语言编写的街机太空射击游戏，主打实时键盘操控与生存挑战。"
+      }
+    }
   ]
 }

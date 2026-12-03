@@ -36,6 +36,7 @@ DEFAULT_DATA_FILES = [
     "data/Skills/skills.json",
     "data/Credentials/credentials.json",
     "data/Timeline/timeline.json",
+    "data/Projects/projects.json",
 ]
 
 
