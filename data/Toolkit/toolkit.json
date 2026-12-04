@@ -316,9 +316,9 @@
       "kind": "prompt",
       "category": "writing",
       "title": {
-        "en": "Knowledge scaffolding review",
-        "zh-Hant": "知識鷹架審稿",
-        "zh-Hans": "知识鹰架审稿"
+        "en": "Knowledge Structure Review",
+        "zh-Hant": "知識結構審查",
+        "zh-Hans": "知识结构审查"
       },
       "summary": {
         "en": "Checks whether an article builds bottom-up without cognitive cliffs, inverted concepts, or disconnected sections.",
@@ -337,14 +337,14 @@
       "kind": "prompt",
       "category": "learning",
       "title": {
-        "en": "Mixed-format quiz generator",
-        "zh-Hant": "混合題型測驗出題",
-        "zh-Hans": "混合题型测验出题"
+        "en": "Quiz Generator",
+        "zh-Hant": "測驗出題",
+        "zh-Hans": "测验出题"
       },
       "summary": {
-        "en": "Writes about 15 questions on your notes, from beginner to professional level, across open-ended, short-answer, multiple-choice, and fill-in-the-blank formats.",
-        "zh-Hant": "依筆記或文章出約 15 題，難度從初級到專業級，題型涵蓋開放式、簡答、選擇與填空。",
-        "zh-Hans": "依笔记或文章出约 15 题，难度从初级到专业级，题型涵盖开放式、简答、选择与填空。"
+        "en": "Generate mixed-format quizzes or advanced multiple-choice practice from notes, with configurable settings.",
+        "zh-Hant": "依筆記出混合題型測驗或進階選擇題，可自訂設定。",
+        "zh-Hans": "根据笔记生成混合题型测验或进阶选择题，可自定义设置。"
       },
       "source": "data/Toolkit/prompts/quiz-generator.en.md",
       "files": [
@@ -366,34 +366,13 @@
       "replaced_by": null
     },
     {
-      "id": "multiple-choice-drill",
-      "kind": "prompt",
-      "category": "learning",
-      "title": {
-        "en": "Advanced multiple-choice drill",
-        "zh-Hant": "進階選擇題演練",
-        "zh-Hans": "进阶选择题演练"
-      },
-      "summary": {
-        "en": "Writes about 30 intermediate-to-professional multiple-choice questions, each with the correct answer and an explanation, and may extend beyond the source.",
-        "zh-Hant": "出約 30 題中級到專業級的選擇題，每題附正確答案與解釋，可適度延伸原文。",
-        "zh-Hans": "出约 30 题中级到专业级的选择题，每题附正确答案与解释，可适度延伸原文。"
-      },
-      "source": "data/Toolkit/prompts/multiple-choice-drill.md",
-      "reference": "Ludwig",
-      "verified_with": null,
-      "verified_at": null,
-      "status": "active",
-      "replaced_by": null
-    },
-    {
       "id": "answer-grader",
       "kind": "prompt",
       "category": "learning",
       "title": {
-        "en": "Answer grader with model answer",
-        "zh-Hant": "答案評分與範例解答",
-        "zh-Hans": "答案评分与范例解答"
+        "en": "Answer Review",
+        "zh-Hant": "答案評閱",
+        "zh-Hans": "答案评阅"
       },
       "summary": {
         "en": "Scores your answer out of 100 on conceptual understanding and reasoning, gives encouraging feedback, and ends with a model 100/100 answer.",
@@ -412,9 +391,9 @@
       "kind": "prompt",
       "category": "learning",
       "title": {
-        "en": "Discussion to notes",
-        "zh-Hant": "對話轉筆記",
-        "zh-Hans": "对话转笔记"
+        "en": "Discussion Notes",
+        "zh-Hant": "對話筆記",
+        "zh-Hans": "对话笔记"
       },
       "summary": {
         "en": "Turns the conversation above into detailed, copy-ready flat Markdown notes without condensing or losing information.",
@@ -433,9 +412,9 @@
       "kind": "prompt",
       "category": "learning",
       "title": {
-        "en": "Personal relevance filter",
-        "zh-Hant": "個人化重點篩選",
-        "zh-Hans": "个性化重点筛选"
+        "en": "Relevance Filter",
+        "zh-Hant": "相關性篩選",
+        "zh-Hans": "相关性筛选"
       },
       "summary": {
         "en": "Extracts only the points of an article that matter to a given reader profile, explains why each matters, and suggests next steps.",

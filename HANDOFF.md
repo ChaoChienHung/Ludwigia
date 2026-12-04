@@ -8,6 +8,13 @@
 - 停點：作者用餐前要求「都做」：分工表收斂、specs／rules 去重、`site-design.md` 拆分、根文件範本對齊、Toolkit 資料夾樹。皆已完成；`python3 cli.py test` 全過，瀏覽器桌機／手機驗證 Toolkit 頁。
 - 工作區：`notes/mtgr/` 改動來源不明、`ludwigia-article-plan.md` 與 `notes/business-recsys-and-generative-retrieval-practice/` 含內部素材，三者都不提交。以 `git status --short` 核對。
 
+## 2026-12-04 Prompt 命名
+
+- Background：作者希望 Toolkit Prompt 命名更專業簡潔。
+- Status：Prompt 三語標題已精簡；選擇題練習整合進測驗出題，兩種模式各保留預設並支援自訂。
+- Open Issues：無。
+- Next Steps：等待作者驗收 `REVIEW.md`。
+
 ## 2026-12-04 Toolkit 更新
 
 - Background：新增 IEEE 會議論文資源，將 Guide 類型改為 Reference，從目錄移除原 checklist，並擴充 Project Documentation Framework，涵蓋文件入口、Agent、維護規則及各類文件骨架。

@@ -4,6 +4,11 @@
 
 ## 待作者驗收（Awaiting review）
 
+- [ ] 2026-12-04 Toolkit Prompt 命名
+    - 已完成：精簡 Prompt 的三語標題，將選擇題練習整合進測驗出題；兩種模式保留原有預設，題數與難度可自訂。
+    - 驗證：`python3 -m unittest tests.test_toolkit_data`。
+    - Review 重點：名稱的語氣、辨識度與兩種出題模式。
+
 - [ ] 2026-12-04 Pensieve 密語入口
     - 已完成：Portals 全景門、快捷按鈕與歡迎文案依 Ludwig 密語偏好顯示；一般模式仍可使用 Garden，Pensieve 直接連結沿用既有解鎖畫面。
     - 驗證：`python3 cli.py build-portals`、Portals TypeScript 檢查、`python3 cli.py test`；瀏覽器實測桌機跨頁啟用與關閉密語後入口和歡迎文案即時更新；375px 手機驗證切換傳送門、時段及啟用／關閉密語，並由 Pensieve 入口進入。
