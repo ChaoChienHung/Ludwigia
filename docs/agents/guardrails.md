@@ -2,7 +2,7 @@
 
 本文件補充根目錄 [AGENTS.md](../../AGENTS.md)，說明跨工具通用（Antigravity、Claude Code、Codex、Cursor 皆適用）的軟硬護欄分層。它與 [docs/rules/non-regression-rules.md](../rules/non-regression-rules.md) 的分工：`rules/non-regression-rules.md` 聚焦**產品、UI 與資料的不可退化清單**；本文件聚焦 **Agent 協作與自動化的軟硬護欄邊界**。
 
-本目錄是 Toolkit `docs/agents/` 範本套組（`data/Toolkit/resources/docs-agents/`）在 Ludwigia 的實例；章節以範本為準，由 `tests/test_doc_templates.py` 檢查。
+本目錄是 Toolkit `docs/` 範本套組中的 `agents/`（`data/Toolkit/resources/docs-agents/`）在 Ludwigia 的實例；章節以範本為準，由 `tests/test_doc_templates.py` 檢查。
 
 ## 軟規則 vs. 硬護欄（Soft Rules vs. Hard Guardrails）
 

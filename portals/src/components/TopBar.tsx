@@ -6,11 +6,12 @@ import { Lang, UI } from '../i18n';
 interface TopBarProps {
   lang: Lang;
   onResetView: () => void;
+  cipherMode: boolean;
 }
 
 // Slim header: brand (also resets the view), the two realm shortcuts, home, sound.
 // Portal-by-portal navigation lives in the bottom minimap.
-export const TopBar: React.FC<TopBarProps> = ({ lang, onResetView }) => {
+export const TopBar: React.FC<TopBarProps> = ({ lang, onResetView, cipherMode }) => {
   const [isMuted, setIsMuted] = useState(wonderlandAudio.getMuted());
 
   const handleAudioToggle = () => {
@@ -36,10 +37,10 @@ export const TopBar: React.FC<TopBarProps> = ({ lang, onResetView }) => {
           <Sprout className="w-[18px] h-[18px]" aria-hidden="true" />
           <span className="hidden md:inline">{UI.garden[lang]}</span>
         </a>
-        <a href="./realms/pensieve/index.html" className="ap-chip" title={UI.goPensieve[lang]} aria-label={UI.goPensieve[lang]}>
+        {cipherMode && <a href="./realms/pensieve/index.html" className="ap-chip" title={UI.goPensieve[lang]} aria-label={UI.goPensieve[lang]}>
           <Globe className="w-[18px] h-[18px]" aria-hidden="true" />
           <span className="hidden md:inline">{UI.pensieve[lang]}</span>
-        </a>
+        </a>}
         <a href="../index.html" className="ap-chip ap-chip--icon" title={UI.goHome[lang]} aria-label={UI.goHome[lang]}>
           <Home className="w-[18px] h-[18px]" aria-hidden="true" />
         </a>

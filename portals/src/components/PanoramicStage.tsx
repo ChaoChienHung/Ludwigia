@@ -11,7 +11,6 @@ import {
   Play,
   Pause,
 } from 'lucide-react';
-import { PORTALS_DATA } from '../data/portalsData';
 import { PortalItem } from '../types/portal';
 import { TimePhase, TIME_PHASE_CONFIGS } from '../types/timeCycle';
 import { PortalComponent } from './PortalComponent';
@@ -21,6 +20,7 @@ import { fmt, Lang, UI } from '../i18n';
 
 interface PanoramicStageProps {
   lang: Lang;
+  portals: PortalItem[];
   onSelectPortal: (portal: PortalItem) => void;
   activePortalId: string | null;
   onHoverPortal: (id: string | null) => void;
@@ -35,6 +35,7 @@ const AUTO_CYCLE_DURATION_MS = 20000;
 
 export const PanoramicStage: React.FC<PanoramicStageProps> = ({
   lang,
+  portals,
   onSelectPortal,
   activePortalId,
   onHoverPortal,
@@ -189,20 +190,20 @@ export const PanoramicStage: React.FC<PanoramicStageProps> = ({
   const nearestPortalIndex = useCallback((x: number) => {
     const centre = x + viewportWidthRef.current / 2;
     let best = 0;
-    for (let i = 1; i < PORTALS_DATA.length; i++) {
-      if (Math.abs(PORTALS_DATA[i].x - centre) < Math.abs(PORTALS_DATA[best].x - centre)) best = i;
+    for (let i = 1; i < portals.length; i++) {
+      if (Math.abs(portals[i].x - centre) < Math.abs(portals[best].x - centre)) best = i;
     }
     return best;
-  }, []);
+  }, [portals]);
 
   const snapToPortal = useCallback(
     (index: number) => {
-      const i = Math.max(0, Math.min(PORTALS_DATA.length - 1, index));
+      const i = Math.max(0, Math.min(portals.length - 1, index));
       const max = maxScrollRef.current;
-      targetXRef.current = Math.max(0, Math.min(max, PORTALS_DATA[i].x - viewportWidthRef.current / 2));
+      targetXRef.current = Math.max(0, Math.min(max, portals[i].x - viewportWidthRef.current / 2));
       kickSpring();
     },
-    [kickSpring],
+    [kickSpring, portals],
   );
 
   // Smooth Spring Arrow Navigation
@@ -393,7 +394,7 @@ export const PanoramicStage: React.FC<PanoramicStageProps> = ({
   const canScrollLeft = scrollX > 15;
   const canScrollRight = scrollX < maxScroll - 15;
   const centreIndex = nearestPortalIndex(scrollX);
-  const centrePortal = PORTALS_DATA[centreIndex];
+  const centrePortal = portals[centreIndex];
 
   const getTimePhaseIcon = (phase: TimePhase) => {
     const cls = 'w-4 h-4';
@@ -412,7 +413,7 @@ export const PanoramicStage: React.FC<PanoramicStageProps> = ({
   // Path connecting the portals: one thin dashed line in the site accent (no multi-colour
   // gradient, no glow filter, no animation)
   const leyLineSplinePath = useMemo(() => {
-    const nodes = PORTALS_DATA.map((p) => ({ x: p.x, y: (p.yPercent / 100) * stageHeight }));
+    const nodes = portals.map((p) => ({ x: p.x, y: (p.yPercent / 100) * stageHeight }));
     if (nodes.length < 2) return '';
     let d = `M ${nodes[0].x} ${nodes[0].y}`;
     for (let i = 0; i < nodes.length - 1; i++) {
@@ -422,7 +423,7 @@ export const PanoramicStage: React.FC<PanoramicStageProps> = ({
       d += ` C ${p1.x + dx * 0.5} ${p1.y}, ${p2.x - dx * 0.5} ${p2.y}, ${p2.x} ${p2.y}`;
     }
     return d;
-  }, [stageHeight]);
+  }, [stageHeight, portals]);
 
   return (
     <div
@@ -460,7 +461,7 @@ export const PanoramicStage: React.FC<PanoramicStageProps> = ({
               strokeDasharray="2 8"
               strokeLinecap="round"
             />
-            {PORTALS_DATA.map((p) => (
+            {portals.map((p) => (
               <circle
                 key={`node-${p.id}`}
                 cx={p.x}
@@ -471,7 +472,7 @@ export const PanoramicStage: React.FC<PanoramicStageProps> = ({
             ))}
           </svg>
 
-          {PORTALS_DATA.map((portal) => (
+          {portals.map((portal) => (
             <div key={portal.id} className="pointer-events-auto">
               <PortalComponent
                 portal={portal}
@@ -585,7 +586,7 @@ export const PanoramicStage: React.FC<PanoramicStageProps> = ({
                 {centrePortal.targetUrl ? centrePortal.destination?.[lang] : centrePortal.name[lang]}
               </div>
               <div className="ap-caption truncate">
-                {centrePortal.targetUrl ? centrePortal.name[lang] : UI.sealed[lang]} · {centreIndex + 1}/{PORTALS_DATA.length}
+                {centrePortal.targetUrl ? centrePortal.name[lang] : UI.sealed[lang]} · {centreIndex + 1}/{portals.length}
               </div>
             </div>
             {centrePortal.targetUrl ? (
@@ -608,7 +609,7 @@ export const PanoramicStage: React.FC<PanoramicStageProps> = ({
                 width: `${(viewportWidth / STAGE_WIDTH) * 100}%`,
               }}
             />
-            {PORTALS_DATA.map((p, i) => {
+            {portals.map((p, i) => {
               const isActive = activePortalId === p.id || (isPhone && i === centreIndex);
               return (
                 <button

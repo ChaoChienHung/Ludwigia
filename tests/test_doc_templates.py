@@ -9,6 +9,9 @@ are not required. No template note or unfilled ``[placeholder]`` may remain.
 """
 
 from pathlib import Path
+import json
+import shutil
+import tempfile
 import re
 import unittest
 
@@ -52,6 +55,28 @@ def _instance_headings(text):
 
 
 class TestDocTemplates(unittest.TestCase):
+    def test_documentation_framework_stages_with_resolvable_links(self):
+        data = json.loads(_read("data/Toolkit/toolkit.json"))
+        pack = next(item for item in data["items"] if item["id"] == "docs-pack-template")
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            docs = root / "docs"
+            docs.mkdir()
+            for name, source in (("AGENTS.md", "agent-rules-template.md"),
+                                 ("README.md", "project-readme-template.md")):
+                shutil.copy(REPO_ROOT / RESOURCES / source, root / name)
+            for entry in pack["files"]:
+                target = docs / entry["label"]
+                target.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy(REPO_ROOT / Path(pack["source"]).parent / entry["path"], target)
+            for document in docs.rglob("*.md"):
+                text = FENCE.sub("", document.read_text(encoding="utf-8"))
+                for link in re.findall(r"(?<!!)\[[^\]]+\]\(([^)]+)\)", text):
+                    path = link.split("#", 1)[0]
+                    if path and "://" not in path:
+                        with self.subTest(document=document.relative_to(root), link=link):
+                            self.assertTrue((document.parent / path).is_file())
+
     def test_instance_keeps_template_headings(self):
         for template_path, instance_path in TEMPLATE_INSTANCE_PAIRS:
             instance = _instance_headings(_read(instance_path))

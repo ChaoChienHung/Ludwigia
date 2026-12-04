@@ -21,7 +21,7 @@
 | 首頁 Timeline、Skills、Credentials 與 Projects | `data/`、`assets/`、`pages/` | [guide/data-authoring-guide.md](guide/data-authoring-guide.md)、[rules/ui-and-data-rules.md](rules/ui-and-data-rules.md)；契約見 [specs/timeline-design-spec.md](specs/timeline-design-spec.md)、[specs/skills-credentials-spec.md](specs/skills-credentials-spec.md)。 |
 | 主站外觀、設定、導覽與助手 | `core/`、`assets/`、`i18n/`、`pages/` | [rules/ui-and-data-rules.md](rules/ui-and-data-rules.md)、[guide/theme-palette-guide.md](guide/theme-palette-guide.md)、[specs/layout-spec.md](specs/layout-spec.md)；助手入口見 [specs/copilot-entry-spec.md](specs/copilot-entry-spec.md)。 |
 | Portals、Realms 與 Pensieve | `portals/` | `portals/AGENTS.md`、[specs/realm-spec.md](specs/realm-spec.md)、[specs/isometric-world-spec.md](specs/isometric-world-spec.md)；Pensieve 簡介見 `portals/realms/pensieve/README.md`；效能現況見 [tech/portals-world-performance.md](tech/portals-world-performance.md)。 |
-| Labs、Toolkit 與可重用 Skills | `labs/`、`data/Toolkit/`、`skills/` | [specs/system-spec.md](specs/system-spec.md) 的 Toolkit 契約、[design/labs-and-toolkit-design.md](design/labs-and-toolkit-design.md) 的入口分工與 [skills/README.md](../skills/README.md)。 |
+| Labs、Toolkit 與可重用 Skills | `labs/`、`data/Toolkit/`、`skills/` | [specs/system-spec.md](specs/system-spec.md) 的 Toolkit 契約、[guide/toolkit-authoring-guide.md](guide/toolkit-authoring-guide.md) 的資源登錄方式、[design/labs-and-toolkit-design.md](design/labs-and-toolkit-design.md) 的入口分工與 [skills/README.md](../skills/README.md)。 |
 | 建置、測試與交付 | `tools/`、`tests/`、各子系統 source | [tech/tech-stack.md](tech/tech-stack.md)、[rules/verification-rules.md](rules/verification-rules.md)、[rules/non-regression-rules.md](rules/non-regression-rules.md)。 |
 | Agent 工作交接、任務追蹤與自動化規範 | repo root、`docs/agents/`、`data/Toolkit/` | 根文件分工見 `README.md`「文件分工」；`docs/agents/`（[guardrails.md](agents/guardrails.md)、[provenance.md](agents/provenance.md)、[evals.md](agents/evals.md)、[workflows.md](agents/workflows.md)）管工具無關的護欄、踩坑紀錄、Eval 與工作流。Toolkit 範本在 `data/Toolkit/resources/`。 |
 
@@ -60,11 +60,11 @@
   - 每篇必備的 `<draft>` 寫法與寫作原則放 [guide/writing-guide.md](guide/writing-guide.md)，起稿前必讀。
   - 文章模板、逆向拆解流程與種子參考文章放 [templates/writing-templates.md](templates/writing-templates.md)。
 
-- **範本放哪**：`docs/templates/` 只放本專案自己用的範本。Toolkit 對外提供的可攜範本（`AGENTS.md`、`README.md`、`docs/agents/` 套組等）留在 `data/Toolkit/resources/`，因為 Toolkit 頁面在執行時讀取檔案，而 `.assetsignore` 會把整個 `docs/` 排除在部署之外。
+- **範本放哪**：`docs/templates/` 只放本專案自己用的範本。Toolkit 對外提供的可攜範本（`AGENTS.md`、`README.md`、專案文件架構範本等）留在 `data/Toolkit/resources/`，因為 Toolkit 頁面在執行時讀取檔案，而 `.assetsignore` 會把整個 `docs/` 排除在部署之外。
 
 - **要求 vs 由來**：要求本身留在 `rules/` 或 `guide/`；它的由來與思考演進放 `design/`，並以連結互指，不各寫一份要求。
 - **第一人稱**：作者的設計思考依用途放 `design/`；作者對寫作的要求放 `guide/`。
-- **`docs/agents/` 例外**：它對應 Toolkit 的 `docs/agents/` 範本套組（`data/Toolkit/resources/docs-agents/`），內容本身跨專案通用、要能整包帶到其他 repo，所以保留為獨立目錄。包內各檔仍各自對應用途：`guardrails.md` 屬規則、`workflows.md` 屬指南、`evals.md` 屬驗收標準、`provenance.md` 屬紀錄；與 `AGENTS.md`、`rules/` 重複的內容以連結代替。
+- **`docs/agents/` 例外**：它對應 Toolkit 的 `docs/` 範本套組中的 `agents/`（`data/Toolkit/resources/docs-agents/`），內容本身跨專案通用、要能整包帶到其他 repo，所以保留為獨立目錄。`agents/` 各檔仍各自對應用途：`guardrails.md` 屬規則、`workflows.md` 屬指南、`evals.md` 屬驗收標準、`provenance.md` 屬紀錄；與 `AGENTS.md`、`rules/` 重複的內容以連結代替。
 
 ## 維護方式（Maintenance）
 

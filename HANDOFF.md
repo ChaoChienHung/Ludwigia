@@ -8,6 +8,20 @@
 - 停點：作者用餐前要求「都做」：分工表收斂、specs／rules 去重、`site-design.md` 拆分、根文件範本對齊、Toolkit 資料夾樹。皆已完成；`python3 cli.py test` 全過，瀏覽器桌機／手機驗證 Toolkit 頁。
 - 工作區：`notes/mtgr/` 改動來源不明、`ludwigia-article-plan.md` 與 `notes/business-recsys-and-generative-retrieval-practice/` 含內部素材，三者都不提交。以 `git status --short` 核對。
 
+## 2026-12-04 Toolkit 更新
+
+- Background：新增 IEEE 會議論文資源，將 Guide 類型改為 Reference，從目錄移除原 checklist，並擴充 Project Documentation Framework，涵蓋文件入口、Agent、維護規則及各類文件骨架。
+- Status：套組可整包 ZIP 下載；IEEE 已改為 Template，README 與 Word／LaTeX 檔案同放套組目錄（採用通用檔名）；frontmatter、連結與二進位下載已修正。見 `REVIEW.md`。既有工作區文章改動未觸碰。
+- Open Issues：範本仍須按目標專案填入契約與命令；所提供的 IEEE `.tex`、圖片與 Word 範本之再散布授權尚未確認，公開部署前須查明。
+- Next Steps：等待作者驗收 Toolkit、IEEE 指南與文件套組。
+
+## 2026-12-04 Pensieve 入口
+
+- Background：作者要求 Pensieve 僅在 Ludwig 密語模式啟用後出現在 Portals。
+- Status：全景門、快捷按鈕和歡迎文案依既有偏好顯示；重建 Portals 資產，桌機跨頁開關已驗證。
+- Open Issues：這是介面可見性，直接連結仍使用原有解鎖畫面。
+- Next Steps：等待作者驗收 `REVIEW.md`；375px 手機已驗證切換、密語開關、Pensieve 入口與時段操作。
+
 ## 進行中工作（In-progress work）
 
 ### 可攜文件範式（Toolkit 範本為源頭，Ludwigia 為實例）

@@ -7,7 +7,7 @@
     en: {
       kicker: 'Labs · Spellbook',
       title: 'Grimoire',
-      intro: 'A collection of prompts, skills, patterns, and field notes. Model-dependent spells record when and where they were last tested.',
+      intro: 'A collection of prompts, skills, patterns, and references. Model-dependent spells record when and where they were last tested.',
       summaryKicker: 'Tome overview',
       summaryTitle: 'Everything bound in this book',
       summaryCaption: 'Pick a kind or a school to narrow the pages.',
@@ -20,7 +20,7 @@
       skillOne: 'Spell · Skill',
       skillDesc: (n) => `${n} skills for agents to follow.`,
       template: 'Patterns', templateOne: 'Pattern · Template', templateDesc: (n) => `${n} reusable templates.`,
-      guide: 'Field notes', guideOne: 'Field note · Guide', guideDesc: (n) => `${n} practical guides.`,
+      referenceKind: 'References', referenceKindOne: 'Reference', referenceKindDesc: (n) => `${n} reference resources.`,
       reference: 'Reference',
       charged: 'Charged',
       chargedDesc: (n) => `${n} verified recently.`,
@@ -34,7 +34,7 @@
         sealed: () => 'Retired. Kept for reference only.',
         reference: () => 'Reusable reference material.',
       },
-      note: (days) => `Prompts and skills fade after ${days} days without a fresh test; patterns and field notes remain references.`,
+      note: (days) => `Prompts and skills fade after ${days} days without a fresh test; patterns and references remain reference material.`,
       open: 'Open',
       close: 'Close',
       status: 'Status',
@@ -45,7 +45,7 @@
       copy: 'Copy text',
       copied: 'Copied',
       copyFailed: 'Copy failed',
-      download: 'Download .md',
+      binaryNotice: 'Binary file: download it to open.', download: 'Download file', downloadBundle: 'Download folder (.zip)', downloading: 'Preparing…', downloadFailed: 'Download failed',
       source: 'View raw file',
       fileTree: 'Files', filesCount: (n) => `${n} files`,
       loading: 'Turning the pages...',
@@ -57,7 +57,7 @@
     'zh-Hant': {
       kicker: 'Labs · 魔導書',
       title: '魔導書',
-      intro: '收錄咒語（Prompt）、法術（Skill）、範本與手記。需要依賴模型的項目會記下最後試煉的時間與模型。',
+      intro: '收錄咒語（Prompt）、法術（Skill）、範本與參考資源。需要依賴模型的項目會記下最後試煉的時間與模型。',
       summaryKicker: '魔導書總覽',
       summaryTitle: '書中收錄的一切',
       summaryCaption: '選擇類型或流派，縮小要翻閱的範圍。',
@@ -70,7 +70,7 @@
       skillOne: '法術 · Skill',
       skillDesc: (n) => `${n} 個給 Agent 遵循的 Skill。`,
       template: '範本', templateOne: '範本 · Template', templateDesc: (n) => `${n} 份可重用範本。`,
-      guide: '手記', guideOne: '手記 · Guide', guideDesc: (n) => `${n} 份實用指南。`,
+      referenceKind: '參考資源', referenceKindOne: '參考資源 · Reference', referenceKindDesc: (n) => `${n} 份參考資源。`,
       reference: '參考資料',
       charged: '靈力充盈',
       chargedDesc: (n) => `${n} 則近期驗證過。`,
@@ -84,7 +84,7 @@
         sealed: () => '已停用，僅保留作為參考。',
         reference: () => '可直接閱讀與重用的參考資料。',
       },
-      note: (days) => `Prompt 與 Skill 超過 ${days} 天未重新試煉會逐漸衰退；範本與手記屬於參考資料。`,
+      note: (days) => `Prompt 與 Skill 超過 ${days} 天未重新試煉會逐漸衰退；範本與參考資源屬於參考資料。`,
       open: '翻開',
       close: '闔上',
       status: '狀態',
@@ -95,7 +95,7 @@
       copy: '複製全文',
       copied: '已複製',
       copyFailed: '複製失敗',
-      download: '下載 .md',
+      binaryNotice: '此為二進位檔案，請下載後開啟。', download: '下載檔案', downloadBundle: '下載資料夾（.zip）', downloading: '準備中…', downloadFailed: '下載失敗',
       source: '查看原始檔',
       fileTree: '檔案', filesCount: (n) => `${n} 個檔案`,
       loading: '正在翻頁...',
@@ -107,7 +107,7 @@
     'zh-Hans': {
       kicker: 'Labs · 魔导书',
       title: '魔导书',
-      intro: '收录咒语（Prompt）、法术（Skill）、模板与手记。需要依赖模型的项目会记下最后试炼的时间与模型。',
+      intro: '收录咒语（Prompt）、法术（Skill）、模板与参考资源。需要依赖模型的项目会记下最后试炼的时间与模型。',
       summaryKicker: '魔导书总览',
       summaryTitle: '书中收录的一切',
       summaryCaption: '选择类型或流派，缩小要翻阅的范围。',
@@ -120,7 +120,7 @@
       skillOne: '法术 · Skill',
       skillDesc: (n) => `${n} 个给 Agent 遵循的 Skill。`,
       template: '模板', templateOne: '模板 · Template', templateDesc: (n) => `${n} 份可复用模板。`,
-      guide: '手记', guideOne: '手记 · Guide', guideDesc: (n) => `${n} 份实用指南。`,
+      referenceKind: '参考资源', referenceKindOne: '参考资源 · Reference', referenceKindDesc: (n) => `${n} 份参考资源。`,
       reference: '参考资料',
       charged: '灵力充盈',
       chargedDesc: (n) => `${n} 则近期验证过。`,
@@ -134,7 +134,7 @@
         sealed: () => '已停用，仅保留作为参考。',
         reference: () => '可直接阅读与复用的参考资料。',
       },
-      note: (days) => `Prompt 与 Skill 超过 ${days} 天未重新试炼会逐渐衰退；模板与手记属于参考资料。`,
+      note: (days) => `Prompt 与 Skill 超过 ${days} 天未重新试炼会逐渐衰退；模板与参考资源属于参考资料。`,
       open: '翻开',
       close: '合上',
       status: '状态',
@@ -145,7 +145,7 @@
       copy: '复制全文',
       copied: '已复制',
       copyFailed: '复制失败',
-      download: '下载 .md',
+      binaryNotice: '此为二进制文件，请下载后打开。', download: '下载文件', downloadBundle: '下载文件夹（.zip）', downloading: '准备中…', downloadFailed: '下载失败',
       source: '查看原始文件',
       fileTree: '文件', filesCount: (n) => `${n} 个文件`,
       loading: '正在翻页...',
@@ -160,12 +160,12 @@
     en: {
       ...cipherText.en,
       kicker: 'Labs · Resources', title: 'Toolkit',
-      intro: 'Templates, guides, prompts and skills I use or recommend. Browse by type and purpose, then open an entry to copy or download it.',
+      intro: 'Templates, reference resources, prompts and skills I use or recommend. Browse by type and purpose, then open an entry to copy or download it.',
       summaryKicker: 'Resource overview', summaryTitle: 'Browse the toolkit',
       summaryCaption: 'Choose a type and a purpose to narrow the collection.', totalSub: 'in this toolkit',
       prompt: 'Prompts', promptOne: 'Prompt', promptDesc: (n) => `${n} prompts for specific tasks.`,
       skill: 'Skills', skillOne: 'Skill', skillDesc: (n) => `${n} agent workflows.`,
-      template: 'Templates', templateOne: 'Template', guide: 'Guides', guideOne: 'Guide',
+      template: 'Templates', templateOne: 'Template', referenceKind: 'References', referenceKindOne: 'Reference',
       schools: 'Purpose', school: 'Purpose',
       charged: 'Verified', chargedDesc: (n) => `${n} recently verified.`,
       seals: { charged: 'Verified', fading: 'Review needed', untested: 'Not yet tested', sealed: 'Archived', reference: 'Reference' },
@@ -176,7 +176,7 @@
         sealed: () => 'Archived for reference.',
         reference: () => 'Reusable reference material; model verification does not apply.',
       },
-      note: (days) => `Prompts and skills need a fresh test after ${days} days; templates and guides are references.`,
+      note: (days) => `Prompts and skills need a fresh test after ${days} days; templates and reference resources are references.`,
       open: 'Open', close: 'Close',
       lastTested: 'Last tested', loading: 'Loading resource...',
       loadFailed: 'Resources are unavailable right now.', bodyFailed: 'This resource could not be loaded.',
@@ -185,12 +185,12 @@
     'zh-Hant': {
       ...cipherText['zh-Hant'],
       kicker: 'Labs · 資源', title: '工具庫',
-      intro: '收錄可重用範本、指南、Prompt 與 Skill。可按種類與用途篩選，展開後複製或下載。',
+      intro: '收錄可重用範本、參考資源、Prompt 與 Skill。可按種類與用途篩選，展開後複製或下載。',
       summaryKicker: '資源總覽', summaryTitle: '瀏覽工具庫',
       summaryCaption: '依種類與用途縮小範圍。', totalSub: '收錄於工具庫',
       prompt: 'Prompt', promptOne: 'Prompt', promptDesc: (n) => `${n} 則實用 Prompt。`,
       skill: 'Skill', skillOne: 'Skill', skillDesc: (n) => `${n} 份 Agent 工作流。`,
-      template: '範本', templateOne: '範本 · Template', guide: '指南', guideOne: '指南 · Guide',
+      template: '範本', templateOne: '範本 · Template', referenceKind: '參考資源', referenceKindOne: '參考資源 · Reference',
       schools: '用途', school: '用途',
       charged: '已驗證', chargedDesc: (n) => `${n} 則近期驗證過。`,
       seals: { charged: '已驗證', fading: '需要複驗', untested: '尚未驗證', sealed: '已封存', reference: '參考資料' },
@@ -201,7 +201,7 @@
         sealed: () => '已封存，僅供參考。',
         reference: () => '可重用的參考資料，不需要模型驗證。',
       },
-      note: (days) => `Prompt 與 Skill 超過 ${days} 天需複驗；範本與指南屬於參考資料。`,
+      note: (days) => `Prompt 與 Skill 超過 ${days} 天需複驗；範本與參考資源屬於參考資料。`,
       open: '展開', close: '收起',
       lastTested: '最後驗證', loading: '正在載入資源...',
       loadFailed: '目前無法載入資源。', bodyFailed: '目前無法讀取此資源。',
@@ -210,12 +210,12 @@
     'zh-Hans': {
       ...cipherText['zh-Hans'],
       kicker: 'Labs · 资源', title: '工具库',
-      intro: '收录可复用模板、指南、Prompt 与 Skill。可按种类与用途筛选，展开后复制或下载。',
+      intro: '收录可复用模板、参考资源、Prompt 与 Skill。可按种类与用途筛选，展开后复制或下载。',
       summaryKicker: '资源总览', summaryTitle: '浏览工具库',
       summaryCaption: '按种类与用途缩小范围。', totalSub: '收录于工具库',
       prompt: 'Prompt', promptOne: 'Prompt', promptDesc: (n) => `${n} 则实用 Prompt。`,
       skill: 'Skill', skillOne: 'Skill', skillDesc: (n) => `${n} 份 Agent 工作流。`,
-      template: '模板', templateOne: '模板 · Template', guide: '指南', guideOne: '指南 · Guide',
+      template: '模板', templateOne: '模板 · Template', referenceKind: '参考资源', referenceKindOne: '参考资源 · Reference',
       schools: '用途', school: '用途',
       charged: '已验证', chargedDesc: (n) => `${n} 则近期验证过。`,
       seals: { charged: '已验证', fading: '需要复验', untested: '尚未验证', sealed: '已归档', reference: '参考资料' },
@@ -226,7 +226,7 @@
         sealed: () => '已归档，仅供参考。',
         reference: () => '可复用的参考资料，不需要模型验证。',
       },
-      note: (days) => `Prompt 与 Skill 超过 ${days} 天需复验；模板与指南属于参考资料。`,
+      note: (days) => `Prompt 与 Skill 超过 ${days} 天需复验；模板与参考资源属于参考资料。`,
       open: '展开', close: '收起',
       lastTested: '最后验证', loading: '正在载入资源...',
       loadFailed: '目前无法载入资源。', bodyFailed: '目前无法读取此资源。',
@@ -234,7 +234,7 @@
     },
   };
 
-  const KIND_ICONS = { prompt: 'fa-solid fa-terminal', skill: 'fa-solid fa-list-check', template: 'fa-regular fa-file-lines', guide: 'fa-regular fa-compass' };
+  const KIND_ICONS = { prompt: 'fa-solid fa-terminal', skill: 'fa-solid fa-list-check', template: 'fa-regular fa-file-lines', referenceKind: 'fa-regular fa-compass' };
   const SEAL_ICONS = {
     charged: 'fa-solid fa-bolt',
     fading: 'fa-solid fa-hourglass-half',
@@ -297,7 +297,7 @@
   // Freshness is derived from verified_at at runtime; authors never hand-edit a status label.
   function seal(item) {
     if (item.status === 'deprecated') return { key: 'sealed', days: null };
-    if (item.kind === 'template' || item.kind === 'guide') return { key: 'reference', days: null };
+    if (item.kind === 'template' || item.kind === 'reference') return { key: 'reference', days: null };
     const at = parseDate(item.verified_at);
     if (at === null) return { key: 'untested', days: null };
     const days = Math.max(0, Math.floor((Date.now() - at) / DAY_MS));
@@ -355,7 +355,7 @@
       statTile({ iconClass: KIND_ICONS.prompt, title: txt.prompt, desc: txt.promptDesc(count('prompt')), active: state.kind === 'prompt', onClick: toggleKind('prompt') }),
       statTile({ iconClass: KIND_ICONS.skill, title: txt.skill, desc: txt.skillDesc(count('skill')), active: state.kind === 'skill', onClick: toggleKind('skill') }),
       statTile({ iconClass: KIND_ICONS.template, title: txt.template, desc: txt.templateDesc(count('template')), active: state.kind === 'template', onClick: toggleKind('template') }),
-      statTile({ iconClass: KIND_ICONS.guide, title: txt.guide, desc: txt.guideDesc(count('guide')), active: state.kind === 'guide', onClick: toggleKind('guide') }),
+      statTile({ iconClass: KIND_ICONS.referenceKind, title: txt.referenceKind, desc: txt.referenceKindDesc(count('reference')), active: state.kind === 'reference', onClick: toggleKind('reference') }),
     );
 
     const schools = root.querySelector('[data-grimoire-schools]');
@@ -410,7 +410,7 @@
         const rel = typeof f === 'string' ? f : f.path;
         const label = typeof f === 'object' && f.label ? f.label : rel;
         const fullPath = rel.startsWith('skills/') || rel.startsWith('data/') || rel.startsWith('/') ? rel : itemDir + rel;
-        const rawName = rel.split('/').pop() || rel;
+        const rawName = (label.endsWith('.md') ? label : rel).split('/').pop() || rel;
         const lang = typeof f === 'object' && f.lang ? f.lang : null;
         return { path: fullPath, label, rawName, lang };
       });
@@ -435,12 +435,26 @@
     return 0;
   }
 
-  function renderMarkdown(text, target) {
+  function renderMarkdown(text, target, sourcePath) {
     const core = window.SearchCore;
     if (core && typeof core.renderMarkdownPreview === 'function') {
       // The renderer escapes source text first, so the slot highlight only wraps already-escaped content.
-      target.innerHTML = core.renderMarkdownPreview(text)
+      const match = text.match(/^(---\r?\n[\s\S]*?\r?\n---)(?:\r?\n|$)/);
+      const body = match ? text.slice(match[0].length) : text;
+      target.innerHTML = core.renderMarkdownPreview(body)
         .replace(/\{\{([^{}]{1,120})\}\}/g, '<mark class="grimoire-slot">$1</mark>');
+      if (match) {
+        const pre = el('pre', 'grimoire-frontmatter');
+        pre.textContent = match[1];
+        target.prepend(pre);
+      }
+      target.querySelectorAll('a[href]').forEach((link) => {
+        try {
+          const href = new URL(link.getAttribute('href'), new URL(basePath + sourcePath, window.location.href));
+          if (!['http:', 'https:', 'mailto:', 'file:'].includes(href.protocol)) link.removeAttribute('href');
+          else link.href = href.href;
+        } catch { link.removeAttribute('href'); }
+      });
       return;
     }
     target.replaceChildren(el('pre', 'grimoire-raw', text));
@@ -472,10 +486,10 @@
 
   // Builds a collapsible folder tree from file paths such as "references/code.md".
   // Folders holding the active file, or only a few files, start expanded.
-  function buildFileTree(files, activeIndex, onSelect, buttons) {
+  function buildFileTree(files, rootFolder, activeIndex, onSelect, buttons) {
     const root = { folders: new Map(), files: [] };
     files.forEach((file, index) => {
-      const parts = file.label.split('/');
+      const parts = [rootFolder, ...file.label.split('/')];
       let node = root;
       parts.slice(0, -1).forEach((part) => {
         if (!node.folders.has(part)) node.folders.set(part, { folders: new Map(), files: [] });
@@ -504,7 +518,8 @@
       });
       [...node.folders.entries()].sort(([a], [b]) => a.localeCompare(b)).forEach(([name, child]) => {
         const li = el('li', 'grimoire-tree-item');
-        const expanded = hasActive(child) || countFiles(child) <= 6;
+        const mobile = window.matchMedia('(max-width: 767.98px)').matches;
+        const expanded = hasActive(child) || (!mobile && countFiles(child) <= 6);
         const btn = el('button', 'grimoire-tree-folder');
         btn.type = 'button';
         btn.setAttribute('aria-expanded', expanded ? 'true' : 'false');
@@ -538,6 +553,8 @@
     const isLanguageSet = files.length > 1 && files.every((f) => f.lang);
     let activeIndex = initialFileIndex(files);
     let currentText = '';
+    let currentBlob = null;
+    let loadSequence = 0;
 
     const sheet = el('div', 'grimoire-sheet');
     const scroll = el('div', 'grimoire-sheet-scroll');
@@ -548,6 +565,7 @@
     // Resources with sub-folders (skills with references/, scripts/, ...) read as a folder tree;
     // language versions and flat multi-file resources keep tabs; single-file prompts read as one sheet.
     const useTree = files.length > 1 && !isLanguageSet && files.some((f) => f.label.includes('/'));
+    const rootFolder = item.root_folder || (item.source || '').split('/').slice(-2, -1)[0] || item.id;
     let treePath = null;
     let treeToggle = null;
     let tree = null;
@@ -562,7 +580,7 @@
       header.append(treeToggle, treePath, el('span', 'grimoire-sheet-badge', txt.filesCount(files.length)));
       sheet.appendChild(header);
 
-      tree = buildFileTree(files, activeIndex, (index) => {
+      tree = buildFileTree(files, rootFolder, activeIndex, (index) => {
         if (index !== activeIndex) switchTab(index);
         sheet.classList.remove('is-tree-open');
         treeToggle.setAttribute('aria-expanded', 'false');
@@ -636,12 +654,40 @@
     copyBtn.disabled = true;
     downloadBtn.disabled = true;
     actions.append(copyBtn, downloadBtn, sourceLink);
+    if (useTree) {
+      const bundleBtn = actionButton('fa-solid fa-file-zipper', txt.downloadBundle, false);
+      actions.appendChild(bundleBtn);
+      bundleBtn.addEventListener('click', async () => {
+        bundleBtn.disabled = true;
+        bundleBtn.lastChild.textContent = txt.downloading;
+        try {
+          const entries = await Promise.all(files.map(async (file) => {
+            const path = `${rootFolder}/${file.label}`;
+            if (!window.ToolkitArchive.safePath(path)) throw new Error('Invalid archive path');
+            const response = await fetch(basePath + file.path);
+            if (!response.ok) throw new Error(`HTTP ${response.status}`);
+            return { path, data: new Uint8Array(await response.arrayBuffer()) };
+          }));
+          const blob = window.ToolkitArchive.zip(entries);
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url; a.download = `${rootFolder}.zip`;
+          document.body.appendChild(a); a.click(); a.remove();
+          setTimeout(() => URL.revokeObjectURL(url), 1000);
+          bundleBtn.lastChild.textContent = txt.downloadBundle;
+        } catch (err) {
+          bundleBtn.lastChild.textContent = txt.downloadFailed;
+          setTimeout(() => { bundleBtn.lastChild.textContent = txt.downloadBundle; }, 3000);
+        } finally { bundleBtn.disabled = false; }
+      });
+    }
     ledger.appendChild(actions);
 
     detail.append(sheet, ledger);
 
     async function switchTab(index) {
       activeIndex = index;
+      const sequence = ++loadSequence;
       tabButtons.forEach((btn, i) => {
         btn.classList.toggle('is-active', i === index);
         if (btn.dataset.tree) {
@@ -653,7 +699,7 @@
       });
 
       const activeFile = files[activeIndex];
-      if (treePath) treePath.textContent = activeFile.label;
+      if (treePath) treePath.textContent = `${rootFolder}/${activeFile.label}`;
       sourceLink.href = basePath + activeFile.path;
       copyBtn.disabled = true;
       downloadBtn.disabled = true;
@@ -661,20 +707,32 @@
       scroll.replaceChildren(el('p', 'grimoire-ledger-value', txt.loading));
 
       try {
-        const text = await loadFile(activeFile.path);
-        currentText = text;
-        if (activeFile.path.endsWith('.md')) {
-          renderMarkdown(text, scroll);
+        const binary = /\.(?:docx|png|jpe?g|gif|webp|pdf|zip)$/i.test(activeFile.path);
+        if (binary) {
+          const response = await fetch(basePath + activeFile.path);
+          if (!response.ok) throw new Error(`HTTP ${response.status}`);
+          const blob = await response.blob();
+          if (sequence !== loadSequence) return;
+          currentBlob = blob;
+          scroll.replaceChildren(el('p', 'grimoire-ledger-value', txt.binaryNotice));
         } else {
-          const pre = el('pre', 'grimoire-code');
-          const codeEl = el('code', '', text);
-          pre.appendChild(codeEl);
-          scroll.replaceChildren(pre);
+          const text = await loadFile(activeFile.path);
+          if (sequence !== loadSequence) return;
+          currentText = text;
+          currentBlob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+          if (activeFile.path.endsWith('.md')) {
+            renderMarkdown(text, scroll, activeFile.path);
+          } else {
+            const pre = el('pre', 'grimoire-code');
+            const codeEl = el('code', '', text);
+            pre.appendChild(codeEl);
+            scroll.replaceChildren(pre);
+          }
+          copyBtn.disabled = false;
         }
-        copyBtn.disabled = false;
         downloadBtn.disabled = false;
       } catch (err) {
-        scroll.replaceChildren(el('p', 'grimoire-ledger-value', txt.bodyFailed));
+        if (sequence === loadSequence) scroll.replaceChildren(el('p', 'grimoire-ledger-value', txt.bodyFailed));
       }
     }
 
@@ -689,8 +747,7 @@
 
     downloadBtn.addEventListener('click', () => {
       const activeFile = files[activeIndex];
-      const blob = new Blob([currentText], { type: 'text/plain;charset=utf-8' });
-      const url = URL.createObjectURL(blob);
+      const url = URL.createObjectURL(currentBlob);
       const a = document.createElement('a');
       a.href = url;
       a.download = activeFile.rawName;
@@ -718,9 +775,9 @@
     head.setAttribute('aria-label', `${isOpen ? txt.close : txt.open}: ${localized(item.title)}`);
 
     const iconBox = el('div', 'hub-card-icon');
-    iconBox.appendChild(icon(KIND_ICONS[item.kind] || KIND_ICONS.prompt));
+    iconBox.appendChild(icon(KIND_ICONS[item.kind === 'reference' ? 'referenceKind' : item.kind] || KIND_ICONS.prompt));
     const body = el('div', 'hub-card-body flex-grow-1');
-    body.appendChild(el('div', 'grimoire-entry-kind', txt[`${item.kind}One`] || item.kind));
+    body.appendChild(el('div', 'grimoire-entry-kind', txt[item.kind === 'reference' ? 'referenceKindOne' : `${item.kind}One`] || item.kind));
     const row = el('div', 'hub-card-title-row');
     row.append(el('h2', '', localized(item.title)), sealBadge(sealInfo));
     body.append(row, el('p', 'grimoire-entry-summary', localized(item.summary)));

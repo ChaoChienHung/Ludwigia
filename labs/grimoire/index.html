@@ -490,6 +490,29 @@
       background: color-mix(in srgb, var(--accent) 8%, transparent);
     }
 
+    .grimoire-sheet-scroll a {
+      color: var(--accent);
+      text-decoration: underline;
+      text-decoration-color: color-mix(in srgb, var(--accent) 55%, transparent);
+      text-underline-offset: 0.2em;
+      overflow-wrap: anywhere;
+    }
+
+    .grimoire-sheet-scroll a:hover,
+    .grimoire-sheet-scroll a:focus-visible {
+      color: var(--text);
+      text-decoration-color: currentColor;
+    }
+
+    .grimoire-sheet-scroll .grimoire-frontmatter {
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      color: var(--grimoire-muted);
+      border: 1px solid var(--grimoire-line);
+      font-family: var(--font-mono, monospace);
+      font-size: 0.8rem;
+    }
+
     .grimoire-sheet-scroll blockquote {
       border-left: 3px solid var(--grimoire-line);
       padding-left: 12px;
@@ -652,8 +675,48 @@
       }
 
       .grimoire-sheet-scroll {
-        max-height: 60vh;
+        max-height: none;
+        overflow: visible;
+        min-width: 0;
         padding: 14px;
+        overflow-wrap: anywhere;
+      }
+
+      .grimoire-sheet-scroll table {
+        width: 100%;
+        white-space: normal;
+      }
+
+      .grimoire-sheet-scroll th,
+      .grimoire-sheet-scroll td {
+        min-width: 8rem;
+      }
+
+      .grimoire-ledger {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+      }
+
+      .grimoire-ledger-block {
+        min-width: 0;
+        padding: 10px 12px;
+      }
+
+      .grimoire-ledger-block:has(.grimoire-ledger-reference),
+      .grimoire-actions {
+        grid-column: 1 / -1;
+      }
+
+      .grimoire-actions {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .grimoire-action {
+        min-height: 44px;
+        padding: 8px 10px;
+        text-align: center;
       }
 
       .grimoire-sheet-body {
@@ -666,13 +729,30 @@
 
       .grimoire-tree {
         display: none;
-        max-height: 45vh;
+        max-height: none;
+        overflow: visible;
         border-right: 0;
         border-bottom: 1px solid var(--grimoire-line);
       }
 
       .grimoire-sheet--tree.is-tree-open .grimoire-tree {
         display: block;
+      }
+
+      .grimoire-sheet--tree.is-tree-open .grimoire-sheet-scroll {
+        display: none;
+      }
+
+      .grimoire-tree-file,
+      .grimoire-tree-folder {
+        min-height: 44px;
+      }
+
+      .grimoire-tree-file span,
+      .grimoire-tree-folder span {
+        overflow: visible;
+        white-space: normal;
+        overflow-wrap: anywhere;
       }
 
       .grimoire-actions .grimoire-action {
@@ -809,6 +889,7 @@
   <script src="../../core/site/12-note-overlays.js?v=2026-11-17-1"></script>
   <!-- /shell:runtime -->
   <script src="../../core/search-core.js?v=2026-11-19-1"></script>
-  <script src="../../assets/js/grimoire-labs.js?v=2026-12-01-1"></script>
+  <script src="../../assets/js/toolkit-archive.js?v=2026-12-04-1"></script>
+  <script src="../../assets/js/grimoire-labs.js?v=2026-12-04-2"></script>
 </body>
 </html>

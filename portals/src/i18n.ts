@@ -76,7 +76,8 @@ export const UI = {
     '左右拖动浏览。点一下传送门就会直接进入那个世界。',
     'Drag sideways to look around. Click a portal to go straight into that world.',
   ),
-  welcomeOpen: L('目前開放：數位花園、儲思盆（Pensieve）', '目前开放：数字花园、冥想盆（Pensieve）', 'Open now: Digital Garden and Pensieve'),
+  welcomeOpen: L('目前開放：數位花園', '目前开放：数字花园', 'Open now: Digital Garden'),
+  welcomeOpenCipher: L('目前開放：數位花園、儲思盆（Pensieve）', '目前开放：数字花园、冥想盆（Pensieve）', 'Open now: Digital Garden and Pensieve'),
   welcomeStart: L('開始', '开始', 'Start'),
 
   enter: L('進入', '进入', 'Enter'),

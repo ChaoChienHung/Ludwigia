@@ -220,11 +220,13 @@ Timeline 是第一個明確採這條路的 page-scoped source data：source of t
 Labs Toolkit 工具庫（`labs/grimoire/index.html`，密語模式顯示 Grimoire 魔導書）也採同一條路：
 
 - source of truth：`data/Toolkit/toolkit.json`（`version`、`stale_after_days`、`categories`、`items`）
-- item 欄位：`id`（kebab-case）、`kind = template | guide | prompt | skill`（種類）、`category`（用途）、三語 `title` / `summary`、`source`、`reference`、`verified_with`、`verified_at`（`YYYY-MM-DD` 或 null，兩者需同時設定或同時為 null）、`status = active | deprecated`、`replaced_by`。種類和用途是互不依賴的篩選維度；`reference` 對本站原創資源寫 `Ludwig`，外部引用／借鑑資源寫原始 HTTPS 網址，展開項目的資訊欄固定顯示 `Reference`
+- item 欄位：`id`（kebab-case）、`kind = template | reference | prompt | skill`（種類）、`category`（用途）、三語 `title` / `summary`、`source`、`reference`、`verified_with`、`verified_at`（`YYYY-MM-DD` 或 null，兩者需同時設定或同時為 null）、`status = active | deprecated`、`replaced_by`。種類和用途是互不依賴的篩選維度；`reference` 對本站原創資源寫 `Ludwig`，外部引用／借鑑資源寫原始 HTTPS 網址，展開項目的資訊欄固定顯示 `Reference`
 - `kind = skill` 的 `source` 若為本站自建實作直接指向 `skills/<name>/SKILL.md`，不得複製第二份；外部或精選 Skill 的摘要/實體亦可收錄於 `skills/` 或 `data/Toolkit/`；Prompt 本體在 `data/Toolkit/prompts/`，通用範本與指南在 `data/Toolkit/resources/`，僅提煉可公開重用的內容
-- 可選 `files`：多檔資源（字串或 `{ path, label, lang }`，相對 `source` 所在資料夾）。路徑含子資料夾時（如 skill 的 `references/`、`scripts/`、`agents/`）以可收合的資料夾樹呈現：`.md` 以 Markdown 渲染，其他文字檔以原始碼顯示，手機版由「檔案」按鈕展開樹；平鋪的多檔資源與語言版本維持分頁。`kind = skill` 的 `files` 必須列出 skill 資料夾內所有檔案（`tests/test_toolkit_data.py` 守門），且 `.assetsignore` 對 `skills/*/scripts/` 與 `skills/**/*.py` 例外放行，確保正式站讀得到。同一份內容的不同語言版本收斂為單一條目、每個檔案標上 `lang`（`en` / `zh-Hant` / `zh-Hans`），展開時預設顯示目前網站語言的版本，不另立平行條目
+- 可選 `files` 宣告檔案（字串或 `{ path, label, lang }`）；`path` 預設相對 `source` 所在資料夾，`skills/`、`data/` 開頭則相對 repo root；`label` 控制顯示名稱，未設定時使用 `path`。未提供 `files` 時只顯示 `source`。
+- 呈現方式依顯示名稱與語言標記決定，與 `kind` 無關：多檔且全部標記 `lang` 是語言版本，以分頁呈現並預選站點語言（繁簡中文可互相 fallback）；否則多檔且任一 `label`（或缺省時的 `path`）含 `/`，以資料夾樹呈現；其他多檔用平鋪分頁。單檔 Prompt 直接顯示正文，其他單檔顯示單一檔案分頁。有共同資料夾結構、需一起移植的資源使用樹狀呈現；單檔、互相替代的平鋪檔案及語言版本使用正文或分頁。作者應以相對目標資料夾的 `label` 表示需要保留的層級，平鋪替代版本則使用無 `/` 的標籤；同一份內容的不同語言版本收斂為單一條目並逐檔標記 `lang`。不要混用語言版本和資料夾套組，以免被解讀成不同呈現方式。
+- 資料夾樹可收合，手機版由「檔案」按鈕展開；`.md` 以 Markdown 渲染，開頭 YAML frontmatter 保留原始換行及分隔線，連結相對目前 source 檔案解析；其他文字檔以原始碼顯示。Word、圖片、PDF 與 ZIP 二進位檔提示下載、不可複製文字，單檔與整包下載均保留原始位元組。樹狀資源顯示根資料夾，並提供單檔下載及整包 ZIP：ZIP 包含 `root_folder`／各檔顯示路徑與原始位元組；全部檔案載入成功才開始下載。`root_folder` 可選，預設使用 `source` 的父資料夾名，須是單一安全路徑段；套組檔案顯示路徑須是相對、安全且互不重複的路徑。平鋪資源只下載目前選取的檔案；有 `.md` 顯示標籤時單檔下載名採標籤的最後一段。`kind = skill` 的 `files` 必須列出 skill 資料夾內所有檔案（`tests/test_toolkit_data.py` 守門），且 `.assetsignore` 對 `skills/*/scripts/` 與 `skills/**/*.py` 例外放行，確保正式站讀得到。
 - Prompt 內的 `{{...}}` 是可替換欄位，頁面會高亮顯示：使用者貼入的輸入寫成 `{{在這裡貼上文章}}`；有預設值的參數（題數、題型、難度配比、讀者輪廓等）寫成 `{{名稱：預設值}}` / `{{name: default}}`，讓使用者知道可以直接改
-- Prompt / Skill 的驗證時效由 runtime 依 `verified_at` 與 `stale_after_days` 推導；Template / Guide 一律標示參考資料，不使用模型驗證狀態；密語模式只改呈現文案，不改資料來源或篩選語意
+- Prompt / Skill 的驗證時效由 runtime 依 `verified_at` 與 `stale_after_days` 推導；Template / Reference 一律標示參考資料，不使用模型驗證狀態；密語模式只改呈現文案，不改資料來源或篩選語意
 - 外部 Skill 收錄為 Toolkit 的 Skill 條目，`reference` 指向原始 Skill 網址，保留可公開重用的流程與規範；本地名稱以資料夾為準：`SKILL.md` 的 `name`、標題、呼叫名稱與 Skill 間互相引用都使用本地名稱，上游名稱只留在 `reference` 與 `skills/README.md` 的來源連結
 - 守門測試：`tests/test_toolkit_data.py`
 - `agent-rules-template` 是 `data/Toolkit/resources/agent-rules-template.md` 內可替換的通用範本；目錄文案由 `toolkit.json` 維護，不能另寫一份卡片摘要

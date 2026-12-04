@@ -25,7 +25,7 @@
 - **規則**：`docs/rules/` 記錄應遵守的守門要求，例如文件格式；可可靠判定的要求優先交由程式驗證。
 - **流程、指南與範本**：`docs/workflows/` 記錄一件事從頭到尾的固定步驟；`docs/guide/` 記錄做判斷需要的原則與影響範圍；`docs/templates/` 放本專案的填寫範本。三者分開，是因為讀者的問題不同：照著做、想清楚再做、從骨架開始填。可重用的任務流程可再封裝成 `skills/` 的 skill，封裝後 workflow 文件只連過去，不另造一套步驟。
 - **技術**：`docs/tech/` 記錄技術棧與現行實作；排查步驟屬於指南。
-- **可攜的 Agent 套組**：`docs/agents/` 是唯一例外目錄。它對應 Toolkit 的範本套組，內容本身跨專案通用，要能整包帶到其他 repo；包內各檔仍各自對應用途。Agent 工程的設計理念和理由屬於 `docs/design/`。
+- **可攜的 Agent 套組**：`docs/agents/` 是唯一例外目錄。它對應 Toolkit「Project Documentation Framework」中的 Agent 範本，內容本身跨專案通用，要能整包帶到其他 repo；包內各檔仍各自對應用途。Agent 工程的設計理念和理由屬於 `docs/design/`。
 
 實際使用的分類表與放置判斷維護在 [docs/README.md](../../README.md) 的「文件分類與放置規則」；本節只說明理由。過去的 `docs/author/` 依用途拆分：寫作要求移到 `guide/`，第一人稱的設計思考移到 `design/`。這樣 Agent 不會因為目錄叫「作者筆記」而誤判必讀的寫作要求沒有約束力，同一套分類也能原樣套用到其他 repo。
 

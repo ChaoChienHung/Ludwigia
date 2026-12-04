@@ -40,7 +40,7 @@ class TestToolkitData(unittest.TestCase):
         for item in self.data["items"]:
             label = item["id"]
             self.assertRegex(label, r"^[a-z0-9]+(?:-[a-z0-9]+)*$", "ids are used as DOM ids and download names")
-            self.assertIn(item.get("kind"), {"prompt", "skill", "template", "guide"}, label)
+            self.assertIn(item.get("kind"), {"prompt", "skill", "template", "reference"}, label)
             self.assertIn(item.get("category"), category_ids, label)
             self.assertIn(item.get("status"), {"active", "deprecated"}, label)
             for field in ("title", "summary"):
@@ -118,8 +118,25 @@ class TestToolkitData(unittest.TestCase):
         self.assertIn(("skill", "writing"), pairs)
         self.assertIn(("prompt", "writing"), pairs)
         self.assertIn(("template", "site-building"), pairs)
-        self.assertIn(("guide", "workflow"), pairs)
+        self.assertIn(("template", "writing"), pairs)
 
+
+    def test_docs_pack_and_ieee_resource(self):
+        items = {item["id"]: item for item in self.data["items"]}
+        pack = items["docs-pack-template"]
+        self.assertEqual([entry["label"] for entry in pack["files"]], [
+            "README.md", "agents/guardrails.md", "agents/provenance.md",
+            "agents/evals.md", "agents/workflows.md",
+            "rules/documentation-rules.md", "rules/verification-rules.md", "workflows/documentation-sync-workflow.md",
+            "specs/feature-spec.md", "rules/feature-rules.md", "workflows/task-workflow.md",
+            "guide/decision-guide.md", "design/decision-design.md", "tech/implementation.md",
+            "templates/document-templates.md",
+        ])
+        ieee = items["ieee-conference-paper"]
+        self.assertEqual((ieee["kind"], ieee["category"]), ("template", "writing"))
+        self.assertEqual(ieee["source"], "data/Toolkit/resources/ieee-conference-paper/README.md")
+        self.assertTrue(all(entry["path"] == entry["label"] for entry in ieee["files"]))
+        self.assertEqual(urlparse(ieee["reference"]).hostname, "conferences.ieeeauthorcenter.ieee.org")
 
     def test_skill_items_list_every_file_in_their_folder(self):
         # The Toolkit page shows a skill as a folder tree built from `files`, so the list

@@ -170,3 +170,7 @@ Portals 與 World 都是常駐動畫頁面。我們希望之後加入更多 Real
 - 兩者都記錄 `Performance.getMetrics`（主執行緒 script / style / layout 佔比），Portals 另外記錄 `LayerTree` 的合成層數與面積。
 
 headless Chrome 的合成器不是手機 GPU，即使是優化前的版本，rAF 也幾乎都能維持 60 fps，所以主執行緒佔比、每幀 JS 時間與合成層面積才是主要指標。2026-11-15 的基準數據記錄在 `REVIEW.md` 的 Portals 與 World 效能優化項目。
+
+## Portals 密語入口
+
+Portals 依主站 `ludwig_cipher_mode_v1` 的 sessionStorage／localStorage 偏好顯示 Pensieve 的全景入口、快捷鍵與歡迎文案；未啟用時不顯示，Garden 不受影響。模式跨頁及頁面恢復時同步；Pensieve 原有直接連結解鎖機制維持不變。這是介面可見性，不是存取控制或資料保護。

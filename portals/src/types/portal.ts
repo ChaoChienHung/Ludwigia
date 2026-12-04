@@ -24,6 +24,8 @@ export type AudioPreset = 'wood' | 'astral' | 'water' | 'crystal' | 'spore' | 'm
  */
 export interface PortalItem {
   id: string;
+  /** Visible in the lobby only when the saved Ludwig cipher mode is enabled. */
+  cipherOnly?: boolean;
   /** Short portal name, e.g. "古樹之門" / "Rootweave Gate" */
   name: LocalizedText;
   /** Destination realm name; only needed when targetUrl is set */

@@ -27,6 +27,7 @@ export const PORTALS_DATA: PortalItem[] = [
   },
   {
     id: 'portal-floating-megalith',
+    cipherOnly: true,
     name: { 'zh-Hant': '浮島石環', 'zh-Hans': '浮岛石环', en: 'Floating Stone Ring' },
     destination: { 'zh-Hant': '儲思盆 · Pensieve', 'zh-Hans': '冥想盆 · Pensieve', en: 'Pensieve' },
     targetUrl: './realms/pensieve/index.html',

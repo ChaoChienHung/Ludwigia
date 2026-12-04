@@ -4,6 +4,16 @@
 
 ## 待作者驗收（Awaiting review）
 
+- [ ] 2026-12-04 Pensieve 密語入口
+    - 已完成：Portals 全景門、快捷按鈕與歡迎文案依 Ludwig 密語偏好顯示；一般模式仍可使用 Garden，Pensieve 直接連結沿用既有解鎖畫面。
+    - 驗證：`python3 cli.py build-portals`、Portals TypeScript 檢查、`python3 cli.py test`；瀏覽器實測桌機跨頁啟用與關閉密語後入口和歡迎文案即時更新；375px 手機驗證切換傳送門、時段及啟用／關閉密語，並由 Pensieve 入口進入。
+    - Review 重點：全景門隱藏時的探索體驗。
+
+- [ ] 2026-12-04 Toolkit IEEE 資源與文件套組
+    - 已完成：IEEE 條目改為 Template，套組內含 README 及提供的 Word／LaTeX 檔案（更名為通用檔名），README 提供官方來源與操作指南；修正 frontmatter 與連結呈現；新增多檔套組 ZIP 下載與手機版排版，Guide 種類改為 Reference，並從目錄移除原 checklist；合併並擴充為 Project Documentation Framework：文件入口、agents、文件維護規則與同步流程，以及各類可調整骨架，共 15 檔。
+    - 驗證：Toolkit 與文件範本單測、暫存組裝與相對連結檢查、全站 `python3 cli.py test`；瀏覽器桌機與 375px 手機檢查文件樹、選檔及下載按鈕；ZIP 對全部樹狀套組檢查路徑與位元組。
+    - Review 重點：Reference 分類與 IEEE 範本再散布授權（提供的 `.tex`、圖片、Word 檔尚未確認）；文件骨架的適用範圍、ZIP 移植方式、套組檔案樹及窄螢幕呈現。
+
 - [ ] 2026-12-01 文件整併批次與 Toolkit 資料夾樹（未 commit）
     - 已完成：
         - specs／rules：`system-spec.md` 的翻譯、parser 邊界、Core Markdown、information tooltip、timeline references 細節先補進專題 spec，再改為連結；白名單只留在 `AGENTS.md`（原 system-spec 清單漏了 Pensieve `characters.json`）；`<draft>` 格式只留在 `content-authoring-rules.md`；`docs/README.md` 補 spec vs rules 判斷。

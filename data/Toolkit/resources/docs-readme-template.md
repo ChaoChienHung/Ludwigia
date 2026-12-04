@@ -2,6 +2,8 @@
 
 > (Template note — remove before saving `docs/README.md`: Replace bracketed placeholders with project facts. Keep the classification table and placement rules unless the project deliberately differs; fill the feature navigation with real folders and starting documents. Root files and their responsibilities are mapped only in the root `README.md` (Documentation ownership); link there instead of repeating them.)
 
+> (Adoption note — remove after setup: Download the Toolkit folder ZIP and extract its `docs/` directory into the project, or save selected files individually using the displayed paths. The root `README.md` and `AGENTS.md` are separate Toolkit templates or existing project files; adapt them first. Fill in project facts, commands and contracts, and remove or replace links to files your project does not use. Rename or omit example skeletons as appropriate. Verify links and run your project's checks before adopting the result.)
+
 This page maps `docs/` by purpose and routes each feature to its starting documents. Terminology, folder responsibilities, and what each root file owns live in the root `README.md`. This page is not a file-by-file index.
 
 ## Find by task
@@ -9,7 +11,7 @@ This page maps `docs/` by purpose and routes each feature to its starting docume
 - Before editing project docs: read `rules/documentation-rules.md` and the surrounding context of affected docs.
 - After a change that affects behavior, interfaces, data, workflows, or docs: follow `workflows/documentation-sync-workflow.md`.
 - Before changing a feature or subsystem: read its contract via the feature navigation below.
-- For repo procedures, check `workflows/`; for portable skills, check `../skills/README.md`.
+- For repo procedures, check `workflows/`; if this project maintains portable skills, link to its skill entry point here.
 
 ## Feature navigation
 
@@ -37,7 +39,7 @@ Placement rules:
 
 - **Procedure vs knowledge vs condition**: a fixed end-to-end sequence goes to `workflows/`; judgment principles and impact maps go to `guide/`; conditions the result must satisfy go to `specs/` or `rules/`. Workflows and guides link to specs instead of copying schemas.
 - **Spec vs rules**: definitions live only in `specs/` (one topic spec per topic; an umbrella system spec only gives the overview and links). Each rule states what must not regress and links to the spec section for details.
-- **Workflow vs skill**: decided by portability, not by attachments. Portable, independently triggerable tasks go to `../skills/` (a lone `SKILL.md` counts); repo-only procedures go to `workflows/`. One procedure has one home.
+- **Workflow vs skill**: decided by portability, not by attachments. Portable, independently triggerable tasks may go to the project’s skills directory if it has one; repo-only procedures go to `workflows/`. One procedure has one home.
 - **Requirement vs origin**: the requirement lives in `rules/` or `guide/`; how it came about lives in `design/`, linked both ways.
 - **Templates**: `templates/` holds this repo's own templates only. Templates distributed to other repos live in [the distribution location], outside `docs/` if `docs/` is not deployed.
 - **`agents/` exception**: it mirrors a portable template pack whose content is reusable across repos, so it stays a separate folder; each file still maps to a purpose (guardrails = rules, workflows = workflow, evals = acceptance, provenance = record). Link to `AGENTS.md` and `rules/` instead of repeating them.

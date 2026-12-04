@@ -5,11 +5,15 @@ import { PanoramicStage } from './components/PanoramicStage';
 import { WarpTransition } from './components/WarpTransition';
 import { wonderlandAudio } from './utils/audio';
 import { fmt, UI, useLang } from './i18n';
+import { useCipherMode } from './cipherMode';
+import { PORTALS_DATA } from './data/portalsData';
 
 const WELCOME_SEEN_KEY = 'aetheria_welcome_seen_v1';
 
 export default function App() {
   const lang = useLang();
+  const cipherMode = useCipherMode();
+  const visiblePortals = React.useMemo(() => PORTALS_DATA.filter(portal => cipherMode || !portal.cipherOnly), [cipherMode]);
   const [warpPortal, setWarpPortal] = useState<PortalItem | null>(null);
   const [sealedPortal, setSealedPortal] = useState<PortalItem | null>(null);
   const [activePortalId, setActivePortalId] = useState<string | null>(null);
@@ -85,11 +89,12 @@ export default function App() {
 
   return (
     <div className="relative w-screen h-screen overflow-hidden bg-[#05070c] text-[var(--ap-text)] select-none">
-      <TopBar lang={lang} onResetView={handleResetView} />
+      <TopBar lang={lang} onResetView={handleResetView} cipherMode={cipherMode} />
 
       <main className="w-full h-full pt-16 md:pt-[76px]">
         <PanoramicStage
           lang={lang}
+          portals={visiblePortals}
           onSelectPortal={handleSelectPortal}
           activePortalId={activePortalId}
           onHoverPortal={handleHoverPortal}
@@ -128,7 +133,7 @@ export default function App() {
               </h2>
             </div>
             <p className="ap-body portal-welcome-body">{UI.welcomeBody[lang]}</p>
-            <p className="ap-caption portal-welcome-open">{UI.welcomeOpen[lang]}</p>
+            <p className="ap-caption portal-welcome-open">{(cipherMode ? UI.welcomeOpenCipher : UI.welcomeOpen)[lang]}</p>
             <button type="button" onClick={handleStart} className="ap-btn-primary portal-welcome-start self-start" autoFocus>
               {UI.welcomeStart[lang]}
             </button>

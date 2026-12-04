@@ -4,19 +4,35 @@
   "categories": [
     {
       "id": "writing",
-      "title": { "en": "Writing", "zh-Hant": "寫作", "zh-Hans": "写作" }
+      "title": {
+        "en": "Writing",
+        "zh-Hant": "寫作",
+        "zh-Hans": "写作"
+      }
     },
     {
       "id": "workflow",
-      "title": { "en": "Workflow", "zh-Hant": "工作流", "zh-Hans": "工作流" }
+      "title": {
+        "en": "Workflow",
+        "zh-Hant": "工作流",
+        "zh-Hans": "工作流"
+      }
     },
     {
       "id": "site-building",
-      "title": { "en": "Site building", "zh-Hant": "網站開發", "zh-Hans": "网站开发" }
+      "title": {
+        "en": "Site building",
+        "zh-Hant": "網站開發",
+        "zh-Hans": "网站开发"
+      }
     },
     {
       "id": "learning",
-      "title": { "en": "Learning", "zh-Hant": "學習", "zh-Hans": "学习" }
+      "title": {
+        "en": "Learning",
+        "zh-Hant": "學習",
+        "zh-Hans": "学习"
+      }
     }
   ],
   "items": [
@@ -168,73 +184,132 @@
       "replaced_by": null
     },
     {
-      "id": "docs-readme-template",
+      "id": "docs-pack-template",
       "kind": "template",
       "category": "site-building",
       "title": {
-        "en": "docs/README.md",
-        "zh-Hant": "docs/README.md",
-        "zh-Hans": "docs/README.md"
+        "en": "Project Documentation Framework",
+        "zh-Hant": "專案文件架構範本",
+        "zh-Hans": "项目文档架构模板"
       },
       "summary": {
-        "en": "A docs/ entry template: classification by purpose and binding strength, placement rules, naming suffixes, and feature navigation.",
-        "zh-Hant": "docs/ 入口範本：依用途與約束力分類、放置規則、檔名後綴與功能導覽。",
-        "zh-Hans": "docs/ 入口模板：按用途与约束力分类、放置规则、文件名后缀与功能导览。"
+        "en": "A portable documentation entry, agent practices, maintenance rules, and adaptable document skeletons.",
+        "zh-Hant": "可攜的文件入口、Agent 規範、維護流程與各類文件骨架。",
+        "zh-Hans": "可移植的文档入口、Agent 规范、维护流程与各类文档骨架。"
       },
       "source": "data/Toolkit/resources/docs-readme-template.md",
       "reference": "Ludwig",
       "verified_with": null,
       "verified_at": null,
       "status": "active",
-      "replaced_by": null
-    },
-    {
-      "id": "agent-docs-pack-template",
-      "kind": "template",
-      "category": "workflow",
-      "title": {
-        "en": "docs/agents/ Pack",
-        "zh-Hant": "docs/agents/ 規範套組",
-        "zh-Hans": "docs/agents/ 规范套组"
-      },
-      "summary": {
-        "en": "A 4-file tool-agnostic docs/agents/ pack covering soft/hard guardrails, provenance failure logs, eval gates, and Scope-Build-Eval-Schedule workflows.",
-        "zh-Hant": "工具無關的 4 檔 docs/agents/ 範本套組：區分軟硬護欄、演進踩坑紀錄、Eval 驗收門檻與排程工作流。",
-        "zh-Hans": "与工具无关的 4 档 docs/agents/ 模板套组：区分软硬护栏、演进踩坑记录、Eval 验收门槛与调度工作流。"
-      },
-      "source": "data/Toolkit/resources/docs-agents/guardrails.md",
+      "replaced_by": null,
       "files": [
-        "guardrails.md",
-        "provenance.md",
-        "evals.md",
-        "workflows.md"
+        {
+          "path": "docs-readme-template.md",
+          "label": "README.md"
+        },
+        {
+          "path": "docs-agents/guardrails.md",
+          "label": "agents/guardrails.md"
+        },
+        {
+          "path": "docs-agents/provenance.md",
+          "label": "agents/provenance.md"
+        },
+        {
+          "path": "docs-agents/evals.md",
+          "label": "agents/evals.md"
+        },
+        {
+          "path": "docs-agents/workflows.md",
+          "label": "agents/workflows.md"
+        },
+        {
+          "path": "documentation-framework/rules/documentation-rules.md",
+          "label": "rules/documentation-rules.md"
+        },
+        {
+          "path": "documentation-framework/rules/verification-rules.md",
+          "label": "rules/verification-rules.md"
+        },
+        {
+          "path": "documentation-framework/workflows/documentation-sync-workflow.md",
+          "label": "workflows/documentation-sync-workflow.md"
+        },
+        {
+          "path": "documentation-framework/specs/feature-spec.md",
+          "label": "specs/feature-spec.md"
+        },
+        {
+          "path": "documentation-framework/rules/feature-rules.md",
+          "label": "rules/feature-rules.md"
+        },
+        {
+          "path": "documentation-framework/workflows/task-workflow.md",
+          "label": "workflows/task-workflow.md"
+        },
+        {
+          "path": "documentation-framework/guide/decision-guide.md",
+          "label": "guide/decision-guide.md"
+        },
+        {
+          "path": "documentation-framework/design/decision-design.md",
+          "label": "design/decision-design.md"
+        },
+        {
+          "path": "documentation-framework/tech/implementation.md",
+          "label": "tech/implementation.md"
+        },
+        {
+          "path": "documentation-framework/templates/document-templates.md",
+          "label": "templates/document-templates.md"
+        }
       ],
-      "reference": "Ludwig",
-      "verified_with": null,
-      "verified_at": null,
-      "status": "active",
-      "replaced_by": null
+      "root_folder": "docs"
     },
     {
-      "id": "source-driven-content-guide",
-      "kind": "guide",
-      "category": "workflow",
+      "id": "ieee-conference-paper",
+      "kind": "template",
+      "category": "writing",
       "title": {
-        "en": "Source-driven content checklist",
-        "zh-Hant": "單一來源內容檢查表",
-        "zh-Hans": "单一来源内容检查表"
+        "en": "IEEE Conference Paper Templates",
+        "zh-Hant": "IEEE 會議論文範本",
+        "zh-Hans": "IEEE 会议论文模板"
       },
       "summary": {
-        "en": "A short guide distilled from this project's source, build, index, and review workflow.",
-        "zh-Hant": "從本站的 source、生成、索引與審閱流程整理出的通用檢查表。",
-        "zh-Hans": "从本站的 source、生成、索引与审阅流程整理出的通用检查表。"
+        "en": "User-supplied Word and LaTeX conference templates, with an IEEE source link and preparation guide.",
+        "zh-Hant": "提供的 Word 與 LaTeX 會議論文範本，附 IEEE 官方來源與使用指南。",
+        "zh-Hans": "提供的 Word 与 LaTeX 会议论文模板，附 IEEE 官方来源与使用指南。"
       },
-      "source": "data/Toolkit/resources/source-driven-content-guide.md",
-      "reference": "Ludwig",
+      "source": "data/Toolkit/resources/ieee-conference-paper/README.md",
+      "reference": "https://conferences.ieeeauthorcenter.ieee.org/write-your-paper/authoring-tools-and-templates/",
       "verified_with": null,
       "verified_at": null,
       "status": "active",
-      "replaced_by": null
+      "replaced_by": null,
+      "root_folder": "ieee-conference-paper",
+      "files": [
+        {
+          "path": "README.md",
+          "label": "README.md"
+        },
+        {
+          "path": "latex/conference-template.tex",
+          "label": "latex/conference-template.tex"
+        },
+        {
+          "path": "latex/IEEEtran.cls",
+          "label": "latex/IEEEtran.cls"
+        },
+        {
+          "path": "latex/fig1.png",
+          "label": "latex/fig1.png"
+        },
+        {
+          "path": "word/conference-template.docx",
+          "label": "word/conference-template.docx"
+        }
+      ]
     },
     {
       "id": "knowledge-scaffolding-review",
