@@ -10,8 +10,8 @@
 
 ## 2026-12-04 Prompt 命名
 
-- Background：作者希望 Toolkit Prompt 命名更專業簡潔。
-- Status：Prompt 三語標題已精簡；選擇題練習整合進測驗出題，兩種模式各保留預設並支援自訂。
+- Background：作者希望 Toolkit Prompt 命名更專業簡潔，並修正對話筆記的語意。
+- Status：Prompt 三語標題已精簡；選擇題練習整合進測驗出題（保留預設並支援自訂）；`discussion-to-notes` 改名為 `Note Extractor`／`筆記萃取`，Prompt 明確要求重新消化並按邏輯重組、不照抄原序且不遺漏知識點。
 - Open Issues：無。
 - Next Steps：等待作者驗收 `REVIEW.md`。
 

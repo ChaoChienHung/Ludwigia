@@ -391,14 +391,14 @@
       "kind": "prompt",
       "category": "learning",
       "title": {
-        "en": "Discussion Notes",
-        "zh-Hant": "對話筆記",
-        "zh-Hans": "对话笔记"
+        "en": "Note Extractor",
+        "zh-Hant": "筆記萃取",
+        "zh-Hans": "笔记萃取"
       },
       "summary": {
-        "en": "Turns the conversation above into detailed, copy-ready flat Markdown notes without condensing or losing information.",
-        "zh-Hant": "把前面的對話整理成可直接複製的詳細扁平 Markdown 筆記，不壓縮、不遺漏資訊。",
-        "zh-Hans": "把前面的对话整理成可直接复制的详细扁平 Markdown 笔记，不压缩、不遗漏信息。"
+        "en": "Digests and logically reorganizes the discussion above into copy-ready flat Markdown notes without losing any key points.",
+        "zh-Hant": "將前面的討論重新消化並按邏輯重組，輸出可直接複製的扁平 Markdown 筆記，保留所有知識點不遺漏。",
+        "zh-Hans": "将前面的讨论重新消化并按逻辑重组，输出可直接复制的扁平 Markdown 笔记，保留所有知识点不遗漏。"
       },
       "source": "data/Toolkit/prompts/discussion-to-notes.md",
       "reference": "Ludwig",

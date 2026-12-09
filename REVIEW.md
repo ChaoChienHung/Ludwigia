@@ -5,9 +5,9 @@
 ## 待作者驗收（Awaiting review）
 
 - [ ] 2026-12-04 Toolkit Prompt 命名
-    - 已完成：精簡 Prompt 的三語標題，將選擇題練習整合進測驗出題；兩種模式保留原有預設，題數與難度可自訂。
-    - 驗證：`python3 -m unittest tests.test_toolkit_data`。
-    - Review 重點：名稱的語氣、辨識度與兩種出題模式。
+    - 已完成：精簡 Prompt 的三語標題，將選擇題練習整合進測驗出題（兩種模式保留原有預設，題數與難度可自訂）；`discussion-to-notes` 改名為 `Note Extractor`／`筆記萃取`，並調整 Prompt 與摘要，明確要求重新消化並按邏輯重組，保留所有知識點而非逐字照搬。
+    - 驗證：`python3 -m unittest tests.test_toolkit_data tests.test_handoff`、`python3 cli.py test`。
+    - Review 重點：名稱的語氣、辨識度、兩種出題模式，以及 `Note Extractor` 的指令表達。
 
 - [ ] 2026-12-04 Pensieve 密語入口
     - 已完成：Portals 全景門、快捷按鈕與歡迎文案依 Ludwig 密語偏好顯示；一般模式仍可使用 Garden，Pensieve 直接連結沿用既有解鎖畫面。
