@@ -4,10 +4,10 @@
 
 ## 待作者驗收（Awaiting review）
 
-- [ ] 2026-12-04 Toolkit Prompt 命名
-    - 已完成：精簡 Prompt 的三語標題，將選擇題練習整合進測驗出題（兩種模式保留原有預設，題數與難度可自訂）；`discussion-to-notes` 改名為 `Note Extractor`／`筆記萃取`，並調整 Prompt 與摘要，明確要求重新消化並按邏輯重組，保留所有知識點而非逐字照搬。
+- [ ] 2026-12-04 Toolkit Prompt 命名與擴充整合
+    - 已完成：精簡三語標題並整合擴充至 19 則 Prompt。既有的 `quiz-generator` 納入高難度純單選（S0–S4 熟練度與高混淆干擾項）與逐題互動模式；`answer-grader` 支援鼓勵／嚴格考試雙模式；`discussion-to-notes` 改名為 `Note Extractor`／`筆記萃取` 並明確要求重消化按邏輯重組。另整併新增 14 則：`prose-polish`（中英雙語＋最小化文法修正）、`plain-language-explainer`、`paper-analysis`、`first-principles`、`article-reader`、`framework-stress-test`、`code-study`、`algorithm-coach`（中英雙語）、`vocabulary-drill`（中英雙語）、`field-roadmap`、`data-analysis`、`resume-optimizer`、`advisory-council`、`prompt-architect`。
     - 驗證：`python3 -m unittest tests.test_toolkit_data tests.test_handoff`、`python3 cli.py test`。
-    - Review 重點：名稱的語氣、辨識度、兩種出題模式，以及 `Note Extractor` 的指令表達。
+    - Review 重點：各整合 Prompt 的模式切換參數、命名與摘要，以及中英雙語分頁呈現。
 
 - [ ] 2026-12-04 Pensieve 密語入口
     - 已完成：Portals 全景門、快捷按鈕與歡迎文案依 Ludwig 密語偏好顯示；一般模式仍可使用 Garden，Pensieve 直接連結沿用既有解鎖畫面。

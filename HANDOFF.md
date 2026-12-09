@@ -10,8 +10,8 @@
 
 ## 2026-12-04 Prompt 命名
 
-- Background：作者希望 Toolkit Prompt 命名更專業簡潔，並修正對話筆記的語意。
-- Status：Prompt 三語標題已精簡；選擇題練習整合進測驗出題（保留預設並支援自訂）；`discussion-to-notes` 改名為 `Note Extractor`／`筆記萃取`，Prompt 明確要求重新消化並按邏輯重組、不照抄原序且不遺漏知識點。
+- Background：作者希望精簡並整合 Toolkit Prompt 庫（涵蓋閱讀、寫作、學習與分析工作流）。
+- Status：現有 5 則 Prompt 已調整（`quiz-generator` 納入高難度純單選與逐題互動，`answer-grader` 納入鼓勵／嚴格考試雙模式，`discussion-to-notes` 改為 `Note Extractor`／`筆記萃取`）；新增整合 14 則 Prompt（含 `prose-polish`、`plain-language-explainer`、`paper-analysis`、`first-principles`、`article-reader`、`framework-stress-test`、`code-study`、`algorithm-coach`、`vocabulary-drill`、`field-roadmap`、`data-analysis`、`resume-optimizer`、`advisory-council`、`prompt-architect`），共 19 則。
 - Open Issues：無。
 - Next Steps：等待作者驗收 `REVIEW.md`。
 

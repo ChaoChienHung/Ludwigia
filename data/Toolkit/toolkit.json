@@ -342,9 +342,9 @@
         "zh-Hans": "测验出题"
       },
       "summary": {
-        "en": "Generate mixed-format quizzes or advanced multiple-choice practice from notes, with configurable settings.",
-        "zh-Hant": "依筆記出混合題型測驗或進階選擇題，可自訂設定。",
-        "zh-Hans": "根据笔记生成混合题型测验或进阶选择题，可自定义设置。"
+        "en": "Generate mixed-format, multiple-choice, or high-difficulty single-choice quizzes from notes, either in batch or interactively.",
+        "zh-Hant": "依筆記出混合題型、進階選擇題或高難度純單選測驗，支援一次出題或逐題互動與自訂設定。",
+        "zh-Hans": "根据笔记生成混合题型、进阶选择题或高难度纯单选测验，支持一次出题或逐题互动与自定义设置。"
       },
       "source": "data/Toolkit/prompts/quiz-generator.en.md",
       "files": [
@@ -375,9 +375,9 @@
         "zh-Hans": "答案评阅"
       },
       "summary": {
-        "en": "Scores your answer out of 100 on conceptual understanding and reasoning, gives encouraging feedback, and ends with a model 100/100 answer.",
-        "zh-Hant": "以概念理解與推理為主，替你的作答打 100 分制分數並給出鼓勵式回饋，最後附上滿分範例解答。",
-        "zh-Hans": "以概念理解与推理为主，替你的作答打 100 分制分数并给出鼓励式反馈，最后附上满分范例解答。"
+        "en": "Scores your answer out of 100 on conceptual understanding in encouraging or exam-strict mode, ending with a model 100/100 answer.",
+        "zh-Hant": "以概念理解為主替作答打分，可選鼓勵模式或嚴格考試模式（附記憶要點與高分關鍵），最後提供滿分範例解答。",
+        "zh-Hans": "以概念理解为主替作答打分，可选鼓励模式或严格考试模式（附记忆要点与高分关键），最后提供满分范例解答。"
       },
       "source": "data/Toolkit/prompts/answer-grader.md",
       "reference": "Ludwig",
@@ -422,6 +422,336 @@
         "zh-Hans": "依读者身份与目的，只萃取文章中与你相关的重点，说明为何重要并建议下一步。"
       },
       "source": "data/Toolkit/prompts/relevance-filter.md",
+      "reference": "Ludwig",
+      "verified_with": null,
+      "verified_at": null,
+      "status": "active",
+      "replaced_by": null
+    },
+    {
+      "id": "prose-polish",
+      "kind": "prompt",
+      "category": "writing",
+      "title": {
+        "en": "Prose Polish",
+        "zh-Hant": "文章潤飾與去 AI 味",
+        "zh-Hans": "文章润饰与去 AI 味"
+      },
+      "summary": {
+        "en": "Eliminates AI tone and logical gaps with natural transitions, or performs minimal grammar correction, while preserving custom tags and syncing <draft>.",
+        "zh-Hant": "消除文章割裂感與 AI 詠嘆調並保留自訂標籤與同步 <draft> 骨架，或切換為最小化文法修正。",
+        "zh-Hans": "消除文章割裂感与 AI 咏叹调并保留自定义标签与同步 <draft> 骨架，或切换为最小化文法修正。"
+      },
+      "source": "data/Toolkit/prompts/prose-polish.en.md",
+      "files": [
+        {
+          "path": "prose-polish.en.md",
+          "label": "English",
+          "lang": "en"
+        },
+        {
+          "path": "prose-polish.zh-Hant.md",
+          "label": "繁體中文",
+          "lang": "zh-Hant"
+        }
+      ],
+      "reference": "Ludwig",
+      "verified_with": null,
+      "verified_at": null,
+      "status": "active",
+      "replaced_by": null
+    },
+    {
+      "id": "plain-language-explainer",
+      "kind": "prompt",
+      "category": "writing",
+      "title": {
+        "en": "Plain-Language Explainer",
+        "zh-Hant": "白話文拆解",
+        "zh-Hans": "白话文拆解"
+      },
+      "summary": {
+        "en": "Preserves the original article structure while weaving in plain-language intuition, extreme-case walkthroughs, and explanations for counterintuitive formulas.",
+        "zh-Hant": "保留原文脈絡並融入白話文解釋，以生活比喻、極端案例推演及公式盲點解析強化技術文本。",
+        "zh-Hans": "保留原文脉络并融入白话文解释，以生活比喻、极端案例推演及公式盲点解析强化技术文本。"
+      },
+      "source": "data/Toolkit/prompts/plain-language-explainer.md",
+      "reference": "Ludwig",
+      "verified_with": null,
+      "verified_at": null,
+      "status": "active",
+      "replaced_by": null
+    },
+    {
+      "id": "paper-analysis",
+      "kind": "prompt",
+      "category": "learning",
+      "title": {
+        "en": "Paper Analysis",
+        "zh-Hant": "論文深度解析",
+        "zh-Hans": "论文深度解析"
+      },
+      "summary": {
+        "en": "Extracts the core signal of an ML/DL paper across 13 dimensions—novelty, mechanism, results, failure modes, and reproducibility—with an optional fast-scan mode.",
+        "zh-Hant": "從 13 個面向剖析機器學習／深度學習論文的核心創新、機制、實驗表現、失敗模式與可重現性，支援快速掃描模式。",
+        "zh-Hans": "从 13 个维度剖析机器学习／深度学习论文的核心创新、机制、实验表现、失败模式与可重现性，支持快速扫描模式。"
+      },
+      "source": "data/Toolkit/prompts/paper-analysis.md",
+      "reference": "Ludwig",
+      "verified_with": null,
+      "verified_at": null,
+      "status": "active",
+      "replaced_by": null
+    },
+    {
+      "id": "first-principles",
+      "kind": "prompt",
+      "category": "learning",
+      "title": {
+        "en": "First Principles Breakdown",
+        "zh-Hant": "第一原理拆解",
+        "zh-Hans": "第一原理拆解"
+      },
+      "summary": {
+        "en": "Breaks down a concept or MCQ in four stages: origin and underlying logic, one-line TL;DR, short-answer challenge, and concise grading key.",
+        "zh-Hant": "分四階段深度拆解單一知識點或選擇題：脈絡與底層邏輯、一句話 TL;DR、簡答挑戰題與精簡評分標準。",
+        "zh-Hans": "分四阶段深度拆解单一知识点或选择题：脉络与底层逻辑、一句话 TL;DR、简答挑战题与精简评分标准。"
+      },
+      "source": "data/Toolkit/prompts/first-principles.md",
+      "reference": "Ludwig",
+      "verified_with": null,
+      "verified_at": null,
+      "status": "active",
+      "replaced_by": null
+    },
+    {
+      "id": "article-reader",
+      "kind": "prompt",
+      "category": "learning",
+      "title": {
+        "en": "Article Reader",
+        "zh-Hant": "文章精讀導覽",
+        "zh-Hans": "文章精读导览"
+      },
+      "summary": {
+        "en": "Guides reading with objective summaries, core concept Q&A, or a 4-step interactive deep dive into chosen themes.",
+        "zh-Hant": "提供客觀摘要、核心概念問答，或四步驟互動式精讀引導，依選擇主題深入拆解並生成強化問題。",
+        "zh-Hans": "提供客观摘要、核心概念问答，或四步骤互动式精读引导，依选择主题深入拆解并生成强化问题。"
+      },
+      "source": "data/Toolkit/prompts/article-reader.md",
+      "reference": "Ludwig",
+      "verified_with": null,
+      "verified_at": null,
+      "status": "active",
+      "replaced_by": null
+    },
+    {
+      "id": "framework-stress-test",
+      "kind": "prompt",
+      "category": "learning",
+      "title": {
+        "en": "Framework Stress-Test",
+        "zh-Hant": "框架深度剖析出題",
+        "zh-Hans": "框架深度剖析出题"
+      },
+      "summary": {
+        "en": "Generates 50 analytical questions strictly bounded by an article's theoretical framework, covering mechanisms, comparisons, scenarios, and edge cases.",
+        "zh-Hant": "嚴格鎖定理論文章內部框架生成 50 道深度分析題，涵蓋機制、比較、情境推演與邊界條件，並附分步解答。",
+        "zh-Hans": "严格锁定理论文章内部框架生成 50 道深度分析题，涵盖机制、比较、情境推演与边界条件，并附分步解答。"
+      },
+      "source": "data/Toolkit/prompts/framework-stress-test.md",
+      "reference": "Ludwig",
+      "verified_with": null,
+      "verified_at": null,
+      "status": "active",
+      "replaced_by": null
+    },
+    {
+      "id": "code-study",
+      "kind": "prompt",
+      "category": "learning",
+      "title": {
+        "en": "Code Review & Notes",
+        "zh-Hant": "程式碼解析與筆記",
+        "zh-Hans": "代码解析与笔记"
+      },
+      "summary": {
+        "en": "Explains and debugs code in plain English, turns code into flat copy-ready study notes, or generates comprehension quizzes.",
+        "zh-Hant": "白話解說程式碼與潛在 Bug、整理成可直接複製的扁平學習筆記，或生成涵蓋語法與除錯的理解測驗。",
+        "zh-Hans": "白话解说代码与潜在 Bug、整理成可直接复制的扁平学习笔记，或生成涵盖语法与调试的理解测验。"
+      },
+      "source": "data/Toolkit/prompts/code-study.md",
+      "reference": "Ludwig",
+      "verified_with": null,
+      "verified_at": null,
+      "status": "active",
+      "replaced_by": null
+    },
+    {
+      "id": "algorithm-coach",
+      "kind": "prompt",
+      "category": "learning",
+      "title": {
+        "en": "Algorithm Coach",
+        "zh-Hant": "演算法刷題教練",
+        "zh-Hans": "算法刷题教练"
+      },
+      "summary": {
+        "en": "Coaches LeetCode and algorithm practice with hints-first walkthroughs in English or Socratic pair-programming guidance in Traditional Chinese.",
+        "zh-Hant": "提供英文版提示＋完整思路推導，或繁中版不先洩漏答案的蘇格拉底式模擬面試與 Code Review 引導。",
+        "zh-Hans": "提供英文版提示＋完整思路推导，或繁中版不先泄漏答案的苏格拉底式模拟面试与 Code Review 引导。"
+      },
+      "source": "data/Toolkit/prompts/algorithm-coach.en.md",
+      "files": [
+        {
+          "path": "algorithm-coach.en.md",
+          "label": "English",
+          "lang": "en"
+        },
+        {
+          "path": "algorithm-coach.zh-Hant.md",
+          "label": "繁體中文",
+          "lang": "zh-Hant"
+        }
+      ],
+      "reference": "Ludwig",
+      "verified_with": null,
+      "verified_at": null,
+      "status": "active",
+      "replaced_by": null
+    },
+    {
+      "id": "vocabulary-drill",
+      "kind": "prompt",
+      "category": "learning",
+      "title": {
+        "en": "Vocabulary Drill",
+        "zh-Hant": "詞彙測驗",
+        "zh-Hans": "词汇测验"
+      },
+      "summary": {
+        "en": "Creates interactive or worksheet vocabulary tests for advanced English (IELTS) or literary Chinese word lists with contextual MCQs and fill-in-the-blanks.",
+        "zh-Hant": "針對英文高階詞彙（IELTS）或中文文學詞語生成選擇與填空測驗，支援逐題互動與一次出題。",
+        "zh-Hans": "针对英文高阶词汇（IELTS）或中文文学词语生成选择与填空测验，支持逐题互动与一次出题。"
+      },
+      "source": "data/Toolkit/prompts/vocabulary-drill.en.md",
+      "files": [
+        {
+          "path": "vocabulary-drill.en.md",
+          "label": "English",
+          "lang": "en"
+        },
+        {
+          "path": "vocabulary-drill.zh-Hant.md",
+          "label": "繁體中文",
+          "lang": "zh-Hant"
+        }
+      ],
+      "reference": "Ludwig",
+      "verified_with": null,
+      "verified_at": null,
+      "status": "active",
+      "replaced_by": null
+    },
+    {
+      "id": "field-roadmap",
+      "kind": "prompt",
+      "category": "learning",
+      "title": {
+        "en": "Field Roadmap",
+        "zh-Hant": "領域學習路線圖",
+        "zh-Hans": "领域学习路线图"
+      },
+      "summary": {
+        "en": "Maps out an efficient strategy to enter a new field: reality check, stage-based milestones, pitfalls, timelines, and a 30-60-90 day plan.",
+        "zh-Hant": "以實務視角規劃新領域的切入路線：現實盤點、分階段里程碑、常見誤區、時間預期與 30–60–90 天行動計畫。",
+        "zh-Hans": "以实务视角规划新领域的切入路线：现实盘点、分阶段里程碑、常见误区、时间预期与 30–60–90 天行动计划。"
+      },
+      "source": "data/Toolkit/prompts/field-roadmap.md",
+      "reference": "Ludwig",
+      "verified_with": null,
+      "verified_at": null,
+      "status": "active",
+      "replaced_by": null
+    },
+    {
+      "id": "data-analysis",
+      "kind": "prompt",
+      "category": "workflow",
+      "title": {
+        "en": "Data Analysis",
+        "zh-Hant": "資料分析與視覺化",
+        "zh-Hans": "数据分析与可视化"
+      },
+      "summary": {
+        "en": "Performs structured dataset analysis covering data quality, trends, segment comparisons, statistical metrics, visualization ideas, and plain-language takeaways.",
+        "zh-Hant": "系統化剖析資料集品質、關鍵趨勢、分群比較、統計摘要、視覺化建議與非技術受眾也能理解的行動結論。",
+        "zh-Hans": "系统化剖析数据集质量、关键趋势、分群比较、统计摘要、可视化建议与非技术受众也能理解的行动结论。"
+      },
+      "source": "data/Toolkit/prompts/data-analysis.md",
+      "reference": "Ludwig",
+      "verified_with": null,
+      "verified_at": null,
+      "status": "active",
+      "replaced_by": null
+    },
+    {
+      "id": "resume-optimizer",
+      "kind": "prompt",
+      "category": "workflow",
+      "title": {
+        "en": "Resume Optimizer",
+        "zh-Hant": "履歷優化（ATS）",
+        "zh-Hans": "简历优化（ATS）"
+      },
+      "summary": {
+        "en": "Extracts job-description keywords and tailors an ATS-friendly resume with measurable impact without fabricating unsubstantiated experience.",
+        "zh-Hant": "萃取職缺關鍵字並對照履歷重排重點與量化成果，產出 ATS 友善履歷且絕不捏造經歷。",
+        "zh-Hans": "萃取职位关键词并对照简历重排重点与量化成果，产出 ATS 友好简历且绝不捏造经历。"
+      },
+      "source": "data/Toolkit/prompts/resume-optimizer.md",
+      "reference": "Ludwig",
+      "verified_with": null,
+      "verified_at": null,
+      "status": "active",
+      "replaced_by": null
+    },
+    {
+      "id": "advisory-council",
+      "kind": "prompt",
+      "category": "workflow",
+      "title": {
+        "en": "Advisory Council",
+        "zh-Hant": "虛擬智囊團",
+        "zh-Hans": "虚拟智囊团"
+      },
+      "summary": {
+        "en": "Simulates a structured roundtable and crossfire debate among five chosen thinkers to unpack complex decisions and tradeoffs.",
+        "zh-Hant": "模擬五位指定思想家或專家的圓桌討論與交鋒辯論，拆解複雜決策的張力與權衡並提出反思總結。",
+        "zh-Hans": "模拟五位指定思想家或专家的圆桌讨论与交锋辩论，拆解复杂决策的张力与权衡并提出反思总结。"
+      },
+      "source": "data/Toolkit/prompts/advisory-council.md",
+      "reference": "Ludwig",
+      "verified_with": null,
+      "verified_at": null,
+      "status": "active",
+      "replaced_by": null
+    },
+    {
+      "id": "prompt-architect",
+      "kind": "prompt",
+      "category": "workflow",
+      "title": {
+        "en": "Prompt Architect",
+        "zh-Hant": "Prompt 迭代設計",
+        "zh-Hans": "Prompt 迭代设计"
+      },
+      "summary": {
+        "en": "Iteratively crafts and stress-tests a custom prompt through draft generation, strict critique, and up to three clarifying questions.",
+        "zh-Hant": "透過草稿生成、嚴格批判與最多三個釐清問題的反覆迭代，協助打磨符合個人語氣的專屬 Prompt。",
+        "zh-Hans": "通过草稿生成、严格批判与最多三个澄清问题的反复迭代，协助打磨符合个人语气的专属 Prompt。"
+      },
+      "source": "data/Toolkit/prompts/prompt-architect.md",
       "reference": "Ludwig",
       "verified_with": null,
       "verified_at": null,
