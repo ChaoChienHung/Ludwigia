@@ -4,6 +4,11 @@
 
 ## 待作者驗收（Awaiting review）
 
+- [ ] 2026-12-10 因果邏輯鏈寫作框架整合與 Prompt 同步
+    - 已完成：將「由約束逼出解法」五步因果邏輯鏈（含召回 BCE → Pairwise/Softmax 範例）整合進 `docs/guide/writing-guide.md`（`<draft>` 可選補記與 §5 寫作技巧）、`docs/rules/content-authoring-rules.md` 與 `docs/templates/writing-templates.md`（§10 因果推導型模板）；`knowledge-scaffolding-review.md` 新增推導跳步檢查；`discussion-to-notes.md`（Note Extractor）加入箭頭（`->`）因果邏輯鏈擷取規範並同步 `toolkit.json` 摘要；於 `ARTICLES.md` 新增《為什麼召回不該直接用 Pointwise BCE？》短文題目（含工作區未 commit，待作者確認後提交）。
+    - 驗證：`python3 -m unittest tests.test_toolkit_data tests.test_handoff tests.test_doc_templates tests.test_doc_naming`、`python3 cli.py test`。
+    - Review 重點：`writing-guide.md` §5 與 `discussion-to-notes.md` 的邏輯鏈表達是否貼合直覺。
+
 - [ ] 2026-12-04 Toolkit Prompt 命名與擴充整合
     - 已完成：精簡三語標題並整合擴充至 19 則 Prompt。既有的 `quiz-generator` 納入高難度純單選（S0–S4 熟練度與高混淆干擾項）與逐題互動模式；`answer-grader` 支援鼓勵／嚴格考試雙模式；`discussion-to-notes` 改名為 `Note Extractor`／`筆記萃取` 並明確要求重消化按邏輯重組。另整併新增 14 則：`prose-polish`（中英雙語＋最小化文法修正）、`plain-language-explainer`、`paper-analysis`、`first-principles`、`article-reader`、`framework-stress-test`、`code-study`、`algorithm-coach`（中英雙語）、`vocabulary-drill`（中英雙語）、`field-roadmap`、`data-analysis`、`resume-optimizer`、`advisory-council`、`prompt-architect`。
     - 驗證：`python3 -m unittest tests.test_toolkit_data tests.test_handoff`、`python3 cli.py test`。

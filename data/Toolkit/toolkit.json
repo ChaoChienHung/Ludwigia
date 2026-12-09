@@ -396,9 +396,9 @@
         "zh-Hans": "笔记萃取"
       },
       "summary": {
-        "en": "Digests and logically reorganizes the discussion above into copy-ready flat Markdown notes without losing any key points.",
-        "zh-Hant": "將前面的討論重新消化並按邏輯重組，輸出可直接複製的扁平 Markdown 筆記，保留所有知識點不遺漏。",
-        "zh-Hans": "将前面的讨论重新消化并按逻辑重组，输出可直接复制的扁平 Markdown 笔记，保留所有知识点不遗漏。"
+        "en": "Digests and logically reorganizes the discussion above into copy-ready flat Markdown notes, preserving key points and unbroken causal logic chains.",
+        "zh-Hant": "將前面的討論重新消化並按邏輯重組，輸出可直接複製的扁平 Markdown 筆記，完整保留知識點與因果推導邏輯鏈。",
+        "zh-Hans": "将前面的讨论重新消化并按逻辑重组，输出可直接复制的扁平 Markdown 笔记，完整保留知识点与因果推导逻辑链。"
       },
       "source": "data/Toolkit/prompts/discussion-to-notes.md",
       "reference": "Ludwig",

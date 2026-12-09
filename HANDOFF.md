@@ -4,14 +4,14 @@
 
 ## 快照（Snapshot）
 
-- 更新：2026-12-01。分支 `docs/portable-doc-paradigm`（已推三個 commit：`f820e33`、`a658f67`、`89fddce`）；本輪文件整併與 Toolkit 資料夾樹尚未 commit。
-- 停點：作者用餐前要求「都做」：分工表收斂、specs／rules 去重、`site-design.md` 拆分、根文件範本對齊、Toolkit 資料夾樹。皆已完成；`python3 cli.py test` 全過，瀏覽器桌機／手機驗證 Toolkit 頁。
+- 更新：2026-12-10。所有開發分支已合併至 `main`（`b3483d1`）並刪除舊分支；本輪「因果邏輯鏈寫作框架、Prompt 同步與 `ARTICLES.md` 題目」位於工作區尚未 commit。
+- 停點：完成 `writing-guide.md`、`content-authoring-rules.md`、`writing-templates.md`、`knowledge-scaffolding-review.md`、`discussion-to-notes.md`、`toolkit.json` 與 `ARTICLES.md` 整合；等待作者確認是否提交與推送。
 - 工作區：`notes/mtgr/` 改動來源不明、`ludwigia-article-plan.md` 與 `notes/business-recsys-and-generative-retrieval-practice/` 含內部素材，三者都不提交。以 `git status --short` 核對。
 
 ## 2026-12-04 Prompt 命名
 
 - Background：作者希望精簡並整合 Toolkit Prompt 庫（涵蓋閱讀、寫作、學習與分析工作流）。
-- Status：現有 5 則 Prompt 已調整（`quiz-generator` 納入高難度純單選與逐題互動，`answer-grader` 納入鼓勵／嚴格考試雙模式，`discussion-to-notes` 改為 `Note Extractor`／`筆記萃取`）；新增整合 14 則 Prompt（含 `prose-polish`、`plain-language-explainer`、`paper-analysis`、`first-principles`、`article-reader`、`framework-stress-test`、`code-study`、`algorithm-coach`、`vocabulary-drill`、`field-roadmap`、`data-analysis`、`resume-optimizer`、`advisory-council`、`prompt-architect`），共 19 則。
+- Status：共 19 則 Prompt；`discussion-to-notes`（Note Extractor）與 `knowledge-scaffolding-review` 已納入因果邏輯鏈（`->`）規則。
 - Open Issues：無。
 - Next Steps：等待作者驗收 `REVIEW.md`。
 

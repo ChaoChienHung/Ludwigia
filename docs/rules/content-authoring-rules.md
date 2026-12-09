@@ -78,6 +78,7 @@
     - **底層先鋪齊成群（Clustered Foundation Layer）**：引入進階機制、高階抽象或複雜架構前，先在底層完整鋪墊同層級的先備地基（生活直覺、問題意識／痛點、物理或業務約束、核心線索群），嚴禁突兀空降孤立的高階術語或解法。
     - **逐層穩步向上堆疊（Hierarchical Upward Stacking）**：以底層線索向上衍生中階機制與引理（Intermediate Lemma），再組合出頂層架構、高階抽象與極限邊界；每一層新概念必有前一層承托（Causal Scaffolding）。
     - **消除認知斷崖與割裂感（Eliminate Cognitive Whiplash）**：嚴禁「空中樓閣」（未鋪陳直接跳結論）、「概念倒置」（用更晦澀的高階概念解釋低階直覺）與「板塊孤島拼貼」（段落缺乏因果銜接）。底層多維度／子分支應成批交代清晰後再上升到下一階。
+    - **因果邏輯鏈（Constraint-to-Solution Chain）**：關鍵機制、損失函數或架構選擇的引入，應能回溯到前一步的事實約束、假設失效或核心不變量，避免無前提空降結論（寫法與範例見 `docs/guide/writing-guide.md`）。
 - **Agent-assisted 寫作底線**：前面的整理／填充／重組可簡化或委派，但最後的人類全盤 proofread 不得省略。
 - **Markdown List Authoring**：
   - ordered / unordered item 若帶 continuation paragraph，該段落必須縮排 `4 spaces`。
