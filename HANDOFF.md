@@ -4,8 +4,8 @@
 
 ## 快照（Snapshot）
 
-- 更新：2026-12-10。所有開發分支已合併至 `main`（`b3483d1`）並刪除舊分支；本輪「因果邏輯鏈寫作框架、Prompt 同步與 `ARTICLES.md` 題目」位於工作區尚未 commit。
-- 停點：完成 `writing-guide.md`、`content-authoring-rules.md`、`writing-templates.md`、`knowledge-scaffolding-review.md`、`discussion-to-notes.md`、`toolkit.json` 與 `ARTICLES.md` 整合；等待作者確認是否提交與推送。
+- 更新：2026-12-11。分支 `main` 整合圖片淡入、Notes/Writing/Canvas 12 篇分頁、Toolkit 複製 Toast 與 `Writing.png`/`Notes.png` 縮圖瘦身；證照與筆記大圖維持原解析度（GIF 與原尺寸 WebP 轉換待日後有 `ffmpeg`/`cwebp` 再做）。
+- 停點：本輪已驗證並待驗收 `REVIEW.md`。
 - 工作區：`notes/mtgr/` 改動來源不明、`ludwigia-article-plan.md` 與 `notes/business-recsys-and-generative-retrieval-practice/` 含內部素材，三者都不提交。以 `git status --short` 核對。
 
 ## 2026-12-04 Prompt 命名

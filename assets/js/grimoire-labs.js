@@ -44,6 +44,7 @@
       replacedBy: 'Use instead',
       copy: 'Copy text',
       copied: 'Copied',
+      copiedToast: 'Copied full text to clipboard',
       copyFailed: 'Copy failed',
       binaryNotice: 'Binary file: download it to open.', download: 'Download file', downloadBundle: 'Download folder (.zip)', downloading: 'Preparing…', downloadFailed: 'Download failed',
       source: 'View raw file',
@@ -94,6 +95,7 @@
       replacedBy: '改用',
       copy: '複製全文',
       copied: '已複製',
+      copiedToast: '已複製全文',
       copyFailed: '複製失敗',
       binaryNotice: '此為二進位檔案，請下載後開啟。', download: '下載檔案', downloadBundle: '下載資料夾（.zip）', downloading: '準備中…', downloadFailed: '下載失敗',
       source: '查看原始檔',
@@ -144,6 +146,7 @@
       replacedBy: '改用',
       copy: '复制全文',
       copied: '已复制',
+      copiedToast: '已复制全文',
       copyFailed: '复制失败',
       binaryNotice: '此为二进制文件，请下载后打开。', download: '下载文件', downloadBundle: '下载文件夹（.zip）', downloading: '准备中…', downloadFailed: '下载失败',
       source: '查看原始文件',
@@ -285,6 +288,32 @@
     const i = el('i', className);
     i.setAttribute('aria-hidden', 'true');
     return i;
+  }
+
+  function showToast(message, isError = false) {
+    let toast = document.getElementById('grimoire-toast');
+    if (!toast) {
+      toast = el('div', 'grimoire-toast');
+      toast.id = 'grimoire-toast';
+      toast.setAttribute('role', 'status');
+      toast.setAttribute('aria-live', 'polite');
+      const iconWrap = el('span', 'grimoire-toast__icon');
+      iconWrap.appendChild(icon('fa-solid fa-check'));
+      const textEl = el('span', 'grimoire-toast__text');
+      toast.appendChild(iconWrap);
+      toast.appendChild(textEl);
+      document.body.appendChild(toast);
+    }
+    const iconEl = toast.querySelector('.grimoire-toast__icon i');
+    const textEl = toast.querySelector('.grimoire-toast__text');
+    if (iconEl) iconEl.className = isError ? 'fa-solid fa-triangle-exclamation' : 'fa-solid fa-check';
+    if (textEl) textEl.textContent = String(message || '');
+    toast.classList.toggle('is-error', Boolean(isError));
+    toast.classList.add('is-visible');
+    window.clearTimeout(showToast._timer);
+    showToast._timer = window.setTimeout(() => {
+      toast.classList.remove('is-visible');
+    }, 2400);
   }
 
   function parseDate(value) {
@@ -737,11 +766,14 @@
     }
 
     copyBtn.addEventListener('click', async () => {
+      const txtNow = t();
       try {
         await navigator.clipboard.writeText(currentText);
-        flash(copyBtn, txt.copied);
+        flash(copyBtn, txtNow.copied);
+        showToast(txtNow.copiedToast || txtNow.copied);
       } catch (err) {
-        flash(copyBtn, txt.copyFailed);
+        flash(copyBtn, txtNow.copyFailed);
+        showToast(txtNow.copyFailed, true);
       }
     });
 

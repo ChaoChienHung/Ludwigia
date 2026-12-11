@@ -29,3 +29,20 @@ body.sky-theme:not(.reading-mode) {
   background-repeat: no-repeat;
 }
 
+img.img-fade-pending {
+  opacity: 0;
+}
+
+img.img-fade-ready {
+  opacity: 1;
+  transition: opacity 260ms ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  img.img-fade-pending,
+  img.img-fade-ready {
+    opacity: 1;
+    transition: none;
+  }
+}
+

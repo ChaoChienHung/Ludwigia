@@ -45,9 +45,28 @@
       : null;
   };
 
+  const PAGE_SIZE = 12;
+  const parseInitialPage = () => {
+    try {
+      const raw = Number.parseInt(new URLSearchParams(window.location.search).get('page') || '1', 10);
+      return Number.isFinite(raw) && raw > 0 ? raw : 1;
+    } catch (_) {
+      return 1;
+    }
+  };
+  const syncPageUrl = (page) => {
+    try {
+      const url = new URL(window.location.href);
+      if (page > 1) url.searchParams.set('page', String(page));
+      else url.searchParams.delete('page');
+      window.history.replaceState(null, '', url.toString());
+    } catch (_) {}
+  };
+
   const selectedTags = new Set();
   const state = {
     sortBy: 'default',
+    page: parseInitialPage(),
   };
   let sortControl = null;
   const getReadingTimeLabel = (minutes) => (ui && typeof ui.getReadingTimeLabel === 'function' ? ui.getReadingTimeLabel(minutes) : '');
@@ -83,6 +102,7 @@
           baseValue: 'default',
           onChange: (nextValue) => {
             state.sortBy = String(nextValue || 'default');
+            state.page = 1;
             if (!docsRef) return;
             render(docsRef, searchEl ? searchEl.value : '');
           },
@@ -131,6 +151,7 @@
     clearBtn.textContent = 'Clear';
     clearBtn.addEventListener('click', () => {
       selectedTags.clear();
+      state.page = 1;
       updateFilterToggle();
       for (const el of filterPanelEl.querySelectorAll('.garden-tag.is-active')) el.classList.remove('is-active');
       if (!docsRef) return;
@@ -152,6 +173,7 @@
           selectedTags.add(row.key);
           btn.classList.add('is-active');
         }
+        state.page = 1;
         updateFilterToggle();
         if (!docsRef) return;
         render(docsRef, searchEl ? searchEl.value : '');
@@ -159,6 +181,105 @@
       filterPanelEl.appendChild(btn);
     }
     updateFilterToggle();
+  };
+
+  const getPaginationTokens = (current, total) => {
+    if (total <= 7) {
+      return Array.from({ length: total }, (_, idx) => idx + 1);
+    }
+    const pages = new Set([1, total, current - 1, current, current + 1]);
+    if (current <= 3) pages.add(2);
+    if (current >= total - 2) pages.add(total - 1);
+    const sortedPages = Array.from(pages).filter((p) => p >= 1 && p <= total).sort((a, b) => a - b);
+    const tokens = [];
+    for (let idx = 0; idx < sortedPages.length; idx += 1) {
+      if (idx > 0 && sortedPages[idx] - sortedPages[idx - 1] > 1) tokens.push('...');
+      tokens.push(sortedPages[idx]);
+    }
+    return tokens;
+  };
+
+  const renderPagination = (totalItems, totalPages) => {
+    let nav = document.getElementById('section-pagination');
+    if (!nav) {
+      nav = document.createElement('nav');
+      nav.id = 'section-pagination';
+      nav.className = 'section-pagination';
+      resultsEl.insertAdjacentElement('afterend', nav);
+    }
+    const lang = getUiLang();
+    nav.setAttribute('aria-label', lang === 'zh-Hant' ? '分頁導覽' : (lang === 'zh-Hans' ? '分页导航' : 'Pagination'));
+
+    if (totalPages <= 1) {
+      nav.hidden = true;
+      nav.innerHTML = '';
+      return;
+    }
+
+    nav.hidden = false;
+    nav.innerHTML = '';
+
+    const controls = document.createElement('div');
+    controls.className = 'section-pagination-controls';
+
+    const goToPage = (targetPage) => {
+      if (!docsRef || targetPage === state.page || targetPage < 1 || targetPage > totalPages) return;
+      state.page = targetPage;
+      render(docsRef, searchEl ? searchEl.value : '');
+      const head = document.querySelector('.section-landing-head');
+      if (head && typeof head.scrollIntoView === 'function') {
+        head.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      } else {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    };
+
+    const prevBtn = document.createElement('button');
+    prevBtn.type = 'button';
+    prevBtn.className = 'section-pagination-btn section-pagination-arrow';
+    prevBtn.disabled = state.page <= 1;
+    prevBtn.setAttribute('aria-label', lang === 'zh-Hant' ? '上一頁' : (lang === 'zh-Hans' ? '上一页' : 'Previous page'));
+    prevBtn.innerHTML = '<i class="fa-solid fa-chevron-left" aria-hidden="true"></i>';
+    prevBtn.addEventListener('click', () => goToPage(state.page - 1));
+    controls.appendChild(prevBtn);
+
+    for (const token of getPaginationTokens(state.page, totalPages)) {
+      if (token === '...') {
+        const ellipsis = document.createElement('span');
+        ellipsis.className = 'section-pagination-ellipsis';
+        ellipsis.textContent = '…';
+        ellipsis.setAttribute('aria-hidden', 'true');
+        controls.appendChild(ellipsis);
+        continue;
+      }
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'section-pagination-btn' + (token === state.page ? ' is-active' : '');
+      btn.textContent = String(token);
+      if (token === state.page) btn.setAttribute('aria-current', 'page');
+      btn.addEventListener('click', () => goToPage(token));
+      controls.appendChild(btn);
+    }
+
+    const nextBtn = document.createElement('button');
+    nextBtn.type = 'button';
+    nextBtn.className = 'section-pagination-btn section-pagination-arrow';
+    nextBtn.disabled = state.page >= totalPages;
+    nextBtn.setAttribute('aria-label', lang === 'zh-Hant' ? '下一頁' : (lang === 'zh-Hans' ? '下一页' : 'Next page'));
+    nextBtn.innerHTML = '<i class="fa-solid fa-chevron-right" aria-hidden="true"></i>';
+    nextBtn.addEventListener('click', () => goToPage(state.page + 1));
+    controls.appendChild(nextBtn);
+
+    const info = document.createElement('div');
+    info.className = 'section-pagination-info';
+    info.textContent = lang === 'zh-Hant'
+      ? `第 ${state.page} / ${totalPages} 頁 · 共 ${totalItems} 篇`
+      : (lang === 'zh-Hans'
+        ? `第 ${state.page} / ${totalPages} 页 · 共 ${totalItems} 篇`
+        : `Page ${state.page} of ${totalPages} · ${totalItems} items`);
+
+    nav.appendChild(controls);
+    nav.appendChild(info);
   };
 
   const render = (docs, query = '') => {
@@ -170,12 +291,19 @@
     const sorted = core && typeof core.sortDocs === 'function'
       ? core.sortDocs(filtered, { sortBy: state.sortBy })
       : filtered.slice();
+    const totalPages = Math.max(1, Math.ceil(sorted.length / PAGE_SIZE));
+    state.page = Math.min(Math.max(1, state.page), totalPages);
+    syncPageUrl(state.page);
+    const pageItems = sorted.slice((state.page - 1) * PAGE_SIZE, state.page * PAGE_SIZE);
+
     emptyEl.style.display = sorted.length === 0 ? 'block' : 'none';
     if (countEl) countEl.textContent = getUiLang() === 'zh-Hant'
       ? `${sorted.length} 篇${getSectionLabel()}`
-      : `${sorted.length} ${getSectionLabel()}`;
+      : (getUiLang() === 'zh-Hans'
+        ? `${sorted.length} 篇${getSectionLabel()}`
+        : `${sorted.length} ${getSectionLabel()}`);
 
-    for (const doc of sorted) {
+    for (const doc of pageItems) {
       const a = document.createElement('a');
       a.href = core ? core.resolveHref(doc, 'section') : String(doc.url || '#');
       a.className = resultsEl.classList.contains('section-feed') ? 'section-entry is-enter' : 'garden-result is-enter';
@@ -240,6 +368,9 @@
         img.src = coverSrc || (core && typeof core.getDefaultCoverHref === 'function' ? core.getDefaultCoverHref({ section }) : '');
         img.alt = '';
         img.loading = 'lazy';
+        if (typeof window.enhanceProgressiveImage === 'function') {
+          window.enhanceProgressiveImage(img);
+        }
         cover.appendChild(img);
 
         a.appendChild(main);
@@ -277,6 +408,8 @@
       resultsEl.appendChild(a);
       requestAnimationFrame(() => a.classList.remove('is-enter'));
     }
+
+    renderPagination(sorted.length, totalPages);
   };
 
   let docsRef = null;
@@ -298,6 +431,7 @@
   if (searchEl) {
     searchEl.addEventListener('input', () => {
       if (!docsRef) return;
+      state.page = 1;
       render(docsRef, searchEl.value);
     });
   }

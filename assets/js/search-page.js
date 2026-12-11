@@ -255,6 +255,10 @@
       </div>`;
       const previewEl = a.querySelector('.section-entry-summary');
       if (previewEl && core && !summary) core.renderMathIn(previewEl);
+      const coverImgEl = a.querySelector('.section-entry-cover img');
+      if (coverImgEl && typeof window.enhanceProgressiveImage === 'function') {
+        window.enhanceProgressiveImage(coverImgEl);
+      }
 
       resultsContainer.appendChild(a);
       requestAnimationFrame(() => a.classList.remove('is-enter'));

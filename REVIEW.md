@@ -4,8 +4,16 @@
 
 ## 待作者驗收（Awaiting review）
 
+- [ ] 2026-12-11 圖片優化與漸進淡入、Section 分頁與 Toolkit 複製 Toast
+    - 已完成：
+        - 圖片載入優化：以 `sips` 將列表縮圖用預設封面 `Writing.png`（2.29 MB → 420 KB）與 `Notes.png`（2.03 MB → 365 KB）縮至 640px（證照與筆記大圖維持原高解析度）；於 `shared-02-base.css` 與 `01-bootstrap.js` 新增零依賴 `.img-fade-pending` / `.img-fade-ready` 與 `window.enhanceProgressiveImage`，並接入 `section-landing.js` 與 `search-page.js`（GIF 與高畫質 WebP 轉換待日後授權安裝 `ffmpeg`/`cwebp` 再進行）。
+        - 分頁機制：`assets/js/section-landing.js` 為 `notes/`、`writing/`、`canvas/` 加入每頁 12 篇分頁、省略號頁碼列、`?page=N` URL 同步，並在搜尋／標籤篩選／排序切換時重設回第 1 頁；`shared-09-garden-search.css` 補齊亮暗主題與手機版型；三頁更新 `?v=2026-12-11-1`。
+        - Toolkit 複製通知：`labs/grimoire/index.html` 與 `assets/js/grimoire-labs.js` 新增對齊全站設計系統（`--settings-surface-bg`、`--accent`、`backdrop-filter`）的底部 Toast，複製全文成功或失敗時平滑提示。
+    - 驗證：`python3 cli.py build-pages --check`、`python3 cli.py test`。
+    - Review 重點：桌機與手機實際檢視分頁切換、Toolkit 複製 Toast 位置與亮暗主題對比。
+
 - [ ] 2026-12-10 因果邏輯鏈寫作框架整合與 Prompt 同步
-    - 已完成：將「由約束逼出解法」五步因果邏輯鏈（含召回 BCE → Pairwise/Softmax 範例）整合進 `docs/guide/writing-guide.md`（`<draft>` 可選補記與 §5 寫作技巧）、`docs/rules/content-authoring-rules.md` 與 `docs/templates/writing-templates.md`（§10 因果推導型模板）；`knowledge-scaffolding-review.md` 新增推導跳步檢查；`discussion-to-notes.md`（Note Extractor）加入箭頭（`->`）因果邏輯鏈擷取規範並同步 `toolkit.json` 摘要；於 `ARTICLES.md` 新增《為什麼召回不該直接用 Pointwise BCE？》短文題目（含工作區未 commit，待作者確認後提交）。
+    - 已完成：將「由約束逼出解法」五步因果邏輯鏈（含召回 BCE → Pairwise/Softmax 範例）整合進 `docs/guide/writing-guide.md`（`<draft>` 可選補記與 §5 寫作技巧）、`docs/rules/content-authoring-rules.md` 與 `docs/templates/writing-templates.md`（§10 因果推導型模板）；`knowledge-scaffolding-review.md` 新增推導跳步檢查；`discussion-to-notes.md`（Note Extractor）加入箭頭（`->`）因果邏輯鏈擷取規範並同步 `toolkit.json` 摘要；於 `ARTICLES.md` 新增《為什麼召回不該直接用 Pointwise BCE？》短文題目。
     - 驗證：`python3 -m unittest tests.test_toolkit_data tests.test_handoff tests.test_doc_templates tests.test_doc_naming`、`python3 cli.py test`。
     - Review 重點：`writing-guide.md` §5 與 `discussion-to-notes.md` 的邏輯鏈表達是否貼合直覺。
 
