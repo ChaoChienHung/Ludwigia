@@ -4,6 +4,11 @@
 
 ## 待作者驗收（Awaiting review）
 
+- [ ] 2026-12-11 Notes 與 Writing 入口整合暨招牌文章置頂
+    - 已完成：將頂欄與 Portfolio 的 `Notes`／`Writing` 收斂為單一 `Writing`（`文章`）閱讀入口（底層 `notes/`、`writing/` 路徑與舊 `/notes/index.html` 入口皆保留不破鏈）；`core/search-core.js` 支援多 section（`writing,notes`）與跨區 `pinned` 置頂；將 4 篇精選作品（《知識的錯覺》10、《從級聯架構到生成式推薦》9、《Semantic ID》8、《資料的本質》7）設為 `Pinned: true`；以 `python3 cli.py build-all --content-dir all` 重建全部生成文章頁（同步單一 `Writing` 頂欄）並更新搜尋索引；同步 `docs/rules/content-authoring-rules.md`。
+    - 驗證：`python3 cli.py build-pages --check`、`python3 cli.py test`（89 項全過）。
+    - Review 重點：桌機／手機檢查頂欄單一 `Writing` 入口、第 1 頁頂端 4 篇精選置頂順序，以及點擊舊 `/notes/index.html` 連結的無縫呈現。
+
 - [ ] 2026-12-11 圖片優化與漸進淡入、Section 分頁與 Toolkit 複製 Toast
     - 已完成：
         - 圖片載入優化：以 `sips` 將列表縮圖用預設封面 `Writing.png`（2.29 MB → 420 KB）與 `Notes.png`（2.03 MB → 365 KB）縮至 640px（證照與筆記大圖維持原高解析度）；於 `shared-02-base.css` 與 `01-bootstrap.js` 新增零依賴 `.img-fade-pending` / `.img-fade-ready` 與 `window.enhanceProgressiveImage`，並接入 `section-landing.js` 與 `search-page.js`（GIF 與高畫質 WebP 轉換待日後授權安裝 `ffmpeg`/`cwebp` 再進行）。

@@ -10,6 +10,8 @@ EstimatedReadingTime: true
 Lang: zh-tw
 Tags: recommendation systems, generative retrieval, semantic id, deep learning, tokenization
 Status: published
+Pinned: true
+Priority: 8
 Published: 2026-08-11
 LastModified: 2026-11-20
 </meta>

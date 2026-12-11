@@ -119,17 +119,17 @@
     const parsed = Number(value);
     return Number.isFinite(parsed) ? parsed : 0;
   };
-  const isPinnedWriting = (doc) => Boolean(
-    doc &&
-    String(doc.section || '').toLowerCase() === 'writing' &&
-    doc.pinned
-  );
+  const isPinnedDoc = (doc) => {
+    if (!doc || !doc.pinned) return false;
+    const sec = String(doc.section || '').toLowerCase();
+    return sec === 'writing' || sec === 'notes';
+  };
   const compareDocIdentity = (docA, docB) =>
     String((docA && docA.path) || (docA && docA.url) || (docA && docA.title) || '')
       .localeCompare(String((docB && docB.path) || (docB && docB.url) || (docB && docB.title) || ''));
   const comparePinnedPriority = (docA, docB) => {
-    const pinnedA = isPinnedWriting(docA) ? 1 : 0;
-    const pinnedB = isPinnedWriting(docB) ? 1 : 0;
+    const pinnedA = isPinnedDoc(docA) ? 1 : 0;
+    const pinnedB = isPinnedDoc(docB) ? 1 : 0;
     if (pinnedA !== pinnedB) return pinnedB - pinnedA;
     const priorityA = toPriorityNumber(docA && docA.priority);
     const priorityB = toPriorityNumber(docB && docB.priority);
@@ -671,11 +671,18 @@
     return hay.includes(q);
   };
 
+  const parseSections = (section) => new Set(
+    String(section || '')
+      .split(',')
+      .map((s) => s.trim().toLowerCase())
+      .filter(Boolean)
+  );
+
   const filterDocs = (docs, { section = '', selectedTags = new Set(), query = '' } = {}) => {
-    const sec = String(section || '').trim().toLowerCase();
+    const sections = parseSections(section);
     const required = selectedTags instanceof Set ? selectedTags : new Set();
     const filtered = (Array.isArray(docs) ? docs : [])
-      .filter((d) => !sec || String(d.section || '').toLowerCase() === sec)
+      .filter((d) => sections.size === 0 || sections.has(String(d.section || '').toLowerCase()))
       .filter((d) => matchesAllTags(d, required))
       .filter((d) => matchesQuerySimple(d, query));
     return collapseByCanonical(filtered, { scored: false });
@@ -751,13 +758,13 @@
   };
 
   const buildTagStats = (docs, { section = '', limit = 36 } = {}) => {
-    const sec = String(section || '').trim().toLowerCase();
+    const sections = parseSections(section);
     const counts = new Map();
     const labels = new Map();
     const concepts = new Map();
     const lang = getPreferredLang();
     for (const doc of Array.isArray(docs) ? docs : []) {
-      if (sec && String(doc.section || '').toLowerCase() !== sec) continue;
+      if (sections.size > 0 && !sections.has(String(doc.section || '').toLowerCase())) continue;
       const seen = new Set();
       for (const entry of getTagEntries(doc, { lang })) {
         const key = entry.key;
@@ -781,7 +788,7 @@
   };
 
   const buildRelatedTagStats = (docs, activeTag, { section = '', limit = 12 } = {}) => {
-    const sec = String(section || '').trim().toLowerCase();
+    const sections = parseSections(section);
     const activeKey = resolveTagKey(activeTag);
     const counts = new Map();
     const labels = new Map();
@@ -789,7 +796,7 @@
     const lang = getPreferredLang();
 
     for (const doc of Array.isArray(docs) ? docs : []) {
-      if (sec && String(doc.section || '').toLowerCase() !== sec) continue;
+      if (sections.size > 0 && !sections.has(String(doc.section || '').toLowerCase())) continue;
       const uniqueTags = new Map();
       for (const entry of getTagEntries(doc, { lang })) {
         if (!entry.key || uniqueTags.has(entry.key)) continue;
@@ -941,7 +948,8 @@
     getRelated,
     renderMarkdownPreview,
     renderMathIn,
-    isPinnedWriting,
+    isPinnedDoc,
+    isPinnedWriting: isPinnedDoc,
   };
 
   window.SearchCore = core;

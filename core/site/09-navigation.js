@@ -216,7 +216,7 @@ const ensureMobileNavSheet = () => {
       ${makeItemHtml("fa-solid fa-book-open", txt.readingMode, txt.readingModeDesc, "#", 'data-mobile-sheet-action="reading-mode"')}
       <div class="mobile-nav-sheet-section-title mt-2">${txt.explore}</div>
       ${makeItemHtml("fa-solid fa-house", txt.home, txt.aboutDesc, resolveProjectPath("index.html"))}
-      ${makeItemHtml("fa-regular fa-folder-open", txt.portfolio, "Notes, Writing & Canvas", resolveProjectPath("pages/portfolio.html"))}
+      ${makeItemHtml("fa-regular fa-folder-open", txt.portfolio, "Writing & Canvas", resolveProjectPath("pages/portfolio.html"))}
       ${makeItemHtml("fa-solid fa-circle-nodes", txt.portals, txt.portalsDesc, resolveProjectPath("portals/index.html"))}
       ${makeItemHtml("fa-solid fa-gear", txt.settings, txt.settingsDesc, "#", 'data-mobile-sheet-action="settings"')}
       ${makeItemHtml("fa-solid fa-sitemap", txt.allPages, txt.allPagesDesc, resolveProjectPath("pages/more.html"))}

@@ -168,9 +168,10 @@
 
   const sortDocsByRecent = (docs) => {
     const recent = getRecentMap();
+    const isPinnedFn = core && (typeof core.isPinnedDoc === 'function' ? core.isPinnedDoc : core.isPinnedWriting);
     return (Array.isArray(docs) ? docs : []).slice().sort((a, b) => {
-      const pinnedA = core && typeof core.isPinnedWriting === 'function' && core.isPinnedWriting(a) ? 1 : 0;
-      const pinnedB = core && typeof core.isPinnedWriting === 'function' && core.isPinnedWriting(b) ? 1 : 0;
+      const pinnedA = isPinnedFn && isPinnedFn(a) ? 1 : 0;
+      const pinnedB = isPinnedFn && isPinnedFn(b) ? 1 : 0;
       if (pinnedA !== pinnedB) return pinnedB - pinnedA;
       const priorityA = Number(a && a.priority) || 0;
       const priorityB = Number(b && b.priority) || 0;
@@ -232,7 +233,7 @@
         : doc.tags;
       const tags = displayTags.slice(0, 3).map((t) => `<span class="section-tag">${t}</span>`).join('');
       const langBadge = buildLanguageBadgeHtml(doc);
-      const pinBadge = doc.pinned ? '<span class="section-entry-pin" title="Pinned writing" aria-label="Pinned writing">📌</span>' : '';
+      const pinBadge = doc.pinned ? '<span class="section-entry-pin" title="Pinned" aria-label="Pinned">📌</span>' : '';
       const coverSrc = core && typeof core.resolveAssetHref === 'function'
         ? core.resolveAssetHref(doc.cover, doc)
         : String(doc.cover || '');

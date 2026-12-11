@@ -4,8 +4,8 @@
 
 ## 快照（Snapshot）
 
-- 更新：2026-12-11。分支 `main` 整合圖片淡入、Notes/Writing/Canvas 12 篇分頁、Toolkit 複製 Toast 與 `Writing.png`/`Notes.png` 縮圖瘦身；證照與筆記大圖維持原解析度（GIF 與原尺寸 WebP 轉換待日後有 `ffmpeg`/`cwebp` 再做）。
-- 停點：本輪已驗證並待驗收 `REVIEW.md`。
+- 更新：2026-12-11。分支 `main`（前次 `9edd185`）；本輪工作區將 `Notes` 與 `Writing` 整合為單一 `Writing` 閱讀入口，並置頂 4 篇招牌文章，待作者確認後提交。
+- 停點：已更新導覽列 SSOT、`core/search-core.js`（支援 `writing,notes` 與跨區 `pinned`）、`writing/` 與 `notes/` 入口、Portfolio 卡片、4 篇精選文章 `Pinned: true`（`Priority` 10/9/8/7）與搜尋索引；待確認是否 commit/push。
 - 工作區：`notes/mtgr/` 改動來源不明、`ludwigia-article-plan.md` 與 `notes/business-recsys-and-generative-retrieval-practice/` 含內部素材，三者都不提交。以 `git status --short` 核對。
 
 ## 2026-12-04 Prompt 命名

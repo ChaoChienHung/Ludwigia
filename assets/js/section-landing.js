@@ -13,22 +13,20 @@
   if (!titleEl || !resultsEl || !emptyEl) return;
 
   const section = (document.body.getAttribute('data-garden-section') || '').trim().toLowerCase();
+  const isCanvasSection = () => section.split(',').map((s) => s.trim()).includes('canvas');
   const getUiLang = () => (ui && typeof ui.getUiLang === 'function' ? ui.getUiLang() : 'en');
   const getSectionLabel = () => {
     const lang = getUiLang();
     if (lang === 'zh-Hant') {
-      if (section === 'writing') return '文章';
-      if (section === 'canvas') return '視界';
-      return '筆記';
+      if (isCanvasSection()) return '視界';
+      return '文章';
     }
     if (lang === 'zh-Hans') {
-      if (section === 'writing') return '文章';
-      if (section === 'canvas') return '视界';
-      return '笔记';
+      if (isCanvasSection()) return '视界';
+      return '文章';
     }
-    if (section === 'writing') return 'Writing';
-    if (section === 'canvas') return 'Canvas';
-    return 'Notes';
+    if (isCanvasSection()) return 'Canvas';
+    return 'Writing';
   };
   const syncSectionHeader = () => {
     titleEl.textContent = getSectionLabel();
@@ -322,7 +320,7 @@
 
         const title = document.createElement('div');
         title.className = 'section-entry-title';
-        title.innerHTML = `<span class="section-entry-title-main">${doc.pinned ? '<span class="section-entry-pin" title="Pinned writing" aria-label="Pinned writing">📌</span>' : ''}<span>${String(doc.title || '')}</span></span>`;
+        title.innerHTML = `<span class="section-entry-title-main">${doc.pinned ? '<span class="section-entry-pin" title="Pinned" aria-label="Pinned">📌</span>' : ''}<span>${String(doc.title || '')}</span></span>`;
         titleRow.appendChild(title);
 
         const langBadge = buildLanguageBadge(doc);
@@ -365,7 +363,7 @@
         const coverSrc = core && typeof core.resolveAssetHref === 'function'
           ? core.resolveAssetHref(doc.cover, doc)
           : String(doc.cover || '');
-        img.src = coverSrc || (core && typeof core.getDefaultCoverHref === 'function' ? core.getDefaultCoverHref({ section }) : '');
+        img.src = coverSrc || (core && typeof core.getDefaultCoverHref === 'function' ? core.getDefaultCoverHref({ section: doc.section || section }) : '');
         img.alt = '';
         img.loading = 'lazy';
         if (typeof window.enhanceProgressiveImage === 'function') {
@@ -381,7 +379,7 @@
 
         const title = document.createElement('div');
         title.className = 'garden-result-title';
-        title.innerHTML = `<span class="garden-result-title-main">${doc.pinned ? '<span class="garden-result-pin" title="Pinned writing" aria-label="Pinned writing">📌</span>' : ''}<span>${String(doc.title || '')} →</span></span>`;
+        title.innerHTML = `<span class="garden-result-title-main">${doc.pinned ? '<span class="garden-result-pin" title="Pinned" aria-label="Pinned">📌</span>' : ''}<span>${String(doc.title || '')} →</span></span>`;
 
         const meta = document.createElement('div');
         meta.className = 'garden-result-meta';

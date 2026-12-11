@@ -10,6 +10,8 @@ EstimatedReadingTime: true
 Lang: zh-tw
 Tags: recommendation systems, scaling law, deep learning
 Status: published
+Pinned: true
+Priority: 9
 Published: 2026-08-02
 LastModified: 2026-11-27
 </meta>

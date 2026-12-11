@@ -379,8 +379,8 @@
     "lang": "zh-Hant",
     "canonical_id": "from-cascade-to-generative-recommendation-paradigm-shift",
     "status": "published",
-    "pinned": false,
-    "priority": 0.0,
+    "pinned": true,
+    "priority": 9.0,
     "kind": "content",
     "related": [
       {
@@ -1025,8 +1025,8 @@
     "lang": "zh-Hant",
     "canonical_id": "semantic-id-in-generative-recommendation",
     "status": "published",
-    "pinned": false,
-    "priority": 0.0,
+    "pinned": true,
+    "priority": 8.0,
     "kind": "content",
     "related": [
       {
@@ -1529,8 +1529,8 @@
     "lang": "en",
     "canonical_id": "the-essence-of-data-a-snapshot-of-the-worlds-underlying-logic",
     "status": "published",
-    "pinned": false,
-    "priority": 0.0,
+    "pinned": true,
+    "priority": 7.0,
     "kind": "content",
     "related": [
       {
@@ -1629,8 +1629,8 @@
     "lang": "zh-Hant",
     "canonical_id": "the-essence-of-data-a-snapshot-of-the-worlds-underlying-logic",
     "status": "published",
-    "pinned": false,
-    "priority": 0.0,
+    "pinned": true,
+    "priority": 7.0,
     "kind": "content",
     "related": [
       {

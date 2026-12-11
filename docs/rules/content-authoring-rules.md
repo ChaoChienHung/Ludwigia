@@ -5,7 +5,7 @@
 ## 1. Metadata 與再現性生成
 
 - **可索引 metadata 單一來源**：`<title>`、`meta name="site:tags"`、`meta name="site:summary"`、`meta name="site:status"`（若啟用）必須維持再現性生成，不得要求手動維護第二份。
-- **Pinned / Priority**：若啟用，`meta name="site:pinned"` / `meta name="site:priority"` 必須由 source metadata 再現性生成，不得靠手改 HTML 或另維護推薦清單。在搜尋與 section landing 中，只有符合 query/tag filter 的 writing 才能被置頂；pinned 只是排序 boost，不是繞過 filter 的白名單。
+- **Pinned / Priority**：若啟用，`meta name="site:pinned"` / `meta name="site:priority"` 必須由 source metadata 再現性生成，不得靠手改 HTML 或另維護推薦清單。在搜尋與列表入口中，只有符合 query/tag filter 的 `writing` 或 `notes` 才能被置頂；pinned 只是排序 boost，不是繞過 filter 的白名單。
 - **頁內 H1 fallback**：若啟用 H1 fallback，優先讀正文最前面的第一個 `# Title`；`<meta Title>` 只當頁內顯示 fallback，不得反過來強迫正文標題與 metadata 耦合。
 - **日期 metadata**：
   - `meta name="site:published_at"` / `meta name="site:last_modified_at"` 由 source metadata 或可重現 fallback 再現性生成，不手動維護第二份 HTML 顯示值。

@@ -10,6 +10,8 @@ Lang: zh-Hant
 CanonicalId: the-essence-of-data-a-snapshot-of-the-worlds-underlying-logic
 TitleSuffix: false
 Status: published
+Pinned: true
+Priority: 7
 Published: 2026-06-20
 LastModified: 2026-06-20
 </meta>

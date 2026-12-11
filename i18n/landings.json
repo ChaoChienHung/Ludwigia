@@ -15,9 +15,11 @@
   "writingLanding": {
     "title": { "en": "Writing — Ludwig", "zh-Hant": "文章 — Ludwig", "zh-Hans": "文章 — Ludwig" },
     "entries": [
-      { "selector": ".section-landing-kicker", "text": { "en": "Long-form Thinking", "zh-Hant": "隨筆謄錄", "zh-Hans": "随笔誊录" }, "cipherText": { "en": "Long-form Thinking", "zh-Hant": "隨筆謄錄", "zh-Hans": "随笔誊录" } },
+      { "selector": ".section-landing-kicker", "text": { "en": "Writing & Notes", "zh-Hant": "文章彙編", "zh-Hans": "文章汇编" }, "cipherText": { "en": "Writing & Notes", "zh-Hant": "隨筆日知", "zh-Hans": "随笔日知" } },
       { "selector": "#section-title", "text": { "en": "Writing", "zh-Hant": "文章", "zh-Hans": "文章" }, "cipherText": { "en": "Writing", "zh-Hant": "求音", "zh-Hans": "求音" } },
-      { "selector": ".section-landing-subtitle", "text": { "en": "Essays, reflections, and evolving ideas that need more room to breathe.", "zh-Hant": "在此搭建一座空間，容納未竟的思緒，記錄持續萌芽的觀點。", "zh-Hans": "在此搭建一座空间，容纳未竟的思绪，记录持续萌芽的观点。" }, "cipherText": { "en": "Essays, reflections, and evolving ideas that need more room to breathe.", "zh-Hant": "「課虛無以責有，叩寂寞以求音。」 ——《文賦》", "zh-Hans": "「課虛無以責有，叩寂寞以求音。」 ——《文賦》" } },
+      { "selector": ".section-landing-subtitle", "text": { "en": "Essays, technical notes, and evolving ideas worth revisiting.", "zh-Hant": "收錄深度隨筆、技術筆記與持續演進的思考紀錄。", "zh-Hans": "收录深度随笔、技术笔记与持续演进的思考记录。" }, "cipherText": { "en": "Essays, technical notes, and evolving ideas worth revisiting.", "zh-Hant": "「課虛無以責有，叩寂寞以求音。」 ——《文賦》", "zh-Hans": "「课虚无以责有，叩寂寞以求音。」 ——《文赋》" } },
+      { "selector": "#section-filter-toggle", "attr": "aria-label", "text": { "en": "Tags", "zh-Hant": "標籤", "zh-Hans": "标签" } },
+      { "selector": "#section-filter-toggle", "attr": "title", "text": { "en": "Tags", "zh-Hant": "標籤", "zh-Hans": "标签" } },
       { "selector": "#section-search", "attr": "placeholder", "text": { "en": "Search writing...", "zh-Hant": "搜尋文章...", "zh-Hans": "搜索文章..." }, "cipherText": { "en": "Search writing...", "zh-Hant": "搜尋求音...", "zh-Hans": "搜索求音..." } },
       { "selector": "#section-empty", "text": { "en": "No results.", "zh-Hant": "沒有結果。", "zh-Hans": "没有结果。" } }
     ],
