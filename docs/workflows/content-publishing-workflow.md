@@ -35,7 +35,7 @@
 
 5. **確認 search index 與版本控制**
    - 確認 `search/search-index.json` 與 `search/search-index.js` 已更新，且該篇的 `title / url / tags / summary` 與 `readingTimeMin`（可選）正確。
-   - `search/search-index.{json,js}`、`portals/realms/garden/floral-assets/`、`portals/assets/`、`portals/realms/pensieve/data/characters.json` 必須進版控；其餘本機生成物（如 `portals/realms/garden/_floral_dist/`）須進 `.gitignore`。
+   - `search/search-index.{json,js}`、`portals/realms/garden/floral-assets/`、`portals/assets/` 必須進版控；其餘本機生成物（如 `portals/realms/garden/_floral_dist/`）須進 `.gitignore`。
 
 6. **檢查匯出 Markdown（Copy / Download）**
    - 用 Meta sidebar 的 Copy / Download Markdown 測一次，確認只含 core markdown 正文（不含 quiz、QA Generator Prompt 等互動元件）。
@@ -221,5 +221,5 @@ python3 cli.py install-hooks
 ```
 
 - `pre-commit`：staged 了 `notes/` / `writing/` / `canvas/` 的 `.md` 時，自動重生對應 `.html` 並將 `.html` 與 `search/search-index.{json,js}` 一併 stage。
-- `pre-push`：執行 `python3 cli.py test`（含 `create_content` self-test、`unittest`、`py_compile`、`check-tags`），並檢查 `search-index`、Pensieve `characters.json` 與手寫頁面 shell 是否最新。
+- `pre-push`：執行 `python3 cli.py test`（含 `create_content` self-test、`unittest`、`py_compile`、`check-tags`），並檢查 `search-index` 與手寫頁面 shell 是否最新。
 - 單次跳過：`git commit --no-verify` / `git push --no-verify`。

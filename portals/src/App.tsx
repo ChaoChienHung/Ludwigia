@@ -1,46 +1,75 @@
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { PortalItem } from './types/portal';
 import { TopBar } from './components/TopBar';
 import { PanoramicStage } from './components/PanoramicStage';
-import { WarpTransition } from './components/WarpTransition';
+import { WarpTransition, warmUpDestination } from './components/WarpTransition';
 import { wonderlandAudio } from './utils/audio';
 import { fmt, UI, useLang } from './i18n';
 import { useCipherMode } from './cipherMode';
-import { PORTALS_DATA } from './data/portalsData';
+import { loadPortals } from './data/portalsData';
 
-const WELCOME_SEEN_KEY = 'aetheria_welcome_seen_v1';
 
 export default function App() {
   const lang = useLang();
   const cipherMode = useCipherMode();
-  const visiblePortals = React.useMemo(() => PORTALS_DATA.filter(portal => cipherMode || !portal.cipherOnly), [cipherMode]);
+  const [allPortals, setAllPortals] = useState<PortalItem[] | null>(null);
+  const [loadError, setLoadError] = useState(false);
+  const visiblePortals = React.useMemo(
+    () => (allPortals || []).filter(portal => cipherMode || !portal.cipherOnly),
+    [allPortals, cipherMode],
+  );
+
+  useEffect(() => {
+    let cancelled = false;
+    loadPortals()
+      .then((portals) => { if (!cancelled) setAllPortals(portals); })
+      .catch(() => { if (!cancelled) setLoadError(true); });
+    return () => { cancelled = true; };
+  }, []);
   const [warpPortal, setWarpPortal] = useState<PortalItem | null>(null);
+  const [warpOrigin, setWarpOrigin] = useState<{ x: number; y: number } | null>(null);
+  // Where the last click / tap happened, so the warp can grow out of that door
+  const lastPointerRef = useRef<{ x: number; y: number; t: number } | null>(null);
+  useEffect(() => {
+    const onDown = (e: PointerEvent) => {
+      lastPointerRef.current = { x: e.clientX, y: e.clientY, t: e.timeStamp };
+    };
+    window.addEventListener('pointerdown', onDown, { capture: true });
+    return () => window.removeEventListener('pointerdown', onDown, { capture: true });
+  }, []);
   const [sealedPortal, setSealedPortal] = useState<PortalItem | null>(null);
   const [activePortalId, setActivePortalId] = useState<string | null>(null);
   const [scrollTargetX, setScrollTargetX] = useState<number | null>(null);
-  // Welcome card is shown only on the first visit (remembered in localStorage)
-  const [showWelcome, setShowWelcome] = useState<boolean>(() => {
-    try {
-      return localStorage.getItem(WELCOME_SEEN_KEY) !== '1';
-    } catch {
-      return true;
-    }
-  });
-
-  const handleStart = () => {
-    setShowWelcome(false);
-    try {
-      localStorage.setItem(WELCOME_SEEN_KEY, '1');
-    } catch {
-      /* storage unavailable: the card simply shows again next time */
-    }
-    wonderlandAudio.startAmbient();
-    wonderlandAudio.playNavClick();
-  };
-
-  // Returning visitors skip the card, so start ambience on their first gesture instead
+  // The hall fills the space between the site's fixed navbar and (on phones) its bottom nav.
   useEffect(() => {
-    if (showWelcome) return;
+    const root = document.documentElement;
+    const measure = () => {
+      const nav = document.querySelector<HTMLElement>('nav.custom-nav');
+      const bottom = document.getElementById('mobile-bottom-nav');
+      const bottomVisible = bottom && getComputedStyle(bottom).display !== 'none';
+      root.style.setProperty('--portal-top', `${nav ? nav.getBoundingClientRect().bottom : 0}px`);
+      root.style.setProperty('--portal-bottom', `${bottomVisible ? bottom.getBoundingClientRect().height : 0}px`);
+    };
+    measure();
+    const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(measure) : null;
+    const observeShell = () => {
+      document.querySelectorAll('nav.custom-nav, #mobile-bottom-nav').forEach((el) => ro?.observe(el));
+      measure();
+    };
+    observeShell();
+    // The site runtime adds the mobile bottom nav after load
+    const mo = new MutationObserver(observeShell);
+    mo.observe(document.body, { childList: true });
+    window.addEventListener('resize', measure);
+    return () => {
+      ro?.disconnect();
+      mo.disconnect();
+      window.removeEventListener('resize', measure);
+    };
+  }, []);
+
+  // Browsers only allow audio after a gesture, so ambience starts on the first one.
+  useEffect(() => {
     const start = () => wonderlandAudio.startAmbient();
     window.addEventListener('pointerdown', start, { once: true });
     window.addEventListener('keydown', start, { once: true });
@@ -48,13 +77,16 @@ export default function App() {
       window.removeEventListener('pointerdown', start);
       window.removeEventListener('keydown', start);
     };
-  }, [showWelcome]);
+  }, []);
 
   // Clicking a portal warps straight into its realm (no info panel). Portals without a
   // destination are sealed: they only show a short notice.
   const handleSelectPortal = useCallback((portal: PortalItem) => {
     if (portal.targetUrl) {
       wonderlandAudio.playPortalWarp();
+      const p = lastPointerRef.current;
+      // Keyboard activation has no recent pointer: grow from the screen centre
+      setWarpOrigin(p && performance.now() - p.t < 1500 ? { x: p.x, y: p.y } : null);
       setWarpPortal(portal);
     } else {
       wonderlandAudio.playNavClick();
@@ -63,7 +95,13 @@ export default function App() {
   }, []);
 
   const handleCancelWarp = useCallback(() => setWarpPortal(null), []);
-  const handleHoverPortal = useCallback((id: string | null) => setActivePortalId(id), []);
+  const handleHoverPortal = useCallback(
+    (id: string | null) => {
+      setActivePortalId(id);
+      if (id) warmUpDestination(allPortals?.find((p) => p.id === id)?.targetUrl);
+    },
+    [allPortals],
+  );
   const handleScrollTargetDone = useCallback(() => setScrollTargetX(null), []);
 
   // Coming back with the browser Back button can restore this page from the bfcache with the
@@ -88,11 +126,14 @@ export default function App() {
   };
 
   return (
-    <div className="relative w-screen h-screen overflow-hidden bg-[#05070c] text-[var(--ap-text)] select-none">
-      <TopBar lang={lang} onResetView={handleResetView} cipherMode={cipherMode} />
-
-      <main className="w-full h-full pt-16 md:pt-[76px]">
-        <PanoramicStage
+    <div className="relative w-full h-full overflow-hidden bg-[var(--bg-alt)] text-[var(--ap-text)] select-none">
+      <main className="w-full h-full">
+        {loadError && (
+          <p className="ap-panel ap-body mx-auto mt-10 max-w-md px-5 py-4 text-center" role="alert">
+            {UI.loadError[lang]}
+          </p>
+        )}
+        {visiblePortals.length > 0 && <PanoramicStage
           lang={lang}
           portals={visiblePortals}
           onSelectPortal={handleSelectPortal}
@@ -100,11 +141,12 @@ export default function App() {
           onHoverPortal={handleHoverPortal}
           scrollTargetX={scrollTargetX}
           onScrollTargetDone={handleScrollTargetDone}
-        />
+        />}
+        <TopBar lang={lang} onResetView={handleResetView} portals={visiblePortals} />
       </main>
 
-      {/* Direct warp transition (~0.7s swirl, Esc / button to cancel) */}
-      {warpPortal && <WarpTransition portal={warpPortal} lang={lang} onCancel={handleCancelWarp} />}
+      {/* Warp transition (~0.5s, grows out of the clicked door; Esc / button to cancel) */}
+      {warpPortal && <WarpTransition portal={warpPortal} lang={lang} origin={warpOrigin} onCancel={handleCancelWarp} />}
 
       {/* Sealed portal notice */}
       {sealedPortal && (
@@ -117,29 +159,6 @@ export default function App() {
         </div>
       )}
 
-      {/* First-visit welcome card (plain, no backdrop blur over the animated scene) */}
-      {showWelcome && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60">
-          <div
-            className="ap-panel portal-welcome w-full max-w-lg p-7 sm:p-10 flex flex-col gap-5 animate-modal-in"
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="welcome-title"
-          >
-            <div className="flex flex-col gap-1">
-              <span className="ap-caption portal-welcome-eyebrow">{UI.welcomeEyebrow[lang]}</span>
-              <h2 id="welcome-title" className="ap-display portal-welcome-title">
-                {UI.welcomeTitle[lang]}
-              </h2>
-            </div>
-            <p className="ap-body portal-welcome-body">{UI.welcomeBody[lang]}</p>
-            <p className="ap-caption portal-welcome-open">{(cipherMode ? UI.welcomeOpenCipher : UI.welcomeOpen)[lang]}</p>
-            <button type="button" onClick={handleStart} className="ap-btn-primary portal-welcome-start self-start" autoFocus>
-              {UI.welcomeStart[lang]}
-            </button>
-          </div>
-        </div>
-      )}
     </div>
   );
 }

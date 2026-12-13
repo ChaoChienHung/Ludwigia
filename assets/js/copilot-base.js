@@ -15,6 +15,7 @@
     const cleaned = String(rel || "").replace(/^\/+/, "");
     if (!cleaned) return window.location.href;
 
+    const idxPortals = path.indexOf("/portals/");
     const idxNotes = path.indexOf("/notes/");
     const idxPages = path.indexOf("/pages/");
     const idxGarden = path.indexOf("/garden/");
@@ -25,7 +26,9 @@
     const idxFuture = path.indexOf("/future/");
 
     let root = "";
-    if (idxNotes >= 0) root = path.slice(0, idxNotes + 1);
+    // Portals first: its realms live under /portals/realms/<id>/ (e.g. .../garden/)
+    if (idxPortals >= 0) root = path.slice(0, idxPortals + 1);
+    else if (idxNotes >= 0) root = path.slice(0, idxNotes + 1);
     else if (idxPages >= 0) root = path.slice(0, idxPages + 1);
     else if (idxGarden >= 0) root = path.slice(0, idxGarden + 1);
     else if (idxWriting >= 0) root = path.slice(0, idxWriting + 1);

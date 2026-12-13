@@ -131,7 +131,7 @@ class TestHandWrittenPageShell(unittest.TestCase):
         problems = []
         for page in self.build_pages.HAND_WRITTEN_PAGES:
             text = (REPO_ROOT / page).read_text(encoding="utf-8")
-            if not re.search(r'<script src="[^"]*core/i18n\.js[^"]*"></script>', text):
+            if not re.search(r'<script src="[^"]*core/i18n\.js[^"]*"[^>]*></script>', text):
                 problems.append(f"{page}: does not load core/i18n.js")
             # data-i18n-page is optional for pages whose script owns all copy
             # and the title (tag/index.html via assets/js/tag-page.js).

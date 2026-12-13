@@ -1,19 +1,18 @@
-@import "tailwindcss";
+/* Only scan the React sources: the HTML template holds the site navbar, whose Bootstrap
+   classes (e.g. .collapse) must not be turned into Tailwind utilities. */
+@import "tailwindcss" source(none);
+@source "./";
 
-@layer base {
-  body {
-    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-    background-color: #030712;
-    color: #e2e8f0;
-    overflow: hidden;
-    user-select: none;
-    -webkit-user-select: none;
-  }
-
-  /* Display face is opt-in (.font-fantasy) and reserved for the brand + one title per view */
-  .font-fantasy {
-    font-family: 'Cinzel', serif;
-  }
+/* Portals sits inside the site shell (navbar, fonts, theme and palette come from
+   assets/css/style.css); the hall fills the space under the fixed navbar. */
+body.portals-hall-page {
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+}
+body.portals-hall-page #root {
+  position: fixed;
+  inset: var(--portal-top, 64px) 0 var(--portal-bottom, 0px) 0;
 }
 
 /* ==========================================================================
@@ -23,20 +22,24 @@
    Spacing follows the 4 / 8 / 12 / 16 / 24 / 32 scale (Tailwind 1/2/3/4/6/8).
    ========================================================================== */
 :root {
-  --ap-accent: var(--palette-accent-dark, #ff6b00);
-  --ap-accent-soft: color-mix(in srgb, var(--ap-accent) 14%, transparent);
+  /* Everything below follows the site theme (--bg / --text) and palette (--accent), so the
+     hall switches with the site's light / dark themes instead of keeping its own colours. */
+  --ap-accent: var(--accent, var(--palette-accent-dark, #ff6b00));
+  --ap-accent-soft: color-mix(in srgb, var(--ap-accent) 16%, transparent);
   --ap-accent-line: color-mix(in srgb, var(--ap-accent) 55%, transparent);
-  --ap-on-accent: #0b0f17;
+  --ap-on-accent: var(--bg-alt, #161616);
 
-  --ap-surface: rgba(11, 15, 23, 0.88);
-  --ap-surface-hover: rgba(255, 255, 255, 0.1);
-  --ap-fill: rgba(255, 255, 255, 0.06);
-  --ap-border: rgba(255, 255, 255, 0.08);
-  --ap-border-strong: rgba(255, 255, 255, 0.16);
+  --ap-surface: color-mix(in srgb, var(--bg, #1f1f1f) 90%, transparent);
+  --ap-surface-hover: color-mix(in srgb, var(--text, #f5f5f5) 12%, transparent);
+  --ap-chip-bg: color-mix(in srgb, var(--bg, #1f1f1f) 92%, transparent);
+  --ap-chip-bg-hover: color-mix(in srgb, var(--bg, #1f1f1f) 84%, var(--text, #f5f5f5) 16%);
+  --ap-fill: color-mix(in srgb, var(--text, #f5f5f5) 7%, transparent);
+  --ap-border: color-mix(in srgb, var(--text, #f5f5f5) 12%, transparent);
+  --ap-border-strong: color-mix(in srgb, var(--text, #f5f5f5) 24%, transparent);
 
-  --ap-text: #e5e7eb;
-  --ap-text-muted: #9ca3af;
-  --ap-text-dim: #6b7280;
+  --ap-text: var(--text, #f5f5f5);
+  --ap-text-muted: color-mix(in srgb, var(--text, #f5f5f5) 70%, transparent);
+  --ap-text-dim: color-mix(in srgb, var(--text, #f5f5f5) 50%, transparent);
 
   --ap-radius-sm: 10px;
   --ap-radius: 16px;
@@ -62,15 +65,14 @@
     font-size: 16px;
     line-height: 22px;
     font-weight: 600;
-    color: #fff;
+    color: var(--ap-text);
   }
   .ap-display {
-    font-family: 'Cinzel', serif;
     font-size: 22px;
     line-height: 28px;
     font-weight: 700;
-    letter-spacing: 0.02em;
-    color: #fff;
+    letter-spacing: 0.01em;
+    color: var(--ap-text);
   }
 
   /* Surfaces */
@@ -90,8 +92,9 @@
     height: 32px;
     padding: 0 12px;
     border-radius: 999px;
-    border: 1px solid var(--ap-border);
-    background: var(--ap-fill);
+    border: 1px solid var(--ap-border-strong);
+    /* Chips float on the painted scene, so they get a solid theme surface to stay readable */
+    background: var(--ap-chip-bg);
     color: var(--ap-text);
     font-size: 12px;
     line-height: 16px;
@@ -102,13 +105,13 @@
     transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
   }
   .ap-chip:hover {
-    background: var(--ap-surface-hover);
-    color: #fff;
+    background: var(--ap-chip-bg-hover);
+    color: var(--ap-text);
   }
   .ap-chip[aria-pressed='true'],
   .ap-chip.is-active {
     border-color: var(--ap-accent-line);
-    background: var(--ap-accent-soft);
+    background: color-mix(in srgb, var(--bg, #1f1f1f) 84%, var(--ap-accent) 16%);
     color: var(--ap-accent);
   }
   .ap-chip:disabled {
@@ -153,74 +156,34 @@
   outline-offset: 2px;
 }
 
-/* The hall keeps its own quieter fantasy identity while using the site's palette. */
-.portal-hall-header {
-  background: color-mix(in srgb, #090e17 94%, var(--ap-accent) 6%);
-  border-bottom: 1px solid color-mix(in srgb, var(--ap-accent) 24%, var(--ap-border-strong));
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
-}
-.portal-hall-header::after {
-  content: '';
-  position: absolute;
-  bottom: -1px;
-  left: 32px;
-  width: min(180px, 32vw);
-  height: 1px;
-  background: linear-gradient(90deg, var(--ap-accent), transparent);
-  pointer-events: none;
-}
-.portal-hall-brand {
-  display: inline-flex;
-  align-items: center;
-  gap: 12px;
-  font-size: clamp(1.15rem, 1.6vw, 1.5rem);
-  letter-spacing: 0.09em;
-  line-height: 1;
+/* The site stylesheet styles every <a> (colour, underline) outside any cascade layer, which
+   beats Tailwind's layered classes; link-shaped controls restate their own look here. */
+a.ap-chip,
+a.ap-chip:hover,
+a.ap-btn-primary {
+  color: var(--ap-text);
   text-decoration: none;
 }
-.portal-hall-brand::before {
-  content: '';
-  width: 12px;
-  height: 12px;
-  flex: 0 0 12px;
-  transform: rotate(45deg);
-  border: 1px solid var(--ap-accent);
-  box-shadow: inset 0 0 0 3px #090e17;
-  background: var(--ap-accent);
+a.ap-btn-primary { color: var(--ap-on-accent); }
+
+/* Hall toolbar (under the site navbar): page title, shortcut chips, reset and sound */
+.portal-toolbar {
+  backdrop-filter: none;
 }
-.portal-hall-nav .ap-chip {
-  height: 42px;
-  padding: 0 16px;
-  font-size: 14px;
+.portal-toolbar-title {
+  font-size: 15px;
   font-weight: 600;
-  border-radius: 10px;
-  border-color: color-mix(in srgb, var(--ap-accent) 18%, var(--ap-border-strong));
-  background: rgba(255, 255, 255, 0.035);
+  letter-spacing: 0.02em;
+  color: var(--ap-text);
+  text-decoration: none;
 }
-.portal-hall-nav .ap-chip--icon { width: 42px; padding: 0; }
-.portal-hall-nav .ap-chip svg { color: var(--ap-accent); }
-.portal-hall-nav .ap-chip:hover,
-.portal-hall-nav .ap-chip:focus-visible {
-  border-color: var(--ap-accent-line);
-  background: var(--ap-accent-soft);
-}
-.portal-welcome {
-  border-color: color-mix(in srgb, var(--ap-accent) 35%, var(--ap-border-strong));
-  background: #101720;
-}
-.portal-welcome-eyebrow { font-size: 13px; line-height: 20px; }
-.portal-welcome-title { font-size: clamp(27px, 4vw, 36px); line-height: 1.25; }
-.portal-welcome-body { font-size: 16px; line-height: 1.7; color: var(--ap-text); }
-.portal-welcome-open { font-size: 14px; line-height: 1.5; }
-.portal-welcome-start { min-height: 46px; font-size: 15px; }
+.portal-toolbar .ap-chip svg { color: var(--ap-accent); }
+
+/* Signposts and panels sit on the painted night scene, so their surface stays solid enough
+   to read in every theme */
 .portal-signpost .ap-body { font-size: 15px; line-height: 22px; }
 .portal-signpost .ap-caption { font-size: 12px; line-height: 18px; }
 
-@media (max-width: 767px) {
-  .portal-hall-header::after { left: 16px; width: 100px; }
-  .portal-hall-nav { gap: 5px; }
-  .portal-hall-nav .ap-chip { width: 38px; height: 38px; padding: 0; }
-}
 
 /* GPU-accelerated portal rotation */
 @keyframes portal-spin-cw {
@@ -313,20 +276,32 @@
   animation-play-state: paused !important;
 }
 
-/* Direct warp transition: backdrop fades in while the portal vortex swirls up to fill the screen */
-@keyframes warp-backdrop-in {
+/* Warp transition: the portal colour grows out of the clicked door, then the label fades in */
+@keyframes warp-grow {
+  from { transform: scale(0.02); opacity: 0.6; }
+  to { transform: scale(1); opacity: 1; }
+}
+@keyframes warp-fade {
   from { opacity: 0; }
 }
-@keyframes warp-swirl {
-  from { transform: scale(0.15) rotate(0deg); opacity: 0.4; }
-  to { transform: scale(3.2) rotate(540deg); opacity: 1; }
+@keyframes warp-label {
+  0%, 35% { opacity: 0; transform: translateY(6px); }
+  100% { opacity: 1; transform: none; }
 }
-.animate-warp-backdrop {
-  animation: warp-backdrop-in 0.25s ease-out;
-}
-.animate-warp-swirl {
-  animation: warp-swirl 0.7s cubic-bezier(0.55, 0, 0.75, 0.2) forwards;
+.animate-warp-grow {
+  animation: warp-grow 0.52s cubic-bezier(0.55, 0, 0.25, 1) forwards;
   will-change: transform;
+}
+.animate-warp-fade {
+  animation: warp-fade 0.12s ease-out forwards;
+}
+.animate-warp-label {
+  animation: warp-label 0.45s ease-out forwards;
+}
+.portal-warp-kicker,
+.portal-warp-dest {
+  color: #fff;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
 }
 
 /* Respect the OS reduced-motion preference: no infinite ambient loops */

@@ -30,13 +30,24 @@ export interface PortalItem {
   name: LocalizedText;
   /** Destination realm name; only needed when targetUrl is set */
   destination?: LocalizedText;
-  /** Relative to portals/index.html, e.g. './realms/garden/index.html'. Omit = sealed portal. */
+  /**
+   * Where the portal leads. Either an in-repo realm, relative to portals/index.html
+   * ('./realms/garden/index.html'), or another repo's deployed site by absolute URL
+   * ('https://chaochienhung.github.io/Pensieve/'). Omit = sealed portal.
+   */
   targetUrl?: string;
   /**
    * Optional hover thumbnail (relative to portals/index.html), e.g. './realms/garden/preview.webp'.
    * Shown on the signpost only while hovered and only if the image actually loads.
    */
   previewImage?: string;
+
+  /** Optional top-bar chip for first-class destinations (shown only while the portal is visible). */
+  shortcut?: {
+    icon: 'sprout' | 'globe';
+    label: LocalizedText;
+    title: LocalizedText;
+  };
 
   // --- Placement on the 3400px panorama ---
   x: number; // horizontal centre (px, 0 ~ 3400)

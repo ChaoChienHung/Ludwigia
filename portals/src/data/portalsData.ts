@@ -1,122 +1,34 @@
 import { PortalItem } from '../types/portal';
 
-// Portal registry for the lobby. To add a realm, see docs/specs/realm-spec.md §4:
-// give a portal a `destination` + `targetUrl` (and optionally `previewImage`).
-// Portals without `targetUrl` render as sealed ("not open yet") placeholders.
-export const PORTALS_DATA: PortalItem[] = [
-  {
-    id: 'portal-rootweave',
-    name: { 'zh-Hant': '古樹之門', 'zh-Hans': '古树之门', en: 'Rootweave Gate' },
-    destination: { 'zh-Hant': '數位花園', 'zh-Hans': '数字花园', en: 'Digital Garden' },
-    targetUrl: './realms/garden/index.html',
-    previewImage: './realms/garden/preview.webp',
-    x: 420,
-    yPercent: 55,
-    width: 300,
-    height: 380,
-    rotation: -1,
-    shape: 'organic-oval',
-    colors: {
-      primary: '#10b981',
-      accent: '#6ee7b7',
-      glow: 'rgba(16, 185, 129, 0.45)',
-      vortexGradient: ['#064e3b', '#059669', '#34d399', '#022c22'],
-    },
-    signpost: { material: 'mossy-wood', offsetX: -140, offsetY: 80, runeSymbol: 'ᚠ' },
-    audioPreset: 'wood',
-  },
-  {
-    id: 'portal-floating-megalith',
-    cipherOnly: true,
-    name: { 'zh-Hant': '浮島石環', 'zh-Hans': '浮岛石环', en: 'Floating Stone Ring' },
-    destination: { 'zh-Hant': '儲思盆 · Pensieve', 'zh-Hans': '冥想盆 · Pensieve', en: 'Pensieve' },
-    targetUrl: './realms/pensieve/index.html',
-    previewImage: './realms/pensieve/preview.webp',
-    x: 980,
-    yPercent: 22,
-    width: 270,
-    height: 270,
-    rotation: 0,
-    shape: 'celestial-circle',
-    colors: {
-      primary: '#06b6d4',
-      accent: '#7dd3fc',
-      glow: 'rgba(6, 182, 212, 0.5)',
-      vortexGradient: ['#082f49', '#0284c7', '#38bdf8', '#0c4a6e'],
-    },
-    signpost: { material: 'floating-stone', offsetX: 140, offsetY: -30, runeSymbol: 'ᛟ' },
-    audioPreset: 'astral',
-  },
-  {
-    id: 'portal-waterfall-mirror',
-    name: { 'zh-Hant': '瀑布鏡門', 'zh-Hans': '瀑布镜门', en: 'Waterfall Mirror' },
-    x: 1540,
-    yPercent: 68,
-    width: 320,
-    height: 210,
-    rotation: 4,
-    shape: 'water-oval',
-    colors: {
-      primary: '#14b8a6',
-      accent: '#5eead4',
-      glow: 'rgba(20, 184, 166, 0.55)',
-      vortexGradient: ['#134e4a', '#0f766e', '#2dd4bf', '#042f2e'],
-    },
-    signpost: { material: 'carved-river-rock', offsetX: -160, offsetY: -60, runeSymbol: 'ᛚ' },
-    audioPreset: 'water',
-  },
-  {
-    id: 'portal-crystal-geode',
-    name: { 'zh-Hant': '紫晶裂隙', 'zh-Hans': '紫晶裂隙', en: 'Amethyst Rift' },
-    x: 2080,
-    yPercent: 62,
-    width: 300,
-    height: 360,
-    rotation: -3,
-    shape: 'crystal-geode',
-    colors: {
-      primary: '#a855f7',
-      accent: '#e9d5ff',
-      glow: 'rgba(168, 85, 247, 0.55)',
-      vortexGradient: ['#3b0764', '#7e22ce', '#c084fc', '#581c87'],
-    },
-    signpost: { material: 'amethyst-spire', offsetX: 140, offsetY: 70, runeSymbol: 'ᚦ' },
-    audioPreset: 'crystal',
-  },
-  {
-    id: 'portal-spore-canopy',
-    name: { 'zh-Hant': '巨蕈之冠', 'zh-Hans': '巨蕈之冠', en: 'Mushroom Canopy' },
-    x: 2600,
-    yPercent: 27,
-    width: 280,
-    height: 290,
-    rotation: 3,
-    shape: 'spore-dome',
-    colors: {
-      primary: '#f59e0b',
-      accent: '#fde68a',
-      glow: 'rgba(245, 158, 11, 0.45)',
-      vortexGradient: ['#451a03', '#b45309', '#fbbf24', '#78350f'],
-    },
-    signpost: { material: 'fungal-bark', offsetX: -150, offsetY: 70, runeSymbol: 'ᛃ' },
-    audioPreset: 'spore',
-  },
-  {
-    id: 'portal-lunar-ruins',
-    name: { 'zh-Hant': '月神遺跡', 'zh-Hans': '月神遗迹', en: 'Moon Ruins' },
-    x: 3080,
-    yPercent: 39,
-    width: 270,
-    height: 360,
-    rotation: 0,
-    shape: 'lunar-arch',
-    colors: {
-      primary: '#e0e7ff',
-      accent: '#c7d2fe',
-      glow: 'rgba(99, 102, 241, 0.5)',
-      vortexGradient: ['#1e1b4b', '#4338ca', '#a5b4fc', '#312e81'],
-    },
-    signpost: { material: 'ruin-marble', offsetX: 140, offsetY: 60, runeSymbol: 'ᛋ' },
-    audioPreset: 'moon',
-  },
-];
+// Portal registry. The single source is data/Portals/portals.json at the repo root, read at
+// runtime (like data/Toolkit/toolkit.json), so adding or retargeting a portal needs no rebuild.
+// See docs/specs/realm-spec.md §4. Portals without `targetUrl` render as sealed placeholders.
+export const PORTALS_JSON_URL = '../data/Portals/portals.json';
+
+const isPortal = (value: unknown): value is PortalItem => {
+  const p = value as Partial<PortalItem> | null;
+  return Boolean(
+    p &&
+      typeof p.id === 'string' &&
+      p.name &&
+      typeof p.x === 'number' &&
+      typeof p.yPercent === 'number' &&
+      typeof p.width === 'number' &&
+      typeof p.height === 'number' &&
+      typeof p.shape === 'string' &&
+      p.colors &&
+      p.signpost,
+  );
+};
+
+export async function loadPortals(url: string = PORTALS_JSON_URL): Promise<PortalItem[]> {
+  const res = await fetch(url);
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  const data = (await res.json()) as { portals?: unknown[] };
+  const portals = (Array.isArray(data.portals) ? data.portals : []).filter(isPortal);
+  if (!portals.length) throw new Error('No portals in registry');
+  return portals.sort((a, b) => a.x - b.x);
+}
+
+/** External portals (another repo's site) open by absolute URL; realms use paths relative to portals/. */
+export const isExternalPortal = (portal: PortalItem): boolean => /^https?:\/\//i.test(portal.targetUrl || '');

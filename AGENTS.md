@@ -11,7 +11,6 @@ python3 -m unittest tests.test_toolkit_data   # Adjacent Python unit tests (swap
 python3 tools/create_content.py --self-test   # Content generator self-test
 python3 cli.py build-pages --check            # Hand-authored page shell sync check
 python3 -m unittest tests.test_page_shell     # Page shell & preload guard
-python3 cli.py build-pensieve --check         # Pensieve character cache sync check
 python3 cli.py test                           # Full site-wide verification suite
 ```
 
@@ -66,9 +65,9 @@ Use `skills/README.md` to find applicable skills and their `SKILL.md` entrypoint
   - First-paint Theme/Palette classes are applied only by `core/theme-preload.js`, loaded via `<script src>` before the first stylesheet—no inline copies (`tests/test_page_shell.py`).
   - Shared runtime scripts load sequentially as classic `<script>` tags (`core/site/NN-*.js`) listed solely in `pages/_shared/runtime.html`; top-level declarations must be defined before use without cross-file hoisting (`tests/js/runtime_smoke.cjs`, `tests/test_page_shell.py`).
 
-- **Entrypoints & preference state**: `Labs` hosts prototypes and reusable resources; `Portals` routes Garden/Pensieve realms; FAB reaches Portals/Labs. Toolkit categories live solely in `data/Toolkit/toolkit.json`, and the Ludwig passphrase toggles Grimoire copy and reveals the Pensieve entry. Language/Theme/Palette remain client-side (`localStorage`) with backward-compatible legacy aliases.
+- **Entrypoints & preference state**: `Labs` hosts prototypes and reusable resources; `Portals` routes both in-repo realms (`portals/realms/`, e.g. Garden) and portals to other repos (e.g. Pensieve, now its own GitHub Pages site), all registered solely in `data/Portals/portals.json`; FAB reaches Portals/Labs. Toolkit categories live solely in `data/Toolkit/toolkit.json`, and the Ludwig passphrase toggles Grimoire copy and reveals cipher-only portals (Pensieve). Language/Theme/Palette remain client-side (`localStorage`) with backward-compatible legacy aliases.
 - **Minimal toolchain & asset layering**: Core workflows (authoring/updating content and indexing) run on Python stdlib without backend/DB dependencies. Cross-page assets live in `assets/`; subsystem build outputs must never couple back into `core/`.
-- **Generated artifact whitelist**: Gitignore non-essential build outputs (e.g., `portals/realms/garden/_floral_dist/`). Whitelisted committed artifacts are strictly: `search/search-index.json`, `search/search-index.js`, `portals/realms/garden/floral-assets/`, `portals/assets/`, and `portals/realms/pensieve/data/characters.json`.
+- **Generated artifact whitelist**: Gitignore non-essential build outputs (e.g., `portals/realms/garden/_floral_dist/`). Whitelisted committed artifacts are strictly: `search/search-index.json`, `search/search-index.js`, `portals/realms/garden/floral-assets/`, and `portals/assets/`.
 - **Reference examples**: Follow `data/Skills/skills.json` + `assets/js/about-skills.js` for homepage JSON rendering, `pages/_shared/` + `tests/test_page_shell.py` for page shells, and reuse existing API/service clients instead of duplicating fetch logic in UI code.
 
 ## Engineering discipline & tracking

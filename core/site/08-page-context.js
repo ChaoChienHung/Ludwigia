@@ -66,6 +66,7 @@ const resolveProjectPath = (rel) => {
   const cleaned = String(rel || "").replace(/^\/+/, "");
 
   const idxNotes = path.indexOf("/notes/");
+  const idxPortals = path.indexOf("/portals/");
   const idxPages = path.indexOf("/pages/");
   const idxGarden = path.indexOf("/garden/");
   const idxWriting = path.indexOf("/writing/");
@@ -75,7 +76,9 @@ const resolveProjectPath = (rel) => {
   const idxFuture = path.indexOf("/future/");
 
   let root = "";
-  if (idxNotes >= 0) root = path.slice(0, idxNotes + 1);
+  // Portals first: its realms live under /portals/realms/<id>/ (e.g. .../garden/)
+  if (idxPortals >= 0) root = path.slice(0, idxPortals + 1);
+  else if (idxNotes >= 0) root = path.slice(0, idxNotes + 1);
   else if (idxPages >= 0) root = path.slice(0, idxPages + 1);
   else if (idxGarden >= 0) root = path.slice(0, idxGarden + 1);
   else if (idxWriting >= 0) root = path.slice(0, idxWriting + 1);

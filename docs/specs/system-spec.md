@@ -298,7 +298,7 @@ Reading Mode / Garden 直接讀 `.md` source 時，不需要理解整份 extende
 `portals/`（子系統與已完成世界統合區）：
 
 - 放 Aetheria Portals 傳送門專用 UI、原始碼（`portals/src/`），以及 build output（`portals/index.html` 與 `portals/assets/`）
-- 作為全景多維探索樞紐與已完成世界之統整集結區，原生整合跨維度躍遷至 `portals/realms/garden/`（Digital Garden）與 `portals/realms/pensieve/`（Pensieve 儲思盆 2.5D）
+- 作為通往其他境域的通道：站內 Realm（`portals/realms/garden/`，Digital Garden）與其他 repo 自己部署的網站（外部傳送門，例如 Pensieve），全部登錄在 `data/Portals/portals.json`
 - 採純前端 Web Audio API 與 Canvas 繪製，無外部伺服器依賴，靜態開箱即用
 
 `portals/realms/garden/`（子系統）：
@@ -307,11 +307,7 @@ Reading Mode / Garden 直接讀 `.md` source 時，不需要理解整份 extende
 - 但仍只讀 `window.SITE_SEARCH_INDEX`，不自己產生第二份索引
 - `portals/realms/garden/index.html` 的 floral runtime 與主站 `core/site/`（原 `core/script.js`）的 theme runtime 屬不同責任邊界；預設允許各自演進，不強制共享 ambient effect 實作
 
-`portals/realms/pensieve/`（子系統）：
-
-- 放 Pensieve（儲思盆）2.5D 等軸測記憶空間之 Canvas 引擎、角色名冊與多語社交對話資料（`portals/realms/pensieve/data/`）
-- 社交內容以 `portals/realms/pensieve/data/characters.json` 為唯一來源，由 `tools/build_pensieve_data.py` 再現性生成
-- 支援實時光影、尋路導航與全站 Design Tokens 色盤連動
+Pensieve（儲思盆）2.5D 等軸測記憶空間已搬到獨立 repo [ChaoChienHung/Pensieve](https://github.com/ChaoChienHung/Pensieve)，以 GitHub Pages 發布；引擎、角色資料與編譯工具都在那裡，Ludwigia 只保留 Portals 的外部傳送門。
 
 ## 生成物策略（Deploy Artifacts Whitelist）
 

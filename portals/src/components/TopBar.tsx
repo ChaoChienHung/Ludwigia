@@ -1,49 +1,47 @@
 import React, { useState } from 'react';
 import { wonderlandAudio } from '../utils/audio';
-import { Volume2, VolumeX, RotateCcw, Sprout, Globe, Home } from 'lucide-react';
+import { Volume2, VolumeX, RotateCcw, Sprout, Globe } from 'lucide-react';
 import { Lang, UI } from '../i18n';
+import { PortalItem } from '../types/portal';
+
+const SHORTCUT_ICONS = { sprout: Sprout, globe: Globe } as const;
 
 interface TopBarProps {
   lang: Lang;
   onResetView: () => void;
-  cipherMode: boolean;
+  /** Visible portals; those with a `shortcut` get a chip here. */
+  portals: PortalItem[];
 }
 
-// Slim header: brand (also resets the view), the two realm shortcuts, home, sound.
-// Portal-by-portal navigation lives in the bottom minimap.
-export const TopBar: React.FC<TopBarProps> = ({ lang, onResetView, cipherMode }) => {
+// Hall toolbar, floating at the top-left of the stage under the site navbar (which already
+// links home and to the rest of the site): page title (also resets the view), shortcut chips
+// from the portal registry, reset and sound. Portal-by-portal navigation lives in the minimap.
+export const TopBar: React.FC<TopBarProps> = ({ lang, onResetView, portals }) => {
   const [isMuted, setIsMuted] = useState(wonderlandAudio.getMuted());
 
-  const handleAudioToggle = () => {
-    setIsMuted(wonderlandAudio.toggleMute());
-  };
-
   return (
-    <header className="portal-hall-header fixed top-0 left-0 right-0 z-40 h-16 md:h-[76px] px-4 md:px-8 flex items-center justify-between gap-3 select-none">
+    <div className="portal-toolbar absolute top-4 left-4 md:left-6 z-40 flex items-center gap-2" data-no-drag>
       <a
         href="#"
         onClick={(e) => {
           e.preventDefault();
           onResetView();
         }}
-        className="portal-hall-brand font-fantasy font-bold text-white hover:text-[var(--ap-accent)] transition-colors whitespace-nowrap"
+        className="ap-chip portal-toolbar-title"
         title={UI.resetView[lang]}
       >
         {UI.brand[lang]}
       </a>
-
-      <nav className="portal-hall-nav flex items-center gap-2" aria-label="Portals">
-        <a href="./realms/garden/index.html" className="ap-chip" title={UI.goGarden[lang]} aria-label={UI.goGarden[lang]}>
-          <Sprout className="w-[18px] h-[18px]" aria-hidden="true" />
-          <span className="hidden md:inline">{UI.garden[lang]}</span>
-        </a>
-        {cipherMode && <a href="./realms/pensieve/index.html" className="ap-chip" title={UI.goPensieve[lang]} aria-label={UI.goPensieve[lang]}>
-          <Globe className="w-[18px] h-[18px]" aria-hidden="true" />
-          <span className="hidden md:inline">{UI.pensieve[lang]}</span>
-        </a>}
-        <a href="../index.html" className="ap-chip ap-chip--icon" title={UI.goHome[lang]} aria-label={UI.goHome[lang]}>
-          <Home className="w-[18px] h-[18px]" aria-hidden="true" />
-        </a>
+      <nav className="flex items-center gap-2" aria-label={UI.brand[lang]}>
+        {portals.filter((p) => p.shortcut && p.targetUrl).map((p) => {
+          const Icon = SHORTCUT_ICONS[p.shortcut!.icon] || Globe;
+          return (
+            <a key={p.id} href={p.targetUrl} className="ap-chip" title={p.shortcut!.title[lang]} aria-label={p.shortcut!.title[lang]}>
+              <Icon className="w-4 h-4" aria-hidden="true" />
+              <span className="hidden md:inline">{p.shortcut!.label[lang]}</span>
+            </a>
+          );
+        })}
         <button
           type="button"
           onClick={onResetView}
@@ -51,19 +49,19 @@ export const TopBar: React.FC<TopBarProps> = ({ lang, onResetView, cipherMode })
           title={UI.resetView[lang]}
           aria-label={UI.resetView[lang]}
         >
-          <RotateCcw className="w-[18px] h-[18px]" aria-hidden="true" />
+          <RotateCcw className="w-4 h-4" aria-hidden="true" />
         </button>
         <button
           type="button"
-          onClick={handleAudioToggle}
+          onClick={() => setIsMuted(wonderlandAudio.toggleMute())}
           className="ap-chip ap-chip--icon"
           aria-pressed={!isMuted}
           title={isMuted ? UI.soundOn[lang] : UI.soundOff[lang]}
           aria-label={isMuted ? UI.soundOn[lang] : UI.soundOff[lang]}
         >
-          {isMuted ? <VolumeX className="w-[18px] h-[18px]" aria-hidden="true" /> : <Volume2 className="w-[18px] h-[18px]" aria-hidden="true" />}
+          {isMuted ? <VolumeX className="w-4 h-4" aria-hidden="true" /> : <Volume2 className="w-4 h-4" aria-hidden="true" />}
         </button>
       </nav>
-    </header>
+    </div>
   );
 };

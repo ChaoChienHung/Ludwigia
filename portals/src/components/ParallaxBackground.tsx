@@ -1,8 +1,9 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { TimePhase, TIME_PHASE_CONFIGS } from '../types/timeCycle';
 
+// Layers carry `data-parallax` (their speed relative to the stage). PanoramicStage writes their
+// transforms straight to the DOM on each camera frame, so panning never re-renders this tree.
 interface ParallaxBackgroundProps {
-  scrollX: number;
   stageWidth: number;
   timePhase: TimePhase;
 }
@@ -20,8 +21,7 @@ interface Particle {
 }
 
 
-export const ParallaxBackground: React.FC<ParallaxBackgroundProps> = ({
-  scrollX,
+const ParallaxBackgroundImpl: React.FC<ParallaxBackgroundProps> = ({
   stageWidth,
   timePhase,
 }) => {
@@ -121,9 +121,6 @@ export const ParallaxBackground: React.FC<ParallaxBackgroundProps> = ({
   }, [timePhase]);
 
   // Subtle parallax shift ratios (safe across all screen widths)
-  const farSkyX = -scrollX * 0.08;
-  const mountainsX = -scrollX * 0.18;
-  const midTreesX = -scrollX * 0.36;
 
   return (
     <div className="absolute inset-0 pointer-events-none overflow-hidden select-none">
@@ -152,9 +149,9 @@ export const ParallaxBackground: React.FC<ParallaxBackgroundProps> = ({
           <div
             key={`aurora-${phase}`}
             className={`absolute top-0 h-[75%] w-[5600px] transition-opacity duration-1000 ease-in-out will-change-transform${isActive ? fadeInClass : ''}`}
+            data-parallax="0.08"
             style={{
               opacity: isActive ? 0.4 : 0,
-              transform: `translate3d(${farSkyX}px, 0, 0)`,
               background: cfg.auroraMist,
               zIndex: 3,
             }}
@@ -164,11 +161,11 @@ export const ParallaxBackground: React.FC<ParallaxBackgroundProps> = ({
 
       {/* 3. Golden Sun (Dawn / Day) */}
       <div
-        className="absolute w-52 h-52 rounded-full pointer-events-none transition-all duration-1000 ease-in-out will-change-[transform,opacity]"
+        className="absolute w-52 h-52 rounded-full pointer-events-none transition-[left,top,opacity] duration-1000 ease-in-out will-change-[transform,opacity]"
+        data-parallax="0.092"
         style={{
           left: `${currentConfig.sunPosition.x}px`,
           top: `${currentConfig.sunPosition.y}px`,
-          transform: `translate3d(${farSkyX * 1.15}px, 0, 0)`,
           opacity: currentConfig.sunOpacity,
           background: 'radial-gradient(circle at center, #fffbeb 0%, #fde68a 35%, rgba(245, 158, 11, 0.6) 65%, transparent 80%)',
           boxShadow: `0 0 40px 8px rgba(245, 158, 11, ${0.18 * currentConfig.glowIntensity})`,
@@ -180,8 +177,8 @@ export const ParallaxBackground: React.FC<ParallaxBackgroundProps> = ({
       {/* 4. Moon (dusk / night): one pale neutral disc */}
       <div
         className="absolute top-12 left-[480px] w-36 h-36 rounded-full pointer-events-none transition-opacity duration-1000 ease-in-out will-change-[transform,opacity]"
+        data-parallax="0.096"
         style={{
-          transform: `translate3d(${farSkyX * 1.2}px, 0, 0)`,
           opacity: currentConfig.moonOpacity,
           background: 'radial-gradient(circle at 35% 35%, #f8fafc 0%, #cbd5e1 55%, #64748b 100%)',
           boxShadow: `0 0 32px rgba(226, 232, 240, ${0.15 * currentConfig.glowIntensity})`,
@@ -193,8 +190,8 @@ export const ParallaxBackground: React.FC<ParallaxBackgroundProps> = ({
       {/* 5. Distant Mystical Mountain Ridges (Ultra-wide 5600px continuous span) */}
       <div
         className="absolute bottom-0 w-[5600px] h-[55%] pointer-events-none will-change-transform"
+        data-parallax="0.18"
         style={{
-          transform: `translate3d(${mountainsX}px, 0, 0)`,
           zIndex: 5,
         }}
       >
@@ -258,8 +255,8 @@ export const ParallaxBackground: React.FC<ParallaxBackgroundProps> = ({
       {/* 6. Midground Layer: Ancient Trees & Landscape (Ultra-wide 5600px continuous span) */}
       <div
         className="absolute bottom-0 w-[5600px] h-[75%] pointer-events-none will-change-transform"
+        data-parallax="0.36"
         style={{
-          transform: `translate3d(${midTreesX}px, 0, 0)`,
           zIndex: 6,
         }}
       >
@@ -381,3 +378,6 @@ export const ParallaxBackground: React.FC<ParallaxBackgroundProps> = ({
     </div>
   );
 };
+
+// Re-renders only when the time phase or stage size changes, never while panning.
+export const ParallaxBackground = React.memo(ParallaxBackgroundImpl);

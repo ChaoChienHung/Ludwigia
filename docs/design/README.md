@@ -15,7 +15,7 @@
   - [內容設計](content-design.md)：Draft、ReviewKit、日期、心智鷹架、Notes Extras、Reading Mode、Standard Page（決策 5、6、12）。
   - [搜尋與 Garden 設計](search-and-garden-design.md)：Garden 理念、tag 呈現、Cluster／Patch、Garden Markdown（決策 1、2）。
   - [首頁資料區塊設計](homepage-data-design.md)：Timeline、Skills、Credentials（決策 8、13）。
-  - [Portals 與 World 設計](portals-design.md)：對話與色盤邊界、效能（決策 14、15）。
+  - [Portals 與 World 設計](portals-design.md)：對話與色盤邊界、效能、外部傳送門與 Pensieve 搬出（決策 14、15、17）。
   - [Labs 與 Toolkit 設計](labs-and-toolkit-design.md)：Question Bank facet、入口分工與 Toolkit 命名（決策 16）。
 
 - [設計原則](design-principles.md)：反覆出現、值得保留的工程結論，是設計日誌的濃縮版。

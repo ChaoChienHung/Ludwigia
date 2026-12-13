@@ -27,12 +27,12 @@
 - Open Issues：範本仍須按目標專案填入契約與命令；所提供的 IEEE `.tex`、圖片與 Word 範本之再散布授權尚未確認，公開部署前須查明。
 - Next Steps：等待作者驗收 Toolkit、IEEE 指南與文件套組。
 
-## 2026-12-04 Pensieve 入口
+## 2026-12-13 Portals 外部傳送門與 Pensieve 搬出
 
-- Background：作者要求 Pensieve 僅在 Ludwig 密語模式啟用後出現在 Portals。
-- Status：全景門、快捷按鈕和歡迎文案依既有偏好顯示；重建 Portals 資產，桌機跨頁開關已驗證。
-- Open Issues：這是介面可見性，直接連結仍使用原有解鎖畫面。
-- Next Steps：等待作者驗收 `REVIEW.md`；375px 手機已驗證切換、密語開關、Pensieve 入口與時段操作。
+- Background：作者要 Portals 也能通往其他 repo，並把 Pensieve 搬成可用 GitHub Pages 發布的獨立 repo；之後要讓 Portals 套主站 navbar、字體、配色與淺／深色主題，同時保留境域感並讓互動更順。
+- Status：Pensieve 已上線於 `chaochienhung.github.io/Pensieve/`；本 repo 已刪除 `portals/realms/pensieve/` 與相關指令。傳送門登錄在 `data/Portals/portals.json`（`tests/test_portals_data.py`）。Portals 改用主站 navbar／runtime 與主題 token、鏡頭改為不經 React 的時間式物理、轉場改為從點擊處長出的圓、移除歡迎卡（細節見 realm-spec §6.2）；`resolveProjectPath` 認得 `/portals/`。已在瀏覽器驗證桌面、375px、淺色主題與密語模式；`cli.py test` 通過。Pensieve 本機另有未推的修改：拿掉密語鎖、入口只取名、返回鍵連回 Ludwigia Portals。本 repo 未 commit。
+- Open Issues：None。
+- Next Steps：作者確認後 commit 本 repo、push Pensieve 的修改。
 
 ## 進行中工作（In-progress work）
 

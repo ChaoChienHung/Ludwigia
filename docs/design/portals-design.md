@@ -1,6 +1,6 @@
 # Portals 與 World 設計（Portals Design）
 
-Portals、Pensieve World 的對話、色盤與效能的設計理由與重大決策；具體規格與不可退化約束由 [docs/README.md](../README.md) 導向相應文件。其他設計主題見 [design/README.md](README.md)。
+Portals、Pensieve World 的對話、色盤、效能與 Portals 外部傳送門的設計理由與重大決策（Pensieve 已搬到獨立 repo，第 14、15 條保留當時的決策脈絡）；具體規格與不可退化約束由 [docs/README.md](../README.md) 導向相應文件。其他設計主題見 [design/README.md](README.md)。
 
 ## 重大決策
 
@@ -22,3 +22,11 @@ Portals 與 World 會卡，主因不是某一個效果特別貴，而是好幾�
 - Portals 只掛載看得見的相位，鏡頭靜止就停止 rAF，畫面外的傳送門暫停動畫。
 
 畫質上只做兩個小取捨，都限定在成本最敏感的情境：觸控裝置的 HUD 改用實色表面（不做 backdrop blur），canvas DPR 上限 1.75。其餘視覺以像素比對驗證：在 10 個固定地點與優化前的版本逐像素比對，只剩時間相關的雪花與水晶脈動不同，另外一處長牆因為改用 footprint 裁剪而不再錯誤消失。完整的規則見 `docs/specs/realm-spec.md` §6。
+
+### 17. Portals 改成通往其他 repo 的通道，Pensieve 搬成獨立 repo
+
+Pensieve 的程式、角色資料、編譯工具與測試越長越大，但它和 Ludwigia 主站只共用一份色盤 token 與幾張 favicon。留在 `portals/realms/` 裡，它的資料編譯與 pre-push 檢查都要跟著主站跑，主站的 Realm 規格也得替它寫一整節 canvas 效能規則。
+
+選項有兩個：繼續把每個世界都放進 `portals/realms/`，或讓 Portals 也能連到其他 repo 自己部署的網站。後者讓每個世界有自己的發布節奏與文件；只要部署在同一個網域（目前 Ludwigia 與 Pensieve 都在 `chaochienhung.github.io`），主題、色盤與語言的 `localStorage` 仍然共用。
+
+決定：Pensieve 搬到 [ChaoChienHung/Pensieve](https://github.com/ChaoChienHung/Pensieve)，用 GitHub Pages 發布；需要的全站資源複製一份過去，不跨 repo 引用路徑。Portals 的傳送門改成只登錄在 `data/Portals/portals.json`（執行期讀取，和 Toolkit 一樣），`targetUrl` 可以是站內 Realm 的相對路徑，也可以是外部網站的 `https://` 網址。Pensieve 不再有自己的密語鎖：要不要讓人看到它，由主站的密語模式決定（開啟後 Portals 才顯示入口），進去後只請訪客取名，返回鍵固定連回 Ludwigia 的 Portals。後果：新增或改接傳送門不用重編 Portals；知道網址的人仍能直接打開 Pensieve，這是介面可見性，不是存取控制。

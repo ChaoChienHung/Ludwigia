@@ -7,7 +7,7 @@ Ludwigia 是結合個人作品集、知識花園與互動探索空間的靜態�
 - **個人作品與經歷**：首頁展示作品、Timeline、Skills 與 Credentials；Projects 頁提供作品入口。Timeline、Skills、Credentials 與 Projects 皆由各自 source JSON 維護。
 - **可持續整理的內容**：Notes（知識筆記）、Writing（文章）與 Canvas（視界）以 Markdown 為主要 source，生成可閱讀、可搜尋的靜態頁面；單篇內容支援閱讀模式與 Markdown 複製／下載。
 - **多條內容探索路徑**：全站搜尋支援多標籤篩選；section landing 依內容類型瀏覽；tag detail 提供穩定標籤頁；Garden 以花園與 Patch 視角探索同一份索引。
-- **互動境域**：Portals 是通往各 Realm 的入口，可前往 Digital Garden；啟用 Ludwig 密語模式後可見 2.5D 的 Pensieve（儲思盆）入口。Pensieve 的人物與對話從 source data 生成。
+- **互動境域**：Portals 是通往其他境域的通道，可前往站內的 Digital Garden，也能連到其他 repo 部署的網站；啟用 Ludwig 密語模式後可見 2.5D 的 Pensieve（儲思盆）入口，Pensieve 已搬到獨立 repo（[ChaoChienHung/Pensieve](https://github.com/ChaoChienHung/Pensieve)），以 GitHub Pages 發布。
 - **實驗與可重用資源**：Labs 收錄 Shooting Mode、Question Bank 等實驗，以及 Toolkit 工具庫；Toolkit 可依 Template、Reference、Prompt、Skill 的種類與用途篩選，`Reference` 標明原創或外部來源；Ludwig 密語模式會顯示 Grimoire 文案。
 - **個人化介面**：Theme、Palette、語言與 Effects 可在設定中調整；手機使用獨立底部導覽與觸控入口；偏好保存在瀏覽器端。
 
@@ -25,7 +25,6 @@ python3 -m http.server 8000
 - `http://localhost:8000/pages/search.html`
 - `http://localhost:8000/portals/index.html`
 - `http://localhost:8000/portals/realms/garden/index.html`
-- `http://localhost:8000/portals/realms/pensieve/index.html`
 - `http://localhost:8000/labs/index.html`
 
 > 驗證 Cloudflare 正式站剛部署的變更（文章列表、`Recommended Posts`、`pages/search.html`、`tag/index.html`）時，請先做 hard refresh（macOS: `Cmd + Shift + R`），避免舊快取造成誤判。
@@ -41,11 +40,11 @@ python3 -m http.server 8000
 - **搜尋索引 / SearchCore**：`search/indexer.py` 生成 `search/search-index.{json,js}` 供搜尋與瀏覽入口使用；`core/search-core.js` 是共用查詢、篩選與連結邏輯，不是另一份索引資料。
 - **Section landing / Tag detail**：`notes/index.html` 等是單一內容類型的列表入口；`tag/index.html` 是可分享的單一 tag 詳情入口，非 Garden 的 Patch 視圖。
 - **Garden / Patch**：`portals/realms/garden/` 是以花園方式探索索引內容的 Realm；Patch 是 Garden 同頁的探索／閱讀視角，不負責全站 tag detail 穩定網址。
-- **Portals / Realm / Pensieve**：Portals 是通往各 Realm 的導覽樞紐；Realm 是獨立運作的境域；Garden 與 2.5D 的 Pensieve（儲思盆）是不同的 Realm。
+- **Portals / Realm / 外部傳送門**：Portals 是通往其他境域的通道；Realm 是放在本 repo `portals/realms/` 的獨立境域（例如 Garden）；外部傳送門連到其他 repo 自己部署的網站（例如 Pensieve）。所有傳送門只登錄在 `data/Portals/portals.json`。
 - **Labs / Toolkit / Grimoire**：Labs 放實驗原型與可重用資源；Toolkit 是其中資源庫，Ludwig 密語模式才顯示為 Grimoire，兩者讀同一份 `data/Toolkit/toolkit.json`。
 - **Site shell / Runtime**：`pages/_shared/` 是共用 navbar、footer 等頁面外框來源；`core/site/` 是主站共用 JS。手寫頁面透過 `cli.py build-pages` 組裝 shell。
 - **Theme / Palette / Effects**：Theme 管整體表面、氛圍與可讀性；Palette 管 accent 與互動狀態色；Effects 控制可關閉動效；偏好存在瀏覽器端。
-- **生成物白名單**：部署直接需要的少數輸出必須進版控（搜尋索引、Portals／Garden 資產、Pensieve 角色快取），完整清單見 `AGENTS.md`，其餘生成物一律忽略。
+- **生成物白名單**：部署直接需要的少數輸出必須進版控（搜尋索引、Portals／Garden 資產），完整清單見 `AGENTS.md`，其餘生成物一律忽略。
 - **AGENTS / HANDOFF / TODO / REVIEW**：Agent 指引與工作追蹤文件；各自負責什麼見下方「文件分工」。
 
 ## Repository Map（程式庫導覽）
@@ -67,13 +66,13 @@ Ludwigia/
 │   ├── Credentials/           # 證照與修課證明（credentials.json）
 │   ├── Projects/              # 專案展示資料（projects.json）
 │   ├── Toolkit/               # 通用工具庫與 Grimoire 魔導書（toolkit.json、resources/、prompts/）
+│   ├── Portals/               # Portals 傳送門登錄檔（portals.json：站內 Realm 與外部 repo）
 │   └── Ontology/              # 標籤與詞彙本體知識庫（tags-ontology.json、information-ontology.json）
 │
 ├── skills/                    # 可攜的 Agent Skills；本 repo 專屬流程在 docs/workflows/（入口：skills/README.md）
 ├── labs/                      # 原型實驗室與 Toolkit（Grimoire）展示入口
 ├── portals/                   # 境域導覽樞紐（Portals）、Realms 與子系統 AGENTS.md
-│   ├── realms/garden/         # 數位花園（Digital Garden）境域
-│   └── realms/pensieve/       # 2.5D 等軸測記憶空間（Pensieve · 儲思盆）
+│   └── realms/garden/         # 數位花園（Digital Garden）境域
 │
 ├── core/                      # 全站核心 Runtime、主題預載（theme-preload.js）與搜尋核心
 ├── assets/                    # 全站靜態資源（CSS Design Tokens、共用 JS、字型與圖片）
@@ -141,9 +140,9 @@ Ludwigia/
   - 詳見 [Theme / Palette 指南](./docs/guide/theme-palette-guide.md)與 [UI 契約](./docs/rules/ui-and-data-rules.md)。
 
 - **Portals 與 Realms**
-  - `portals/index.html` 是探索境域的入口。
+  - `portals/index.html` 是探索境域的入口，傳送門登錄在 `data/Portals/portals.json`；詳見 [Portals 契約](./portals/AGENTS.md)。
   - Digital Garden（`portals/realms/garden/`）只讀取全站索引。
-  - Pensieve（`portals/realms/pensieve/`）是 2.5D 等軸測記憶空間；詳見 [Pensieve README](./portals/realms/pensieve/README.md) 與 [Portals 契約](./portals/AGENTS.md)。
+  - Pensieve 是 2.5D 等軸測記憶空間，已搬到獨立 repo [ChaoChienHung/Pensieve](https://github.com/ChaoChienHung/Pensieve)，Portals 以外部傳送門連過去。
 
 ## 日常工作流與 CLI（Everyday workflow）
 
@@ -151,7 +150,7 @@ Ludwigia/
 
 1. 編輯 source（`notes/`、`writing/`、`canvas/` 的 `.md`，或 `data/` 的 JSON）。
 2. 重建輸出：`python3 cli.py build <source.md>`（或整批 `python3 cli.py build-all --content-dir all`）。
-3. 驗證品質：`python3 cli.py test`（或針對性跑 `check-tags` / `build-pages --check` / `build-pensieve --check`）。
+3. 驗證品質：`python3 cli.py test`（或針對性跑 `check-tags` / `build-pages --check`）。
 4. 本機預覽並確認 Copy/Download Markdown、Reading Mode 與桌機／手機版面。
 
 ### 常用 CLI 子命令
@@ -165,7 +164,6 @@ python3 cli.py build notes/<topic>/<topic>.md                # 生成單篇 HTML
 python3 cli.py build-all                                     # 批次重生所有內容與索引
 python3 cli.py build-pages                                   # 組裝手寫頁面 shell 與靜態 <title>
 python3 cli.py build-portals                                 # 重建 Portals 資產
-python3 cli.py build-pensieve                                # 編譯 Pensieve characters.json 快取
 python3 cli.py translate --source notes/<t>/<t>.md --target-lang en --backend gemini-api
 python3 cli.py install-hooks                                 # 安裝 pre-commit / pre-push Git hooks
 python3 cli.py serve --port 8000                             # 啟動本機預覽伺服器

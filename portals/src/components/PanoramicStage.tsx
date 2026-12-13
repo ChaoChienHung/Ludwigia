@@ -1,4 +1,4 @@
-import React, { useRef, useState, useEffect, useCallback, useMemo } from 'react';
+import React, { useRef, useState, useEffect, useCallback, useLayoutEffect, useMemo } from 'react';
 import {
   ChevronLeft,
   ChevronRight,
@@ -42,50 +42,148 @@ export const PanoramicStage: React.FC<PanoramicStageProps> = ({
   scrollTargetX,
   onScrollTargetDone,
 }) => {
+  const rootRef = useRef<HTMLDivElement | null>(null);
   const containerRef = useRef<HTMLDivElement | null>(null);
-  const [scrollX, setScrollX] = useState(0);
-  const [maxScroll, setMaxScroll] = useState(STAGE_WIDTH - 1200);
+  const trackRef = useRef<HTMLDivElement | null>(null);
+  const indicatorRef = useRef<HTMLDivElement | null>(null);
   const [viewportWidth, setViewportWidth] = useState(1200);
   const [stageHeight, setStageHeight] = useState(800);
 
-  // --- Spring Physics Camera Engine ---
-  // Controls smooth panning, drag momentum, and spring-damped easing
-  const currentXRef = useRef(0);
-  const targetXRef = useRef(0);
-  const velocityRef = useRef(0);
-  const maxScrollRef = useRef(STAGE_WIDTH - 1200);
-
-  // Drag tracking refs
-  const isDraggingRef = useRef(false);
-  const [isDraggingState, setIsDraggingState] = useState(false);
-  const dragStartXRef = useRef(0);
-  const dragStartScrollRef = useRef(0);
-  const lastMouseXRef = useRef(0);
-  const lastMouseTimeRef = useRef(0);
-  const mouseVelocityRef = useRef(0);
-
   // Global Day / Night Cycle
-  const [timePhase, setTimePhase] = useState<TimePhase>('night');
+  // Opens on the time of day that matches the site theme: daylight for the light theme
+  const [timePhase, setTimePhase] = useState<TimePhase>(() =>
+    document.documentElement.classList.contains('light-theme') ? 'day' : 'night',
+  );
   const [isAutoCycling, setIsAutoCycling] = useState<boolean>(false);
   const [cycleProgress, setCycleProgress] = useState<number>(0);
   const [isHudOpen, setIsHudOpen] = useState<boolean>(false);
 
-  const kickSpringRef = useRef<(() => void) | null>(null);
+  // --- Camera ---------------------------------------------------------------------------
+  // The camera position lives in refs and is written straight to the DOM (stage track,
+  // parallax layers, minimap indicator) once per animation frame. React only re-renders when
+  // something it shows changes: the portal nearest the centre or whether an arrow is usable.
+  // All motion is time-based, so it feels the same on 60 Hz and 120 Hz screens.
+  const xRef = useRef(0); // current camera x (may overshoot the edges while dragging)
+  const velocityRef = useRef(0); // px per ms, used for release inertia
+  const targetRef = useRef<number | null>(null); // eased destination (arrows, minimap, wheel notches)
+  const maxScrollRef = useRef(STAGE_WIDTH - 1200);
+  const viewportWidthRef = useRef(1200);
+  const rafRef = useRef<number | null>(null);
+  const lastFrameRef = useRef(0);
+  const parallaxRef = useRef<Array<{ el: HTMLElement; factor: number }>>([]);
+  const dragRef = useRef<{
+    pointerId: number;
+    startX: number;
+    startScroll: number;
+    moved: boolean;
+    samples: Array<{ t: number; x: number }>;
+  } | null>(null);
+  const suppressClickRef = useRef(false);
+  const [isDragging, setIsDragging] = useState(false);
+  const [coarse, setCoarse] = useState({ centre: 0, canLeft: false, canRight: true });
+
+  const clamp = (x: number) => Math.max(0, Math.min(maxScrollRef.current, x));
+  // Past an edge the stage follows the finger at 40% (rubber band)
+  const rubberBand = (x: number) => {
+    const max = maxScrollRef.current;
+    if (x < 0) return x * 0.4;
+    if (x > max) return max + (x - max) * 0.4;
+    return x;
+  };
+
+  const nearestIndexAt = useCallback((x: number) => {
+    const centre = x + viewportWidthRef.current / 2;
+    let best = 0;
+    for (let i = 1; i < portals.length; i++) {
+      if (Math.abs(portals[i].x - centre) < Math.abs(portals[best].x - centre)) best = i;
+    }
+    return best;
+  }, [portals]);
+
+  const render = useCallback((x: number) => {
+    if (trackRef.current) trackRef.current.style.transform = `translate3d(${-x}px, 0, 0)`;
+    for (const layer of parallaxRef.current) {
+      layer.el.style.transform = `translate3d(${-x * layer.factor}px, 0, 0)`;
+    }
+    if (indicatorRef.current) {
+      // translateX(%) is relative to the indicator's own width (viewport / stage)
+      indicatorRef.current.style.transform = `translateX(${(clamp(x) / Math.max(1, viewportWidthRef.current)) * 100}%)`;
+    }
+    const centre = nearestIndexAt(x);
+    const canLeft = x > 15;
+    const canRight = x < maxScrollRef.current - 15;
+    setCoarse((prev) =>
+      prev.centre === centre && prev.canLeft === canLeft && prev.canRight === canRight
+        ? prev
+        : { centre, canLeft, canRight },
+    );
+  }, [nearestIndexAt]);
+
+  const frame = useCallback((now: number) => {
+    rafRef.current = null;
+    const dt = Math.min(32, Math.max(1, now - (lastFrameRef.current || now - 16)));
+    lastFrameRef.current = now;
+    let x = xRef.current;
+    let moving = false;
+
+    if (dragRef.current) {
+      // Pointer handlers already wrote the latest position; just draw it.
+    } else if (targetRef.current !== null) {
+      // Exponential ease toward the target: no overshoot, no bounce-back.
+      const target = targetRef.current;
+      x += (target - x) * (1 - Math.exp(-dt / 110));
+      if (Math.abs(target - x) < 0.25) {
+        x = target;
+        targetRef.current = null;
+      } else moving = true;
+    } else if (Math.abs(velocityRef.current) > 0.01) {
+      // Release inertia with friction; past an edge, ease back inside.
+      x += velocityRef.current * dt;
+      velocityRef.current *= Math.exp(-dt / 280);
+      if (x < 0 || x > maxScrollRef.current) {
+        velocityRef.current = 0;
+        targetRef.current = clamp(x);
+      }
+      moving = true;
+    } else if (x < 0 || x > maxScrollRef.current) {
+      targetRef.current = clamp(x);
+      moving = true;
+    }
+
+    xRef.current = x;
+    render(x);
+    if (moving) rafRef.current = requestAnimationFrame(frame);
+    else lastFrameRef.current = 0;
+  }, [render]);
+
+  const requestFrame = useCallback(() => {
+    if (rafRef.current === null) rafRef.current = requestAnimationFrame(frame);
+  }, [frame]);
+
+  const glideTo = useCallback((x: number) => {
+    velocityRef.current = 0;
+    targetRef.current = clamp(x);
+    requestFrame();
+  }, [requestFrame]);
+
+  useEffect(() => () => {
+    if (rafRef.current !== null) cancelAnimationFrame(rafRef.current);
+  }, []);
 
   // Measure viewport and stage dimensions
   const updateMetrics = useCallback(() => {
-    if (containerRef.current) {
-      const vw = containerRef.current.clientWidth;
-      const vh = containerRef.current.clientHeight;
-      const newMax = Math.max(0, STAGE_WIDTH - vw);
-      setViewportWidth(vw);
-      setStageHeight(vh);
-      setMaxScroll(newMax);
-      maxScrollRef.current = newMax;
-      if (targetXRef.current > newMax) targetXRef.current = newMax;
-      kickSpringRef.current?.();
-    }
-  }, []);
+    const el = containerRef.current;
+    if (!el) return;
+    const vw = el.clientWidth;
+    const vh = el.clientHeight;
+    const newMax = Math.max(0, STAGE_WIDTH - vw);
+    viewportWidthRef.current = vw;
+    maxScrollRef.current = newMax;
+    setViewportWidth(vw);
+    setStageHeight(vh);
+    if (xRef.current > newMax) xRef.current = newMax;
+    requestFrame();
+  }, [requestFrame]);
 
   useEffect(() => {
     updateMetrics();
@@ -93,84 +191,26 @@ export const PanoramicStage: React.FC<PanoramicStageProps> = ({
     return () => window.removeEventListener('resize', updateMetrics);
   }, [updateMetrics]);
 
-  // Spring Animation Physics Loop (on-demand RAF)
-  // The loop only runs while the camera is actually moving: it starts when a target/drag/fling
-  // changes (kickSpring) and stops once position and velocity settle. At rest the stage costs
-  // zero frames, and React state is only updated when the rounded scroll position changes.
-  const springRafRef = useRef<number | null>(null);
-  const lastCommittedXRef = useRef<number>(0);
+  // The parallax layers are remounted when the time phase changes: collect them again and
+  // place them at the current camera position before the browser paints.
+  useLayoutEffect(() => {
+    const root = rootRef.current;
+    parallaxRef.current = root
+      ? Array.from(root.querySelectorAll<HTMLElement>('[data-parallax]')).map((el) => ({
+          el,
+          factor: Number(el.dataset.parallax) || 0,
+        }))
+      : [];
+    render(xRef.current);
+  }, [timePhase, render]);
 
-  const commitScroll = useCallback((x: number) => {
-    const container = containerRef.current;
-    if (container) container.scrollLeft = x;
-    const rounded = Math.round(x * 2) / 2;
-    if (rounded !== lastCommittedXRef.current) {
-      lastCommittedXRef.current = rounded;
-      setScrollX(rounded);
-    }
-  }, []);
-
-  const kickSpring = useCallback(() => {
-    if (springRafRef.current !== null) return;
-    const springK = 0.082; // Spring stiffness
-    const damping = 0.81; // Damping ratio
-
-    const step = () => {
-      springRafRef.current = null;
-      if (isDraggingRef.current) return; // drag handler drives position directly
-      const max = maxScrollRef.current;
-
-      // Calculate spring acceleration toward target
-      const diff = targetXRef.current - currentXRef.current;
-      const force = diff * springK;
-      velocityRef.current = (velocityRef.current + force) * damping;
-      currentXRef.current += velocityRef.current;
-
-      // Boundary spring resistance
-      if (currentXRef.current < 0) {
-        currentXRef.current *= 0.8;
-        velocityRef.current *= 0.5;
-        targetXRef.current = 0;
-      } else if (currentXRef.current > max) {
-        currentXRef.current = max + (currentXRef.current - max) * 0.8;
-        velocityRef.current *= 0.5;
-        targetXRef.current = max;
-      }
-
-      // Settled: snap to target and stop scheduling frames
-      const settled =
-        Math.abs(targetXRef.current - currentXRef.current) < 0.3 && Math.abs(velocityRef.current) < 0.05;
-      if (settled) {
-        currentXRef.current = targetXRef.current;
-        velocityRef.current = 0;
-      }
-
-      commitScroll(currentXRef.current);
-
-      if (!settled) springRafRef.current = requestAnimationFrame(step);
-    };
-
-    springRafRef.current = requestAnimationFrame(step);
-  }, [commitScroll]);
-
-  kickSpringRef.current = kickSpring;
-
-  useEffect(() => {
-    return () => {
-      if (springRafRef.current !== null) cancelAnimationFrame(springRafRef.current);
-    };
-  }, []);
-
-  // Handle external scroll target (from TopBar or Minimap) with spring glide
+  // Handle external scroll target (TopBar "back to start")
   useEffect(() => {
     if (scrollTargetX !== null) {
-      const max = maxScrollRef.current;
-      const target = Math.max(0, Math.min(max, scrollTargetX - viewportWidth / 2));
-      targetXRef.current = target;
-      kickSpring();
+      glideTo(scrollTargetX - viewportWidthRef.current / 2);
       onScrollTargetDone();
     }
-  }, [scrollTargetX, viewportWidth, onScrollTargetDone, kickSpring]);
+  }, [scrollTargetX, onScrollTargetDone, glideTo]);
 
   // --- Phone layout: swipe / arrows move one portal at a time (card-style browsing) ---
   const [isPhone, setIsPhone] = useState<boolean>(
@@ -183,105 +223,27 @@ export const PanoramicStage: React.FC<PanoramicStageProps> = ({
     return () => mq.removeEventListener('change', onChange);
   }, []);
 
-  const viewportWidthRef = useRef(viewportWidth);
-  viewportWidthRef.current = viewportWidth;
-
-  // Index of the portal closest to the viewport centre for a given scroll position
-  const nearestPortalIndex = useCallback((x: number) => {
-    const centre = x + viewportWidthRef.current / 2;
-    let best = 0;
-    for (let i = 1; i < portals.length; i++) {
-      if (Math.abs(portals[i].x - centre) < Math.abs(portals[best].x - centre)) best = i;
-    }
-    return best;
-  }, [portals]);
-
   const snapToPortal = useCallback(
     (index: number) => {
       const i = Math.max(0, Math.min(portals.length - 1, index));
-      const max = maxScrollRef.current;
-      targetXRef.current = Math.max(0, Math.min(max, portals[i].x - viewportWidthRef.current / 2));
-      kickSpring();
+      glideTo(portals[i].x - viewportWidthRef.current / 2);
     },
-    [kickSpring, portals],
+    [glideTo, portals],
   );
 
-  // Smooth Spring Arrow Navigation
+  // Arrow index uses the destination when a glide is already under way, so quick taps add up.
+  const currentIndex = () => nearestIndexAt(targetRef.current ?? xRef.current);
+
   const panLeft = () => {
     wonderlandAudio.playNavClick();
-    if (isPhone) {
-      snapToPortal(nearestPortalIndex(targetXRef.current) - 1);
-      return;
-    }
-    targetXRef.current = Math.max(0, targetXRef.current - SCROLL_STEP);
-    kickSpring();
+    if (isPhone) return snapToPortal(currentIndex() - 1);
+    glideTo((targetRef.current ?? xRef.current) - SCROLL_STEP);
   };
 
   const panRight = () => {
     wonderlandAudio.playNavClick();
-    if (isPhone) {
-      snapToPortal(nearestPortalIndex(targetXRef.current) + 1);
-      return;
-    }
-    const max = maxScrollRef.current;
-    targetXRef.current = Math.min(max, targetXRef.current + SCROLL_STEP);
-    kickSpring();
-  };
-
-  // Touch: the stage follows the finger; on release phones snap to the previous / next portal
-  // (swipe > 40px) or back to the nearest one. A swipe never counts as a tap on a portal.
-  const touchRef = useRef<{ x0: number; scroll0: number; moved: boolean } | null>(null);
-  const suppressClickRef = useRef(false);
-
-  const handleTouchStart = (e: React.TouchEvent) => {
-    if (e.touches.length !== 1) return;
-    touchRef.current = { x0: e.touches[0].clientX, scroll0: currentXRef.current, moved: false };
-    isDraggingRef.current = true;
-    velocityRef.current = 0;
-  };
-
-  const handleTouchMove = (e: React.TouchEvent) => {
-    const t = touchRef.current;
-    if (!t || e.touches.length !== 1) return;
-    const dx = e.touches[0].clientX - t.x0;
-    if (Math.abs(dx) > 8) t.moved = true;
-    const max = maxScrollRef.current;
-    let nextX = t.scroll0 - dx;
-    if (nextX < 0) nextX *= 0.4;
-    else if (nextX > max) nextX = max + (nextX - max) * 0.4;
-    currentXRef.current = nextX;
-    targetXRef.current = nextX;
-    commitScroll(nextX);
-  };
-
-  const handleTouchEnd = (e: React.TouchEvent) => {
-    const t = touchRef.current;
-    touchRef.current = null;
-    isDraggingRef.current = false;
-    if (!t) return;
-    const dx = (e.changedTouches[0]?.clientX ?? t.x0) - t.x0;
-    if (t.moved) {
-      suppressClickRef.current = true;
-      window.setTimeout(() => {
-        suppressClickRef.current = false;
-      }, 400);
-    }
-    if (isPhone) {
-      const from = nearestPortalIndex(t.scroll0);
-      snapToPortal(dx < -40 ? from + 1 : dx > 40 ? from - 1 : nearestPortalIndex(currentXRef.current));
-    } else {
-      const max = maxScrollRef.current;
-      targetXRef.current = Math.max(0, Math.min(max, currentXRef.current));
-      kickSpring();
-    }
-  };
-
-  const handleClickCapture = (e: React.MouseEvent) => {
-    if (suppressClickRef.current) {
-      suppressClickRef.current = false;
-      e.stopPropagation();
-      e.preventDefault();
-    }
+    if (isPhone) return snapToPortal(currentIndex() + 1);
+    glideTo((targetRef.current ?? xRef.current) + SCROLL_STEP);
   };
 
   // Phones open on the first portal centred
@@ -293,70 +255,106 @@ export const PanoramicStage: React.FC<PanoramicStageProps> = ({
     }
   }, [isPhone, viewportWidth, snapToPortal]);
 
-  // Mouse Drag with spring physics and momentum fling
-  const handleMouseDown = (e: React.MouseEvent) => {
-    if ((e.target as HTMLElement).closest('button, [role="button"]')) {
-      return;
-    }
-    isDraggingRef.current = true;
-    setIsDraggingState(true);
-    dragStartXRef.current = e.clientX;
-    dragStartScrollRef.current = currentXRef.current;
-    lastMouseXRef.current = e.clientX;
-    lastMouseTimeRef.current = performance.now();
+  // --- Drag (mouse, pen and touch share one pointer path) ---
+  // A drag may start anywhere, including on a portal; once it moves more than a few pixels the
+  // click that follows is swallowed, so dragging never opens a portal by accident.
+  const handlePointerDown = (e: React.PointerEvent) => {
+    if (e.button !== 0 || dragRef.current) return;
+    if ((e.target as HTMLElement).closest('button, a, [data-no-drag]')) return;
+    dragRef.current = {
+      pointerId: e.pointerId,
+      startX: e.clientX,
+      startScroll: xRef.current,
+      moved: false,
+      samples: [{ t: e.timeStamp, x: e.clientX }],
+    };
+    targetRef.current = null;
     velocityRef.current = 0;
   };
 
-  const handleMouseMove = (e: React.MouseEvent) => {
-    if (!isDraggingRef.current) return;
-    const now = performance.now();
-    const dt = now - lastMouseTimeRef.current;
-    if (dt > 8) {
-      const dx = e.clientX - lastMouseXRef.current;
-      mouseVelocityRef.current = -dx / dt; // pixels per ms
-      lastMouseXRef.current = e.clientX;
-      lastMouseTimeRef.current = now;
+  const handlePointerMove = (e: React.PointerEvent) => {
+    const drag = dragRef.current;
+    if (!drag || drag.pointerId !== e.pointerId) return;
+    const dx = e.clientX - drag.startX;
+    if (!drag.moved) {
+      if (Math.abs(dx) < 6) return;
+      drag.moved = true;
+      setIsDragging(true);
+      try {
+        (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
+      } catch {
+        /* pointer already gone */
+      }
     }
-
-    const deltaX = e.clientX - dragStartXRef.current;
-    const max = maxScrollRef.current;
-    let nextX = dragStartScrollRef.current - deltaX;
-
-    // Overdrag rubber-banding resistance
-    if (nextX < 0) {
-      nextX = nextX * 0.4;
-    } else if (nextX > max) {
-      nextX = max + (nextX - max) * 0.4;
-    }
-
-    currentXRef.current = nextX;
-    targetXRef.current = nextX;
-
-    commitScroll(nextX);
+    drag.samples.push({ t: e.timeStamp, x: e.clientX });
+    while (drag.samples.length > 2 && e.timeStamp - drag.samples[0].t > 100) drag.samples.shift();
+    xRef.current = rubberBand(drag.startScroll - dx);
+    requestFrame();
   };
 
-  const handleMouseUpOrLeave = () => {
-    if (isDraggingRef.current) {
-      isDraggingRef.current = false;
-      setIsDraggingState(false);
+  const endDrag = (e: React.PointerEvent) => {
+    const drag = dragRef.current;
+    if (!drag || drag.pointerId !== e.pointerId) return;
+    dragRef.current = null;
+    if (!drag.moved) return; // a plain click: let it through
+    setIsDragging(false);
+    suppressClickRef.current = true;
+    window.setTimeout(() => {
+      suppressClickRef.current = false;
+    }, 0);
 
-      // Apply fling momentum from drag release
-      const flingVelocity = mouseVelocityRef.current * 16; // scaled to 60fps
-      const clampedFling = Math.max(-35, Math.min(35, flingVelocity));
-      velocityRef.current = clampedFling;
+    // Release velocity from the last ~100 ms of movement
+    const first = drag.samples[0];
+    const last = drag.samples[drag.samples.length - 1];
+    const span = last.t - first.t;
+    const v = span > 0 && e.timeStamp - last.t < 80 ? -(last.x - first.x) / span : 0;
 
-      const max = maxScrollRef.current;
-      targetXRef.current = Math.max(0, Math.min(max, currentXRef.current + clampedFling * 12));
-      kickSpring();
+    if (isPhone) {
+      const from = nearestIndexAt(drag.startScroll);
+      const dx = e.clientX - drag.startX;
+      const flick = Math.abs(v) > 0.35;
+      const dir = dx < -40 || (flick && v > 0) ? 1 : dx > 40 || (flick && v < 0) ? -1 : 0;
+      snapToPortal(dir ? from + dir : nearestIndexAt(xRef.current));
+      return;
+    }
+    velocityRef.current = Math.max(-4, Math.min(4, v));
+    requestFrame();
+  };
+
+  const handleClickCapture = (e: React.MouseEvent) => {
+    if (suppressClickRef.current) {
+      suppressClickRef.current = false;
+      e.stopPropagation();
+      e.preventDefault();
     }
   };
 
-  // Smooth Wheel Panning with spring target nudge
+  // Wheel / trackpad. Trackpads send many small deltas with their own momentum, so they move the
+  // camera directly; a mouse wheel sends big notches, which glide.
   const handleWheel = (e: React.WheelEvent) => {
     const delta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
-    const max = maxScrollRef.current;
-    targetXRef.current = Math.max(0, Math.min(max, targetXRef.current + delta * 1.15));
-    kickSpring();
+    if (!delta) return;
+    const pixels = e.deltaMode === 1 ? delta * 40 : e.deltaMode === 2 ? delta * viewportWidthRef.current : delta;
+    const isNotch = e.deltaMode !== 0 || (Math.abs(pixels) >= 50 && Number.isInteger(pixels));
+    if (isNotch) {
+      glideTo((targetRef.current ?? xRef.current) + pixels * 1.2);
+      return;
+    }
+    targetRef.current = null;
+    velocityRef.current = 0;
+    xRef.current = clamp(xRef.current + pixels);
+    requestFrame();
+  };
+
+  const handleKeyDown = (e: React.KeyboardEvent) => {
+    if ((e.target as HTMLElement).closest('input, textarea')) return;
+    if (e.key === 'ArrowLeft') {
+      e.preventDefault();
+      panLeft();
+    } else if (e.key === 'ArrowRight') {
+      e.preventDefault();
+      panRight();
+    }
   };
 
   // Day/Night Auto-cycle timer
@@ -391,9 +389,9 @@ export const PanoramicStage: React.FC<PanoramicStageProps> = ({
     setCycleProgress(0);
   };
 
-  const canScrollLeft = scrollX > 15;
-  const canScrollRight = scrollX < maxScroll - 15;
-  const centreIndex = nearestPortalIndex(scrollX);
+  const canScrollLeft = coarse.canLeft;
+  const canScrollRight = coarse.canRight;
+  const centreIndex = Math.min(coarse.centre, portals.length - 1);
   const centrePortal = portals[centreIndex];
 
   const getTimePhaseIcon = (phase: TimePhase) => {
@@ -427,24 +425,23 @@ export const PanoramicStage: React.FC<PanoramicStageProps> = ({
 
   return (
     <div
-      className="relative w-full h-full overflow-hidden bg-[#05070c] select-none"
-      onMouseDown={handleMouseDown}
-      onMouseMove={handleMouseMove}
-      onMouseUp={handleMouseUpOrLeave}
-      onMouseLeave={handleMouseUpOrLeave}
+      ref={rootRef}
+      className="portal-stage relative w-full h-full overflow-hidden select-none"
+      data-dragging={isDragging ? 'true' : 'false'}
+      onPointerDown={handlePointerDown}
+      onPointerMove={handlePointerMove}
+      onPointerUp={endDrag}
+      onPointerCancel={endDrag}
       onWheel={handleWheel}
-      onTouchStart={handleTouchStart}
-      onTouchMove={handleTouchMove}
-      onTouchEnd={handleTouchEnd}
-      onTouchCancel={handleTouchEnd}
+      onKeyDown={handleKeyDown}
       onClickCapture={handleClickCapture}
-      style={{ cursor: isDraggingState ? 'grabbing' : 'grab', touchAction: 'none' }}
+      style={{ cursor: isDragging ? 'grabbing' : 'grab', touchAction: 'none' }}
     >
-      <ParallaxBackground scrollX={scrollX} stageWidth={STAGE_WIDTH} timePhase={timePhase} />
+      <ParallaxBackground stageWidth={STAGE_WIDTH} timePhase={timePhase} />
 
-      {/* Scrollable viewport driven by the spring camera */}
-      <div ref={containerRef} className="w-full h-full overflow-hidden no-scrollbar relative z-10">
-        <div className="relative h-full pointer-events-none" style={{ width: `${STAGE_WIDTH}px` }}>
+      {/* Viewport; the track inside is moved by the camera (transform, no scrolling) */}
+      <div ref={containerRef} className="w-full h-full overflow-hidden relative z-10">
+        <div ref={trackRef} className="relative h-full pointer-events-none will-change-transform" style={{ width: `${STAGE_WIDTH}px` }}>
           <svg
             className="absolute inset-0 pointer-events-none z-10 overflow-visible"
             width={STAGE_WIDTH}
@@ -578,7 +575,7 @@ export const PanoramicStage: React.FC<PanoramicStageProps> = ({
       <div className="absolute bottom-4 left-1/2 -translate-x-1/2 z-40 w-[calc(100%-32px)] max-w-xl flex flex-col gap-2">
         {isPhone && (
           <div className="ap-panel px-4 py-3 flex items-center gap-3">
-            <span className="font-fantasy text-base text-[var(--ap-text-muted)]" aria-hidden="true">
+            <span className="text-base text-[var(--ap-text-muted)]" aria-hidden="true">
               {centrePortal.signpost.runeSymbol}
             </span>
             <div className="flex-1 min-w-0">
@@ -603,11 +600,9 @@ export const PanoramicStage: React.FC<PanoramicStageProps> = ({
           <div className="relative h-5 w-full">
             {/* Viewport indicator */}
             <div
-              className="absolute top-0 bottom-0 rounded-full border border-[var(--ap-border-strong)] bg-[var(--ap-fill)] pointer-events-none"
-              style={{
-                left: `${(scrollX / STAGE_WIDTH) * 100}%`,
-                width: `${(viewportWidth / STAGE_WIDTH) * 100}%`,
-              }}
+              ref={indicatorRef}
+              className="absolute top-0 bottom-0 left-0 rounded-full border border-[var(--ap-border-strong)] bg-[var(--ap-fill)] pointer-events-none"
+              style={{ width: `${(viewportWidth / STAGE_WIDTH) * 100}%` }}
             />
             {portals.map((p, i) => {
               const isActive = activePortalId === p.id || (isPhone && i === centreIndex);

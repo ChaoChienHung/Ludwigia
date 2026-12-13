@@ -120,13 +120,6 @@ def cmd_index(_: argparse.Namespace) -> None:
     _run([sys.executable, os.path.join("search", "indexer.py")])
 
 
-def cmd_build_pensieve(args: argparse.Namespace) -> None:
-    argv = [sys.executable, os.path.join("tools", "build_pensieve_data.py")]
-    if getattr(args, "check", False):
-        argv.append("--check")
-    _run(argv)
-
-
 def cmd_build_pages(args: argparse.Namespace) -> None:
     argv = [sys.executable, os.path.join("tools", "build_pages.py")]
     if getattr(args, "check", False):
@@ -376,10 +369,6 @@ def main() -> None:
     p_scan_information.add_argument("source")
     p_scan_information.add_argument("--json", action="store_true")
     p_scan_information.set_defaults(func=cmd_scan_information)
-
-    p_build_pensieve = sub.add_parser("build-pensieve")
-    p_build_pensieve.add_argument("--check", action="store_true")
-    p_build_pensieve.set_defaults(func=cmd_build_pensieve)
 
     p_build_pages = sub.add_parser("build-pages")
     p_build_pages.add_argument("--check", action="store_true")

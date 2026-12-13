@@ -59,27 +59,12 @@ const L = (zhHant: string, zhHans: string, en: string): LocalizedText => ({
 export const UI = {
   pageTitle: L('傳送門 · Ludwigia', '传送门 · Ludwigia', 'Portals · Ludwigia'),
   brand: L('Portals', 'Portals', 'Portals'),
-  home: L('首頁', '首页', 'Home'),
-  garden: L('數位花園', '数字花园', 'Garden'),
-  pensieve: L('儲思盆', '冥想盆', 'Pensieve'),
-  goHome: L('回到主站首頁', '回到主站首页', 'Back to the main site'),
-  goGarden: L('前往數位花園', '前往数字花园', 'Go to the Digital Garden'),
-  goPensieve: L('前往儲思盆（Pensieve）', '前往冥想盆（Pensieve）', 'Go to Pensieve'),
   resetView: L('回到起點', '回到起点', 'Back to start'),
   soundOn: L('開啟音效', '开启音效', 'Sound on'),
   soundOff: L('關閉音效', '关闭音效', 'Sound off'),
 
-  welcomeEyebrow: L('Ludwigia 的傳送門大廳', 'Ludwigia 的传送门大厅', 'The Ludwigia portal hall'),
-  welcomeTitle: L('選一扇門，走進去', '选一扇门，走进去', 'Pick a door and step through'),
-  welcomeBody: L(
-    '左右拖曳瀏覽。點一下傳送門就會直接進入那個世界。',
-    '左右拖动浏览。点一下传送门就会直接进入那个世界。',
-    'Drag sideways to look around. Click a portal to go straight into that world.',
-  ),
-  welcomeOpen: L('目前開放：數位花園', '目前开放：数字花园', 'Open now: Digital Garden'),
-  welcomeOpenCipher: L('目前開放：數位花園、儲思盆（Pensieve）', '目前开放：数字花园、冥想盆（Pensieve）', 'Open now: Digital Garden and Pensieve'),
-  welcomeStart: L('開始', '开始', 'Start'),
 
+  loadError: L('傳送門資料載入失敗，請重新整理頁面。', '传送门数据加载失败，请重新整理页面。', 'Could not load the portals. Please reload the page.'),
   enter: L('進入', '进入', 'Enter'),
   sealed: L('尚未開放', '尚未开放', 'Not open yet'),
   sealedNotice: L('{name} 尚未開放', '{name} 尚未开放', '{name} is not open yet'),

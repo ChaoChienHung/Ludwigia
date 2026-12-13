@@ -12,8 +12,7 @@ interface PortalComponentProps {
   lang: Lang;
 }
 
-// Memoised: the stage re-renders on every spring-camera frame while panning, but a portal
-// only needs to re-render when its own hover state or the language changes.
+// Memoised: a portal only needs to re-render when its own hover state or the language changes.
 const PortalComponentImpl: React.FC<PortalComponentProps> = ({
   portal,
   onSelect,
@@ -50,6 +49,8 @@ const PortalComponentImpl: React.FC<PortalComponentProps> = ({
   const showThumb = !!portal.previewImage && activeHover && thumbState !== 'missing';
 
   const handleMouseEnter = () => {
+    // Sweeping across doors while dragging the stage is not a hover
+    if (rootRef.current?.closest('[data-dragging="true"]')) return;
     setInternalHover(true);
     onHoverChange(portal.id);
     wonderlandAudio.playPortalHover(portal.audioPreset);
@@ -1080,7 +1081,7 @@ const PortalComponentImpl: React.FC<PortalComponentProps> = ({
               {portal.signpost.runeSymbol}
             </span>
             <div className="flex-1 min-w-0">
-              <div className="ap-body font-semibold text-white truncate">
+              <div className="ap-body font-semibold text-[var(--ap-text)] truncate">
                 {isSealed ? portal.name[lang] : portal.destination?.[lang]}
               </div>
               <div className="ap-caption truncate">{isSealed ? UI.sealed[lang] : portal.name[lang]}</div>

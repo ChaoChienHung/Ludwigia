@@ -55,6 +55,9 @@ HAND_WRITTEN_PAGES = [
     "labs/shooting-mode/index.html",
     "labs/cosmic-flow/page.html",
     "labs/massive-multiplayer-laser-tag/page.html",
+    # Portals is a Vite app; its HTML template gets the shell here and Vite copies it into
+    # the built portals/index.html (`python3 cli.py build-portals`).
+    "portals/index.source.html",
 ]
 
 SECTIONS = ("navbar", "footer", "runtime")
