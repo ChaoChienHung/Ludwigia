@@ -163,6 +163,33 @@ class TestToolkitData(unittest.TestCase):
             with self.subTest(item=item["id"]):
                 self.assertEqual(sorted(listed), actual, f"{item['id']}: files must list every file in {os.path.dirname(source)}")
 
+    def test_nojekyll_protects_frontmatter_markdown_sources(self):
+        # Without .nojekyll at repo root, GitHub Pages runs Jekyll and converts YAML-frontmatter
+        # .md files (such as skills/*/SKILL.md) into .html, causing raw .md fetches to 404.
+        frontmatter_md = []
+        for item in self.data["items"]:
+            item_dir = os.path.dirname(item["source"])
+            paths = [item["source"]] + [
+                (f["path"] if isinstance(f, dict) else f)
+                if (f["path"] if isinstance(f, dict) else f).startswith(("skills/", "data/"))
+                else os.path.join(item_dir, f["path"] if isinstance(f, dict) else f)
+                for f in item.get("files", [])
+            ]
+            for rel_path in sorted(set(paths)):
+                if not rel_path.endswith(".md"):
+                    continue
+                full_path = os.path.join(REPO_ROOT, rel_path)
+                with open(full_path, "r", encoding="utf-8") as fh:
+                    first_line = fh.readline()
+                if first_line in ("---\n", "---\r\n"):
+                    frontmatter_md.append(rel_path)
+
+        if frontmatter_md:
+            self.assertTrue(
+                os.path.isfile(os.path.join(REPO_ROOT, ".nojekyll")),
+                f".nojekyll is required at repo root so GitHub Pages serves frontmatter .md files raw instead of 404ing: {frontmatter_md[:5]}",
+            )
+
 
 if __name__ == "__main__":
     unittest.main()
