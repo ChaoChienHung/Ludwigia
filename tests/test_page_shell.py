@@ -121,6 +121,24 @@ class TestHandWrittenPageShell(unittest.TestCase):
         self.assertEqual(runtime_files, self.build_pages.I18N_PAGE_FILES)
         for key in self.build_pages.I18N_LANDING_PAGES:
             self.assertIn(f"page === '{key}'", source)
+        self.assertIn(f"loadModularJSON('{self.build_pages.I18N_LABS_FILE}')", source)
+        self.assertIn(r"/^labs(?:[A-Z]|$)/.test(page)", source)
+
+    def test_pages_load_i18n_runtime_with_a_resolvable_bundle(self):
+        # Without core/i18n.js the shared navbar/footer never switch language
+        # (the Labs and tag pages shipped that way), and a data-i18n-page key with no
+        # bundle silently leaves the page body untranslated.
+        problems = []
+        for page in self.build_pages.HAND_WRITTEN_PAGES:
+            text = (REPO_ROOT / page).read_text(encoding="utf-8")
+            if not re.search(r'<script src="[^"]*core/i18n\.js[^"]*"></script>', text):
+                problems.append(f"{page}: does not load core/i18n.js")
+            # data-i18n-page is optional for pages whose script owns all copy
+            # and the title (tag/index.html via assets/js/tag-page.js).
+            match = self.build_pages._I18N_PAGE_ATTR.search(text)
+            if match and self.build_pages.i18n_bundle(match.group(1)) is None:
+                problems.append(f"{page}: no i18n bundle for data-i18n-page=\"{match.group(1)}\"")
+        self.assertEqual(problems, [])
 
     def test_each_page_has_exactly_one_marked_navbar(self):
         problems = []

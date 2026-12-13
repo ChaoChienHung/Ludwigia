@@ -98,6 +98,10 @@
         const lData = await loadModularJSON('landings.json');
         if (lData && lData[page]) bundles[page] = lData[page];
       }
+      if (/^labs(?:[A-Z]|$)/.test(page)) {
+        const labsData = await loadModularJSON('labs.json');
+        if (labsData && labsData[page]) bundles[page] = labsData[page];
+      }
 
       const skillsDict = await loadModularJSON('skills.json');
       const credsDict = await loadModularJSON('credentials.json');

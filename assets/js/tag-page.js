@@ -25,7 +25,7 @@
     if (lang === 'zh-Hant') {
       return {
         fallbackTag: '標籤',
-        kicker: 'Tag detail',
+        kicker: '標籤詳情',
         browseAll: '瀏覽 notes、writing、canvas 裡的標籤內容。',
         browseOne: (label) => `瀏覽 notes、writing、canvas 中所有屬於「${label}」這個概念的內容。`,
         overviewKicker: '結果總覽',
@@ -36,8 +36,8 @@
         notesCount: (count) => `${count} 篇筆記`,
         writing: '文章',
         writingCount: (count) => `${count} 篇文章`,
-        canvas: '視界',
-        canvasCount: (count) => `${count} 篇視界`,
+        canvas: '圖廊',
+        canvasCount: (count) => `${count} 篇圖廊`,
         sameTagTitle: '同一個 tag，兩種視角',
         sameTagText: '這頁是穩定的 tag detail route；若想看 Garden 風格的群聚探索，再切去 Patch。',
         searchCta: '用這個 tag 去搜尋',
@@ -49,6 +49,35 @@
         noRelated: '目前還沒有相關標籤。',
         noResults: '目前沒有結果。',
         searchIndexUnavailable: '目前無法載入搜尋索引。',
+      };
+    }
+    if (lang === 'zh-Hans') {
+      return {
+        fallbackTag: '标签',
+        kicker: '标签详情',
+        browseAll: '浏览 notes、writing、canvas 里的标签内容。',
+        browseOne: (label) => `浏览 notes、writing、canvas 中所有属于“${label}”这个概念的内容。`,
+        overviewKicker: '结果总览',
+        overviewTitle: '这个标签概念底下的全部内容',
+        overviewCaption: '快速扫过 notes、writing、canvas 的分布。',
+        acrossAllSections: '跨所有分区',
+        notes: '笔记',
+        notesCount: (count) => `${count} 篇笔记`,
+        writing: '文章',
+        writingCount: (count) => `${count} 篇文章`,
+        canvas: '图廊',
+        canvasCount: (count) => `${count} 篇图廊`,
+        sameTagTitle: '同一个 tag，两种视角',
+        sameTagText: '这页是稳定的 tag detail route；若想看 Garden 风格的群聚探索，再切去 Patch。',
+        searchCta: '用这个 tag 去搜索',
+        patchCta: '打开 Patch 视角',
+        entry: '篇内容',
+        entries: '篇内容',
+        relatedTitle: '相关标签',
+        relatedCaption: '常和这个概念一起出现的相邻主题。',
+        noRelated: '目前还没有相关标签。',
+        noResults: '目前没有结果。',
+        searchIndexUnavailable: '目前无法加载搜索索引。',
       };
     }
     return {
@@ -252,6 +281,8 @@
       state.docs = ui && typeof ui.loadIndex === 'function'
         ? await ui.loadIndex({ core, indexPath: '../search/search-index.json' })
         : [];
+      // Tag labels resolve through the index, so re-sync the header once it is loaded.
+      syncHeader();
       render(state.docs);
     } catch (e) {
       emptyEl.style.display = 'block';

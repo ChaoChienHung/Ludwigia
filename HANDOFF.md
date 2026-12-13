@@ -8,6 +8,11 @@
 - 停點：已更新導覽列 SSOT、`core/search-core.js`（支援 `writing,notes` 與跨區 `pinned`）、`writing/` 與 `notes/` 入口、Portfolio 卡片、4 篇精選文章 `Pinned: true`（`Priority` 10/9/8/7）與搜尋索引；待確認是否 commit/push。
 - 工作區：`notes/mtgr/` 改動來源不明、`ludwigia-article-plan.md` 與 `notes/business-recsys-and-generative-retrieval-practice/` 含內部素材，三者都不提交。以 `git status --short` 核對。
 
+## 2026-12-13 Labs 語言切換
+
+- Status：Labs 首頁與 5 個子頁補上 `core/i18n.js`、`data-i18n-page` 與 preload，文案在 `i18n/labs.json`；`tag/index.html` 也補上 `core/i18n.js`，`tag-page.js` 補簡中並修正首次載入時標籤名未在地化。桌機與 375px 已驗證並已 push。
+- Open Issues：無。
+
 ## 2026-12-04 Prompt 命名
 
 - Background：作者希望精簡並整合 Toolkit Prompt 庫（涵蓋閱讀、寫作、學習與分析工作流）。

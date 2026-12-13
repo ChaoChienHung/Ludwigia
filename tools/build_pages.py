@@ -62,7 +62,8 @@ SECTIONS = ("navbar", "footer", "runtime")
 I18N_DIR = os.path.join(REPO_DIR, "i18n")
 
 # Same lookup as `loadTranslationsFromData` in core/i18n.js: page key -> bundle
-# file, plus the section landings that share landings.json under their own key.
+# file, plus the section landings (landings.json) and Labs pages (labs.json)
+# that share one file under their own key.
 # tests/test_page_shell.py keeps the two in sync.
 I18N_PAGE_FILES = {
     "home": "index.json",
@@ -73,6 +74,9 @@ I18N_PAGE_FILES = {
     "more": "more.json",
 }
 I18N_LANDING_PAGES = ("notesLanding", "writingLanding", "canvasLanding")
+# Labs pages share labs.json under their own key (`labs`, `labsToolkit`, ...).
+I18N_LABS_FILE = "labs.json"
+_I18N_LABS_KEY = re.compile(r"^labs(?:[A-Z]|$)")
 
 _I18N_PAGE_ATTR = re.compile(r'<body\b[^>]*\bdata-i18n-page="([^"]+)"')
 _TITLE = re.compile(r"<title>[\s\S]*?</title>")
@@ -124,6 +128,9 @@ def i18n_bundle(page_key: str) -> dict | None:
             return json.load(f)
     if page_key in I18N_LANDING_PAGES:
         with open(os.path.join(I18N_DIR, "landings.json"), encoding="utf-8") as f:
+            return json.load(f).get(page_key)
+    if _I18N_LABS_KEY.match(page_key):
+        with open(os.path.join(I18N_DIR, I18N_LABS_FILE), encoding="utf-8") as f:
             return json.load(f).get(page_key)
     return None
 
