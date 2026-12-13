@@ -1,7 +1,7 @@
 Analyze or test the code snippets or technical notes below using the selected mode.
 
-Mode: {{mode: explain}} (choose `explain`, `notes`, or `quiz`)
-Question count (for `quiz` mode): {{count: 15}}
+Mode: {{explain}} (choose `explain`, `notes`, or `quiz`)
+Question count (for `quiz` mode): {{15}}
 
 - **`explain` (Code Explainer & Debugger):**
   Act as a senior software engineer and technical mentor reviewing a piece of code with colleagues.

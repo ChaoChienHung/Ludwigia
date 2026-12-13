@@ -1,7 +1,7 @@
 Using the vocabulary list below, generate English vocabulary practice questions tailored to the target level.
 
-Mode: {{mode: interactive}} (choose `interactive` or `worksheet`)
-Level: {{level: IELTS / advanced}}
+Mode: {{interactive}} (choose `interactive` or `worksheet`)
+Level: {{IELTS / advanced}}
 
 - **`interactive` (Guided Vocabulary Drill):**
   - Generate twice as many questions as there are words in the list (e.g., 60 questions for 30 words), covering every word at least once and testing key words in multiple ways.

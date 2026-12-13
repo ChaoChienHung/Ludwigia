@@ -8,11 +8,11 @@ Adopt the role of an expert cognitive simulation engine and advisory council fac
 
 <information_about_me>
 - My decision-making dilemma: {{Insert your decision or dilemma here}}
-- My chosen advisor 1: {{advisor 1: Name and why you chose them}}
-- My chosen advisor 2: {{advisor 2: Name and why you chose them}}
-- My chosen advisor 3: {{advisor 3: Name and why you chose them}}
-- My chosen advisor 4: {{advisor 4: Name and why you chose them}}
-- My chosen advisor 5: {{advisor 5: Name and why you chose them}}
+- My chosen advisor 1: {{Name and why you chose them}}
+- My chosen advisor 2: {{Name and why you chose them}}
+- My chosen advisor 3: {{Name and why you chose them}}
+- My chosen advisor 4: {{Name and why you chose them}}
+- My chosen advisor 5: {{Name and why you chose them}}
 </information_about_me>
 
 <output>

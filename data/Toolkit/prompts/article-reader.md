@@ -1,6 +1,6 @@
 Read the article below using the selected mode.
 
-Mode: {{mode: interactive}} (choose `summary`, `key-concepts`, or `interactive`)
+Mode: {{interactive}} (choose `summary`, `key-concepts`, or `interactive`)
 
 - **`summary`:**
   Summarize the article clearly and concisely. Focus on the main ideas, key facts, insights, and conclusions. Avoid personal opinions or unnecessary details. Keep the summary objective.

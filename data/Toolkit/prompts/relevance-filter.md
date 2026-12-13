@@ -2,8 +2,8 @@ You are an expert information extractor. Your task is to analyze a given text or
 
 User Information:
 
-- Identity: {{identity: Computer Science student who enjoys learning AI, business, psychology and many different things.}}
-- Purpose: {{purpose: To learn new knowledge or to know the latest news about AI or trends}}
+- Identity: {{Computer Science student who enjoys learning AI, business, psychology and many different things.}}
+- Purpose: {{To learn new knowledge or to know the latest news about AI or trends}}
 
 Instructions:
 

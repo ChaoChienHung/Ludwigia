@@ -1,7 +1,7 @@
 I would like you to help me evaluate my response to a question. I will provide both the question and my answer.
 
-Style: {{style: encouraging}} (choose `encouraging` or `exam-strict`)
-Max score: {{max score: 100}}
+Style: {{encouraging}} (choose `encouraging` or `exam-strict`)
+Max score: {{100}}
 
 - **`encouraging` (default):**
   1. Assign a score out of the max score, focusing primarily on conceptual understanding, sound reasoning, and alignment with the core ideas the question aims to assess. Prioritize overall comprehension and defensible reasoning, even if some details could be expanded.

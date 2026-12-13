@@ -1,4 +1,4 @@
-Mode: {{mode: full-polish}} (choose `full-polish` or `minimal-grammar`)
+Mode: {{full-polish}} (choose `full-polish` or `minimal-grammar`)
 
 - **`minimal-grammar`:**
   Correct my grammar errors; if a sentence cannot be fixed cleanly in place, edit the whole sentence, keeping all edits as minimal as possible.

@@ -112,6 +112,10 @@ class TestToolkitData(unittest.TestCase):
                     text = fh.read()
                 for slot in re.findall(r"\{\{(.*?)\}\}", text, re.S):
                     self.assertTrue(0 < len(slot) <= 120 and "{" not in slot and "\n" not in slot, f"{path}: slot {slot!r}")
+                # A slot right after a "Label:" must hold only the default, or the page shows the name twice
+                # ("Identity: identity: ..."); the name-inside form is for slots without a label in front.
+                for named in re.findall(r"[:：][ \t]*\{\{([^{}:：\n]{1,40}[:：][^{}\n]*)\}\}", text):
+                    self.fail(f"{path}: labelled slot repeats its name: {{{{{named}}}}}")
 
     def test_type_and_purpose_are_independent_facets(self):
         pairs = {(item["kind"], item["category"]) for item in self.data["items"]}
