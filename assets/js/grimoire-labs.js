@@ -207,11 +207,7 @@
   };
 
   const KIND_ICONS = { prompt: 'fa-solid fa-terminal', skill: 'fa-solid fa-list-check', template: 'fa-regular fa-file-lines', referenceKind: 'fa-regular fa-compass' };
-  const FORMAT_ICONS = {
-    text: 'fa-solid fa-align-left',
-    artifact: 'fa-regular fa-folder-open',
-    archived: 'fa-solid fa-box-archive',
-  };
+  const ARCHIVED_ICON = 'fa-solid fa-box-archive';
 
   const state = {
     data: null,
@@ -372,15 +368,10 @@
     root.querySelector('[data-grimoire-note]').textContent = txt.note;
   }
 
-  function formatBadge(item, format) {
-    const txt = t();
-    if (item.status === 'deprecated') {
-      const badge = el('span', 'hub-card-cta grimoire-format is-sealed');
-      badge.append(icon(FORMAT_ICONS.archived), document.createTextNode(txt.formats.archived));
-      return badge;
-    }
-    const badge = el('span', `hub-card-cta grimoire-format is-${format}`);
-    badge.append(icon(FORMAT_ICONS[format]), document.createTextNode(txt.formats[format]));
+  function archivedBadge(item) {
+    if (item.status !== 'deprecated') return null;
+    const badge = el('span', 'hub-card-cta grimoire-format is-sealed');
+    badge.append(icon(ARCHIVED_ICON), document.createTextNode(t().formats.archived));
     return badge;
   }
 
@@ -787,7 +778,9 @@
     const body = el('div', 'hub-card-body flex-grow-1');
     body.appendChild(el('div', 'grimoire-entry-kind', txt[item.kind === 'reference' ? 'referenceKindOne' : `${item.kind}One`] || item.kind));
     const row = el('div', 'hub-card-title-row');
-    row.append(el('h2', '', localized(item.title)), formatBadge(item, format));
+    row.append(el('h2', '', localized(item.title)));
+    const badge = archivedBadge(item);
+    if (badge) row.append(badge);
     body.append(row, el('p', 'grimoire-entry-summary', localized(item.summary)));
     head.append(iconBox, body, icon('fa-solid fa-chevron-down grimoire-chevron'));
 
