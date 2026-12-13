@@ -59,6 +59,8 @@ const L = (zhHant: string, zhHans: string, en: string): LocalizedText => ({
 export const UI = {
   pageTitle: L('傳送門 · Ludwigia', '传送门 · Ludwigia', 'Portals · Ludwigia'),
   brand: L('Portals', 'Portals', 'Portals'),
+  home: L('Ludwigia', 'Ludwigia', 'Ludwigia'),
+  goHome: L('回到 Ludwigia 首頁', '回到 Ludwigia 首页', 'Back to the Ludwigia home page'),
   resetView: L('回到起點', '回到起点', 'Back to start'),
   soundOn: L('開啟音效', '开启音效', 'Sound on'),
   soundOff: L('關閉音效', '关闭音效', 'Sound off'),

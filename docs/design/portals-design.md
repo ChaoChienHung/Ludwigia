@@ -30,3 +30,24 @@ Pensieve 的程式、角色資料、編譯工具與測試越長越大，但它�
 選項有兩個：繼續把每個世界都放進 `portals/realms/`，或讓 Portals 也能連到其他 repo 自己部署的網站。後者讓每個世界有自己的發布節奏與文件；只要部署在同一個網域（目前 Ludwigia 與 Pensieve 都在 `chaochienhung.github.io`），主題、色盤與語言的 `localStorage` 仍然共用。
 
 決定：Pensieve 搬到 [ChaoChienHung/Pensieve](https://github.com/ChaoChienHung/Pensieve)，用 GitHub Pages 發布；需要的全站資源複製一份過去，不跨 repo 引用路徑。Portals 的傳送門改成只登錄在 `data/Portals/portals.json`（執行期讀取，和 Toolkit 一樣），`targetUrl` 可以是站內 Realm 的相對路徑，也可以是外部網站的 `https://` 網址。Pensieve 不再有自己的密語鎖：要不要讓人看到它，由主站的密語模式決定（開啟後 Portals 才顯示入口），進去後只請訪客取名，返回鍵固定連回 Ludwigia 的 Portals。後果：新增或改接傳送門不用重編 Portals；知道網址的人仍能直接打開 Pensieve，這是介面可見性，不是存取控制。
+
+### 18. Portals 的手感：鏡頭不經過 React，物理照時間算，全螢幕不套主站外框
+
+決策 15 讓鏡頭靜止時不再耗資源，但拖曳、甩動和進門時仍然不順。原因有四個：
+
+- 鏡頭位置存在 React state，拖曳時每幀觸發整個舞台與超寬 SVG 背景重繪。
+- 緩動與慣性每幀固定移動一個比例，120 Hz 螢幕上快一倍，掉幀時會頓。
+- 放手後慣性與「彈回目標」同時作用，衝過頭再被拉回來。
+- 進門是 700 ms 的 modal，結束後才開始載入目的地，換頁前還有一段空白。
+
+我們考慮過改用 CSS scroll snap 或動畫函式庫，但前者無法同時控制視差層與小地圖，後者多一個依賴卻沒解決重繪的問題。
+
+決定：
+
+- 位置、速度與目標都放在 ref，rAF 迴圈直接寫入軌道、`[data-parallax]` 背景圖層與小地圖的 `transform`。React 只在「最接近哪扇門、能否往左右」改變時更新。
+- 物理依實際經過的毫秒計算：緩動 `1 − e^(−dt/110)`、慣性 `e^(−dt/280)`。放手後只跑慣性，超出邊界才改由緩動拉回，兩者不疊加。放手速度取最後 100 ms 的平均。
+- 從門上也能開始拖曳，超過 6 px 才算拖曳並吞掉那次點擊。觸控板的小幅連續滾動直接跟手，滑鼠滾輪的整格滾動才做緩動。
+- 轉場縮成 520 ms：從點擊位置長出一個門色的圓蓋住畫面，結束就換頁；滑過門時先 prefetch 或 preconnect 目的地。歡迎卡與門的 hover／進門音效都拿掉，進場不打斷、互動不吵。
+- Portals 曾套用主站 navbar 與 runtime，但主站的環境特效（例如天空主題的雲層）和主題化的按鈕樣式會疊在舞台上，蓋住畫面。所以 Portals 改回全螢幕，不載入 navbar、runtime 與元件樣式，只連結主站的語言／主題 preload 與色彩 token（`palette-tokens.css`、`shared-01-tokens.css`），仍跟著使用者選的主題與色盤。回首頁由工具列最左邊的按鈕負責。
+
+後果：拖曳與轉場在不同刷新率下手感一致，React 每次拖曳只重繪幾次。代價是鏡頭邏輯不再是宣告式的 React 狀態，改動時要記得 `render(x)` 是唯一寫入畫面的地方。Portals 不會自動得到主站 navbar 的新功能，例如搜尋或設定。

@@ -1,10 +1,9 @@
-/* Only scan the React sources: the HTML template holds the site navbar, whose Bootstrap
-   classes (e.g. .collapse) must not be turned into Tailwind utilities. */
+/* Only scan the React sources, not the HTML template. */
 @import "tailwindcss" source(none);
 @source "./";
 
-/* Portals sits inside the site shell (navbar, fonts, theme and palette come from
-   assets/css/style.css); the hall fills the space under the fixed navbar. */
+/* Full-screen hall. Fonts, theme and palette tokens come from the site token files linked in
+   index.source.html; no site navbar, runtime or component styles are loaded. */
 body.portals-hall-page {
   overflow: hidden;
   user-select: none;
@@ -12,7 +11,7 @@ body.portals-hall-page {
 }
 body.portals-hall-page #root {
   position: fixed;
-  inset: var(--portal-top, 64px) 0 var(--portal-bottom, 0px) 0;
+  inset: 0;
 }
 
 /* ==========================================================================
@@ -156,15 +155,8 @@ body.portals-hall-page #root {
   outline-offset: 2px;
 }
 
-/* The site stylesheet styles every <a> (colour, underline) outside any cascade layer, which
-   beats Tailwind's layered classes; link-shaped controls restate their own look here. */
 a.ap-chip,
-a.ap-chip:hover,
-a.ap-btn-primary {
-  color: var(--ap-text);
-  text-decoration: none;
-}
-a.ap-btn-primary { color: var(--ap-on-accent); }
+a.ap-chip:hover { text-decoration: none; }
 
 /* Hall toolbar (under the site navbar): page title, shortcut chips, reset and sound */
 .portal-toolbar {

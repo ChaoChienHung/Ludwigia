@@ -40,33 +40,6 @@ export default function App() {
   const [sealedPortal, setSealedPortal] = useState<PortalItem | null>(null);
   const [activePortalId, setActivePortalId] = useState<string | null>(null);
   const [scrollTargetX, setScrollTargetX] = useState<number | null>(null);
-  // The hall fills the space between the site's fixed navbar and (on phones) its bottom nav.
-  useEffect(() => {
-    const root = document.documentElement;
-    const measure = () => {
-      const nav = document.querySelector<HTMLElement>('nav.custom-nav');
-      const bottom = document.getElementById('mobile-bottom-nav');
-      const bottomVisible = bottom && getComputedStyle(bottom).display !== 'none';
-      root.style.setProperty('--portal-top', `${nav ? nav.getBoundingClientRect().bottom : 0}px`);
-      root.style.setProperty('--portal-bottom', `${bottomVisible ? bottom.getBoundingClientRect().height : 0}px`);
-    };
-    measure();
-    const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(measure) : null;
-    const observeShell = () => {
-      document.querySelectorAll('nav.custom-nav, #mobile-bottom-nav').forEach((el) => ro?.observe(el));
-      measure();
-    };
-    observeShell();
-    // The site runtime adds the mobile bottom nav after load
-    const mo = new MutationObserver(observeShell);
-    mo.observe(document.body, { childList: true });
-    window.addEventListener('resize', measure);
-    return () => {
-      ro?.disconnect();
-      mo.disconnect();
-      window.removeEventListener('resize', measure);
-    };
-  }, []);
 
   // Browsers only allow audio after a gesture, so ambience starts on the first one.
   useEffect(() => {

@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { wonderlandAudio } from '../utils/audio';
-import { Volume2, VolumeX, RotateCcw, Sprout, Globe } from 'lucide-react';
+import { Volume2, VolumeX, RotateCcw, Sprout, Globe, ArrowLeft } from 'lucide-react';
 import { Lang, UI } from '../i18n';
 import { PortalItem } from '../types/portal';
 
@@ -13,14 +13,18 @@ interface TopBarProps {
   portals: PortalItem[];
 }
 
-// Hall toolbar, floating at the top-left of the stage under the site navbar (which already
-// links home and to the rest of the site): page title (also resets the view), shortcut chips
-// from the portal registry, reset and sound. Portal-by-portal navigation lives in the minimap.
+// Hall toolbar, floating at the top-left of the full-screen stage: back to the site home
+// (Portals has no site navbar), page title (also resets the view), shortcut chips from the
+// portal registry, reset and sound. Portal-by-portal navigation lives in the minimap.
 export const TopBar: React.FC<TopBarProps> = ({ lang, onResetView, portals }) => {
   const [isMuted, setIsMuted] = useState(wonderlandAudio.getMuted());
 
   return (
     <div className="portal-toolbar absolute top-4 left-4 md:left-6 z-40 flex items-center gap-2" data-no-drag>
+      <a href="../index.html" className="ap-chip" title={UI.goHome[lang]} aria-label={UI.goHome[lang]}>
+        <ArrowLeft className="w-4 h-4" aria-hidden="true" />
+        <span className="hidden sm:inline">{UI.home[lang]}</span>
+      </a>
       <a
         href="#"
         onClick={(e) => {

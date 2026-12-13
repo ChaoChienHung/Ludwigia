@@ -12,91 +12,18 @@
     <link rel="icon" type="image/svg+xml" href="../assets/images/icons/favicon.svg">
     <link rel="icon" type="image/png" sizes="32x32" href="../assets/images/icons/favicon-32x32.png">
     <link rel="apple-touch-icon" href="../assets/images/icons/apple-touch-icon.png">
-    <!-- Same shell as every hand-written page: language/theme preload, Bootstrap, Font Awesome
-         and the site stylesheet (fonts, theme + palette tokens, navbar). `vite-ignore` keeps
-         Vite from bundling them, so Portals always uses the live site files. -->
+    <!-- Portals is a full-screen hall without the site navbar or runtime (their ambient effects
+         and themed button styles fight the stage). It only takes the site's language/theme
+         preload and the colour tokens, so it still follows the chosen theme and palette.
+         `vite-ignore` keeps Vite from bundling them: Portals always uses the live site files. -->
     <script src="../core/i18n-preload.js?v=2026-06-10-2" vite-ignore></script>
     <script src="../core/theme-preload.js?v=2026-11-15-1" vite-ignore></script>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" vite-ignore>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" vite-ignore>
-    <link rel="stylesheet" href="../assets/css/style.css?v=2026-06-21-6" vite-ignore>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" vite-ignore>
+    <link rel="stylesheet" href="../assets/css/site/palette-tokens.css" vite-ignore>
+    <link rel="stylesheet" href="../assets/css/site/shared-01-tokens.css?v=2026-11-17-1" vite-ignore>
   </head>
   <body class="portals-hall-page">
-    <!-- shell:navbar -->
-    <nav class="navbar navbar-expand-lg navbar-dark fixed-top custom-nav">
-      <div class="container">
-        <a class="navbar-brand fw-bold custom-brand" href="../index.html">Ludwigia</a>
-
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav">
-          <span class="navbar-toggler-icon"></span>
-        </button>
-
-        <div class="collapse navbar-collapse justify-content-end" id="nav">
-          <ul class="navbar-nav">
-            <li class="nav-item dropdown">
-              <a class="nav-link dropdown-toggle mx-2" href="../index.html" id="homeDropdown" role="button"
-                data-bs-toggle="dropdown" aria-expanded="false">
-                Home
-              </a>
-              <ul class="dropdown-menu dropdown-menu-dark" aria-labelledby="homeDropdown">
-                <li><a class="dropdown-item" href="../index.html#about">About</a></li>
-                <li><a class="dropdown-item" href="../index.html#skills" data-nav-skills>Skills</a></li>
-                <li><a class="dropdown-item" href="../index.html#credentials" data-nav-credentials>Credentials</a></li>
-                <li><a class="dropdown-item" href="../index.html#timeline" data-nav-timeline>Timeline</a></li>
-                <li><a class="dropdown-item" href="../index.html#future-plans" data-nav-future-plans>Future Plans</a></li>
-                <li><a class="dropdown-item" href="../index.html#contact">Contact</a></li>
-              </ul>
-            </li>
-
-            <li class="nav-item">
-              <a class="nav-link mx-2" href="../pages/projects.html">Projects</a>
-            </li>
-
-            <li class="nav-item">
-              <a class="nav-link mx-2" href="../writing/index.html">Writing</a>
-            </li>
-
-            <li class="nav-item">
-              <a class="nav-link mx-2" href="../canvas/index.html">Canvas</a>
-            </li>
-
-            <li class="nav-item">
-              <a class="nav-link mx-2" href="../pages/search.html" aria-label="Search">
-                <i class="fa-solid fa-magnifying-glass"></i>
-                <span class="visually-hidden">Search</span>
-              </a>
-            </li>
-
-            <li class="nav-item">
-              <a class="nav-link mx-2" href="../pages/settings.html" aria-label="Settings">
-                <i class="fa-solid fa-gear"></i>
-                <span class="visually-hidden">Settings</span>
-              </a>
-            </li>
-          </ul>
-        </div>
-      </div>
-    </nav>
-    <!-- /shell:navbar -->
-
     <div id="root"></div>
-
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" vite-ignore></script>
-    <!-- shell:runtime -->
-    <script src="../core/site/01-bootstrap.js?v=2026-11-17-1"></script>
-    <script src="../core/site/02-language.js?v=2026-11-17-1"></script>
-    <script src="../core/site/03-cipher-mode.js?v=2026-11-17-1"></script>
-    <script src="../core/site/04-assistants.js?v=2026-11-17-1"></script>
-    <script src="../core/site/05-cipher-shortcut.js?v=2026-11-17-1"></script>
-    <script src="../core/site/06-theme.js?v=2026-11-17-1"></script>
-    <script src="../core/site/07-settings.js?v=2026-11-17-1"></script>
-    <script src="../core/site/08-page-context.js?v=2026-11-17-1"></script>
-    <script src="../core/site/09-navigation.js?v=2026-11-17-1"></script>
-    <script src="../core/site/10-ambient.js?v=2026-11-17-1"></script>
-    <script src="../core/site/11-content-page.js?v=2026-11-17-1"></script>
-    <script src="../core/site/12-note-overlays.js?v=2026-11-17-1"></script>
-    <!-- /shell:runtime -->
-    <script src="../core/i18n.js?v=2026-06-21-6" vite-ignore></script>
     <script type="module" src="./src/main.tsx"></script>
   </body>
 </html>

@@ -148,7 +148,7 @@ Pensieve 的 canvas 等軸測引擎效能規則（深度排序、地形分類、
 - **`prefers-reduced-motion`**：`index.css` 關閉無限動畫與 transition，孢子 canvas 只畫一幀靜態畫面；孢子數量依視口面積縮放（桌面 24 顆，手機約 10 顆），不畫光暈。
 - **常駐動態保持克制**：只保留傳送門漩渦與傳送轉場兩個主要動態；日夜自動輪替預設關閉；門上的 ping / pulse 閃光點、太陽與月亮的旋轉或脈動光環都已移除。進入大廳不跳歡迎卡，環境音在第一次點擊或按鍵後才開始。
 - **傳送轉場短而直接**：點門後從點擊位置長出一個門色的圓蓋住畫面（520 ms，減少動態時 120 ms 淡入），結束就 `location.assign`；Esc 或取消鍵可中止。滑過門時先 prefetch（站內）或 preconnect（外部網站）目的地，縮短轉場後的空白。
-- **沿用主站外框**：`portals/index.source.html` 列在 `tools/build_pages.py` 的 `HAND_WRITTEN_PAGES`，由 `build-pages` 填入主站 navbar 與 runtime；`--ap-*` token 由主站的 `--bg`、`--text`、`--accent` 推出，淺色主題下大廳預設白天。主站的 CSS、preload 與 runtime 標記 `vite-ignore`，不進 Vite bundle。
+- **全螢幕，不套主站外框**：`portals/index.source.html` 不載入主站 navbar、runtime 與元件樣式（它們的環境特效與按鈕樣式會疊在舞台上），只連結語言／主題 preload 與 `palette-tokens.css`、`shared-01-tokens.css`，都標 `vite-ignore` 不進 bundle。`--ap-*` token 由主站的 `--bg`、`--text`、`--accent` 推出，淺色主題下大廳預設白天；回首頁由工具列最左邊的按鈕負責。決策理由見 `docs/design/portals-design.md` 決策 18。
 
 ### 6.3 量測方式
 
