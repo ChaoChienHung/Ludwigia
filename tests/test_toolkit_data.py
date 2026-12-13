@@ -42,6 +42,8 @@ class TestToolkitData(unittest.TestCase):
             self.assertRegex(label, r"^[a-z0-9]+(?:-[a-z0-9]+)*$", "ids are used as DOM ids and download names")
             self.assertIn(item.get("kind"), {"prompt", "skill", "template", "reference"}, label)
             self.assertIn(item.get("category"), category_ids, label)
+            if item.get("format") is not None:
+                self.assertIn(item.get("format"), {"text", "artifact"}, label)
             self.assertIn(item.get("status"), {"active", "deprecated"}, label)
             for field in ("title", "summary"):
                 for lang in LANGS:

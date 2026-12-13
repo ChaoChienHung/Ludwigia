@@ -759,6 +759,48 @@
       "replaced_by": null
     },
     {
+      "id": "idea-to-blueprint",
+      "kind": "prompt",
+      "category": "workflow",
+      "title": {
+        "en": "Idea to Technical Blueprint",
+        "zh-Hant": "點子轉技術藍圖",
+        "zh-Hans": "点子转技术蓝图"
+      },
+      "summary": {
+        "en": "Turns a rough hardware, software, or hybrid idea into first-principles logic, subsystem architecture, failure-mode analysis, and a visual blueprint spec.",
+        "zh-Hant": "以系統架構師與專利工程師視角，將模糊點子拆解為第一原理、子系統架構、缺陷預判與視覺藍圖規範（支援硬體／軟體／混合）。",
+        "zh-Hans": "以系统架构师与专利工程师视角，将模糊点子拆解为第一原理、子系统架构、缺陷预判与视觉蓝图规范（支持硬件／软件／混合）。"
+      },
+      "source": "data/Toolkit/prompts/idea-to-blueprint.md",
+      "reference": "Ludwig",
+      "verified_with": null,
+      "verified_at": null,
+      "status": "active",
+      "replaced_by": null
+    },
+    {
+      "id": "divergent-discussion",
+      "kind": "prompt",
+      "category": "workflow",
+      "title": {
+        "en": "Divergent Discussion",
+        "zh-Hant": "發散式深度對談",
+        "zh-Hans": "发散式深度对谈"
+      },
+      "summary": {
+        "en": "Acts as an interactive thought partner that sparks creative thinking through motivation probes, product critique, cross-domain transfer, and future-evolution questions.",
+        "zh-Hant": "以互動對談夥伴視角，透過動機追問、產品改進挑刺、跨領域技術遷移與未來演進提問，引導開放式發散思考與創意腦力激盪。",
+        "zh-Hans": "以互动对谈伙伴视角，通过动机追问、产品改进挑刺、跨领域技术迁移与未来演进提问，引导开放式发散思考与创意头脑风暴。"
+      },
+      "source": "data/Toolkit/prompts/divergent-discussion.md",
+      "reference": "Ludwig",
+      "verified_with": null,
+      "verified_at": null,
+      "status": "active",
+      "replaced_by": null
+    },
+    {
       "id": "article-structure-extractor",
       "kind": "skill",
       "category": "writing",
@@ -812,8 +854,8 @@
       "category": "workflow",
       "title": {
         "en": "Outcome Verification & Receipt",
-        "zh-Hant": "任務驗收與交付證明（Finish Work）",
-        "zh-Hans": "任务验收与交付证明（Finish Work）"
+        "zh-Hant": "任務驗收與交付證明",
+        "zh-Hans": "任务验收与交付证明"
       },
       "summary": {
         "en": "Check real outcomes through authoritative entry points and record proof before claiming completion.",
@@ -844,8 +886,8 @@
       "category": "workflow",
       "title": {
         "en": "Adversarial Red-Team Review",
-        "zh-Hant": "紅隊對抗式獨立審查（Adversarial Review）",
-        "zh-Hans": "红队对抗式独立审查（Adversarial Review）"
+        "zh-Hant": "紅隊對抗式獨立審查",
+        "zh-Hans": "红队对抗式独立审查"
       },
       "summary": {
         "en": "Independently critique and revise an answer, plan, workflow, skill, or implementation against a fixed rubric.",
@@ -869,8 +911,8 @@
       "category": "workflow",
       "title": {
         "en": "Strategic Option Evaluator",
-        "zh-Hant": "方案比較與盲點挑戰（Strategy Prompt）",
-        "zh-Hans": "方案比较与盲点挑战（Strategy Prompt）"
+        "zh-Hant": "方案比較與盲點挑戰",
+        "zh-Hans": "方案比较与盲点挑战"
       },
       "summary": {
         "en": "Compare strategic options with explicit criteria, weights, and a challenge to the first recommendation.",
@@ -894,8 +936,8 @@
       "category": "workflow",
       "title": {
         "en": "High-Stakes Task Execution",
-        "zh-Hant": "高投入任務推進（Ambitious）",
-        "zh-Hans": "高投入任务推进（Ambitious）"
+        "zh-Hant": "高投入任務推進",
+        "zh-Hans": "高投入任务推进"
       },
       "summary": {
         "en": "Drive explicitly high-stakes work with measurable targets, real evidence, and multi-angle crew review.",
@@ -927,8 +969,8 @@
       "category": "workflow",
       "title": {
         "en": "Benchmark Score Climbing",
-        "zh-Hant": "測試驅動題庫跑分（Hill Climb）",
-        "zh-Hans": "测试驱动题库跑分（Hill Climb）"
+        "zh-Hant": "測試驅動題庫跑分",
+        "zh-Hans": "测试驱动题库跑分"
       },
       "summary": {
         "en": "Iterate long-running agent tasks against a locked answer key, reproducible harness, and independent judges.",
@@ -964,8 +1006,8 @@
       "category": "workflow",
       "title": {
         "en": "Multi-Thread Conductor",
-        "zh-Hant": "多執行緒實證協調（T3 Conductor）",
-        "zh-Hans": "多线程实证协调（T3 Conductor）"
+        "zh-Hant": "多執行緒實證協調",
+        "zh-Hans": "多线程实证协调"
       },
       "summary": {
         "en": "Coordinate parallel T3 Code threads, aggregate verified progress, and bubble up only essential user decisions.",
@@ -994,8 +1036,8 @@
       "category": "workflow",
       "title": {
         "en": "Claude Session Orchestrator",
-        "zh-Hant": "Claude 會話協同管理（Claude Conductor）",
-        "zh-Hans": "Claude 会话协同管理（Claude Conductor）"
+        "zh-Hant": "Claude 會話協同管理",
+        "zh-Hans": "Claude 会话协同管理"
       },
       "summary": {
         "en": "Audit, steer, and verify existing Claude Code sessions toward provably completed outcomes.",
@@ -1021,8 +1063,8 @@
       "category": "workflow",
       "title": {
         "en": "Draft Rubric Refinement",
-        "zh-Hant": "草稿規準迭代優化（Loop）",
-        "zh-Hans": "草稿规准迭代优化（Loop）"
+        "zh-Hant": "草稿規準迭代優化",
+        "zh-Hans": "草稿规准迭代优化"
       },
       "summary": {
         "en": "Repeatedly score and revise a single draft against an objective rubric until convergence.",
@@ -1047,8 +1089,8 @@
       "category": "workflow",
       "title": {
         "en": "Subscription & Cost Audit",
-        "zh-Hant": "訂閱與雲端用量盤點（Save 10%）",
-        "zh-Hans": "订阅与云端用量盘点（Save 10%）"
+        "zh-Hant": "訂閱與雲端用量盤點",
+        "zh-Hans": "订阅与云端用量盘点"
       },
       "summary": {
         "en": "Audit recurring cloud and subscription costs against real usage to find safe savings without unconfirmed cancellations.",
@@ -1094,8 +1136,8 @@
       "category": "workflow",
       "title": {
         "en": "Bounded Goal Setting",
-        "zh-Hant": "自主任務邊界規劃（Goal）",
-        "zh-Hans": "自主任务边界规划（Goal）"
+        "zh-Hant": "自主任務邊界規劃",
+        "zh-Hans": "自主任务边界规划"
       },
       "summary": {
         "en": "Turn an open plan into a bounded, verifiable long-horizon goal for autonomous coding agents.",
@@ -1124,8 +1166,8 @@
       "category": "workflow",
       "title": {
         "en": "Email Triage & Safe Reply",
-        "zh-Hant": "郵件安全分類與回覆（Email Triage）",
-        "zh-Hans": "邮件安全分类与回复（Email Triage）"
+        "zh-Hant": "郵件安全分類與回覆",
+        "zh-Hans": "邮件安全分类与回复"
       },
       "summary": {
         "en": "Triage emails, schedule follow-ups, and draft verified replies through a supported connection with strict safety rails.",
@@ -1178,8 +1220,8 @@
       "category": "workflow",
       "title": {
         "en": "Cross-Lab Council Review",
-        "zh-Hant": "跨實驗室模型評審團（Council）",
-        "zh-Hans": "跨实验室模型评审团（Council）"
+        "zh-Hant": "跨實驗室模型評審團",
+        "zh-Hans": "跨实验室模型评审团"
       },
       "summary": {
         "en": "Reviewers from three AI labs score the same exact version; fix only proven findings and loop until all clear the bar, stall, or block.",
@@ -1207,8 +1249,8 @@
       "category": "workflow",
       "title": {
         "en": "Ship-Ready Handoff",
-        "zh-Hant": "備妥待發交付（Ship-ready）",
-        "zh-Hans": "备妥待发交付（Ship-ready）"
+        "zh-Hant": "備妥待發交付",
+        "zh-Hans": "备妥待发交付"
       },
       "summary": {
         "en": "Do the work, prove it as its audience will meet it, pass council review, stage the send or merge, and stop one tap before it goes out.",

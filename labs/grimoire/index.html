@@ -172,21 +172,25 @@
       transform: rotate(180deg);
     }
 
-    .grimoire-seal {
+    .grimoire-format {
       display: inline-flex;
       align-items: center;
       gap: 6px;
       white-space: nowrap;
     }
 
-    .grimoire-seal.is-charged {
-      background: color-mix(in srgb, var(--accent) 22%, transparent);
+    .grimoire-format.is-artifact {
+      background: color-mix(in srgb, var(--accent) 20%, transparent);
+      border: 1px solid color-mix(in srgb, var(--accent) 42%, transparent);
     }
 
-    .grimoire-seal.is-fading,
-    .grimoire-seal.is-untested,
-    .grimoire-seal.is-sealed,
-    .grimoire-seal.is-reference {
+    .grimoire-format.is-text {
+      background: transparent;
+      border: 1px solid var(--grimoire-line);
+      color: var(--grimoire-muted);
+    }
+
+    .grimoire-format.is-sealed {
       background: transparent;
       border: 1px dashed var(--grimoire-line);
       color: var(--grimoire-muted);
@@ -954,6 +958,6 @@
   <script src="../../core/i18n.js?v=de1e5e47ce"></script>
   <script src="../../core/search-core.js?v=47dc42d6e4"></script>
   <script src="../../assets/js/toolkit-archive.js?v=f84cd686a7"></script>
-  <script src="../../assets/js/grimoire-labs.js?v=02abb4fac8"></script>
+  <script src="../../assets/js/grimoire-labs.js?v=63b76ddb91"></script>
 </body>
 </html>

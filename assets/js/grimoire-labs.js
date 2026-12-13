@@ -1,13 +1,12 @@
 (() => {
   const rootSelector = '[data-grimoire-root]';
   const langRuntime = window.LudwigLanguage || null;
-  const DAY_MS = 24 * 60 * 60 * 1000;
 
   const cipherText = {
     en: {
       kicker: 'Labs · Spellbook',
       title: 'Grimoire',
-      intro: 'A collection of prompts, skills, patterns, and references. Model-dependent spells record when and where they were last tested.',
+      intro: 'A collection of prompts, skills, patterns, and references. Organized into copy-ready text and structured file/folder artifacts.',
       summaryKicker: 'Tome overview',
       summaryTitle: 'Everything bound in this book',
       summaryCaption: 'Pick a kind or a school to narrow the pages.',
@@ -22,22 +21,21 @@
       template: 'Patterns', templateOne: 'Pattern · Template', templateDesc: (n) => `${n} reusable templates.`,
       referenceKind: 'References', referenceKindOne: 'Reference', referenceKindDesc: (n) => `${n} reference resources.`,
       reference: 'Reference',
-      charged: 'Charged',
-      chargedDesc: (n) => `${n} verified recently.`,
       schools: 'Schools',
       all: 'All',
-      seals: { charged: 'Charged', fading: 'Fading', untested: 'Untested', sealed: 'Sealed', reference: 'Reference' },
-      sealExplain: {
-        charged: (days, model) => `Tested ${days === 0 ? 'today' : `${days} day${days === 1 ? '' : 's'} ago`}${model ? ` with ${model}` : ''}.`,
-        fading: (days, model) => `Last tested ${days} days ago${model ? ` with ${model}` : ''}; it may not hold on newer models.`,
-        untested: () => 'No test run has been recorded yet.',
-        sealed: () => 'Retired. Kept for reference only.',
-        reference: () => 'Reusable reference material.',
+      formatLabel: 'Format',
+      formats: { text: 'Text', artifact: 'Artifact', archived: 'Sealed' },
+      formatExplain: {
+        text: (isLangSet) => isLangSet
+          ? 'Plain text with language tabs. Switch language and copy directly.'
+          : 'Plain text. Copy and paste directly.',
+        artifactFolder: (n) => `File/folder artifact (${n} ${n === 1 ? 'file' : 'files'}). Browse the structure or download as a ZIP.`,
+        artifactFile: () => 'Single-file artifact. Browse, copy, or download into your project.',
+        archived: () => 'Archived for reference only.',
       },
-      note: (days) => `Prompts and skills fade after ${days} days without a fresh test; patterns and references remain reference material.`,
+      note: 'Two formats: Text (copy-ready prompts) and Artifact (files or folders with a browsable structure).',
       open: 'Open',
       close: 'Close',
-      status: 'Status',
       referenceLabel: 'Reference',
       lastTested: 'Last tested',
       school: 'School',
@@ -48,7 +46,7 @@
       copyFailed: 'Copy failed',
       binaryNotice: 'Binary file: download it to open.', download: 'Download file', downloadBundle: 'Download folder (.zip)', downloading: 'Preparing…', downloadFailed: 'Download failed',
       source: 'View raw file',
-      fileTree: 'Files', filesCount: (n) => `${n} files`,
+      fileTree: 'Files', filesCount: (n) => (n === 1 ? '1 file' : `${n} files`),
       loading: 'Turning the pages...',
       loadFailed: 'The grimoire could not be opened right now.',
       bodyFailed: 'This page could not be read right now.',
@@ -58,7 +56,7 @@
     'zh-Hant': {
       kicker: 'Labs · 魔導書',
       title: '魔導書',
-      intro: '收錄咒語（Prompt）、法術（Skill）、範本與參考資源。需要依賴模型的項目會記下最後試煉的時間與模型。',
+      intro: '收錄咒語（Prompt）、法術（Skill）、範本與參考資源，統一區分為可直接複製的純文字與具目錄結構的 Artifact。',
       summaryKicker: '魔導書總覽',
       summaryTitle: '書中收錄的一切',
       summaryCaption: '選擇類型或流派，縮小要翻閱的範圍。',
@@ -73,22 +71,21 @@
       template: '範本', templateOne: '範本 · Template', templateDesc: (n) => `${n} 份可重用範本。`,
       referenceKind: '參考資源', referenceKindOne: '參考資源 · Reference', referenceKindDesc: (n) => `${n} 份參考資源。`,
       reference: '參考資料',
-      charged: '靈力充盈',
-      chargedDesc: (n) => `${n} 則近期驗證過。`,
       schools: '流派',
       all: '全部',
-      seals: { charged: '靈力充盈', fading: '靈力衰退', untested: '未經試煉', sealed: '已封印', reference: '參考資料' },
-      sealExplain: {
-        charged: (days, model) => `${days === 0 ? '今天' : `${days} 天前`}${model ? `以 ${model} ` : ''}試煉過。`,
-        fading: (days, model) => `上次試煉是 ${days} 天前${model ? `（${model}）` : ''}，在較新的模型上可能不再有效。`,
-        untested: () => '尚未記錄試煉的模型與日期。',
-        sealed: () => '已停用，僅保留作為參考。',
-        reference: () => '可直接閱讀與重用的參考資料。',
+      formatLabel: '格式',
+      formats: { text: '純文字', artifact: 'Artifact', archived: '已封印' },
+      formatExplain: {
+        text: (isLangSet) => isLangSet
+          ? '純文字格式，支援多語言切換，可直接複製使用。'
+          : '純文字格式，可直接複製貼上使用。',
+        artifactFolder: (n) => `Artifact 資料夾結構（共 ${n} 個檔案），可瀏覽目錄或整包下載 ZIP。`,
+        artifactFile: () => 'Artifact 單一檔案，可直接複製或下載放進專案。',
+        archived: () => '已封存，僅供參考。',
       },
-      note: (days) => `Prompt 與 Skill 超過 ${days} 天未重新試煉會逐漸衰退；範本與參考資源屬於參考資料。`,
+      note: '資源分為兩種格式：純文字（可直接複製使用）與 Artifact（含檔案／資料夾結構，可瀏覽與下載）。',
       open: '翻開',
       close: '闔上',
-      status: '狀態',
       referenceLabel: 'Reference',
       lastTested: '最後試煉',
       school: '流派',
@@ -109,7 +106,7 @@
     'zh-Hans': {
       kicker: 'Labs · 魔导书',
       title: '魔导书',
-      intro: '收录咒语（Prompt）、法术（Skill）、模板与参考资源。需要依赖模型的项目会记下最后试炼的时间与模型。',
+      intro: '收录咒语（Prompt）、法术（Skill）、模板与参考资源，统一区分为可直接复制的纯文本与具目录结构的 Artifact。',
       summaryKicker: '魔导书总览',
       summaryTitle: '书中收录的一切',
       summaryCaption: '选择类型或流派，缩小要翻阅的范围。',
@@ -124,22 +121,21 @@
       template: '模板', templateOne: '模板 · Template', templateDesc: (n) => `${n} 份可复用模板。`,
       referenceKind: '参考资源', referenceKindOne: '参考资源 · Reference', referenceKindDesc: (n) => `${n} 份参考资源。`,
       reference: '参考资料',
-      charged: '灵力充盈',
-      chargedDesc: (n) => `${n} 则近期验证过。`,
       schools: '流派',
       all: '全部',
-      seals: { charged: '灵力充盈', fading: '灵力衰退', untested: '未经试炼', sealed: '已封印', reference: '参考资料' },
-      sealExplain: {
-        charged: (days, model) => `${days === 0 ? '今天' : `${days} 天前`}${model ? `以 ${model} ` : ''}试炼过。`,
-        fading: (days, model) => `上次试炼是 ${days} 天前${model ? `（${model}）` : ''}，在较新的模型上可能不再有效。`,
-        untested: () => '尚未记录试炼的模型与日期。',
-        sealed: () => '已停用，仅保留作为参考。',
-        reference: () => '可直接阅读与复用的参考资料。',
+      formatLabel: '格式',
+      formats: { text: '纯文本', artifact: 'Artifact', archived: '已封印' },
+      formatExplain: {
+        text: (isLangSet) => isLangSet
+          ? '纯文本格式，支持多语言切换，可直接复制使用。'
+          : '纯文本格式，可直接复制粘贴使用。',
+        artifactFolder: (n) => `Artifact 文件夹结构（共 ${n} 个文件），可浏览目录或整包下载 ZIP。`,
+        artifactFile: () => 'Artifact 单一文件，可直接复制或下载放进项目。',
+        archived: () => '已归档，仅供参考。',
       },
-      note: (days) => `Prompt 与 Skill 超过 ${days} 天未重新试炼会逐渐衰退；模板与参考资源属于参考资料。`,
+      note: '资源分为两种格式：纯文本（可直接复制使用）与 Artifact（含文件／文件夹结构，可浏览与下载）。',
       open: '翻开',
       close: '合上',
-      status: '状态',
       referenceLabel: 'Reference',
       lastTested: '最后试炼',
       school: '流派',
@@ -163,23 +159,14 @@
     en: {
       ...cipherText.en,
       kicker: 'Labs · Resources', title: 'Toolkit',
-      intro: 'Templates, reference resources, prompts and skills I use or recommend. Browse by type and purpose, then open an entry to copy or download it.',
+      intro: 'Templates, reference resources, prompts and skills I use or recommend. Organized into copy-ready text and structured file/folder artifacts.',
       summaryKicker: 'Resource overview', summaryTitle: 'Browse the toolkit',
       summaryCaption: 'Choose a type and a purpose to narrow the collection.', totalSub: 'in this toolkit',
       prompt: 'Prompts', promptOne: 'Prompt', promptDesc: (n) => `${n} prompts for specific tasks.`,
       skill: 'Skills', skillOne: 'Skill', skillDesc: (n) => `${n} agent workflows.`,
       template: 'Templates', templateOne: 'Template', referenceKind: 'References', referenceKindOne: 'Reference',
       schools: 'Purpose', school: 'Purpose',
-      charged: 'Verified', chargedDesc: (n) => `${n} recently verified.`,
-      seals: { charged: 'Verified', fading: 'Review needed', untested: 'Not yet tested', sealed: 'Archived', reference: 'Reference' },
-      sealExplain: {
-        charged: (days, model) => `Tested ${days === 0 ? 'today' : `${days} days ago`}${model ? ` with ${model}` : ''}.`,
-        fading: (days, model) => `Last tested ${days} days ago${model ? ` with ${model}` : ''}; retest before relying on it.`,
-        untested: () => 'No model test has been recorded yet.',
-        sealed: () => 'Archived for reference.',
-        reference: () => 'Reusable reference material; model verification does not apply.',
-      },
-      note: (days) => `Prompts and skills need a fresh test after ${days} days; templates and reference resources are references.`,
+      formats: { text: 'Text', artifact: 'Artifact', archived: 'Archived' },
       open: 'Open', close: 'Close',
       lastTested: 'Last tested', loading: 'Loading resource...',
       loadFailed: 'Resources are unavailable right now.', bodyFailed: 'This resource could not be loaded.',
@@ -188,23 +175,14 @@
     'zh-Hant': {
       ...cipherText['zh-Hant'],
       kicker: 'Labs · 資源', title: '工具庫',
-      intro: '收錄可重用範本、參考資源、Prompt 與 Skill。可按種類與用途篩選，展開後複製或下載。',
+      intro: '收錄可重用範本、參考資源、Prompt 與 Skill。依種類與用途篩選，區分為純文字與 Artifact 兩類格式。',
       summaryKicker: '資源總覽', summaryTitle: '瀏覽工具庫',
       summaryCaption: '依種類與用途縮小範圍。', totalSub: '收錄於工具庫',
       prompt: 'Prompt', promptOne: 'Prompt', promptDesc: (n) => `${n} 則實用 Prompt。`,
       skill: 'Skill', skillOne: 'Skill', skillDesc: (n) => `${n} 份 Agent 工作流。`,
       template: '範本', templateOne: '範本 · Template', referenceKind: '參考資源', referenceKindOne: '參考資源 · Reference',
       schools: '用途', school: '用途',
-      charged: '已驗證', chargedDesc: (n) => `${n} 則近期驗證過。`,
-      seals: { charged: '已驗證', fading: '需要複驗', untested: '尚未驗證', sealed: '已封存', reference: '參考資料' },
-      sealExplain: {
-        charged: (days, model) => `${days === 0 ? '今天' : `${days} 天前`}${model ? `以 ${model} ` : ''}驗證過。`,
-        fading: (days, model) => `${days} 天前${model ? `以 ${model} ` : ''}驗證，使用前建議複驗。`,
-        untested: () => '尚未記錄模型驗證結果。',
-        sealed: () => '已封存，僅供參考。',
-        reference: () => '可重用的參考資料，不需要模型驗證。',
-      },
-      note: (days) => `Prompt 與 Skill 超過 ${days} 天需複驗；範本與參考資源屬於參考資料。`,
+      formats: { text: '純文字', artifact: 'Artifact', archived: '已封存' },
       open: '展開', close: '收起',
       lastTested: '最後驗證', loading: '正在載入資源...',
       loadFailed: '目前無法載入資源。', bodyFailed: '目前無法讀取此資源。',
@@ -213,23 +191,14 @@
     'zh-Hans': {
       ...cipherText['zh-Hans'],
       kicker: 'Labs · 资源', title: '工具库',
-      intro: '收录可复用模板、参考资源、Prompt 与 Skill。可按种类与用途筛选，展开后复制或下载。',
+      intro: '收录可复用模板、参考资源、Prompt 与 Skill。按种类与用途筛选，区分为纯文本与 Artifact 两类格式。',
       summaryKicker: '资源总览', summaryTitle: '浏览工具库',
       summaryCaption: '按种类与用途缩小范围。', totalSub: '收录于工具库',
       prompt: 'Prompt', promptOne: 'Prompt', promptDesc: (n) => `${n} 则实用 Prompt。`,
       skill: 'Skill', skillOne: 'Skill', skillDesc: (n) => `${n} 份 Agent 工作流。`,
       template: '模板', templateOne: '模板 · Template', referenceKind: '参考资源', referenceKindOne: '参考资源 · Reference',
       schools: '用途', school: '用途',
-      charged: '已验证', chargedDesc: (n) => `${n} 则近期验证过。`,
-      seals: { charged: '已验证', fading: '需要复验', untested: '尚未验证', sealed: '已归档', reference: '参考资料' },
-      sealExplain: {
-        charged: (days, model) => `${days === 0 ? '今天' : `${days} 天前`}${model ? `以 ${model} ` : ''}验证过。`,
-        fading: (days, model) => `${days} 天前${model ? `以 ${model} ` : ''}验证，使用前建议复验。`,
-        untested: () => '尚未记录模型验证结果。',
-        sealed: () => '已归档，仅供参考。',
-        reference: () => '可复用的参考资料，不需要模型验证。',
-      },
-      note: (days) => `Prompt 与 Skill 超过 ${days} 天需复验；模板与参考资源属于参考资料。`,
+      formats: { text: '纯文本', artifact: 'Artifact', archived: '已归档' },
       open: '展开', close: '收起',
       lastTested: '最后验证', loading: '正在载入资源...',
       loadFailed: '目前无法载入资源。', bodyFailed: '目前无法读取此资源。',
@@ -238,12 +207,10 @@
   };
 
   const KIND_ICONS = { prompt: 'fa-solid fa-terminal', skill: 'fa-solid fa-list-check', template: 'fa-regular fa-file-lines', referenceKind: 'fa-regular fa-compass' };
-  const SEAL_ICONS = {
-    charged: 'fa-solid fa-bolt',
-    fading: 'fa-solid fa-hourglass-half',
-    untested: 'fa-regular fa-circle',
-    sealed: 'fa-solid fa-lock',
-    reference: 'fa-regular fa-bookmark',
+  const FORMAT_ICONS = {
+    text: 'fa-solid fa-align-left',
+    artifact: 'fa-regular fa-folder-open',
+    archived: 'fa-solid fa-box-archive',
   };
 
   const state = {
@@ -316,21 +283,21 @@
     }, 2400);
   }
 
-  function parseDate(value) {
-    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(value || ''));
-    return m ? Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3])) : null;
+  function resolveFormat(item, files) {
+    if (item.format === 'text' || item.format === 'artifact') return item.format;
+    const isLanguageSet = files.length > 1 && files.every((f) => f.lang);
+    return item.kind === 'skill' || item.kind === 'template' || (files.length > 1 && !isLanguageSet)
+      ? 'artifact'
+      : 'text';
   }
 
-  const staleAfter = () => Number(state.data && state.data.stale_after_days) || 90;
-
-  // Freshness is derived from verified_at at runtime; authors never hand-edit a status label.
-  function seal(item) {
-    if (item.status === 'deprecated') return { key: 'sealed', days: null };
-    if (item.kind === 'template' || item.kind === 'reference') return { key: 'reference', days: null };
-    const at = parseDate(item.verified_at);
-    if (at === null) return { key: 'untested', days: null };
-    const days = Math.max(0, Math.floor((Date.now() - at) / DAY_MS));
-    return { key: days > staleAfter() ? 'fading' : 'charged', days };
+  function hasFolderBundle(item, files, format) {
+    return format === 'artifact' && (
+      item.kind === 'skill' ||
+      Boolean(item.root_folder) ||
+      files.length > 1 ||
+      files.some((f) => f.label.includes('/'))
+    );
   }
 
   const items = () => (state.data && Array.isArray(state.data.items) ? state.data.items : []);
@@ -402,12 +369,18 @@
       });
       return pill;
     }));
-    root.querySelector('[data-grimoire-note]').textContent = txt.note(staleAfter());
+    root.querySelector('[data-grimoire-note]').textContent = txt.note;
   }
 
-  function sealBadge(sealInfo) {
-    const badge = el('span', `hub-card-cta grimoire-seal is-${sealInfo.key}`);
-    badge.append(icon(SEAL_ICONS[sealInfo.key]), document.createTextNode(t().seals[sealInfo.key]));
+  function formatBadge(item, format) {
+    const txt = t();
+    if (item.status === 'deprecated') {
+      const badge = el('span', 'hub-card-cta grimoire-format is-sealed');
+      badge.append(icon(FORMAT_ICONS.archived), document.createTextNode(txt.formats.archived));
+      return badge;
+    }
+    const badge = el('span', `hub-card-cta grimoire-format is-${format}`);
+    badge.append(icon(FORMAT_ICONS[format]), document.createTextNode(txt.formats[format]));
     return badge;
   }
 
@@ -518,7 +491,7 @@
   function buildFileTree(files, rootFolder, activeIndex, onSelect, buttons) {
     const root = { folders: new Map(), files: [] };
     files.forEach((file, index) => {
-      const parts = [rootFolder, ...file.label.split('/')];
+      const parts = rootFolder ? [rootFolder, ...file.label.split('/')] : file.label.split('/');
       let node = root;
       parts.slice(0, -1).forEach((part) => {
         if (!node.folders.has(part)) node.folders.set(part, { folders: new Map(), files: [] });
@@ -574,12 +547,18 @@
     return nav;
   }
 
-  function renderDetail(item, sealInfo) {
+  function renderDetail(item) {
     const txt = t();
     const detail = el('div', 'grimoire-detail');
 
     const files = resolveItemFiles(item);
     const isLanguageSet = files.length > 1 && files.every((f) => f.lang);
+    const format = resolveFormat(item, files);
+    const useTree = format === 'artifact';
+    const bundle = hasFolderBundle(item, files, format);
+    const rootFolder = bundle
+      ? (item.root_folder || (item.source || '').split('/').slice(-2, -1)[0] || item.id)
+      : null;
     let activeIndex = initialFileIndex(files);
     let currentText = '';
     let currentBlob = null;
@@ -591,10 +570,7 @@
     scroll.appendChild(el('p', 'grimoire-ledger-value', txt.loading));
 
     const tabButtons = [];
-    // Resources with sub-folders (skills with references/, scripts/, ...) read as a folder tree;
-    // language versions and flat multi-file resources keep tabs; single-file prompts read as one sheet.
-    const useTree = files.length > 1 && !isLanguageSet && files.some((f) => f.label.includes('/'));
-    const rootFolder = item.root_folder || (item.source || '').split('/').slice(-2, -1)[0] || item.id;
+    // Artifacts read as a browsable file/folder tree; text entries read as a clean sheet (or language tabs).
     let treePath = null;
     let treeToggle = null;
     let tree = null;
@@ -621,7 +597,7 @@
       const body = el('div', 'grimoire-sheet-body');
       body.append(tree, scroll);
       sheet.appendChild(body);
-    } else if (item.kind !== 'prompt' || files.length > 1) {
+    } else if (files.length > 1) {
       const header = el('div', 'grimoire-sheet-header');
       const tabsContainer = el('div', 'grimoire-sheet-tabs');
       tabsContainer.setAttribute('role', 'tablist');
@@ -641,18 +617,17 @@
       });
 
       header.appendChild(tabsContainer);
-      if (files.length > 1 && !isLanguageSet) {
-        const badge = el('span', 'grimoire-sheet-badge', txt.filesCount(files.length));
-        header.appendChild(badge);
-      }
       sheet.appendChild(header);
     }
     if (!useTree) sheet.appendChild(scroll);
 
     const ledger = el('aside', 'grimoire-ledger');
-    const statusValue = el('p', 'grimoire-ledger-value');
-    statusValue.textContent = txt.sealExplain[sealInfo.key](sealInfo.days, item.verified_with);
-    ledger.appendChild(ledgerBlock(txt.status, statusValue));
+    const formatValue = el('p', 'grimoire-ledger-value');
+    if (item.status === 'deprecated') formatValue.textContent = txt.formatExplain.archived();
+    else if (format === 'text') formatValue.textContent = txt.formatExplain.text(isLanguageSet);
+    else if (bundle) formatValue.textContent = txt.formatExplain.artifactFolder(files.length);
+    else formatValue.textContent = txt.formatExplain.artifactFile();
+    ledger.appendChild(ledgerBlock(txt.formatLabel, formatValue));
     if (item.verified_at) ledger.appendChild(ledgerBlock(txt.lastTested, [item.verified_at, item.verified_with].filter(Boolean).join(' · ')));
     const category = categories().find((c) => c.id === item.category);
     ledger.appendChild(ledgerBlock(txt.school, localized(category && category.title) || item.category));
@@ -668,7 +643,7 @@
         ledger.appendChild(ledgerBlock(txt.referenceLabel, reference));
       }
     }
-    if (sealInfo.key === 'sealed' && item.replaced_by) {
+    if (item.status === 'deprecated' && item.replaced_by) {
       const target = findItem(item.replaced_by);
       ledger.appendChild(ledgerBlock(txt.replacedBy, target ? localized(target.title) : item.replaced_by));
     }
@@ -683,7 +658,7 @@
     copyBtn.disabled = true;
     downloadBtn.disabled = true;
     actions.append(copyBtn, downloadBtn, sourceLink);
-    if (useTree) {
+    if (bundle) {
       const bundleBtn = actionButton('fa-solid fa-file-zipper', txt.downloadBundle, false);
       actions.appendChild(bundleBtn);
       bundleBtn.addEventListener('click', async () => {
@@ -728,7 +703,7 @@
       });
 
       const activeFile = files[activeIndex];
-      if (treePath) treePath.textContent = `${rootFolder}/${activeFile.label}`;
+      if (treePath) treePath.textContent = rootFolder ? `${rootFolder}/${activeFile.label}` : activeFile.label;
       sourceLink.href = basePath + activeFile.path;
       copyBtn.disabled = true;
       downloadBtn.disabled = true;
@@ -796,9 +771,10 @@
 
   function renderEntry(item) {
     const txt = t();
-    const sealInfo = seal(item);
+    const files = resolveItemFiles(item);
+    const format = resolveFormat(item, files);
     const isOpen = state.openId === item.id;
-    const entry = el('article', `hub-card grimoire-entry is-${sealInfo.key}${isOpen ? ' is-open' : ''}`);
+    const entry = el('article', `hub-card grimoire-entry is-format-${format}${item.status === 'deprecated' ? ' is-sealed' : ''}${isOpen ? ' is-open' : ''}`);
     entry.id = `grimoire-${item.id}`;
 
     const head = el('button', 'grimoire-entry-head');
@@ -811,7 +787,7 @@
     const body = el('div', 'hub-card-body flex-grow-1');
     body.appendChild(el('div', 'grimoire-entry-kind', txt[item.kind === 'reference' ? 'referenceKindOne' : `${item.kind}One`] || item.kind));
     const row = el('div', 'hub-card-title-row');
-    row.append(el('h2', '', localized(item.title)), sealBadge(sealInfo));
+    row.append(el('h2', '', localized(item.title)), formatBadge(item, format));
     body.append(row, el('p', 'grimoire-entry-summary', localized(item.summary)));
     head.append(iconBox, body, icon('fa-solid fa-chevron-down grimoire-chevron'));
 
@@ -826,7 +802,7 @@
     });
 
     entry.appendChild(head);
-    if (isOpen) entry.appendChild(renderDetail(item, sealInfo));
+    if (isOpen) entry.appendChild(renderDetail(item));
     return entry;
   }
 

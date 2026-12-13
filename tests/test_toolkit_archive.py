@@ -16,16 +16,27 @@ class TestToolkitArchive(unittest.TestCase):
             manifest = Path(tmp) / "manifest.json"
             output = Path(tmp) / "bundle.zip"
             for item in data["items"]:
-                files = item.get("files", [])
+                files = item.get("files") or [item["source"]]
                 label = lambda f: f if isinstance(f, str) else f.get("label", f["path"])
-                if len(files) <= 1 or all(isinstance(f, dict) and f.get("lang") for f in files) or not any("/" in label(f) for f in files):
+                is_lang_set = len(files) > 1 and all(isinstance(f, dict) and f.get("lang") for f in files)
+                fmt = item.get("format") or (
+                    "artifact" if item["kind"] in {"skill", "template"} or (len(files) > 1 and not is_lang_set) else "text"
+                )
+                has_bundle = fmt == "artifact" and (
+                    item["kind"] == "skill"
+                    or bool(item.get("root_folder"))
+                    or len(files) > 1
+                    or any("/" in label(f) for f in files)
+                )
+                if not has_bundle:
                     continue
                 folder = item.get("root_folder", Path(item["source"]).parent.name)
                 entries = []
                 for f in files:
                     rel = f if isinstance(f, str) else f["path"]
                     source = ROOT / rel if rel.startswith(("skills/", "data/")) else ROOT / Path(item["source"]).parent / rel
-                    entries.append({"path": f"{folder}/{label(f)}", "source": str(source)})
+                    name = Path(label(f)).name if rel == item["source"] and not item.get("files") else label(f)
+                    entries.append({"path": f"{folder}/{name}", "source": str(source)})
                 with self.subTest(item=item["id"]):
                     manifest.write_text(json.dumps(entries), encoding="utf-8")
                     subprocess.run(["node", str(ROOT / "tests/js/toolkit_archive.cjs"), str(manifest), str(output)], check=True)
