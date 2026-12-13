@@ -177,6 +177,11 @@ extras layer 的穩定降級規則：
 
 開發時仍建議用 `python3 -m http.server` 起本機靜態站，避免 file 協議差異導致的誤判。
 
+站根路徑與快取戳記：
+
+- 共用程式一律用 `resolveProjectPath(rel)`（runtime 內）或 `window.LudwigSite.resolve(rel)`（runtime 之外）組出站內網址。根目錄由 `core/site/01-bootstrap.js` 自己的網址推出；不要再依 `/notes/`、`/labs/` 這類資料夾名稱猜根目錄（`tests/test_page_shell.py` 守門）。理由見 `docs/design/site-design.md` 決策 19。
+- 本地資源的 `?v=` 是檔案內容雜湊，由 `tools/asset_versions.py` 產生，不要手打日期。改了共用檔之後跑 `python3 cli.py stamp-assets`（`build-pages` 與內容生成器也會自動處理）；`tests/test_asset_versions.py` 守門。理由見決策 20。
+
 ## Standard Generators（內容頁生成邊界）
 
 `tools/create_content.py` 是全站唯一的標準內容頁生成器；不同 section 透過 `--content-dir` 與 source/output 路徑區分。

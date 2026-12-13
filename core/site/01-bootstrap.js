@@ -1,3 +1,25 @@
+// Site root, the one place every runtime/asset path is resolved from. This file always sits at
+// <root>/core/site/01-bootstrap.js, so its own URL gives the root on every page, at any depth
+// and under any deploy prefix (e.g. GitHub Pages' /Ludwigia/), without listing folder names.
+// Falls back to the page's own folder when there is no script URL (e.g. the Node smoke test).
+const SITE_ROOT_URL = (() => {
+  const src = document.currentScript && document.currentScript.src;
+  try {
+    if (src && /\/core\/site\/[^/]*$/.test(new URL(src).pathname)) return new URL("../../", src).href;
+    return new URL("./", window.location.href).href;
+  } catch (e) {
+    return "";
+  }
+})();
+
+// Resolve a root-relative path ("pages/search.html", "assets/x.js?v=1") to an absolute URL.
+const resolveProjectPath = (rel) => {
+  const cleaned = String(rel || "").replace(/^\/+/, "");
+  return SITE_ROOT_URL ? new URL(cleaned, SITE_ROOT_URL).href : cleaned;
+};
+
+window.LudwigSite = Object.freeze({ rootUrl: SITE_ROOT_URL, resolve: resolveProjectPath });
+
 if (window.AOS && typeof window.AOS.init === 'function') {
   window.AOS.init({
     duration: 900,

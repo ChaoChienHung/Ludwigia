@@ -9,7 +9,7 @@
   - 兩篇保留原有來源與論述；參考案例不是 Ludwigia 的執行契約。實際護欄與流程見 [docs/agents/](../agents/guardrails.md)。
 
 - 網站設計，依功能導覽拆分；重大決策沿用拆分前的全域編號：
-  - [網站整體設計](site-design.md)：跨專案一致性、可執行驗證、assets 與 `core/` 邊界（決策 3、4）。
+  - [網站整體設計](site-design.md)：跨專案一致性、可執行驗證、assets 與 `core/` 邊界（決策 3、4、19、20）。
   - [導覽與介面設計](navigation-and-ui-design.md)：入口分層、手機導覽與互動、Settings、Typography、Theme／Palette、Image Viewer（決策 11）。
   - [多語言設計](i18n-design.md)：i18n UX、多語文章提示、tag 語言、語言切換（決策 7、9、10）。
   - [內容設計](content-design.md)：Draft、ReviewKit、日期、心智鷹架、Notes Extras、Reading Mode、Standard Page（決策 5、6、12）。

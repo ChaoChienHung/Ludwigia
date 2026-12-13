@@ -1,4 +1,7 @@
 (() => {
+  // This file sits at <root>/core/search-core.js, so its own URL gives the site root on every
+  // page (same rule as core/site/01-bootstrap.js; it may load before the runtime).
+  const SCRIPT_SRC = (document.currentScript && document.currentScript.src) || '';
   const normalizeText = (value) => String(value || '').toLowerCase();
   const escapeHtml = (value) => String(value || '')
     .replace(/&/g, '&amp;')
@@ -544,14 +547,13 @@
   };
 
   const getProjectRoot = () => {
-    const path = String(window.location.pathname || '');
-    const markers = ['/notes/', '/writing/', '/canvas/', '/garden/', '/portals/', '/tag/', '/pages/', '/labs/', '/future/'];
-    for (const marker of markers) {
-      const idx = path.indexOf(marker);
-      if (idx >= 0) return path.slice(0, idx + 1);
+    if (window.LudwigSite && window.LudwigSite.rootUrl) return window.LudwigSite.rootUrl;
+    try {
+      if (SCRIPT_SRC && /\/core\/[^/]*$/.test(new URL(SCRIPT_SRC).pathname)) return new URL('../', SCRIPT_SRC).href;
+      return new URL('./', window.location.href).href;
+    } catch (e) {
+      return '';
     }
-    const lastSlash = path.lastIndexOf('/');
-    return lastSlash >= 0 ? path.slice(0, lastSlash + 1) : '/';
   };
 
   const normalizePathLike = (raw) => {
@@ -571,8 +573,7 @@
     const cleaned = String(target || '').replace(/^\/+/, '');
     if (!cleaned) return '';
     const root = getProjectRoot();
-    if (window.location.protocol === 'file:') return `file://${root}${cleaned}`;
-    return `${root}${cleaned}`;
+    return root ? new URL(cleaned, root).href : cleaned;
   };
 
   const resolveSiteHref = (target) => {

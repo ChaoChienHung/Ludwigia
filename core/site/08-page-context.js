@@ -61,36 +61,7 @@ const getCurrentDocKey = () => {
   return root && sub ? `../${root}/${sub}` : "";
 };
 
-const resolveProjectPath = (rel) => {
-  const path = window.location.pathname || "";
-  const cleaned = String(rel || "").replace(/^\/+/, "");
-
-  const idxNotes = path.indexOf("/notes/");
-  const idxPortals = path.indexOf("/portals/");
-  const idxPages = path.indexOf("/pages/");
-  const idxGarden = path.indexOf("/garden/");
-  const idxWriting = path.indexOf("/writing/");
-  const idxCanvas = path.indexOf("/canvas/");
-  const idxTag = path.indexOf("/tag/");
-  const idxLabs = path.indexOf("/labs/");
-  const idxFuture = path.indexOf("/future/");
-
-  let root = "";
-  // Portals first: its realms live under /portals/realms/<id>/ (e.g. .../garden/)
-  if (idxPortals >= 0) root = path.slice(0, idxPortals + 1);
-  else if (idxNotes >= 0) root = path.slice(0, idxNotes + 1);
-  else if (idxPages >= 0) root = path.slice(0, idxPages + 1);
-  else if (idxGarden >= 0) root = path.slice(0, idxGarden + 1);
-  else if (idxWriting >= 0) root = path.slice(0, idxWriting + 1);
-  else if (idxCanvas >= 0) root = path.slice(0, idxCanvas + 1);
-  else if (idxTag >= 0) root = path.slice(0, idxTag + 1);
-  else if (idxLabs >= 0) root = path.slice(0, idxLabs + 1);
-  else if (idxFuture >= 0) root = path.slice(0, idxFuture + 1);
-  else root = path.slice(0, path.lastIndexOf("/") + 1);
-
-  if (window.location.protocol === "file:") return `file://${root}${cleaned}`;
-  return `${root}${cleaned}`;
-};
+// resolveProjectPath is defined once in 01-bootstrap.js (site root from the runtime script URL).
 
 const buildTagDetailHref = (tagValue, extras = new URLSearchParams(), conceptId = "") => {
   const target = resolveProjectPath("tag/index.html");

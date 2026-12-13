@@ -53,3 +53,23 @@ Agent 規則保持精簡，因為文字提醒需要執行者主動記得並正�
   - 只服務單一入口頁的 UI
 
 我希望它是一個「可被多個入口依賴」的薄層，而不是把所有東西都塞進去的萬能資料夾。
+
+### 19. 站根路徑由 runtime 自己的網址推出，不靠資料夾名稱
+
+每支共用程式都要知道網站根目錄在哪，才能組出 `pages/search.html`、`assets/...` 這類路徑。原本 `core/site/08-page-context.js`、`assets/js/copilot-base.js`、`assets/js/note-tags.js`、`core/search-core.js` 各有一份判斷，做法都是在網址裡找 `/notes/`、`/pages/`、`/labs/` 這類已知資料夾，取它前面那一段當根目錄。
+
+這個做法每新增一個頂層資料夾就會壞一次：Portals 移到 `/portals/` 後，清單裡沒有它，頭像載入路徑被算成 `/portals/assets/...`，一直 404；修的時候得改兩個檔案。另一個選項是在每頁寫死相對深度，但內容頁可以任意巢狀，深度不固定。
+
+決定：根目錄由 `core/site/01-bootstrap.js` 自己的網址推出。它永遠位在 `<root>/core/site/`，所以 `new URL("../../", document.currentScript.src)` 在任何深度、任何部署前綴（例如 GitHub Pages 的 `/Ludwigia/`）下都正確。`resolveProjectPath` 只在這裡定義一次，並以 `window.LudwigSite.{rootUrl, resolve}` 提供給 runtime 之外的檔案；`core/search-core.js` 可能比 runtime 早載入，所以用同樣的規則從自己的網址推。
+
+後果：新增資料夾或 Realm 不必改任何路徑程式。`tests/test_page_shell.py` 在 Node 裡模擬巢狀頁面與 `/Ludwigia/` 前綴，確認解出的根目錄正確，並且禁止 `core/`、`assets/js/` 再出現依資料夾名稱猜根目錄的寫法（對舊程式跑，四份副本都會被抓到）。`resolveProjectPath` 回傳的是絕對網址，不再是只有路徑的字串。
+
+### 20. `?v=` 快取戳記改成檔案內容的雜湊
+
+頁面以 `core/site/08-page-context.js?v=...` 載入共用檔，`?v=` 用來讓瀏覽器在檔案更新後重新下載。原本它是手打的日期，而且十二支 runtime 檔共用同一個值 `2026-11-17-1`，散在 117 篇文章頁，共 1,586 處。只改一支檔就得重新產生上百頁，實務上沒人會改，結果瀏覽器一直跑舊程式：Portals 的路徑修正明明上線了，頁面卻還在用舊的 `08-page-context.js`。
+
+我們考慮過兩個替代方案：用一支 loader 在執行期拼版本號，或乾脆拿掉 `?v=`。前者讓每頁多一次請求，也打破「頁面是純靜態 HTML」的原則；後者則把更新完全交給 CDN 的快取時間。
+
+決定：`?v=` 是目標檔案 SHA-256 的前 10 個十六進位字元，由 `tools/asset_versions.py` 計算。它只處理已經帶 `?v=` 的本地參照（HTML 的 `src` / `href`、CSS 的 `url(...)`），相對路徑以參照它的檔案為準，`{{REPO_PREFIX}}` 代表 repo 根目錄；外部網址與找不到的路徑不動。CSS 會 `@import` 其他 CSS，所以先反覆處理樣式表直到穩定，再處理 HTML。`build-pages`、內容生成器與 `build-portals` 輸出時都會蓋戳記；`python3 cli.py stamp-assets` 可以手動重蓋全站。
+
+後果：改哪個檔，只有引用它的頁面的戳記會變，而且一定會變。改 runtime 仍會讓上百頁出現一行差異，但這是自動產生的，不需要人記得。`tests/test_asset_versions.py` 檢查全站戳記都與檔案相符，`cli.py test` 與 pre-push 都會跑。執行期才組出來的網址（例如 `04-assistants.js` 裡 Copilot 的版本常數）不在範圍內，仍要手動更新。

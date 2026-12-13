@@ -9,6 +9,7 @@ import os
 import re
 from tools.content.common import _escape_attr, _escape_text, _read_text
 from tools.content.paths import _rel_url_prefix
+from tools.asset_versions import asset_version, stamp_text
 
 
 def _resolve_style_name(raw: str) -> str:
@@ -119,9 +120,9 @@ def _build_style_template(
     style_css_path = os.path.join(style_dir, "style.css") if style_dir else ""
     shared_style_css_path = os.path.join(repo_dir, "assets", "css", "content-page", style_name, "style.css")
     if os.path.exists(shared_style_css_path):
-        style_css = f'<link rel="stylesheet" href="{repo_prefix}assets/css/content-page/{style_name}/style.css?v=2026-09-25-1">'
+        style_css = f'<link rel="stylesheet" href="{repo_prefix}assets/css/content-page/{style_name}/style.css?v={asset_version(f"assets/css/content-page/{style_name}/style.css")}">'
     elif style_css_path and os.path.exists(style_css_path):
-        style_css = f'<link rel="stylesheet" href="{repo_prefix}assets/css/content-page/{style_name}/style.css?v=2026-09-25-1">'
+        style_css = f'<link rel="stylesheet" href="{repo_prefix}assets/css/content-page/{style_name}/style.css?v={asset_version(f"assets/css/content-page/{style_name}/style.css")}">'
     else:
         style_css = ""
 
@@ -178,4 +179,5 @@ def _build_style_template(
     ):
         raise SystemExit(f"Template placeholders not fully resolved for style: {style_name}")
 
-    return html_doc
+    # Every `?v=` stamp is the content hash of its file (tools/asset_versions.py)
+    return stamp_text(html_doc, out_path)

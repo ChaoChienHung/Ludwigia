@@ -5,9 +5,11 @@
 // exceptions and the set of window.Ludwig* globals the scripts install.
 //
 // Usage: node tests/js/runtime_smoke.cjs <pathname> <script.js> [<script.js> ...]
-// Prints one JSON line: {"errors": [...], "globals": [...], "htmlClasses": [...]}
+// SITE_BASE (env, default http://localhost/) is where the site is served from.
+// Prints one JSON line: {"errors": [...], "globals": [...], "htmlClasses": [...], "resolved": "<root>pages/search.html"}
 'use strict';
 const fs = require('fs');
+const path = require('path');
 const vm = require('vm');
 
 const [pathname, ...files] = process.argv.slice(2);
@@ -137,7 +139,11 @@ window.globalThis = window;
 
 const context = vm.createContext(window);
 const errors = [];
+// Where the site is served from (e.g. http://localhost/Ludwigia/ for a GitHub Pages prefix):
+// each runtime file is "loaded" from <SITE_BASE>core/site/<name>, as a browser would see it.
+const SITE_BASE = process.env.SITE_BASE || 'http://localhost/';
 for (const file of files) {
+  document.currentScript = { src: `${SITE_BASE}core/site/${path.basename(file)}?v=test` };
   try {
     new vm.Script(fs.readFileSync(file, 'utf8'), { filename: file }).runInContext(context);
   } catch (err) {
@@ -145,6 +151,8 @@ for (const file of files) {
   }
 }
 
+document.currentScript = null;
 const globals = Object.keys(window).filter((k) => /^Ludwig/.test(k)).sort();
+const resolved = window.LudwigSite ? window.LudwigSite.resolve('pages/search.html') : null;
 const htmlClasses = [...documentElement.classList._set].sort();
-process.stdout.write(JSON.stringify({ errors, globals, htmlClasses }) + '\n');
+process.stdout.write(JSON.stringify({ errors, globals, htmlClasses, resolved }) + '\n');

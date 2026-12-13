@@ -347,7 +347,10 @@
       state.docs = ui && typeof ui.loadIndex === 'function'
         ? await ui.loadIndex({
             core,
-            indexPath: isInGarden ? '../search/search-index.json' : 'search/search-index.json',
+            // Root-relative via the site runtime; the old page-relative path 404'd from /pages/
+            indexPath: window.LudwigSite
+              ? window.LudwigSite.resolve('search/search-index.json')
+              : '../search/search-index.json',
             fallbackProvider: extractDocsFromDOM,
           })
         : [];

@@ -80,6 +80,7 @@ Ludwigia 分成四層，越往下越獨立：
 | `check-tags` / `scan-information` | 檢查 tag ontology、掃描可加 `<information>` 的詞 |
 | `build-pages` | 把 `pages/_shared/` 的 navbar / footer 組裝進手寫頁面，並由 `i18n/` 的 `title.en` 生成靜態 `<title>`（`--check` 只檢查） |
 | `build-portals` | 建置 Portals |
+| `stamp-assets` | 把本地資源參照的 `?v=` 設成檔案內容雜湊（`--check` 只檢查） |
 | `install-hooks` / `clean` | 安裝 git hooks、清除生成物 |
 
 - 主要模組：

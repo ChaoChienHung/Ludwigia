@@ -33,6 +33,9 @@ import os
 import re
 import sys
 
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from tools.asset_versions import stamp_text  # noqa: E402
+
 REPO_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SHARED_DIR = os.path.join(REPO_DIR, "pages", "_shared")
 
@@ -182,7 +185,8 @@ def main(argv: list[str] | None = None) -> int:
             print(f"{page}: missing <!-- shell:navbar --> marker", file=sys.stderr)
             missing.append(page)
             continue
-        updated = assemble(page, text)
+        # `?v=` stamps follow the files they point at (tools/asset_versions.py)
+        updated = stamp_text(assemble(page, text), path)
         if updated == original:
             continue
         stale.append(page)

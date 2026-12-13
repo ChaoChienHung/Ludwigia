@@ -172,6 +172,10 @@ python3 search/indexer.py --watch
 
 將 `pages/_shared/navbar.html` 與 `footer.html` 組裝進手寫頁面（首頁、`pages/`、`tag/`、section landing、`labs/`）的 `<!-- shell:navbar -->` / `<!-- shell:footer -->` 區塊；帶 `data-i18n-page` 的靜態 `<title>` 由 `i18n/` bundle 的 `title.en` 生成。改完 partial 後跑 `python3 cli.py build-pages`，並視需要跑 `python3 cli.py build-all` 同步內容頁。
 
+### 快取戳記（`cli.py stamp-assets`）
+
+頁面引用本地檔案時的 `?v=` 是該檔內容的雜湊（`tools/asset_versions.py`），不要手打日期。改了 `core/`、`assets/` 裡被頁面引用的檔案後跑 `python3 cli.py stamp-assets`（`--check` 只檢查）；`build-pages`、內容生成器與 `build-portals` 也會自動蓋上。
+
 ### 候選詞掃描（`cli.py scan-information`）
 
 ```bash

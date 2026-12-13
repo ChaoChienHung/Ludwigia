@@ -127,6 +127,13 @@ def cmd_build_pages(args: argparse.Namespace) -> None:
     _run(argv)
 
 
+def cmd_stamp_assets(args: argparse.Namespace) -> None:
+    argv = [sys.executable, os.path.join("tools", "asset_versions.py")]
+    if getattr(args, "check", False):
+        argv.append("--check")
+    _run(argv)
+
+
 def cmd_build_portals(_: argparse.Namespace) -> None:
     portals_dir = os.path.join(_repo_dir(), "portals")
     subprocess.run(["npm", "run", "build"], cwd=portals_dir, check=True)
@@ -137,6 +144,9 @@ def cmd_build_portals(_: argparse.Namespace) -> None:
     dest_assets = os.path.join(portals_dir, "assets")
     if os.path.exists(out_html):
         shutil.copy2(out_html, dest_html)
+        # Site files the page links unbundled keep content-hash `?v=` stamps
+        from tools.asset_versions import run as stamp_assets
+        stamp_assets(check=False, files=["portals/index.source.html", "portals/index.html"])
     if os.path.exists(dist_assets):
         if os.path.exists(dest_assets):
             shutil.rmtree(dest_assets)
@@ -373,6 +383,10 @@ def main() -> None:
     p_build_pages = sub.add_parser("build-pages")
     p_build_pages.add_argument("--check", action="store_true")
     p_build_pages.set_defaults(func=cmd_build_pages)
+
+    p_stamp_assets = sub.add_parser("stamp-assets")
+    p_stamp_assets.add_argument("--check", action="store_true")
+    p_stamp_assets.set_defaults(func=cmd_stamp_assets)
 
     p_build_portals = sub.add_parser("build-portals")
     p_build_portals.set_defaults(func=cmd_build_portals)

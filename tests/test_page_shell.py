@@ -199,7 +199,7 @@ class TestSiteRuntime(unittest.TestCase):
 
     EXPECTED_GLOBALS = {
         "LudwigCipherMode", "LudwigCompanionSettings", "LudwigContentRuntime", "LudwigCopilotSettings",
-        "LudwigLanguage", "LudwigSettings", "LudwigSettingsRuntime", "LudwigTheme",
+        "LudwigLanguage", "LudwigSettings", "LudwigSettingsRuntime", "LudwigSite", "LudwigTheme",
     }
 
     @classmethod
@@ -241,3 +241,38 @@ class TestSiteRuntime(unittest.TestCase):
             result = json.loads(out)
             self.assertEqual(result["errors"], [], pathname)
             self.assertEqual(set(result["globals"]), self.EXPECTED_GLOBALS, pathname)
+
+    def test_site_root_comes_from_the_runtime_script_url(self):
+        # The root is derived from core/site/01-bootstrap.js's own URL, so it is right at any
+        # page depth and under a deploy prefix, with no list of folder names to keep in sync.
+        import os
+        import shutil
+        import subprocess
+
+        node = shutil.which("node")
+        if not node:
+            self.skipTest("node is not installed")
+        files = [str(REPO_ROOT / "core" / "site" / m) for m in self.modules]
+        harness = str(REPO_ROOT / "tests" / "js" / "runtime_smoke.cjs")
+        cases = [
+            ("http://localhost/", "/index.html"),
+            ("http://localhost/", "/notes/mtgr/mtgr-zh-tw.html"),
+            ("http://localhost/", "/portals/realms/garden/index.html"),
+            ("http://localhost/Ludwigia/", "/Ludwigia/notes/demo/demo.html"),
+            ("http://localhost/Ludwigia/", "/Ludwigia/labs/grimoire/index.html"),
+        ]
+        for base, pathname in cases:
+            env = {**os.environ, "SITE_BASE": base}
+            out = subprocess.run([node, harness, pathname, *files], capture_output=True, text=True, check=True, env=env).stdout
+            self.assertEqual(json.loads(out)["resolved"], f"{base}pages/search.html", pathname)
+
+    def test_no_folder_name_root_guessing(self):
+        # Guessing the root from folder names ("/notes/", "/labs/", ...) broke every time a new
+        # top-level folder appeared (Portals' avatar 404). Root resolution lives only in
+        # core/site/01-bootstrap.js and core/search-core.js, both from their own script URL.
+        pattern = re.compile(r"""indexOf\(\s*["']/(?:pages|labs|garden|tag|future|portals)/["']\s*\)|\[\s*'/notes/',\s*'/writing/'""")
+        offenders = []
+        for path in list((REPO_ROOT / "core").rglob("*.js")) + list((REPO_ROOT / "assets" / "js").glob("*.js")):
+            if pattern.search(path.read_text(encoding="utf-8")):
+                offenders.append(str(path.relative_to(REPO_ROOT)))
+        self.assertEqual(offenders, [])

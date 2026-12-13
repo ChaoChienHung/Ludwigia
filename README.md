@@ -164,6 +164,7 @@ python3 cli.py build notes/<topic>/<topic>.md                # 生成單篇 HTML
 python3 cli.py build-all                                     # 批次重生所有內容與索引
 python3 cli.py build-pages                                   # 組裝手寫頁面 shell 與靜態 <title>
 python3 cli.py build-portals                                 # 重建 Portals 資產
+python3 cli.py stamp-assets                                  # 把 ?v= 快取戳記設成檔案內容雜湊
 python3 cli.py translate --source notes/<t>/<t>.md --target-lang en --backend gemini-api
 python3 cli.py install-hooks                                 # 安裝 pre-commit / pre-push Git hooks
 python3 cli.py serve --port 8000                             # 啟動本機預覽伺服器

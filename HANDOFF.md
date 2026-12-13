@@ -29,9 +29,14 @@
 
 ## 2026-12-13 Portals 外部傳送門與 Pensieve 搬出
 
-- Background：作者要 Portals 也能通往其他 repo，並把 Pensieve 搬成可用 GitHub Pages 發布的獨立 repo；之後要讓 Portals 跟主站的字體、配色與主題一致，同時保留境域感並讓互動更順。
-- Status：Pensieve 已上線於 `chaochienhung.github.io/Pensieve/`；本 repo 已刪除 `portals/realms/pensieve/` 與相關指令。傳送門登錄在 `data/Portals/portals.json`（`tests/test_portals_data.py`）。Portals 改為全螢幕、不套主站 navbar／runtime（只用主題 token），鏡頭改為不經 React 的時間式物理、轉場改為從點擊處長出的圓、移除歡迎卡與門的音效（細節見 realm-spec §6.2）；`resolveProjectPath` 認得 `/portals/`。已在瀏覽器驗證桌面、375px、淺色主題與密語模式；`cli.py test` 通過。Pensieve 已拿掉密語鎖、入口只取名、返回鍵連回 Ludwigia Portals（已推）。拿掉 navbar 這次修改尚未 commit。
+- Status：已完成並推上（`b7a789c`、`3bcf85b`、`24dd8a5`）；Pensieve 在 `chaochienhung.github.io/Pensieve/`。細節見 realm-spec §4、§6.2 與 portals-design 決策 17、18。
 - Open Issues：None。
+
+## 2026-12-13 站根路徑與快取戳記
+
+- Background：作者同意處理兩項技術債：根目錄判斷有四份依資料夾名稱猜的副本；`?v=` 是手打日期，沒人更新，瀏覽器跑舊程式。
+- Status：根目錄改由 `core/site/01-bootstrap.js` 自身網址推出（`window.LudwigSite`），其餘副本改為呼叫它；`?v=` 改為內容雜湊（`tools/asset_versions.py`、`cli.py stamp-assets`，生成器與 build-pages 自動蓋）；順修搜尋頁 `search-index.json` 404。理由見 site-design 決策 19、20。`cli.py test` 通過，瀏覽器確認 7 種頁面無 404。未 commit。
+- Open Issues：`notes/mtgr/` 有作者未提交的修改，commit 時只能提交其戳記變更。
 - Next Steps：作者確認後 commit 並 push。
 
 ## 進行中工作（In-progress work）

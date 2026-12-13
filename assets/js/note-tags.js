@@ -56,23 +56,13 @@
     if (core && typeof core.resolveTagHref === 'function') {
       return core.resolveTagHref({ conceptId, label: tag });
     }
-    const path = String(window.location.pathname || '');
-    const markers = ['/notes/', '/writing/', '/canvas/', '/garden/', '/portals/', '/tag/', '/labs/', '/future/'];
-    let root = '';
-    for (const marker of markers) {
-      const idx = path.indexOf(marker);
-      if (idx >= 0) {
-        root = path.slice(0, idx + 1);
-        break;
-      }
-    }
-    if (!root) root = path.slice(0, path.lastIndexOf('/') + 1);
     const params = new URLSearchParams();
     if (conceptId) params.set('concept', conceptId);
     if (tag) params.set('tag', tag);
-    const href = `${root}tag/index.html${params.toString() ? `?${params.toString()}` : ''}`;
-    if (window.location.protocol === 'file:') return `file://${href.replace(/^file:\/+/, '').replace(/^\/+/, '/')}`;
-    return href;
+    const query = params.toString() ? `?${params.toString()}` : '';
+    // Site root comes from the runtime (core/site/01-bootstrap.js), loaded on every content page
+    const base = window.LudwigSite ? window.LudwigSite.resolve('tag/index.html') : '../../tag/index.html';
+    return `${base}${query}`;
   };
 
   const render = (entries) => {
