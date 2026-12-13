@@ -1,6 +1,5 @@
 import React, { memo, useEffect, useRef, useState } from 'react';
 import { PortalItem } from '../types/portal';
-import { wonderlandAudio } from '../utils/audio';
 import { Lock, ArrowRight } from 'lucide-react';
 import { fmt, Lang, UI } from '../i18n';
 
@@ -53,7 +52,6 @@ const PortalComponentImpl: React.FC<PortalComponentProps> = ({
     if (rootRef.current?.closest('[data-dragging="true"]')) return;
     setInternalHover(true);
     onHoverChange(portal.id);
-    wonderlandAudio.playPortalHover(portal.audioPreset);
   };
 
   const handleMouseLeave = () => {
@@ -63,7 +61,7 @@ const PortalComponentImpl: React.FC<PortalComponentProps> = ({
 
   const handleClick = (e: React.MouseEvent) => {
     e.stopPropagation();
-    onSelect(portal); // App plays the warp / sealed sound and decides what happens
+    onSelect(portal); // App decides what happens (warp, or the sealed notice)
   };
 
   // High-detail SVG nature frames with delicate aesthetic

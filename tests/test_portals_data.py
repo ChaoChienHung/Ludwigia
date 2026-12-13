@@ -14,7 +14,6 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 REGISTRY = REPO_ROOT / "data" / "Portals" / "portals.json"
 LANGS = {"en", "zh-Hant", "zh-Hans"}
 SHAPES = {"organic-oval", "celestial-circle", "water-oval", "crystal-geode", "spore-dome", "lunar-arch"}
-AUDIO = {"wood", "astral", "water", "crystal", "spore", "moon"}
 SHORTCUT_ICONS = {"sprout", "globe"}
 
 
@@ -36,7 +35,7 @@ class PortalsRegistryTests(unittest.TestCase):
         for p in self.portals:
             self.assertLocalized(p["name"], p["id"])
             self.assertIn(p["shape"], SHAPES, p["id"])
-            self.assertIn(p["audioPreset"], AUDIO, p["id"])
+            self.assertNotIn("audioPreset", p, f"{p['id']}: portals have no per-door sound any more")
             self.assertTrue(0 <= p["x"] <= 3400, p["id"])
             self.assertTrue(0 <= p["yPercent"] <= 100, p["id"])
             self.assertEqual(len(p["colors"]["vortexGradient"]), 4, p["id"])

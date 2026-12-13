@@ -16,8 +16,6 @@ export type SignpostMaterial =
   | 'fungal-bark'
   | 'ruin-marble';
 
-export type AudioPreset = 'wood' | 'astral' | 'water' | 'crystal' | 'spore' | 'moon';
-
 /**
  * One portal in the lobby. Kept deliberately small (see docs/specs/realm-spec.md §4):
  * placement + artwork style + two short localized strings + an optional destination.
@@ -70,5 +68,4 @@ export interface PortalItem {
     offsetY: number;
     runeSymbol: string;
   };
-  audioPreset: AudioPreset;
 }

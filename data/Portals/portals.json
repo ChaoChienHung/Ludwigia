@@ -38,7 +38,6 @@
         "offsetY": 80,
         "runeSymbol": "ᚠ"
       },
-      "audioPreset": "wood",
       "shortcut": {
         "icon": "sprout",
         "label": {
@@ -90,7 +89,6 @@
         "offsetY": -30,
         "runeSymbol": "ᛟ"
       },
-      "audioPreset": "astral",
       "shortcut": {
         "icon": "globe",
         "label": {
@@ -134,8 +132,7 @@
         "offsetX": -160,
         "offsetY": -60,
         "runeSymbol": "ᛚ"
-      },
-      "audioPreset": "water"
+      }
     },
     {
       "id": "portal-crystal-geode",
@@ -166,8 +163,7 @@
         "offsetX": 140,
         "offsetY": 70,
         "runeSymbol": "ᚦ"
-      },
-      "audioPreset": "crystal"
+      }
     },
     {
       "id": "portal-spore-canopy",
@@ -198,8 +194,7 @@
         "offsetX": -150,
         "offsetY": 70,
         "runeSymbol": "ᛃ"
-      },
-      "audioPreset": "spore"
+      }
     },
     {
       "id": "portal-lunar-ruins",
@@ -230,8 +225,7 @@
         "offsetX": 140,
         "offsetY": 60,
         "runeSymbol": "ᛋ"
-      },
-      "audioPreset": "moon"
+      }
     }
   ]
 }

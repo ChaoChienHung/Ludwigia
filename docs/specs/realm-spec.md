@@ -78,15 +78,14 @@ Portals 在執行期讀這份檔案（和 `data/Toolkit/toolkit.json` 一樣）�
     "primary": "#06b6d4", "accent": "#7dd3fc", "glow": "rgba(6, 182, 212, 0.5)",
     "vortexGradient": ["#082f49", "#0284c7", "#38bdf8", "#0c4a6e"]
   },
-  "signpost": { "material": "floating-stone", "offsetX": 140, "offsetY": -30, "runeSymbol": "ᚱ" },
-  "audioPreset": "astral"
+  "signpost": { "material": "floating-stone", "offsetX": 140, "offsetY": -30, "runeSymbol": "ᚱ" }
 }
 ```
 
 欄位規則：
 
 - **`targetUrl`**：站內 Realm 寫相對於 `portals/index.html` 的路徑；外部傳送門寫對方網站的完整 `https://` 網址。沒有 `targetUrl` 的門就是「封印中」：外觀降低飽和度並凍結動畫，點擊只顯示「尚未開放」提示，`destination` 可以省略。要讓新目的地上線，最省事的做法是接到現有的一座封印門上，全景構圖完全不用改。
-- **位置與外觀**：`x` 是 3400px 全景上的水平中心，`yPercent` 是垂直中心百分比；`shape` 為 `organic-oval` / `celestial-circle` / `water-oval` / `crystal-geode` / `spore-dome` / `lunar-arch`，`audioPreset` 為 `wood` / `astral` / `water` / `crystal` / `spore` / `moon`。門的 `colors` 只用在門的美術上，不用在 UI 元件。
+- **位置與外觀**：`x` 是 3400px 全景上的水平中心，`yPercent` 是垂直中心百分比；`shape` 為 `organic-oval` / `celestial-circle` / `water-oval` / `crystal-geode` / `spore-dome` / `lunar-arch`。門沒有各自的音效：滑過與進門都不出聲，只保留環境音與按鈕的輕點聲。門的 `colors` 只用在門的美術上，不用在 UI 元件。
 - **`cipherOnly`（選填）**：只在 Ludwig 密語模式啟用時顯示（見文末「Portals 密語入口」）。
 - **`shortcut`（選填）**：一級目的地可以在 TopBar 加一顆捷徑 chip，提供 `icon`（`sprout` / `globe`）與三語 `label`、`title`。逐門導覽由底部小地圖（手機上是目前門的卡片加圓點）負責，TopBar 不列出每一座門。
 - **`previewImage`（選填，限站內 Realm）**：16:9，建議 1600×900，WebP 或 JPG，約 200KB 以內，放在 Realm 自己的目錄。縮圖只在滑鼠停在界標上時才請求；檔案不存在時，界標維持純文字。

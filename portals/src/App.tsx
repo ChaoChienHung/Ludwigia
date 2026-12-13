@@ -83,7 +83,6 @@ export default function App() {
   // destination are sealed: they only show a short notice.
   const handleSelectPortal = useCallback((portal: PortalItem) => {
     if (portal.targetUrl) {
-      wonderlandAudio.playPortalWarp();
       const p = lastPointerRef.current;
       // Keyboard activation has no recent pointer: grow from the screen centre
       setWarpOrigin(p && performance.now() - p.t < 1500 ? { x: p.x, y: p.y } : null);
