@@ -42,20 +42,28 @@ For visual and interactive changes, also verify affected pages on desktop and mo
 
 ## Documentation & Skills
 
-`docs/` contains:
+This file delegates detail to two folders. No agent loads them automatically, so open them whenever a trigger below applies.
 
-- Specs and architecture (`specs/`), must-follow contracts and guardrails (`rules/`)
-- Repo-specific step-by-step procedures (`workflows/`), judgment guides (`guide/`), and fill-in templates (`templates/`)
-- Design rationale (`design/`), implementation notes (`tech/`), and the portable agent pack (`agents/`)
+### `docs/`: read before acting in its area
 
-Use `docs/README.md` to find the relevant documents and task-specific contracts before editing. For `portals/`, also read `portals/AGENTS.md`.
+| When | Read |
+|---|---|
+| Editing any subsystem | Its contract via `docs/README.md` (`功能導覽`) plus adjacent code; for `portals/`, also `portals/AGENTS.md` |
+| Running a repo procedure (publish, import, sync, release) | The matching `docs/workflows/*-workflow.md`, step by step |
+| Handoff, task tracking, automation, batch jobs, evals | `docs/agents/`: `guardrails.md`, `workflows.md`, `evals.md`, `provenance.md` (past pitfalls) |
+| Writing `notes/`, `writing/`, `canvas/` | `docs/guide/writing-guide.md` (see Always) |
 
-`skills/` contains:
+Folder roles: contracts (`specs/`, `rules/`), procedures (`workflows/`), judgment (`guide/`), fill-ins (`templates/`), rationale (`design/`), implementation notes (`tech/`), portable agent pack (`agents/`).
 
-- Portable, self-contained skills usable in any repo (`SKILL.md`, optional `references/`, `scripts/`, `assets/`)
-- Never repo-specific procedures: put those in `docs/workflows/` (placement rules in `docs/README.md`)
+### `skills/`: check at the start of every non-trivial task
 
-Use `skills/README.md` to find applicable skills and their `SKILL.md` entrypoints.
+Skills are portable task procedures (`SKILL.md`, optional `references/`, `scripts/`, `assets/`). Not every agent discovers them, so list their triggers yourself:
+
+```bash
+grep -H '^description:' skills/*/SKILL.md
+```
+
+When a description's `Use when ...` matches the task, read that `SKILL.md` in full and follow it, opening its `references/` as it directs. Repo-specific procedures never go here; put them in `docs/workflows/` (placement rules in `docs/README.md`).
 
 ## Repo-wide non-regression invariants
 

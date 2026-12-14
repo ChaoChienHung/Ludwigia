@@ -19,6 +19,7 @@
 - [article-structure-extractor](./article-structure-extractor/SKILL.md)：給一篇好文章，逆向拆出骨架、每節功能、細項與可重用模板。
 - [article-structure-writer](./article-structure-writer/SKILL.md)：給一個既定結構、每節細項與素材，轉寫成一篇完整文章。
 - [nus-soc-slurm](./nus-soc-slurm/SKILL.md)：在 NUS SoC Slurm 叢集提交、監看與排解 GPU job，含節點故障判斷、透過 Git 交換 log、同時跑多個 job。
+- [task-orchestrator](./task-orchestrator/SKILL.md)：在同一個會話裡當編排者：定合約、把大任務拆成依賴圖、派給子代理平行處理、親自驗收證據後整合。
 
 ## 引用 Skills
 
@@ -32,7 +33,6 @@
 - [draft-refiner](./draft-refiner/SKILL.md)：依 100 分規準迭代修改草稿（上游：[loop](https://github.com/lennoxsaint/Skills/tree/main/loop)）。
 - [email-triage](./email-triage/SKILL.md)：郵件安全分類與回覆草稿（上游：[email-triage-pro](https://github.com/lennoxsaint/Skills/tree/main/email-triage-pro)）。
 - [high-stakes-task](./high-stakes-task/SKILL.md)：高投入任務推進並由外部評審驗收（上游：[ambitious](https://github.com/lennoxsaint/Skills/tree/main/ambitious)）。
-- [multithread-conductor](./multithread-conductor/SKILL.md)：協調多個 T3 Code 執行緒（上游：[t3-code-conductor](https://github.com/lennoxsaint/Skills/tree/main/t3-code-conductor)）。
 - [session-orchestrator](./session-orchestrator/SKILL.md)：協調既有的 Claude Code 會話直到完成（上游：[claude-conductor](https://github.com/lennoxsaint/Skills/tree/main/claude-conductor)）。
 - [ship-ready](./ship-ready/SKILL.md)：做完、驗證、通過評審團並備妥寄送或合併，停在最後一步交還（上游：[ship-ready](https://github.com/lennoxsaint/Skills/tree/main/ship-ready)）。
 - [strategy-evaluator](./strategy-evaluator/SKILL.md)：方案比較與盲點挑戰（上游：[strategy-prompt](https://github.com/lennoxsaint/Skills/tree/main/strategy-prompt)）。

@@ -11,7 +11,6 @@ Claude Code work can live in several places. Check each one the owner uses, and 
 | Local Claude Code sessions on this machine | The session tools this runtime exposes, or the CLI commands `claude --help` lists |
 | Cloud project threads on claude.ai/code | A browser tool the owner has approved, or a native project tool if this runtime has one |
 | Background agents and subagents this session started | Their task notifications |
-| T3 Code threads running Claude | Use the `multithread-conductor` skill instead |
 
 A list of local sessions is not a census of cloud projects. If no tool shows a surface's history, record that exact gap and only advance work you can really see.
 

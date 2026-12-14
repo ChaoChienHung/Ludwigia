@@ -39,22 +39,27 @@ Run the smallest relevant check first; run the full gate before handoff or cross
 
 ## Documentation & Skills
 
-Delegate detailed rules to focused files so every rule is preserved without bloating the root prompt.
+Delegate detailed rules to focused files so every rule is preserved without bloating the root prompt. No agent loads these folders automatically, so name the triggers here instead of hiding them behind an index.
 
-`docs/` contains:
+### `docs/`: read before acting in its area
 
-- Specs and architecture (`specs/`), must-follow contracts and guardrails (`rules/`)
-- Repo-specific step-by-step procedures (`workflows/`), judgment guides (`guide/`), and fill-in templates (`templates/`)
-- Design rationale (`design/`), implementation notes (`tech/`), and the portable agent pack (`agents/`)
+| When | Read |
+|---|---|
+| Editing any subsystem | Its contract via `docs/README.md` (task routing) plus adjacent code; for [subsystem with its own rules], also `[subsystem/AGENTS.md]` |
+| Running a repo procedure ([e.g. release, import]) | The matching `docs/workflows/*-workflow.md`, step by step |
+| Handoff, task tracking, automation, batch jobs, evals | `docs/agents/`: `guardrails.md`, `workflows.md`, `evals.md`, `provenance.md` (past pitfalls) |
 
-Use `docs/README.md` to find the relevant documents and subsystem contracts before editing. For [subsystem with its own rules], also read `[subsystem/AGENTS.md]`.
+Folder roles: contracts (`specs/`, `rules/`), procedures (`workflows/`), judgment (`guide/`), fill-ins (`templates/`), rationale (`design/`), implementation notes (`tech/`), portable agent pack (`agents/`).
 
-`skills/` contains:
+### `skills/`: check at the start of every non-trivial task
 
-- Portable, self-contained skills usable in any repo (`SKILL.md`, optional `references/`, `scripts/`, `assets/`)
-- Never repo-specific procedures: put those in `docs/workflows/` (placement rules in `docs/README.md`)
+Skills are portable task procedures (`SKILL.md`, optional `references/`, `scripts/`, `assets/`). Not every agent discovers them, so list their triggers yourself:
 
-Use `skills/README.md` to find applicable skills and their `SKILL.md` entrypoints.
+```bash
+grep -H '^description:' skills/*/SKILL.md
+```
+
+When a description's `Use when ...` matches the task, read that `SKILL.md` in full and follow it, opening its `references/` as it directs. Repo-specific procedures never go here; put them in `docs/workflows/` (placement rules in `docs/README.md`).
 
 ## Repo-wide non-regression invariants
 

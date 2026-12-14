@@ -1,6 +1,6 @@
 ---
 name: session-orchestrator
-description: Conduct the Claude Code sessions you already have toward finished outcomes. Take one run contract from the request, count every open thread, keep a ranked ledger, hand each owner a whole outcome, and follow fixes through review, checks and permitted merges with proof. Use when someone says conduct my Claude sessions, run my projects as me, move every open thread forward, check on all my agents, or invokes session-orchestrator. Not for one task in one session, and for T3 Code use multithread-conductor.
+description: Conduct the Claude Code sessions you already have toward finished outcomes. Take one run contract from the request, count every open thread, keep a ranked ledger, hand each owner a whole outcome, and follow fixes through review, checks and permitted merges with proof. Use when someone says conduct my Claude sessions, run my projects as me, move every open thread forward, check on all my agents, or invokes session-orchestrator. Not for one task in one session; for that use task-orchestrator.
 ---
 
 # Claude Session Orchestrator

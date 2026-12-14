@@ -8,6 +8,11 @@
 - 停點：已更新導覽列 SSOT、`core/search-core.js`（支援 `writing,notes` 與跨區 `pinned`）、`writing/` 與 `notes/` 入口、Portfolio 卡片、4 篇精選文章 `Pinned: true`（`Priority` 10/9/8/7）與搜尋索引；待確認是否 commit/push。
 - 工作區：`notes/mtgr/` 改動來源不明、`ludwigia-article-plan.md` 與 `notes/business-recsys-and-generative-retrieval-practice/` 含內部素材，三者都不提交。以 `git status --short` 核對。
 
+## 2026-12-14 task-orchestrator 與移除 multithread-conductor
+
+- Status：新增原創 skill `skills/task-orchestrator/`（SKILL.md + `references/brief-template.md`、`decomposition.md`），登錄 `skills/README.md` 與 `toolkit.json`；刪除 `skills/multithread-conductor/` 及其 toolkit 項目，`session-orchestrator` 內兩處引用改掉。`cli.py test` 通過，已 push。
+- Open Issues：無。
+
 ## 2026-12-13 Labs 語言切換
 
 - Status：Labs 首頁與 5 個子頁補上 `core/i18n.js`、`data-i18n-page` 與 preload，文案在 `i18n/labs.json`；`tag/index.html` 也補上 `core/i18n.js`，`tag-page.js` 補簡中並修正首次載入時標籤名未在地化。桌機與 375px 已驗證並已 push。
@@ -27,11 +32,6 @@
 - Open Issues：範本仍須按目標專案填入契約與命令；所提供的 IEEE `.tex`、圖片與 Word 範本之再散布授權尚未確認，公開部署前須查明。
 - Next Steps：等待作者驗收 Toolkit、IEEE 指南與文件套組。
 
-## 2026-12-13 Portals 外部傳送門與 Pensieve 搬出
-
-- Status：已完成並推上（`b7a789c`、`3bcf85b`、`24dd8a5`）；Pensieve 在 `chaochienhung.github.io/Pensieve/`。細節見 realm-spec §4、§6.2 與 portals-design 決策 17、18。
-- Open Issues：None。
-
 ## 2026-12-13 站根路徑與快取戳記
 
 - Background：作者同意處理兩項技術債：根目錄判斷有四份依資料夾名稱猜的副本；`?v=` 是手打日期，沒人更新，瀏覽器跑舊程式。
@@ -50,7 +50,7 @@
   - `system-spec.md` 收斂為總覽：翻譯、parser 邊界、Core Markdown、information tooltip、timeline references 的細節搬進專題 spec 後改為連結；白名單只留在 `AGENTS.md`；`<draft>` 格式只留在 `content-authoring-rules.md`。
   - `site-design.md` 依功能拆成 8 份 `*-design.md`，決策保留全域編號，逐行比對確認未遺失內容。
   - Toolkit：多資料夾資源以資料夾樹呈現（手機收合）；skill `files` 補齊並由測試守門；`.assetsignore` 放行 `skills/*/scripts/` 與 `skills/**/*.py`；修正手機卡片被擠成 46px 欄的既有問題。
-- 待解問題：`non-regression-rules.md` 與兩份子系統 rules 仍有部分條目重複定義（未逐條收斂）；`tech/refactor-roadmap.md` 歸屬未定；`guide`／`specs` 中寫死的 `file:///Users/...` 連結未處理；跨 Agent 的 skill 發現機制（`.agents/skills/` 與 `.claude/skills/` 轉接）未定。
+- 待解問題：`non-regression-rules.md` 與兩份子系統 rules 仍有部分條目重複定義（未逐條收斂）；`tech/refactor-roadmap.md` 歸屬未定；`guide`／`specs` 中寫死的 `file:///Users/...` 連結未處理；skill 發現改由 `AGENTS.md` 直接列觸發表與 grep 指令；`.claude/skills/` 原生轉接未做。
 - 下一步：等作者驗收 `REVIEW.md` 這批並決定是否 commit／push；再依作者選擇處理上列待解問題。
 
 ### 2026-11-27 文章寫作與 `<draft>` 骨架

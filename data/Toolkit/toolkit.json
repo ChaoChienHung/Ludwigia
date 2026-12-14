@@ -1001,30 +1001,26 @@
       "replaced_by": null
     },
     {
-      "id": "multithread-conductor",
+      "id": "task-orchestrator",
       "kind": "skill",
       "category": "workflow",
       "title": {
-        "en": "Multi-Thread Conductor",
-        "zh-Hant": "多執行緒實證協調",
-        "zh-Hans": "多线程实证协调"
+        "en": "Task orchestrator",
+        "zh-Hant": "任務編排",
+        "zh-Hans": "任务编排"
       },
       "summary": {
-        "en": "Coordinate parallel T3 Code threads, aggregate verified progress, and bubble up only essential user decisions.",
-        "zh-Hant": "協調 T3 Code 的多個平行執行緒，聚合實證進度與需要使用者決定的事項。",
-        "zh-Hans": "协调 T3 Code 的多个平行线程，汇总实证进度与需要用户决定的事项。"
+        "en": "Run one large task as an orchestrator: split it into a dependency graph, dispatch subagents in parallel, verify raw evidence, then integrate.",
+        "zh-Hant": "把一件大任務拆成依賴圖，派給子代理平行處理，親自驗收原始證據後整合交付。",
+        "zh-Hans": "把一件大任务拆成依赖图，派给子代理并行处理，亲自验收原始证据后整合交付。"
       },
-      "source": "skills/multithread-conductor/SKILL.md",
+      "source": "skills/task-orchestrator/SKILL.md",
       "files": [
         "SKILL.md",
-        "references/cycle.md",
-        "references/desk.md",
-        "references/setup.md",
-        "scripts/desk.py",
-        "agents/openai.yaml",
-        "scripts/test_desk.py"
+        "references/brief-template.md",
+        "references/decomposition.md"
       ],
-      "reference": "https://github.com/lennoxsaint/Skills/tree/main/t3-code-conductor",
+      "reference": "Ludwig",
       "verified_with": null,
       "verified_at": null,
       "status": "active",
