@@ -4,6 +4,19 @@
 
 ## 待作者驗收（Awaiting review）
 
+- [ ] 2026-12-14 task-orchestrator skill、AGENTS 觸發表與 repo 健檢
+    - 已完成：
+        - [x] 新增可攜 skill `skills/task-orchestrator/`（合約 → 依賴圖 → 派工 → 親自驗收證據 → 整合；附 brief 範本與拆解判準），登錄 `skills/README.md` 與 `toolkit.json`；移除 `skills/multithread-conductor/`（`4bff44f`）。
+        - [x] `AGENTS.md` 與 Toolkit AGENTS 範本的 Documentation & Skills 改為直接列 `docs/` 觸發表與 `grep -H '^description:' skills/*/SKILL.md`，不再只靠 README 轉介（`4bff44f`）。
+        - [x] 健檢：`.gitignore` 加 `secret.txt`、`.env`；新增 `tests/test_repo_hygiene.py`（秘密檔必須被忽略、追蹤的 md/html 不得有 `file://` 連結）；三份 docs 的本機絕對連結改相對；README 地圖補 `i18n/`、`scripts/`、`.githooks/`、`.github/`；Garden 開發入口的 search index 路徑、標題與 favicon 對齊部署頁；三個 Vite 原型移除未使用的 `GEMINI_API_KEY` 打包與說明；`labs/GalaxyWhale .png` 改名去空白；Projects 輪播 4 個 GIF 轉 H.264 mp4（25.8 MB → 2.4 MB，`brew install ffmpeg`），CSS 與 `tests/test_projects_data.py` 同步；CSS 變動讓 `stamp-assets` 重蓋全站戳記。
+    - 驗證：`python3 cli.py test`、`build-pages --check`、`stamp-assets --check`、相對連結掃描；瀏覽器桌機與 375px 檢查 Projects 輪播影片播放、無 console 錯誤與橫向溢出。
+    - Review 重點：task-orchestrator 的硬規則與拆解粒度是否合用；AGENTS 觸發表是否涵蓋常見任務；輪播影片畫質（CRF 26）。
+
+- [ ] 2026-12-13 站根路徑與快取戳記（`6efa667`）
+    - 已完成：根目錄改由 `core/site/01-bootstrap.js` 自身網址推出（`window.LudwigSite`），其餘副本改為呼叫它；`?v=` 改為內容雜湊（`tools/asset_versions.py`、`cli.py stamp-assets`，生成器與 build-pages 自動蓋）；順修搜尋頁 `search-index.json` 404。理由見 site-design 決策 19、20。
+    - 驗證：`python3 cli.py test`；瀏覽器確認 7 種頁面無 404。
+    - Review 重點：改版後瀏覽器是否確實拿到新資源。
+
 - [ ] 2026-12-11 Notes 與 Writing 入口整合暨招牌文章置頂
     - 已完成：將頂欄與 Portfolio 的 `Notes`／`Writing` 收斂為單一 `Writing`（`文章`）閱讀入口（底層 `notes/`、`writing/` 路徑與舊 `/notes/index.html` 入口皆保留不破鏈）；`core/search-core.js` 支援多 section（`writing,notes`）與跨區 `pinned` 置頂；將 4 篇精選作品（《知識的錯覺》10、《從級聯架構到生成式推薦》9、《Semantic ID》8、《資料的本質》7）設為 `Pinned: true`；以 `python3 cli.py build-all --content-dir all` 重建全部生成文章頁（同步單一 `Writing` 頂欄）並更新搜尋索引；同步 `docs/rules/content-authoring-rules.md`。
     - 驗證：`python3 cli.py build-pages --check`、`python3 cli.py test`（89 項全過）。
@@ -37,7 +50,7 @@
     - 驗證：Toolkit 與文件範本單測、暫存組裝與相對連結檢查、全站 `python3 cli.py test`；瀏覽器桌機與 375px 手機檢查文件樹、選檔及下載按鈕；ZIP 對全部樹狀套組檢查路徑與位元組。
     - Review 重點：Reference 分類與 IEEE 範本再散布授權（提供的 `.tex`、圖片、Word 檔尚未確認）；文件骨架的適用範圍、ZIP 移植方式、套組檔案樹及窄螢幕呈現。
 
-- [ ] 2026-12-01 文件整併批次與 Toolkit 資料夾樹（未 commit）
+- [ ] 2026-12-01 文件整併批次與 Toolkit 資料夾樹（已提交 `310cb25`）
     - 已完成：
         - specs／rules：`system-spec.md` 的翻譯、parser 邊界、Core Markdown、information tooltip、timeline references 細節先補進專題 spec，再改為連結；白名單只留在 `AGENTS.md`（原 system-spec 清單漏了 Pensieve `characters.json`）；`<draft>` 格式只留在 `content-authoring-rules.md`；`docs/README.md` 補 spec vs rules 判斷。
         - 設計文件：`site-design.md` 拆成 `site-`、`navigation-and-ui-`、`i18n-`、`content-`、`search-and-garden-`、`homepage-data-`、`portals-`、`labs-and-toolkit-design.md`，決策沿用全域編號；逐行比對原檔，只有標題與導言改寫。

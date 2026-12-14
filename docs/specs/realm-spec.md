@@ -52,7 +52,7 @@ tests/test_misc_data.py          (根目錄聚合器：透過 importlib 自動�
 
 ### 運作原理
 - 每個 Realm 在自己的 `portals/realms/<realm-id>/tests/` 底下撰寫符合標準 `unittest` 規範的 `test_*.py` 測試檔案。
-- 根目錄的 [tests/test_misc_data.py](file:///Users/ludwigchao/Desktop/Ludwig/Projects/Ludwigia/tests/test_misc_data.py) 定義了動態 `load_tests` 協議，在執行 `python3 cli.py test`（或 `python3 -m unittest`）時，會自動迭代 `portals/realms/*/tests/` 並動態掛載所有符合 `test_*.py` 的模組。
+- 根目錄的 [tests/test_misc_data.py](../../tests/test_misc_data.py) 定義了動態 `load_tests` 協議，在執行 `python3 cli.py test`（或 `python3 -m unittest`）時，會自動迭代 `portals/realms/*/tests/` 並動態掛載所有符合 `test_*.py` 的模組。
 - **無感註冊**：新增 Realm 時，**完全不需要修改 `tests/test_misc_data.py`**！只要檔案放在對應目錄下，全站 CI / 測試即會自動納入守門。
 
 ---

@@ -10,10 +10,10 @@ Ludwigia 的資料區塊採 **Data-Driven / Source-Driven** 架構設計：
 
 1. **單一真相來源 (SSOT)**：
    - 資料統一存放於 `data/` 目錄下：
-     - Timeline: [data/Timeline/timeline.json](file:///Users/ludwigchao/Desktop/Ludwig/Projects/Ludwigia/data/Timeline/timeline.json)
-     - Skills: [data/Skills/skills.json](file:///Users/ludwigchao/Desktop/Ludwig/Projects/Ludwigia/data/Skills/skills.json)
-     - Credentials: [data/Credentials/credentials.json](file:///Users/ludwigchao/Desktop/Ludwig/Projects/Ludwigia/data/Credentials/credentials.json)
-     - Projects: [data/Projects/projects.json](file:///Users/ludwigchao/Desktop/Ludwig/Projects/Ludwigia/data/Projects/projects.json)
+     - Timeline: [data/Timeline/timeline.json](../../data/Timeline/timeline.json)
+     - Skills: [data/Skills/skills.json](../../data/Skills/skills.json)
+     - Credentials: [data/Credentials/credentials.json](../../data/Credentials/credentials.json)
+     - Projects: [data/Projects/projects.json](../../data/Projects/projects.json)
    - 前端 Runtime (`about-timeline.js`, `about-skills.js`, `about-credentials.js`, `projects.js`) 負責非同步載入 JSON、正規化、多語切換與 DOM 動態渲染。
 
 2. **高內聚 Inline 多語物件 (Localized Text Objects)**：

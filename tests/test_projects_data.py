@@ -108,7 +108,7 @@ class TestProjectsData(unittest.TestCase):
         self.assertNotIn("#sesame", nav_html)
 
     def test_carousel_assets_and_i18n_bundle(self):
-        for filename in ("Mentorion.png", "Nexus.gif", "PiggyNest.gif"):
+        for filename in ("Mentorion.png", "Ludwigia.mp4", "Nexus.mp4", "PiggyNest.mp4", "SpaceshipX_gameplay.mp4"):
             asset_path = os.path.join(REPO_ROOT, "assets", "images", "projects", filename)
             self.assertTrue(os.path.isfile(asset_path), f"Missing file: {asset_path}")
 

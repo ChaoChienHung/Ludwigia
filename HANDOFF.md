@@ -4,13 +4,13 @@
 
 ## 快照（Snapshot）
 
-- 更新：2026-12-11。分支 `main`（前次 `9edd185`）；本輪工作區將 `Notes` 與 `Writing` 整合為單一 `Writing` 閱讀入口，並置頂 4 篇招牌文章，待作者確認後提交。
-- 停點：已更新導覽列 SSOT、`core/search-core.js`（支援 `writing,notes` 與跨區 `pinned`）、`writing/` 與 `notes/` 入口、Portfolio 卡片、4 篇精選文章 `Pinned: true`（`Priority` 10/9/8/7）與搜尋索引；待確認是否 commit/push。
+- 更新：2026-12-14。分支 `main`，已推到 `4bff44f`；12-11 Writing 入口整合（`a2203cb`）與 12-13 站根路徑／快取戳記（`6efa667`）都已提交，等 `REVIEW.md` 驗收。
+- 停點：repo 健檢修正（見下節）未 commit。`notes/mtgr/mtgr-zh-tw.html` 混有作者改動與新戳記，commit 時只提交戳記那幾行。
 - 工作區：`notes/mtgr/` 改動來源不明、`ludwigia-article-plan.md` 與 `notes/business-recsys-and-generative-retrieval-practice/` 含內部素材，三者都不提交。以 `git status --short` 核對。
 
-## 2026-12-14 task-orchestrator 與移除 multithread-conductor
+## 2026-12-14 task-orchestrator 與 repo 健檢
 
-- Status：新增原創 skill `skills/task-orchestrator/`（SKILL.md + `references/brief-template.md`、`decomposition.md`），登錄 `skills/README.md` 與 `toolkit.json`；刪除 `skills/multithread-conductor/` 及其 toolkit 項目，`session-orchestrator` 內兩處引用改掉。`cli.py test` 通過，已 push。
+- Status：`skills/task-orchestrator/` 新增、`multithread-conductor` 移除、`AGENTS.md` 直接列 `docs/`／`skills/` 觸發（已 push）。健檢修正：`.gitignore` 加 `secret.txt`、`.env` 並以 `tests/test_repo_hygiene.py` 守門（也禁止 `file://` 連結）；三份 docs 的本機絕對連結改相對；README 地圖補 `i18n/`、`scripts/`、`.githooks/`、`.github/`；Garden 開發入口路徑對齊部署頁；三個 Vite 原型移除未使用的 `GEMINI_API_KEY` 打包；`labs/GalaxyWhale.png` 去掉檔名空白；Projects 輪播 4 個 GIF 以 ffmpeg 轉 H.264 mp4（25.8 MB → 2.4 MB），改用 `<video autoplay muted loop playsinline>`，桌機與 375px 已驗證。
 - Open Issues：無。
 
 ## 2026-12-13 Labs 語言切換
@@ -32,13 +32,6 @@
 - Open Issues：範本仍須按目標專案填入契約與命令；所提供的 IEEE `.tex`、圖片與 Word 範本之再散布授權尚未確認，公開部署前須查明。
 - Next Steps：等待作者驗收 Toolkit、IEEE 指南與文件套組。
 
-## 2026-12-13 站根路徑與快取戳記
-
-- Background：作者同意處理兩項技術債：根目錄判斷有四份依資料夾名稱猜的副本；`?v=` 是手打日期，沒人更新，瀏覽器跑舊程式。
-- Status：根目錄改由 `core/site/01-bootstrap.js` 自身網址推出（`window.LudwigSite`），其餘副本改為呼叫它；`?v=` 改為內容雜湊（`tools/asset_versions.py`、`cli.py stamp-assets`，生成器與 build-pages 自動蓋）；順修搜尋頁 `search-index.json` 404。理由見 site-design 決策 19、20。`cli.py test` 通過，瀏覽器確認 7 種頁面無 404。未 commit。
-- Open Issues：`notes/mtgr/` 有作者未提交的修改，commit 時只能提交其戳記變更。
-- Next Steps：作者確認後 commit 並 push。
-
 ## 進行中工作（In-progress work）
 
 ### 可攜文件範式（Toolkit 範本為源頭，Ludwigia 為實例）
@@ -50,7 +43,7 @@
   - `system-spec.md` 收斂為總覽：翻譯、parser 邊界、Core Markdown、information tooltip、timeline references 的細節搬進專題 spec 後改為連結；白名單只留在 `AGENTS.md`；`<draft>` 格式只留在 `content-authoring-rules.md`。
   - `site-design.md` 依功能拆成 8 份 `*-design.md`，決策保留全域編號，逐行比對確認未遺失內容。
   - Toolkit：多資料夾資源以資料夾樹呈現（手機收合）；skill `files` 補齊並由測試守門；`.assetsignore` 放行 `skills/*/scripts/` 與 `skills/**/*.py`；修正手機卡片被擠成 46px 欄的既有問題。
-- 待解問題：`non-regression-rules.md` 與兩份子系統 rules 仍有部分條目重複定義（未逐條收斂）；`tech/refactor-roadmap.md` 歸屬未定；`guide`／`specs` 中寫死的 `file:///Users/...` 連結未處理；skill 發現改由 `AGENTS.md` 直接列觸發表與 grep 指令；`.claude/skills/` 原生轉接未做。
+- 待解問題：`non-regression-rules.md` 與兩份子系統 rules 仍有部分條目重複定義（未逐條收斂）；`tech/refactor-roadmap.md` 歸屬未定；`.claude/skills/` 原生轉接未做（`AGENTS.md` 已直接列觸發表）。
 - 下一步：等作者驗收 `REVIEW.md` 這批並決定是否 commit／push；再依作者選擇處理上列待解問題。
 
 ### 2026-11-27 文章寫作與 `<draft>` 骨架

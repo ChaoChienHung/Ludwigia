@@ -75,6 +75,7 @@ Ludwigia/
 │   └── realms/garden/         # 數位花園（Digital Garden）境域
 │
 ├── core/                      # 全站核心 Runtime、主題預載（theme-preload.js）與搜尋核心
+├── i18n/                      # 全站 UI 文案唯一來源（navbar、各頁標題與元件文字的三語 JSON）
 ├── assets/                    # 全站靜態資源（CSS Design Tokens、共用 JS、字型與圖片）
 ├── search/                    # 搜尋索引生成器（indexer.py）與快照（search-index.json/js）
 ├── tools/                     # Python 建置工具鏈（create_content.py、build_pages.py 等）
@@ -82,6 +83,9 @@ Ludwigia/
 │   └── README.md              # 依功能查閱文件的起點（功能導覽）
 │
 ├── tests/                     # 單元測試與自動化品質守門腳本
+├── scripts/                   # 一次性設定腳本（install-git-hooks.sh）
+├── .githooks/                 # 版本控管的 pre-commit／pre-push hooks（`cli.py install-hooks` 啟用）
+├── .github/workflows/         # GitHub Pages 部署流程
 ├── cli.py                     # 全站統一命令列入口（build、index、test、build-pages 等）
 ├── AGENTS.md                  # Agent 根級指引與全站不可退化核心契約
 ├── HANDOFF.md                 # Agent 當前工作停點交接快照

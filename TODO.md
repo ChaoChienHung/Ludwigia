@@ -349,7 +349,7 @@
    - 可先討論哪些層級適合承接：首頁 hero、Labs / More 入口、獨立 portal page，或作為可選的 page mode / experimental mode
    - 目前候選至少包含 `future/massive-multiplayer-laser-tag/` 與 `future/cosmic-flow/`；前者偏 3D / game-like personal page fantasy，後者偏氛圍型互動宇宙/粒子流
    - 下一步：先釐清這些 prototype 在個人網站中的角色，是 brand expression、探索入口、作品展示，還是真的要變成可日常進入的 IA 節點
-3. Future visual language：`future/GalaxyWhale .png` 是否可收斂成網站中的主視覺 / mascot / theme asset
+3. Future visual language：`labs/GalaxyWhale.png` 是否可收斂成網站中的主視覺 / mascot / theme asset
    - 可先討論它比較適合放在首頁 hero、Labs / future showcase、theme 插畫資產，還是作為某種 companion / ambient visual 的起點
    - 需要一起評估這張圖是單次視覺靈感，還是能延伸成一套較穩定的視覺語言（例如 galaxy / deep sea / cosmic creature 的混合品牌感）
    - 下一步：若方向成立，可再拆成「品牌角色定位」、「使用場景」、「靜態圖到互動效果的演進路線」三個子題

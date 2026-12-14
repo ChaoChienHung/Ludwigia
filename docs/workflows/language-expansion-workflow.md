@@ -9,14 +9,14 @@
 Ludwigia 採用 **資料驅動 (Data-Driven)** 與 **Key-Based** 的可擴充多語言架構：
 
 1. **SSOT 翻譯字典檔**：
-   - 全站 UI 標籤、導覽列、頁面標題與動態組件文案統一存放在根目錄 [i18n/](file:///Users/ludwigchao/Desktop/Ludwig/Projects/Ludwigia/i18n) 下的模組化 JSON 檔（如 `i18n/navbar.json`, `i18n/index.json`, `i18n/skills.json`, `i18n/credentials.json` 等）。
+   - 全站 UI 標籤、導覽列、頁面標題與動態組件文案統一存放在根目錄 [i18n/](../../i18n/) 下的模組化 JSON 檔（如 `i18n/navbar.json`, `i18n/index.json`, `i18n/skills.json`, `i18n/credentials.json` 等）。
    - 手寫頁面的頁面標題只維護在該頁 bundle 的 `title`（例如 `i18n/index.json`、`i18n/landings.json` 的 `notesLanding`）：`core/i18n.js` 執行期依語系套用，`cli.py build-pages` 則把 `title.en` 寫進 HTML 的靜態 `<title>`，供搜尋引擎與連結預覽讀取；不要直接改 HTML 的 `<title>`。Labs 首頁與子頁共用 `i18n/labs.json`，以 `labs`、`labsToolkit` 等頁面 key 分組；Toolkit 的標題與內文由 `assets/js/grimoire-labs.js` 自行處理。
    - 每個手寫頁面都要在 runtime 之後載入 `core/i18n.js`，否則共用的導覽列與頁尾不會切換語言；文案與標題由頁面 bundle 提供時，`<body>` 要宣告對應的 `data-i18n-page`（`tag/index.html` 的文案與標題由 `assets/js/tag-page.js` 處理，所以不宣告）。`tests/test_page_shell.py` 守門。
-   - 技能與憑證的內容資料條目則分別存放在 [data/Skills/skills.json](file:///Users/ludwigchao/Desktop/Ludwig/Projects/Ludwigia/data/Skills/skills.json) 與 [data/Credentials/credentials.json](file:///Users/ludwigchao/Desktop/Ludwig/Projects/Ludwigia/data/Credentials/credentials.json)。
+   - 技能與憑證的內容資料條目則分別存放在 [data/Skills/skills.json](../../data/Skills/skills.json) 與 [data/Credentials/credentials.json](../../data/Credentials/credentials.json)。
 
 2. **聲明式 HTML 佔位符 (`data-i18n-key`)**：
    - HTML 中的元素可加上 `data-i18n-key="nav.skills"` 或 `data-i18n-attr="placeholder"`。
-   - 由 [core/i18n.js](file:///Users/ludwigchao/Desktop/Ludwig/Projects/Ludwigia/core/i18n.js) 負責載入字典並進行全自動 DOM 替換。
+   - 由 [core/i18n.js](../../core/i18n.js) 負責載入字典並進行全自動 DOM 替換。
 
 3. **統一前端 JS API (`window.LudwigI18n`)**：
    - 全站動態模組（如 `about-skills.js`, `about-credentials.js`, `copilot.js`）統一呼叫 `LudwigI18n.t('key.path', fallback)`。

@@ -1386,7 +1386,9 @@ ol.timeline-detail-links-list::marker {
   display: block;
 }
 
-.project-carousel .carousel-item img {
+.project-carousel .carousel-item img,
+.project-carousel .carousel-item video {
+  display: block;
   width: min(100%, 720px);
   height: auto;
   object-fit: contain;
