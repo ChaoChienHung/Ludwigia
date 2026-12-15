@@ -43,6 +43,17 @@ class TestRepoHygiene(unittest.TestCase):
                 offenders.append(rel)
         self.assertEqual(offenders, [], "Replace file:// links with repo-relative links")
 
+    def test_pages_deploy_serves_raw_files(self):
+        # Jekyll rewrites front-matter Markdown (skills/*/SKILL.md) into .html, so the
+        # Toolkit showed "could not be loaded" for every skill; it also ignores .nojekyll.
+        workflows = sorted((REPO_ROOT / ".github" / "workflows").glob("*.y*ml"))
+        self.assertTrue(workflows, "expected a GitHub Pages workflow")
+        for path in workflows:
+            with self.subTest(workflow=path.name):
+                jobs = path.read_text(encoding="utf-8").split("\njobs:", 1)[-1]
+                self.assertNotIn("jekyll", jobs.lower())
+        self.assertTrue((REPO_ROOT / ".nojekyll").is_file())
+
 
 if __name__ == "__main__":
     unittest.main()

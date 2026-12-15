@@ -4,7 +4,7 @@
 
 ## 全站基礎守門（Baseline Engineering Gates）
 
-- **完整守門**：`python3 cli.py test`，會執行 `tests/` 下全部單元測試（含 `test_handoff`、`test_toolkit_data`、`test_page_shell`、`test_doc_templates`）與內容 self-test。
+- **完整守門**：`python3 cli.py test`，會執行 `tests/` 下全部單元測試（含 `test_handoff`、`test_toolkit_data`、`test_page_shell`、`test_doc_templates`、`test_check_docs`）與內容 self-test。
 - 逐項的小範圍檢查命令以 [AGENTS.md](../../AGENTS.md) 的 `Commands` 為準，這裡不另列一份。
 
 ## 內容與資料工作流 Eval 指標（Workflow Eval Criteria）

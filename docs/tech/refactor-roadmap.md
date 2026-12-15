@@ -23,7 +23,7 @@
 | `tools/create_content.py` | 2,790 行 | parser、metadata、渲染、模板替換都在同一個檔案 |
 | Git hooks | `cli.py install-hooks` 會指向 `.githooks/` | `.githooks/` 不在 repo 裡，指令會直接失敗 → **已在 Phase 1 補回** |
 | 生成物白名單 | World 的 `data/characters.json` 有提交且執行期必需 | `AGENTS.md` 的白名單沒列它，規則與現況不一致 |
-| 部署 | 同時有 Cloudflare（`wrangler.jsonc`）和 GitHub Pages（Jekyll workflow） | 兩條部署路徑的排除規則不同（`.assetsignore` vs Jekyll 預設），上線內容可能不一致 → **已在 Phase 1 收斂為 Cloudflare** |
+| 部署 | 同時有 Cloudflare（`wrangler.jsonc`）和 GitHub Pages（Jekyll workflow） | 兩條部署路徑的排除規則不同（`.assetsignore` vs Jekyll 預設），上線內容可能不一致 → **已在 Phase 1 收斂為 Cloudflare**；GitHub Pages 仍在發布，2026-12-15 改為不經 Jekyll 的靜態上傳（`.github/workflows/pages.yml`），原始 `.md`（如 `SKILL.md`）不再被轉成 `.html` |
 | Portals 依賴 | `portals/package.json` 宣告 `@google/genai`、`express`、`dotenv` | `portals/src` 沒有使用這些套件；前端專案帶著 API SDK 也有誤把金鑰打包進前端的風險 |
 | `docs/tech/README.md` | 技術棧摘要 | 仍寫著已搬走的 `garden/` 路徑 → **已在 Phase 0 改為指向 `tech-stack.md`** |
 

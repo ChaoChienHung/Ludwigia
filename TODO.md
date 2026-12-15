@@ -16,6 +16,8 @@
 - 優先寫「行為」與「影響範圍」（哪些入口頁/哪些工作流）
 - 若變更影響 index/schema，交付條件必須包含「search-index.{json,js} 已更新並納入版本控制」
 - 若變更影響使用方式/約定/寫作語法，交付條件必須包含「文件同步」（依 `README.md` Repository Map 與 `docs/README.md` 功能導覽找受影響文件）
+- 一個任務可以是大方向，底下再縮排兩格列出選填子項（`  - [ ]`）；子項是朝父項推進的步驟時，`交付條件` 寫在父項，子項各自交付時寫在子項。
+- 子項全部勾選或刪除後才勾父項；`python3 tools/check_docs.py` 會標出「父項已勾、子項未勾」。
 
 ## 任務分類（Task classification）
 
@@ -103,7 +105,7 @@
   - [x] Reading Mode：responsive 對齊一般模式的 typography rhythm，只保留必要的閱讀輔助差異
   - [ ] Section landing：Notes/Writing/Canvas 的 search bar + filter + feed（含小螢幕行為）
 
-  - [x] Background effect 參考：先以 `https://codepen.io/mdusmanansari/pen/BamepLe` 的氛圍語彙做出第一版 `Garden` ambient effect，並接進既有 `Effects` 開關
+  - [ ] Background effect 參考：先以 `https://codepen.io/mdusmanansari/pen/BamepLe` 的氛圍語彙做出第一版 `Garden` ambient effect，並接進既有 `Effects` 開關
     - [x] 已落地：首頁 / note page 的 `Garden` theme 會顯示低對比 bloom + pollen + stem silhouette ambient layer，`Effects` 關閉時完全收起，不直接搬整個 CodePen 場景
     - [ ] follow-up：之後再微調粒子密度、邊緣分佈與手機版存在感，確認是否還要再更偏 `Garden landing` 的語彙
     - [ ] follow-up：補強可辨識的花莖/枝條結構，讓花形與花瓣雨之外也有更自然的 plant support，但仍需守住正文可讀性

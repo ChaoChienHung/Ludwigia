@@ -10,6 +10,15 @@
 
 ## 待作者驗收（Awaiting review）
 
+- [ ] 2026-12-15 Toolkit skill 讀取失敗、跨 repo 文件檢查工具、巢狀 TODO
+    - 已完成：
+        - [x] Skill 讀取失敗：線上 GitHub Pages 16 個 `SKILL.md` 全部 404，因 `actions/jekyll-build-pages` 把帶 frontmatter 的 `.md` 轉成 `.html`（`.nojekyll` 對此 action 無效）。workflow 改為 `.github/workflows/pages.yml` 原樣上傳；`tests/test_repo_hygiene.py` 禁止 Jekyll 回流；tech-stack、system-spec、refactor-roadmap、provenance 同步。
+        - [x] 文件檢查：新增 stdlib `tools/check_docs.py`（相對連結、範本殘留、`AGENTS.md` 12 KiB／`HANDOFF.md` 6 KiB、父項已勾但子項未勾），`--self-test` 內建；Toolkit 以 `check-docs-tool` 提供同一份（`tests/test_check_docs.py` 守住兩份一致且本 repo 零問題，`.assetsignore` 放行 `data/Toolkit/resources/*.py`）；`AGENTS.md` Commands、guardrails、evals 同步。
+        - [x] 複製到 `../` 下 26 個 git repo 與 EtfPortfolioAgent、Gemma4Agent 的 `tools/`（未 commit）；Aletheia 9、Karen 28、Kuriyo 2、Nexus-Vault 9、Vellichor 1 個問題仍待各 repo 處理，其餘為零。
+        - [x] 巢狀 TODO：本 repo 與 24 個 repo 的 `TODO.md` 規則段補上「大方向＋選填子項、子項完成才勾父項」（缺規則段者新增）；Toolkit TODO／REVIEW 範本加巢狀範例，AGENTS 範本 Commands 加 `check_docs.py`。本 repo `TODO.md` 的 Garden 背景特效父項因子項未完改回 `[ ]`。
+    - 驗證：`python3 cli.py test`（103 tests OK）、`build-pages --check`、`check_docs.py --self-test` 於每個 repo；本機預覽確認 Toolkit 全部 skill 可讀與渲染、`check_docs.py` 條目可開啟。線上修正須 push 後於 GitHub Pages 確認。
+    - Review 重點：是否保留 GitHub Pages（roadmap 寫已收斂到 Cloudflare，但 workflow 仍在發布）；placeholder 規則的誤報門檻；其他 repo 的改動是否逐一 commit。
+
 - [ ] 2026-12-14 task-orchestrator skill、AGENTS 觸發表與 repo 健檢
     - 已完成：
         - [x] 新增可攜 skill `skills/task-orchestrator/`（合約 → 依賴圖 → 派工 → 親自驗收證據 → 整合；附 brief 範本與拆解判準），登錄 `skills/README.md` 與 `toolkit.json`；移除 `skills/multithread-conductor/`（`4bff44f`）。

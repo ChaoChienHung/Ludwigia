@@ -14,5 +14,6 @@
   - **Delivered:** [what changed and where]
   - **Evidence:** [checks run or artifact inspected]
   - **Review focus:** [specific behavior, wording, or decision for the reviewer]
+  - [x] [Optional completed sub-step, kept for context]
 
 > (Template note — remove before saving: Repeat the item only for work awaiting review. After approval, remove it; if review finds new work, add a separate task to `TODO.md`. Keep this queue concise.)

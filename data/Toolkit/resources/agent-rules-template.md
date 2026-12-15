@@ -19,6 +19,7 @@ Run the smallest relevant check first; run the full gate before handoff or cross
 [exact lint or check command]     # Lint, type-check, or generated-file check
 [exact build command]             # Regenerate outputs from source
 [exact full test command]         # Full test suite / release gate
+python3 tools/check_docs.py       # Doc links, template leftovers, AGENTS/HANDOFF size, TODO nesting
 ```
 
 ## Boundaries

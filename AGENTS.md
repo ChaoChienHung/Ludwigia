@@ -17,6 +17,7 @@ python3 -m unittest tests.test_toolkit_data   # Adjacent Python unit tests (swap
 python3 tools/create_content.py --self-test   # Content generator self-test
 python3 cli.py build-pages --check            # Hand-authored page shell sync check
 python3 -m unittest tests.test_page_shell     # Page shell & preload guard
+python3 tools/check_docs.py                   # Doc links, template leftovers, AGENTS/HANDOFF size, TODO nesting
 python3 cli.py test                           # Full site-wide verification suite
 ```
 

@@ -48,3 +48,5 @@ REVIEW.md
 # scripts stay deployable even though repo-level scripts/ and *.py are excluded above.
 !skills/*/scripts/
 !skills/**/*.py
+# The Toolkit also ships tools/check_docs.py as a downloadable resource.
+!data/Toolkit/resources/*.py

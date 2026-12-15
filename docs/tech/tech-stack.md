@@ -117,7 +117,8 @@ Ludwigia 分成四層，越往下越獨立：
 
 ## 部署與自動化
 
-- **Cloudflare Workers 靜態資產（唯一的部署路徑）**：`wrangler.jsonc` 以 repo 根目錄為資產目錄；`.assetsignore` 排除 `tests/`、`tools/`、`docs/`、`temp/`、`*.py` 等不該上線的檔案。
+- **Cloudflare Workers 靜態資產**：`wrangler.jsonc` 以 repo 根目錄為資產目錄；`.assetsignore` 排除 `tests/`、`tools/`、`docs/`、`temp/`、`*.py` 等不該上線的檔案。
+- **GitHub Pages**：push 到 `main` 時 `.github/workflows/pages.yml` 原樣上傳 repo（不經 Jekyll，否則帶 frontmatter 的 `.md` 會被轉成 `.html`）；不讀 `.assetsignore`，所以排除清單只對 Cloudflare 有效。
 - **Git hooks**：`cli.py install-hooks`（或 `scripts/install-git-hooks.sh`）把 `core.hooksPath` 指向 `.githooks/`。`pre-commit` 會重生 staged 的內容頁 `.html` 並一起 stage；`pre-push` 跑 `cli.py test`，並擋下過期的搜尋索引與手寫頁面 shell。
 
 ## 生成物政策（摘要）

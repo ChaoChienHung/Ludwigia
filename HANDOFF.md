@@ -8,9 +8,14 @@
 
 ## 快照（Snapshot）
 
-- 更新：2026-12-14。分支 `main`，已推到 `4bff44f`；12-11 Writing 入口整合（`a2203cb`）與 12-13 站根路徑／快取戳記（`6efa667`）都已提交，等 `REVIEW.md` 驗收。
+- 更新：2026-12-15。分支 `main`，已推到 `4bff44f`；12-11 Writing 入口整合（`a2203cb`）與 12-13 站根路徑／快取戳記（`6efa667`）都已提交，等 `REVIEW.md` 驗收。
 - 停點：repo 健檢修正（見下節）未 commit。`notes/mtgr/mtgr-zh-tw.html` 混有作者改動與新戳記，commit 時只提交戳記那幾行。
 - 工作區：`notes/mtgr/` 改動來源不明、`ludwigia-article-plan.md` 與 `notes/business-recsys-and-generative-retrieval-practice/` 含內部素材，三者都不提交。以 `git status --short` 核對。
+
+## 2026-12-15 Skill 讀取、文件檢查、巢狀 TODO
+
+- Status：完成並列入 `REVIEW.md`，均未 commit。其他 repo 只新增 `tools/check_docs.py` 與 `TODO.md` 規則兩行，各自 `git status` 可核對。
+- Open Issues：GitHub Pages 修正要 push 後才生效；5 個 repo 的 `check_docs.py` 仍回報失效連結或 HANDOFF 過大。
 
 ## 2026-12-14 task-orchestrator 與 repo 健檢
 
