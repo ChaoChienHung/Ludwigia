@@ -18,6 +18,8 @@
   - [Portals 與 World 設計](portals-design.md)：對話與色盤邊界、效能、外部傳送門與 Pensieve 搬出（決策 14、15、17、18）。
   - [Labs 與 Toolkit 設計](labs-and-toolkit-design.md)：Question Bank facet、入口分工與 Toolkit 命名（決策 16）。
 
+- [重構路線圖](refactor-roadmap-design.md)：技術債盤點與分階段重構計畫（目前各階段均已完成）；新階段的步驟寫成 `TODO.md` 的巢狀任務，這裡只留方向與取捨。
+
 - [設計原則](design-principles.md)：反覆出現、值得保留的工程結論，是設計日誌的濃縮版。
 - [設計日誌](design-journal.md)：作者第一視角的設計動機、取捨與演進紀錄，包括寫作偏好的形成脈絡。
 - 寫作要求本身是指南，見 [寫作指南](../guide/writing-guide.md) 與 [寫作模板](../templates/writing-templates.md)。

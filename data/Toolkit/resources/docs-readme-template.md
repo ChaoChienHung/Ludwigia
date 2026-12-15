@@ -43,12 +43,14 @@ This page maps `docs/` by purpose and routes each feature to its starting docume
 | `design/` | Why it was designed this way: principles, trade-offs, decisions, evolution | Explains; not binding | per-feature design docs, design principles, design journal |
 | `tech/` | Which technologies are used and how they are implemented now | Descriptive | tech stack, performance records |
 | `agents/` | Portable agent guardrails, Evals, workflows, failure log | Per file | the one exception folder; see below |
+| `miscellaneous/` | Current reference material that fits no folder above yet | Not binding | asset source lists; add a route in this index |
 
 Placement rules:
 
 - **Procedure vs knowledge vs condition**: a fixed end-to-end sequence goes to `workflows/`; judgment principles and impact maps go to `guide/`; conditions the result must satisfy go to `specs/` or `rules/`. Workflows and guides link to specs instead of copying schemas.
 - **Spec vs rules**: definitions live only in `specs/` (one topic spec per topic; an umbrella system spec only gives the overview and links). Each rule states what must not regress and links to the spec section for details.
 - **Workflow vs skill**: decided by portability, not by attachments. Portable, independently triggerable tasks may go to the project’s skills directory if it has one; repo-only procedures go to `workflows/`. One procedure has one home.
+- **No `plan/` or `archive/`**: a large initiative gets one design document (`design/`, roadmaps included) for its direction and trade-offs, while its steps live in `TODO.md` as a parent item with nested sub-items that links back to it; no parallel backlog. Delete outdated documents and rely on git history, recording decisions worth keeping in `design/`; kept-but-stale files show up in searches and get mistaken for current rules. Current content with no category yet goes to `miscellaneous/` with a route added here.
 - **Requirement vs origin**: the requirement lives in `rules/` or `guide/`; how it came about lives in `design/`, linked both ways.
 - **Templates**: `templates/` holds this repo's own templates only. Templates distributed to other repos live in [the distribution location], outside `docs/` if `docs/` is not deployed.
 - **`agents/` exception**: it mirrors a portable template pack whose content is reusable across repos, so it stays a separate folder; each file still maps to a purpose (guardrails = rules, workflows = workflow, evals = acceptance, provenance = record). Link to `AGENTS.md` and `rules/` instead of repeating them.

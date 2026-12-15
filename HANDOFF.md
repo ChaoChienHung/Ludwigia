@@ -52,7 +52,7 @@
   - `system-spec.md` 收斂為總覽：翻譯、parser 邊界、Core Markdown、information tooltip、timeline references 的細節搬進專題 spec 後改為連結；白名單只留在 `AGENTS.md`；`<draft>` 格式只留在 `content-authoring-rules.md`。
   - `site-design.md` 依功能拆成 8 份 `*-design.md`，決策保留全域編號，逐行比對確認未遺失內容。
   - Toolkit：多資料夾資源以資料夾樹呈現（手機收合）；skill `files` 補齊並由測試守門；`.assetsignore` 放行 `skills/*/scripts/` 與 `skills/**/*.py`；修正手機卡片被擠成 46px 欄的既有問題。
-- 待解問題：`non-regression-rules.md` 與兩份子系統 rules 仍有部分條目重複定義（未逐條收斂）；`tech/refactor-roadmap.md` 歸屬未定；`.claude/skills/` 原生轉接未做（`AGENTS.md` 已直接列觸發表）。
+- 待解問題：`non-regression-rules.md` 與兩份子系統 rules 仍有部分條目重複定義（未逐條收斂）；`.claude/skills/` 原生轉接未做（`AGENTS.md` 已直接列觸發表）。
 - 下一步：等作者驗收 `REVIEW.md` 這批並決定是否 commit／push；再依作者選擇處理上列待解問題。
 
 ### 2026-11-27 文章寫作與 `<draft>` 骨架

@@ -12,7 +12,7 @@
 ## 讀法
 
 - 想先知道整個專案用什麼技術：看 `docs/tech/tech-stack.md`
-- 想知道重構計畫與目前的技術債：看 `docs/tech/refactor-roadmap.md`
+- 想知道重構計畫與目前的技術債：看 `docs/design/refactor-roadmap-design.md`（計畫屬於方向與取捨，放 `design/`）
 - 想查站內搜推怎麼運作：看 `docs/tech/search-and-recommendation.md`
 - 想看站內 Copilot 的入口、fallback 與問題範圍規格：看 `docs/specs/copilot-entry-spec.md`
 - 想看 `About Me` 下 timeline 的正式設計規格：看 `docs/specs/timeline-design-spec.md`
@@ -22,7 +22,6 @@
 
 - `docs/tech/README.md`：`docs/tech/` 的入口頁
 - `docs/tech/tech-stack.md`：完整技術棧（主站、內容工具鏈、Portals / Realms、Labs、部署）
-- `docs/tech/refactor-roadmap.md`：技術債盤點與分階段重構計畫
 - `docs/tech/portals-world-performance.md`：Portals 與 World 的效能優化紀錄、量測數據與守則
 - `docs/tech/search-and-recommendation.md`：站內搜推的資料流、排序、推薦與已知落差
 

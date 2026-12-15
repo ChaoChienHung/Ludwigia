@@ -71,6 +71,7 @@
 
 - **範本放哪**：`docs/templates/` 只放本專案自己用的範本。Toolkit 對外提供的可攜範本（`AGENTS.md`、`README.md`、專案文件架構範本等）留在 `data/Toolkit/resources/`，因為 Toolkit 頁面在執行時讀取檔案，而 `.assetsignore` 會把整個 `docs/` 排除在部署之外。
 
+- **不設 `plan/` 與 `archive/`**：一個大方向的整體計畫，方向與取捨寫成 `design/` 的設計文件（例如 `design/refactor-roadmap-design.md`），要做的步驟寫成 `TODO.md` 的父項加巢狀子項並連回該文件，不另開一份平行待辦。過時的文件直接刪除、靠 git 歷史保留，值得記住的決策寫進 `design/design-journal.md` 或 `agents/provenance.md`；留著的舊文件會被搜尋找到並誤當成現行規則。暫時找不到類別、但仍是現行內容的文件放 `miscellaneous/`，並在這份索引補路由。
 - **要求 vs 由來**：要求本身留在 `rules/` 或 `guide/`；它的由來與思考演進放 `design/`，並以連結互指，不各寫一份要求。
 - **第一人稱**：作者的設計思考依用途放 `design/`；作者對寫作的要求放 `guide/`。
 - **`docs/agents/` 例外**：它對應 Toolkit 的 `docs/` 範本套組中的 `agents/`（`data/Toolkit/resources/docs-agents/`），內容本身跨專案通用、要能整包帶到其他 repo，所以保留為獨立目錄。`agents/` 各檔仍各自對應用途：`guardrails.md` 屬規則、`workflows.md` 屬指南、`evals.md` 屬驗收標準、`provenance.md` 屬紀錄；與 `AGENTS.md`、`rules/` 重複的內容以連結代替。
