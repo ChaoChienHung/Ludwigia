@@ -16,7 +16,7 @@ LastModified: 2026-11-20
 
 <draft>
 - TLDR：RQ-VAE 透過可訓練編碼器與多層殘差碼本產生 Semantic ID；不可微量化、梯度傳遞與碼本崩塌，是理解這條路線的關鍵。
-- NarrativeArc：先從多模態商品表示與單碼本瓶頸引出殘差量化，再解決量化梯度和損失函數，最後檢查階層性、碼本使用與 TIGER 案例。
+- NarrativeArc：多模態商品需要可生成代碼，單碼本有瓶頸 → 從自編碼器到殘差量化 → 用 STE 與損失函數讓量化可訓練 → 階層性與碼本使用（Depth Dropout、碼本崩塌） → 與 RQ-Kmeans 的權衡及 TIGER 案例。
 - Scope：RQ-VAE 的表示、訓練機制、Depth Dropout、碼本崩塌及與 RQ-Kmeans 的工程取捨。
 - FollowUps：結合 Semantic ID 與 RQ-Kmeans 專篇比較 tokenizer 路線。
 

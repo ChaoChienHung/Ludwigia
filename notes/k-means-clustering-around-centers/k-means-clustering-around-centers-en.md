@@ -17,7 +17,7 @@ LastModified: 2026-08-02
 </meta>
 <draft>
 - TLDR：K-Means turns the intuition of compact, center-based groups into an SSE objective and Lloyd-style alternating updates; its speed and clarity come with geometric assumptions and sensitivity to initialization and K.
-- NarrativeArc：Start with the cost of pairwise distances, derive why a centroid and SSE express compactness, use that objective to motivate alternating assignment and update, then inspect initialization, K, geometry, and variants.
+- NarrativeArc：Pairwise distances are costly → a centroid and SSE express compactness → Lloyd’s algorithm alternates assignment and update → initialization and K shape the outcome → geometry limits and variants → one objective explains both method and limits.
 - Scope：The objective, geometric intuition, Lloyd algorithm, practical parameters, limitations, and nearby K-Means variants.
 - FollowUps：Compare center-based clusters with density-based and hierarchical clustering.
 

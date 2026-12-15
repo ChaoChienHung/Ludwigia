@@ -18,7 +18,7 @@ LastModified: 2026-08-10
 
 <draft>
 - TLDR：Recognition and a high score can create an illusion of understanding; durable mastery requires rebuilding an explanation without prompts and connecting new ideas to deeper prior knowledge.
-- NarrativeArc：Open with the gap between test scores and explanation, trace the stages of learning and two common traps, contrast recognition with reconstruction, then offer first-principles and blank-page practices.
+- NarrativeArc：Good grades, yet hard to explain: a hidden gap → learning happens in stages, with two common traps → recognition is not reconstruction → first-principles and blank-page practices → aim for transferable understanding.
 - Scope：Learning and memory as a conceptual model, the limits of recognition-based tests, and practical checks for understanding.
 - FollowUps：Explore first principles as information compression and transferable knowledge.
 

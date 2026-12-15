@@ -18,7 +18,7 @@ LastModified: 2026-11-20
 
 <draft>
 - TLDR：Semantic ID 把孤立的商品 ID 改寫成可逐步生成的短序列，使相似商品共享部分代碼；共享前綴也帶來無效序列、碰撞與解碼成本等新問題。
-- NarrativeArc：由原子 ID 的大詞表困境切入，建立連續向量到殘差代碼的直覺，再檢查共享前綴的用途、tokenizer 路線和落地時的失效模式。
+- NarrativeArc：原子 ID 的大詞表難以直接生成 → 把商品庫轉成短 token 序列 → 從連續向量逐層量化成殘差代碼 → 共享前綴的用途與 tokenizer 路線 → 無效碼、碰撞與解碼延遲等失效模式。
 - Scope：Semantic ID 的動機、表示與性質，以及 tokenizer 選型和生成式推薦的實務限制。
 - FollowUps：深入閱讀 RQ-Kmeans 與 RQ-VAE 的量化機制。
 

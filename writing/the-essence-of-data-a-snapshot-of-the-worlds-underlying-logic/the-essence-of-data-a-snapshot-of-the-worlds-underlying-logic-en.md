@@ -18,7 +18,7 @@ LastModified: 2026-06-20
 
 <draft>
 - TLDR：This essay argues that data is not an abstract collection of fields, but a snapshot reality leaves behind at a particular moment. Data science is then the attempt to reverse-engineer the world from those noisy traces.
-- NarrativeArc：Start from the idea that what we see in a database is not just numbers but recorded events, then argue that the world is not purely random but driven by deeper mechanisms, and finally frame data science as the work of inferring real structure from snapshots, traces, and co-occurrences.
+- NarrativeArc：Database columns are traces of events → the world is not pure noise but driven by deeper mechanisms → observations are footprints, not causes → data science infers real structure from snapshots, traces, and co-occurrences → keep the snapshot and the world distinct.
 - Scope：Data as snapshot, recorded facts, the hidden engine behind behavior, co-occurrence and causality, why data science is possible, reverse-engineering reality, and the philosophical basis for pattern discovery.
 
 - Opening｜Columns as traces of events：Reframe a database record as evidence of something that happened in the world.

@@ -17,7 +17,7 @@ LastModified: 2026-08-18
 
 <draft>
 - TLDR：This piece is the overview page. It explains what clustering is for, why representation and similarity come before algorithms, how data quality shapes the result, and why different clustering families reflect different structural assumptions.
-- NarrativeArc：Start from the problem of unlabeled structure, define what makes a cluster, then show why representation, similarity, clean data, and structural assumptions matter before any specific method enters the picture.
+- NarrativeArc：Structure without labels: what counts as a cluster? → what makes a cluster → why representation, similarity, and clean data matter → structural assumptions decide what can be found → choose the question before the algorithm.
 - Scope：Why clustering matters; what defines a cluster; the role of representation and similarity; why data quality and EDA matter; how clustering families reflect different ideas of structure; how these ideas prepare the reader for later algorithm-specific notes.
 - FollowUps：From Centers to Density: K-Means, DBSCAN, and the Geometry of Clusters; K-Means: Clustering Around Centers; DBSCAN: Dense Regions, Loose Boundaries, and Noise
 

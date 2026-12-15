@@ -101,7 +101,7 @@ EstimatedReadingTime: true
 
 <draft>
 - TLDR：用 1–3 句寫這篇最重要的主張
-- NarrativeArc：交代問題、推理與結論的推進路徑
+- NarrativeArc：起點問題 → 第一步推理 → … → 結論（3–6 步，每步對應一個章節）
 - Scope：正面界定本篇聚焦的問題與深度
 
 - 引子｜讀者的起點：用具體情境提出問題。

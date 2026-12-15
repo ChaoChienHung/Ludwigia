@@ -16,7 +16,7 @@ Status: published
 </meta>
 <draft>
 - TLDR：Data mining turns raw observations into usable knowledge by combining a clear question, trustworthy data, preprocessing, pattern discovery, and interpretation; retrieving records alone is not discovery.
-- NarrativeArc：Begin with the difference between finding records and finding patterns, move through the data-to-knowledge hierarchy and a practical discovery pipeline, then return to the decision that the findings support.
+- NarrativeArc：Records are not yet understanding → retrieval versus mining → the data-to-knowledge hierarchy and a discovery pipeline → choose a method family by task → return to the decision the findings support.
 - Scope：A conceptual and practical map of data mining, data quality, preprocessing, method families, and interpreting results; individual algorithms belong in follow-up notes.
 - FollowUps：Read the dedicated notes on preprocessing, clustering, and other method families.
 
