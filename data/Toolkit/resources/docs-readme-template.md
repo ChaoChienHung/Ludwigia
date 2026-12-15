@@ -6,12 +6,21 @@
 
 This page maps `docs/` by purpose and routes each feature to its starting documents. Terminology, folder responsibilities, and what each root file owns live in the root `README.md`. This page is not a file-by-file index.
 
+## Related
+
+- `../README.md`: terminology, repository map, and the full documentation-ownership map.
+- `../AGENTS.md`: agent instructions and repo-wide non-regression invariants.
+- `../skills/`: portable task procedures, if the project maintains any.
+
 ## Find by task
 
 - Before editing project docs: read `rules/documentation-rules.md` and the surrounding context of affected docs.
 - After a change that affects behavior, interfaces, data, workflows, or docs: follow `workflows/documentation-sync-workflow.md`.
 - Before changing a feature or subsystem: read its contract via the feature navigation below.
 - For repo procedures, check `workflows/`; if this project maintains portable skills, link to its skill entry point here.
+- For handoff, task tracking, automation, batch jobs, and evals: read `agents/` (`guardrails.md`, `workflows.md`, `evals.md`, `provenance.md`).
+
+> (Template note — remove before saving: This list is the project's only task-to-document routing. `AGENTS.md` sends every agent here instead of keeping its own table, so add one line here whenever a new document needs a trigger.)
 
 ## Feature navigation
 

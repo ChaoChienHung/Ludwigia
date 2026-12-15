@@ -2,6 +2,12 @@
 
 > (Template note — remove before saving `TODO.md`: Replace bracketed placeholders with project facts. Keep unfinished work here; move completed work awaiting a human decision to `REVIEW.md`.)
 
+## Related
+
+- `REVIEW.md`: completed work awaiting human review.
+- `HANDOFF.md`: the previous agent's stopping point.
+- `AGENTS.md`: task lifecycle rules.
+
 ## Task rules
 
 - Write one task per checkbox with a clear outcome and acceptance criteria.

@@ -2,6 +2,12 @@
 
 > (Template note — remove before saving `HANDOFF.md`: Save this file at the project root and replace bracketed placeholders with verified facts. Record only the previous agent's stopping point; `TODO.md` owns unfinished and long-term work, while `REVIEW.md` owns completed work awaiting human review. Aim for at most 2,000 tokens, with a 6 KiB UTF-8 hard limit. Replace stale details instead of appending a log.)
 
+## Related
+
+- `TODO.md`: unfinished and long-term work.
+- `REVIEW.md`: completed work awaiting human review.
+- `AGENTS.md`: rules for resuming work and keeping this snapshot current.
+
 ## Snapshot
 
 - Updated: [date]. Branch or environment: [only if relevant].

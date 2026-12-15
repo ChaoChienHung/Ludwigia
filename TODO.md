@@ -4,6 +4,12 @@
 > **寫作與筆記主題（Writing & Notes Backlog）** 已獨立收錄於 [ARTICLES.md](./ARTICLES.md)。
 > 本文件（`TODO.md`）專注於網站系統工程、UI/UX 設計、自動化工作流、效能與架構相關的未完任務；已完成但待作者驗收的工作見 [REVIEW.md](./REVIEW.md)。
 
+## Related
+
+- `REVIEW.md`：已完成、待作者驗收。
+- `HANDOFF.md`：上一位 Agent 的停點。
+- `AGENTS.md`：任務生命週期規則。
+
 ## 撰寫規則（Task rules）
 
 - 每個 task 至少包含一行 `交付條件：...`（可驗收、可勾選、可重現）

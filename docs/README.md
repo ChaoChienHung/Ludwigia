@@ -2,12 +2,21 @@
 
 這裡按功能指出「先讀什麼」與「實作大致在哪裡」。術語、資料夾責任與各份根文件（`AGENTS.md`、`HANDOFF.md`、`TODO.md`、`REVIEW.md` 等）負責什麼，見根目錄 `README.md` 的「專案術語」「Repository Map」與「文件分工」。本頁只管 `docs/` 內部的分類與功能導覽，不是逐檔清單。
 
+## Related
+
+- [../README.md](../README.md)：術語、Repository Map 與唯一完整的文件分工表。
+- [../AGENTS.md](../AGENTS.md)：Agent 必要指引與全站不可退化契約。
+- [../skills/](../skills/README.md)：可攜任務流程。
+
 ## 依任務查找（Find by task）
 
 - 修改專案文件前：讀 [rules/documentation-rules.md](rules/documentation-rules.md)，並閱讀受影響文件的上下文。
 - 完成涉及行為、介面、資料、工作流程或文件的變更時：依 [workflows/documentation-sync-workflow.md](workflows/documentation-sync-workflow.md) 檢查需要同步的文件。
 - 修改功能或子系統前：依下方功能導覽閱讀對應契約；修改 `portals/` 時另讀 `portals/AGENTS.md`。
 - 尋找本 repo 的操作流程：查 `docs/workflows/`；尋找可攜的 skill：查 [skills/README.md](../skills/README.md)。
+- 執行本 repo 的固定流程（發布、匯入、同步、發版）：讀對應的 `workflows/*-workflow.md`，逐步照做。
+- 撰寫或大幅改寫 `notes/`、`writing/`、`canvas/`：讀 [guide/writing-guide.md](guide/writing-guide.md)。
+- 交接、任務追蹤、自動化、批次工作與驗收：讀 `agents/`（[guardrails.md](agents/guardrails.md)、[workflows.md](agents/workflows.md)、[evals.md](agents/evals.md)、[provenance.md](agents/provenance.md)：過去踩過的坑）。
 
 ## 功能導覽（Feature navigation）
 

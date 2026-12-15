@@ -4,6 +4,12 @@
 
 [One or two sentences describing what the project is, who it serves, and its core architecture.]
 
+## Related
+
+- `AGENTS.md`: agent instructions and repo-wide non-regression invariants.
+- `docs/`: contracts, procedures, guides, and implementation notes; enter through `docs/README.md`.
+- `skills/`: portable task procedures (`skills/*/SKILL.md`). <!-- optional: delete if the project has no skills -->
+
 ## Quick start
 
 1. Install [requirements, e.g., Python 3.11+ / Node 20+].

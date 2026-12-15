@@ -4,6 +4,12 @@
 
 Root instructions and **repo-wide non-regression invariants** for [Project name] ([tech stack with versions, e.g., Python 3.11 + static HTML/JS]). Shared terminology, repository map, everyday workflows, and the only full documentation-ownership map live in `README.md`; `docs/` classification and feature-to-doc routes live in `docs/README.md`.
 
+## Related
+
+- `README.md`: terminology, repository map, everyday workflow, and the full documentation-ownership map.
+- `docs/`: contracts, procedures, guides, and implementation notes; enter through `docs/README.md`.
+- `skills/`: portable task procedures; check triggers as described in Documentation & Skills below.
+
 ## Commands
 
 Run the smallest relevant check first; run the full gate before handoff or cross-module changes:
@@ -19,7 +25,7 @@ Run the smallest relevant check first; run the full gate before handoff or cross
 
 ### Always
 
-- Read `README.md` (Terminology, Repository Map, and Documentation ownership) and `docs/README.md` (feature navigation) before editing; check `HANDOFF.md` and `git status --short` when resuming work.
+- **Enter through the indexes first (unconditional)**: before any non-trivial task, do both steps in Documentation & Skills (`docs/README.md` routes, `skills/` triggers) and read `README.md` (Terminology, Repository Map, Documentation ownership). When resuming work, read `HANDOFF.md` and check `git status --short`.
 - Read the matching subsystem contract (routed from `docs/README.md`) before editing files in that area; reuse existing components, clients, and design tokens from [token source].
 - Keep documentation coherent as a whole: when editing any doc, read surrounding sections to prevent contradictions, duplication, or awkward local patches.
 - Review your diff, relevant tests, generated outputs, and user-visible behavior (desktop and mobile when UI changes) before finishing; report what was verified and what was not.
@@ -39,27 +45,14 @@ Run the smallest relevant check first; run the full gate before handoff or cross
 
 ## Documentation & Skills
 
-Delegate detailed rules to focused files so every rule is preserved without bloating the root prompt. No agent loads these folders automatically, so name the triggers here instead of hiding them behind an index.
+This file holds no task-to-document routes: they live in one place so they can grow without growing this file. No agent loads these folders automatically, so before any non-trivial task:
 
-### `docs/`: read before acting in its area
+1. **`docs/`**: read `docs/README.md` and open every document it routes the task to. To add a route, edit `docs/README.md`, not this file.
+2. **`skills/`**: list triggers with `grep -H '^description:' skills/*/SKILL.md`; when a description's `Use when ...` matches, read that `SKILL.md` in full and follow it, opening its `references/` as it directs. A new skill needs no route anywhere else.
 
-| When | Read |
-|---|---|
-| Editing any subsystem | Its contract via `docs/README.md` (task routing) plus adjacent code; for [subsystem with its own rules], also `[subsystem/AGENTS.md]` |
-| Running a repo procedure ([e.g. release, import]) | The matching `docs/workflows/*-workflow.md`, step by step |
-| Handoff, task tracking, automation, batch jobs, evals | `docs/agents/`: `guardrails.md`, `workflows.md`, `evals.md`, `provenance.md` (past pitfalls) |
+Repo-specific procedures go in `docs/workflows/`; portable, self-contained ones go in `skills/` (placement rules in `docs/README.md`).
 
-Folder roles: contracts (`specs/`, `rules/`), procedures (`workflows/`), judgment (`guide/`), fill-ins (`templates/`), rationale (`design/`), implementation notes (`tech/`), portable agent pack (`agents/`).
-
-### `skills/`: check at the start of every non-trivial task
-
-Skills are portable task procedures (`SKILL.md`, optional `references/`, `scripts/`, `assets/`). Not every agent discovers them, so list their triggers yourself:
-
-```bash
-grep -H '^description:' skills/*/SKILL.md
-```
-
-When a description's `Use when ...` matches the task, read that `SKILL.md` in full and follow it, opening its `references/` as it directs. Repo-specific procedures never go here; put them in `docs/workflows/` (placement rules in `docs/README.md`).
+> (Template note — remove before saving: Do not add a "when X, read Y" table here. Put every task-to-document route in `docs/README.md` (Find by task / Feature navigation), so new docs never grow this file. If the project has no `skills/` yet, say so in step 2.)
 
 ## Repo-wide non-regression invariants
 

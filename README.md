@@ -2,6 +2,12 @@
 
 Ludwigia 是結合個人作品集、知識花園與互動探索空間的靜態網站。知識筆記、長文和視覺內容從 Markdown source 生成，讀者可以透過搜尋、標籤與 Garden 發現內容；Portals、Pensieve 和 Labs 則提供不同的探索方式。網站不需要後端或資料庫，日常內容維護以 Python 和靜態檔案完成。
 
+## Related
+
+- [AGENTS.md](AGENTS.md)：Agent 必要指引與全站不可退化契約。
+- [docs/](docs/README.md)：規格、規則、流程、指南與技術筆記；從 `docs/README.md` 進入。
+- [skills/](skills/README.md)：可攜任務流程（`skills/*/SKILL.md`）。
+
 ## 功能與特色
 
 - **個人作品與經歷**：首頁展示作品、Timeline、Skills 與 Credentials；Projects 頁提供作品入口。Timeline、Skills、Credentials 與 Projects 皆由各自 source JSON 維護。

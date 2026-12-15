@@ -2,6 +2,12 @@
 
 Root instructions and **site-wide non-regression invariants** for **Ludwigia** (`12 KiB` UTF-8 limit enforced by `tests/test_handoff.py`; design rationale in `docs/design/documentation/documentation-design.md`). Shared terminology, workflows, and Repository Map live in `README.md`; detailed contracts and task routing live in `docs/README.md`.
 
+## Related
+
+- `README.md`: terminology, Repository Map, workflows, and the full `文件分工` map.
+- `docs/`: contracts, procedures, guides, and implementation notes; enter through `docs/README.md`.
+- `skills/`: portable task procedures; check triggers as described in Documentation & Skills below.
+
 ## Commands
 
 Run the smallest relevant check first; run the full gate before handoff or cross-module changes (do not confuse example-project `tsc`/`vitest` commands with this repo):
@@ -20,7 +26,7 @@ For visual and interactive changes, also verify affected pages on desktop and mo
 
 ### Always
 
-- **Align first**: Read `README.md` (`Terminology`, `Repository Map`, and `文件分工` for which file owns what) and `docs/README.md` (`功能導覽`) to locate entrypoints and scope. When resuming work, read `HANDOFF.md` and reconcile against the user's latest request, `git status --short`, and current source.
+- **Enter through the indexes first (unconditional)**: before any non-trivial task, do both steps in Documentation & Skills (`docs/README.md` routes, `skills/` triggers) and read `README.md` (Terminology, Repository Map, Documentation ownership). When resuming work, read `HANDOFF.md` and reconcile it against the user's latest request, `git status --short`, and current source.
 - **Read contracts before editing**: Read the matching subsystem contract via `docs/README.md` and adjacent code; keep edits focused and reuse existing components, data flows, and design tokens.
 - **Match site writing style**: Before drafting or heavily rewriting `notes/`, `writing/`, or `canvas/`, read `docs/guide/writing-guide.md` (`<draft>` scaffold & authoring principles), consult linked `docs/guide/` and `docs/specs/` contracts via `docs/README.md`, and inspect adjacent published articles' depth and flow—never expand an outline into a bulleted summary.
 - **Keep docs coherent**: When editing docs, read surrounding context and the documentation rules via `docs/README.md`; after changes, follow the documentation sync workflow there.
@@ -42,28 +48,12 @@ For visual and interactive changes, also verify affected pages on desktop and mo
 
 ## Documentation & Skills
 
-This file delegates detail to two folders. No agent loads them automatically, so open them whenever a trigger below applies.
+This file holds no task-to-document routes: they live in one place so they can grow without growing this file. No agent loads these folders automatically, so before any non-trivial task:
 
-### `docs/`: read before acting in its area
+1. **`docs/`**: read `docs/README.md` and open every document it routes the task to. To add a route, edit `docs/README.md`, not this file.
+2. **`skills/`**: list triggers with `grep -H '^description:' skills/*/SKILL.md`; when a description's `Use when ...` matches, read that `SKILL.md` in full and follow it, opening its `references/` as it directs. A new skill needs no route anywhere else.
 
-| When | Read |
-|---|---|
-| Editing any subsystem | Its contract via `docs/README.md` (`功能導覽`) plus adjacent code; for `portals/`, also `portals/AGENTS.md` |
-| Running a repo procedure (publish, import, sync, release) | The matching `docs/workflows/*-workflow.md`, step by step |
-| Handoff, task tracking, automation, batch jobs, evals | `docs/agents/`: `guardrails.md`, `workflows.md`, `evals.md`, `provenance.md` (past pitfalls) |
-| Writing `notes/`, `writing/`, `canvas/` | `docs/guide/writing-guide.md` (see Always) |
-
-Folder roles: contracts (`specs/`, `rules/`), procedures (`workflows/`), judgment (`guide/`), fill-ins (`templates/`), rationale (`design/`), implementation notes (`tech/`), portable agent pack (`agents/`).
-
-### `skills/`: check at the start of every non-trivial task
-
-Skills are portable task procedures (`SKILL.md`, optional `references/`, `scripts/`, `assets/`). Not every agent discovers them, so list their triggers yourself:
-
-```bash
-grep -H '^description:' skills/*/SKILL.md
-```
-
-When a description's `Use when ...` matches the task, read that `SKILL.md` in full and follow it, opening its `references/` as it directs. Repo-specific procedures never go here; put them in `docs/workflows/` (placement rules in `docs/README.md`).
+Repo-specific procedures go in `docs/workflows/`; portable, self-contained ones go in `skills/` (placement rules in `docs/README.md`).
 
 ## Repo-wide non-regression invariants
 
