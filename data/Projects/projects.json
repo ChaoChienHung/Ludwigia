@@ -316,7 +316,7 @@
         "React",
         "Vite",
         "SQLite",
-        "SM-2",
+        "FSRS",
         "Multi-LLM"
       ],
       "tagline": {
@@ -331,9 +331,9 @@
       },
       "features": [
         {
-          "en": "Dynamic SM-2 spaced-repetition scheduler backed by SQLite and a multi-format question bank",
-          "zh-Hant": "基於 SM-2 演算法的動態複習排程，搭配支援多題型的集中式題庫管理",
-          "zh-Hans": "基于 SM-2 算法的动态复习排程，搭配支持多题型的集中式题库管理"
+          "en": "FSRS spaced-repetition scheduling (90% target retention, 180-day cap, mastery levels 0–6) backed by SQLite and a multi-format question bank",
+          "zh-Hant": "基於 FSRS 記憶模型的複習排程（目標保留率 90%、最長 180 天、熟練度 0–6），搭配支援多題型的集中式題庫管理",
+          "zh-Hans": "基于 FSRS 记忆模型的复习排程（目标保留率 90%、最长 180 天、熟练度 0–6），搭配支持多题型的集中式题库管理"
         },
         {
           "en": "Schema-driven readers integrating Nexus, Obsidian, and Markdown libraries strictly read-only",
