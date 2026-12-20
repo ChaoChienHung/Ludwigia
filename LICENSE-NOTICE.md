@@ -1,0 +1,1 @@
+The PolyForm Noncommercial License in LICENSE applies to the project software offered by its licensor. Third-party code and other materials retain their own licenses and notices. The licensing of non-software content is not changed by this notice.
