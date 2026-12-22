@@ -12,11 +12,11 @@
 
 - [ ] 2026-12-22 Toolkit「實驗與應用專案範本」
     - 已完成：
-        - [x] 新增 `data/Toolkit/resources/experiment-app/` 並登錄 `toolkit.json`：`experiments/` 比較 DAG、`app/` 每個功能只放選定的一份，兩邊共用同一支執行程式；`Experiment-log.md` 與 `INSIGHT.md` 直接引用既有範本。
+        - [x] 新增 `data/Toolkit/resources/experiment-app/` 並登錄 `toolkit.json`：`experiments/` 採 Kuriyo 的排法（階段 → 家族 → 變體；功能 → 候選鏈路），`app/` 每個功能只放選定的一份 DAG，兩邊共用同一支執行程式；內附一個可訓練的範例變體；`Experiment-log.md` 與 `INSIGHT.md` 直接引用既有範本。
         - [x] `.assetsignore` 放行整個 `data/Toolkit/resources/`；先前 `project-organizer/tools/README.md` 也因 `tools/` 規則在 Cloudflare 部署中被排除，一併修正。
         - [x] 新增 `tests/test_experiment_app_template.py`，並同步 `docs/specs/system-spec.md`。
     - 驗證：範本測試（Python 3.12 與 3.9）、完整 `python3 cli.py test`、瀏覽器檢查 Toolkit 條目。
-    - Review 重點：資料夾分工與採用流程是否合用；結構先在 Mneme 驗證過，尚未套用到 Kuriyo。
+    - Review 重點：資料夾分工與採用流程是否合用；結構已套用到 Kuriyo、Aletheia、Karen、Baymax、Latent、Scriba、Mneme 七個 repo。
 
 - [ ] 2026-12-22 Toolkit「Project Organizer」範本對齊 Orbit
     - 已完成：

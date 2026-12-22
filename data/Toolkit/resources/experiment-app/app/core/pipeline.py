@@ -1,18 +1,22 @@
 """Load a DAG, run its nodes in order, and reuse saved results. Standard library only.
 
 A DAG is one JSON file:
-  {"nodes": {"name": {"use": "stage/node", "inputs": ["upstream"], ...settings}}, "output": "name"}
+  {"nodes": {"name": {"use": "Stage/Family/variant", "inputs": ["upstream"], ...settings}}, "output": "name"}
 
-A node is nodes/<stage>/<node>.py with:
+A node is <Stage>/<Family>/<variant>/node.py with:
   def run(request, inputs, params, context) -> a JSON-serializable result
+It may import files beside it with `from .model import ...`. If its settings name a "run",
+params["weights"] is the folder holding that run's weights.
 """
 import hashlib
 import importlib.util
 import json
+import re
+import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-APP_NODES = HERE.parent / 'nodes'
+APP = HERE.parent
 
 
 class PipelineError(Exception):
@@ -54,26 +58,45 @@ def plan(dag, output=None):
     return order
 
 
-class Runner:
-    """Look for nodes in `folders`, in order. The app passes only its own; experiments add theirs."""
+def feature(name, path=None):
+    """A feature's pipeline, and where its nodes and weights are. `path` replaces the pipeline with a candidate."""
+    places = [APP / name / 'pipeline', HERE]
+    return load(path or places[0] / 'pipeline.json'), [p / 'nodes' for p in places], [str(p / 'models/{use}/{run}') for p in places]
 
-    def __init__(self, folders=(APP_NODES,), cache=None):
-        self.folders, self.cache, self.modules = [Path(f) for f in folders], cache and Path(cache), {}
+
+class Runner:
+    """Look for nodes and weights in the given places, in order. The app passes only its own."""
+
+    def __init__(self, folders, weights=(), cache=None):
+        self.folders, self.weights, self.cache = [Path(f) for f in folders], weights, cache and Path(cache)
+        self.modules = {}
         # Code shared by nodes affects their results; this file only schedules them.
-        shared = b''.join(p.read_bytes() for p in sorted(HERE.glob('*.py')) if p != Path(__file__).resolve())
-        self.shared = hashlib.sha256(shared).hexdigest()
+        self.shared = self.digest(p for p in HERE.glob('*.py') if p != Path(__file__).resolve())
+
+    @staticmethod
+    def digest(paths):
+        return hashlib.sha256(b''.join(p.name.encode() + p.read_bytes() for p in sorted(paths))).hexdigest()
 
     def find(self, use):
-        path = next((f / f'{use}.py' for f in self.folders if (f / f'{use}.py').is_file()), None)
+        path = next((f / use for f in self.folders if (f / use / 'node.py').is_file()), None)
         if path is None:
             raise PipelineError(f'Node "{use}" not found')
+        return path
+
+    def find_weights(self, use, run):
+        path = next((Path(w.format(use=use, run=run)) for w in self.weights if Path(w.format(use=use, run=run)).is_dir()), None)
+        if path is None:
+            raise PipelineError(f'No weights for run "{run}" of "{use}"; train or download it first')
         return path
 
     def module(self, use):
         # Imported only when it must run, so cached results do not need the node's packages.
         if use not in self.modules:
-            spec = importlib.util.spec_from_file_location('node_' + use.replace('/', '_').replace('-', '_'), self.find(use))
-            module = importlib.util.module_from_spec(spec)
+            folder = self.find(use)
+            # Loaded as a package, so a node can import the files beside it.
+            name = 'node_' + re.sub(r'\W', '_', use) + '_' + hashlib.sha256(str(folder).encode()).hexdigest()[:8]
+            spec = importlib.util.spec_from_file_location(name, folder / 'node.py', submodule_search_locations=[str(folder)])
+            module = sys.modules[name] = importlib.util.module_from_spec(spec)
             try:
                 spec.loader.exec_module(module)
             except ModuleNotFoundError as error:
@@ -86,7 +109,7 @@ class Runner:
         results, keys = {}, {}
         for name in plan(dag, output):
             config = dag['nodes'][name]
-            source = hashlib.sha256(self.find(config['use']).read_bytes()).hexdigest()
+            source = self.digest(self.find(config['use']).glob('*.py'))
             params = {k: v for k, v in config.items() if k not in ('use', 'inputs')}
             upstream = config.get('inputs', [])
             keys[name] = hashlib.sha256(json.dumps(
@@ -96,6 +119,8 @@ class Runner:
             if saved and saved.exists():
                 results[name] = json.loads(saved.read_text(encoding='utf-8'))
                 continue
+            if 'run' in config:
+                params['weights'] = self.find_weights(config['use'], config['run'])
             results[name] = self.module(config['use']).run(request, [results[u] for u in upstream], params, context)
             if saved:
                 saved.parent.mkdir(parents=True, exist_ok=True)

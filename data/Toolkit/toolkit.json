@@ -366,9 +366,9 @@
         "zh-Hans": "实验与应用项目模板"
       },
       "summary": {
-        "en": "A runnable starter for model projects: compare pipelines as DAGs in experiments, then ship one selected pipeline per feature in the app.",
-        "zh-Hant": "可直接執行的模型專案起點：在實驗區用 DAG 比較不同鏈路，再把每個功能選定的那一條放進應用。",
-        "zh-Hans": "可直接运行的模型项目起点：在实验区用 DAG 比较不同链路，再把每个功能选定的那一条放进应用。"
+        "en": "A runnable starter for model projects: study each variant on its own, compare whole pipelines as DAGs, then ship one selected pipeline per feature in the app.",
+        "zh-Hant": "可直接執行的模型專案起點：每個變體可以獨立實驗，用 DAG 比較整條鏈路，再把每個功能選定的那一條放進應用。",
+        "zh-Hans": "可直接运行的模型项目起点：每个变体可以独立实验，用 DAG 比较整条链路，再把每个功能选定的那一条放进应用。"
       },
       "source": "data/Toolkit/resources/experiment-app/README.md",
       "reference": "Ludwig",
@@ -391,16 +391,12 @@
           "label": ".gitignore"
         },
         {
-          "path": "app/README.md",
-          "label": "app/README.md"
+          "path": "app/__init__.py",
+          "label": "app/__init__.py"
         },
         {
           "path": "app/cli.py",
           "label": "app/cli.py"
-        },
-        {
-          "path": "app/example-request.json",
-          "label": "app/example-request.json"
         },
         {
           "path": "app/core/__init__.py",
@@ -411,56 +407,204 @@
           "label": "app/core/pipeline.py"
         },
         {
-          "path": "app/nodes/recall/popular.py",
-          "label": "app/nodes/recall/popular.py"
+          "path": "app/example-request.json",
+          "label": "app/example-request.json"
         },
         {
-          "path": "app/pipelines/recommend.json",
-          "label": "app/pipelines/recommend.json"
+          "path": "app/README.md",
+          "label": "app/README.md"
         },
         {
-          "path": "app/models/README.md",
-          "label": "app/models/README.md"
+          "path": "app/Recommend/pipeline/models/README.md",
+          "label": "app/Recommend/pipeline/models/README.md"
+        },
+        {
+          "path": "app/Recommend/pipeline/nodes/Recall/Popular/baseline/node.py",
+          "label": "app/Recommend/pipeline/nodes/Recall/Popular/baseline/node.py"
+        },
+        {
+          "path": "app/Recommend/pipeline/pipeline.json",
+          "label": "app/Recommend/pipeline/pipeline.json"
+        },
+        {
+          "path": "app/Recommend/README.md",
+          "label": "app/Recommend/README.md"
         },
         {
           "path": "app/tests/test_pipeline.py",
           "label": "app/tests/test_pipeline.py"
         },
         {
+          "path": "experiments/core/__init__.py",
+          "label": "experiments/core/__init__.py"
+        },
+        {
+          "path": "experiments/core/compare.py",
+          "label": "experiments/core/compare.py"
+        },
+        {
+          "path": "experiments/core/data.py",
+          "label": "experiments/core/data.py"
+        },
+        {
+          "path": "experiments/core/runs.py",
+          "label": "experiments/core/runs.py"
+        },
+        {
+          "path": "experiments/core/scoring.py",
+          "label": "experiments/core/scoring.py"
+        },
+        {
+          "path": "experiments/core/tests/__init__.py",
+          "label": "experiments/core/tests/__init__.py"
+        },
+        {
+          "path": "experiments/core/tests/test_core.py",
+          "label": "experiments/core/tests/test_core.py"
+        },
+        {
+          "path": "experiments/data/example/test.json",
+          "label": "experiments/data/example/test.json"
+        },
+        {
+          "path": "experiments/data/example/train.json",
+          "label": "experiments/data/example/train.json"
+        },
+        {
+          "path": "experiments/data/example/validation.json",
+          "label": "experiments/data/example/validation.json"
+        },
+        {
+          "path": "experiments/Pipeline/__init__.py",
+          "label": "experiments/Pipeline/__init__.py"
+        },
+        {
+          "path": "experiments/Pipeline/README.md",
+          "label": "experiments/Pipeline/README.md"
+        },
+        {
+          "path": "experiments/Pipeline/Recommend/popular-affinity/pipeline.json",
+          "label": "experiments/Pipeline/Recommend/popular-affinity/pipeline.json"
+        },
+        {
+          "path": "experiments/Pipeline/Recommend/popular-affinity/README.md",
+          "label": "experiments/Pipeline/Recommend/popular-affinity/README.md"
+        },
+        {
+          "path": "experiments/Pipeline/Recommend/README.md",
+          "label": "experiments/Pipeline/Recommend/README.md"
+        },
+        {
+          "path": "data/Toolkit/resources/experiment-log-template.md",
+          "label": "experiments/Pipeline/Recommend/Experiment-log.md"
+        },
+        {
+          "path": "data/Toolkit/resources/insight-template.md",
+          "label": "experiments/Pipeline/Recommend/INSIGHT.md"
+        },
+        {
+          "path": "experiments/Pipeline/run.py",
+          "label": "experiments/Pipeline/run.py"
+        },
+        {
+          "path": "data/Toolkit/resources/insight-template.md",
+          "label": "experiments/Pipeline/INSIGHT.md"
+        },
+        {
+          "path": "experiments/Pipeline/tests/__init__.py",
+          "label": "experiments/Pipeline/tests/__init__.py"
+        },
+        {
+          "path": "experiments/Pipeline/tests/test_pipelines.py",
+          "label": "experiments/Pipeline/tests/test_pipelines.py"
+        },
+        {
+          "path": "experiments/Ranking/__init__.py",
+          "label": "experiments/Ranking/__init__.py"
+        },
+        {
+          "path": "experiments/Ranking/Affinity/__init__.py",
+          "label": "experiments/Ranking/Affinity/__init__.py"
+        },
+        {
+          "path": "experiments/Ranking/Affinity/baseline/__init__.py",
+          "label": "experiments/Ranking/Affinity/baseline/__init__.py"
+        },
+        {
+          "path": "experiments/Ranking/Affinity/baseline/model.py",
+          "label": "experiments/Ranking/Affinity/baseline/model.py"
+        },
+        {
+          "path": "experiments/Ranking/Affinity/baseline/node.py",
+          "label": "experiments/Ranking/Affinity/baseline/node.py"
+        },
+        {
+          "path": "experiments/Ranking/Affinity/baseline/README.md",
+          "label": "experiments/Ranking/Affinity/baseline/README.md"
+        },
+        {
+          "path": "experiments/Ranking/Affinity/baseline/tests/__init__.py",
+          "label": "experiments/Ranking/Affinity/baseline/tests/__init__.py"
+        },
+        {
+          "path": "experiments/Ranking/Affinity/baseline/tests/test_model.py",
+          "label": "experiments/Ranking/Affinity/baseline/tests/test_model.py"
+        },
+        {
+          "path": "experiments/Ranking/Affinity/baseline/train.py",
+          "label": "experiments/Ranking/Affinity/baseline/train.py"
+        },
+        {
+          "path": "experiments/Ranking/Affinity/README.md",
+          "label": "experiments/Ranking/Affinity/README.md"
+        },
+        {
+          "path": "data/Toolkit/resources/experiment-log-template.md",
+          "label": "experiments/Ranking/Affinity/Experiment-log.md"
+        },
+        {
+          "path": "data/Toolkit/resources/insight-template.md",
+          "label": "experiments/Ranking/Affinity/INSIGHT.md"
+        },
+        {
+          "path": "experiments/Ranking/README.md",
+          "label": "experiments/Ranking/README.md"
+        },
+        {
+          "path": "data/Toolkit/resources/insight-template.md",
+          "label": "experiments/Ranking/INSIGHT.md"
+        },
+        {
           "path": "experiments/README.md",
           "label": "experiments/README.md"
         },
         {
-          "path": "experiments/run.py",
-          "label": "experiments/run.py"
+          "path": "experiments/Recall/Popular/baseline/node.py",
+          "label": "experiments/Recall/Popular/baseline/node.py"
         },
         {
-          "path": "experiments/evaluate.py",
-          "label": "experiments/evaluate.py"
+          "path": "experiments/Recall/Popular/baseline/README.md",
+          "label": "experiments/Recall/Popular/baseline/README.md"
         },
         {
-          "path": "experiments/pipelines/recommend/by-category.json",
-          "label": "experiments/pipelines/recommend/by-category.json"
-        },
-        {
-          "path": "experiments/nodes/ranking/category.py",
-          "label": "experiments/nodes/ranking/category.py"
-        },
-        {
-          "path": "experiments/data/example/cases.json",
-          "label": "experiments/data/example/cases.json"
+          "path": "experiments/Recall/Popular/README.md",
+          "label": "experiments/Recall/Popular/README.md"
         },
         {
           "path": "data/Toolkit/resources/experiment-log-template.md",
-          "label": "experiments/Experiment-log.md"
+          "label": "experiments/Recall/Popular/Experiment-log.md"
         },
         {
           "path": "data/Toolkit/resources/insight-template.md",
-          "label": "experiments/INSIGHT.md"
+          "label": "experiments/Recall/Popular/INSIGHT.md"
         },
         {
-          "path": "experiments/tests/test_experiments.py",
-          "label": "experiments/tests/test_experiments.py"
+          "path": "experiments/Recall/README.md",
+          "label": "experiments/Recall/README.md"
+        },
+        {
+          "path": "data/Toolkit/resources/insight-template.md",
+          "label": "experiments/Recall/INSIGHT.md"
         }
       ]
     },

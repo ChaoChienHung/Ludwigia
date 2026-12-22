@@ -1,0 +1,6 @@
+[
+  {"id": "camping", "group": "same category", "request": {"history": ["lantern"], "items": [{"id": "lantern", "category": "camping", "popularity": 4}, {"id": "rope", "category": "camping", "popularity": 2}, {"id": "atlas", "category": "books", "popularity": 8}]}, "expected": ["rope"]},
+  {"id": "books", "group": "same category", "request": {"history": ["atlas"], "items": [{"id": "lantern", "category": "camping", "popularity": 4}, {"id": "atlas", "category": "books", "popularity": 8}, {"id": "comics", "category": "books", "popularity": 1}]}, "expected": ["comics"]},
+  {"id": "new-user", "group": "popular", "request": {"history": [], "items": [{"id": "atlas", "category": "books", "popularity": 8}, {"id": "vase", "category": "home", "popularity": 3}]}, "expected": ["atlas"]},
+  {"id": "new-interest", "group": "popular", "request": {"history": ["vase"], "items": [{"id": "rope", "category": "camping", "popularity": 2}, {"id": "atlas", "category": "books", "popularity": 8}, {"id": "vase", "category": "home", "popularity": 3}]}, "expected": ["atlas"]}
+]

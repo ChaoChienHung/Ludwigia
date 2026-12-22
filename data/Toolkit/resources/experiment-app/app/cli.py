@@ -1,24 +1,28 @@
 #!/usr/bin/env python3
-"""Run one feature on a JSON request: python3 cli.py <feature> <request.json or ->"""
+"""Run one feature on a JSON request: python3 cli.py <Feature> <request.json or ->"""
 import argparse
 import json
 import sys
+import types
 from pathlib import Path
 
-from core.pipeline import PipelineError, Runner, load
-
 ROOT = Path(__file__).resolve().parent
+# Importable as `app` whatever this folder is called, for example when installed as a skill.
+app = sys.modules['app'] = types.ModuleType('app')
+app.__path__ = [str(ROOT)]
+from app.core.pipeline import PipelineError, Runner, feature, load  # noqa: E402
 
 
 def main():
-    features = sorted(p.stem for p in (ROOT / 'pipelines').glob('*.json'))
+    features = sorted(p.parent.parent.name for p in ROOT.glob('*/pipeline/pipeline.json'))
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('feature', choices=features)
     parser.add_argument('request', help='JSON file, or - for stdin')
     args = parser.parse_args()
     try:
         request = json.load(sys.stdin) if args.request == '-' else load(args.request)
-        result = Runner().run(load(ROOT / 'pipelines' / f'{args.feature}.json'), request, {'models': ROOT / 'models'})
+        dag, nodes, weights = feature(args.feature)
+        result = Runner(nodes, weights).run(dag, request, {})
     except (PipelineError, json.JSONDecodeError) as error:
         print(error, file=sys.stderr)
         return 2

@@ -6,8 +6,8 @@ import unittest
 from pathlib import Path
 
 APP = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(APP))
-from core.pipeline import PipelineError, Runner, load, plan  # noqa: E402
+sys.path.insert(0, str(APP.parent))
+from app.core.pipeline import PipelineError, Runner, feature, plan  # noqa: E402
 
 ADD = 'def run(request, inputs, params, context):\n    context["calls"].append(params["n"])\n    return sum(inputs) + params["n"] + request["x"]\n'
 
@@ -17,10 +17,10 @@ class PipelineTest(unittest.TestCase):
         temp = tempfile.TemporaryDirectory()
         self.addCleanup(temp.cleanup)
         self.root = Path(temp.name)
-        (self.root / 'nodes/math').mkdir(parents=True)
-        (self.root / 'nodes/math/add.py').write_text(ADD)
-        self.dag = {'nodes': {'a': {'use': 'math/add', 'n': 1}, 'b': {'use': 'math/add', 'n': 2},
-                              'c': {'use': 'math/add', 'n': 3, 'inputs': ['a', 'b']}}, 'output': 'c'}
+        (self.root / 'nodes/Math/Add/basic').mkdir(parents=True)
+        (self.root / 'nodes/Math/Add/basic/node.py').write_text(ADD)
+        self.dag = {'nodes': {'a': {'use': 'Math/Add/basic', 'n': 1}, 'b': {'use': 'Math/Add/basic', 'n': 2},
+                              'c': {'use': 'Math/Add/basic', 'n': 3, 'inputs': ['a', 'b']}}, 'output': 'c'}
 
     def run_dag(self, dag=None, output=None, cache=True, fingerprint='v1', x=0):
         context = {'calls': []}
@@ -41,8 +41,21 @@ class PipelineTest(unittest.TestCase):
         self.run_dag()
         self.assertEqual(self.run_dag(x=1)[1], [1, 2, 3])
         self.assertEqual(self.run_dag(fingerprint='v2')[1], [1, 2, 3])
-        (self.root / 'nodes/math/add.py').write_text(ADD.replace('sum(inputs)', '10 * sum(inputs)'))
+        (self.root / 'nodes/Math/Add/basic/node.py').write_text(ADD.replace('sum(inputs)', '10 * sum(inputs)'))
         self.assertEqual(self.run_dag(), (33, [1, 2, 3]))
+
+    def test_node_imports_its_neighbours_and_receives_its_weights(self):
+        folder = self.root / 'nodes/Math/Load/basic'
+        folder.mkdir(parents=True)
+        (folder / 'model.py').write_text('def read(path):\n    return int((path / "best.txt").read_text())\n')
+        (folder / 'node.py').write_text('from .model import read\n\n\ndef run(request, inputs, params, context):\n    return read(params["weights"])\n')
+        dag = {'nodes': {'a': {'use': 'Math/Load/basic', 'run': 'r1'}}, 'output': 'a'}
+        runner = Runner([self.root / 'nodes'], [str(self.root / 'weights/{use}/{run}')])
+        with self.assertRaisesRegex(PipelineError, 'No weights'):
+            runner.run(dag, {}, {})
+        (self.root / 'weights/Math/Load/basic/r1').mkdir(parents=True)
+        (self.root / 'weights/Math/Load/basic/r1/best.txt').write_text('7')
+        self.assertEqual(runner.run(dag, {}, {}), 7)
 
     def test_bad_dags_are_explained(self):
         for nodes, output, reason in (
@@ -57,15 +70,16 @@ class PipelineTest(unittest.TestCase):
 
 class AppTest(unittest.TestCase):
     def test_every_feature_uses_only_app_nodes(self):
-        for path in (APP / 'pipelines').glob('*.json'):
-            for name in plan(load(path)):
-                Runner().find(load(path)['nodes'][name]['use'])
+        for path in APP.glob('*/pipeline/pipeline.json'):
+            dag, nodes, weights = feature(path.parent.parent.name)
+            for name in plan(dag):
+                Runner(nodes, weights).find(dag['nodes'][name]['use'])
 
     def test_cli(self):
         cli = lambda *args: subprocess.run([sys.executable, str(APP / 'cli.py'), *args], capture_output=True, text=True)
-        result = cli('recommend', str(APP / 'example-request.json'))
+        result = cli('Recommend', str(APP / 'example-request.json'))
         self.assertEqual([i['id'] for i in json.loads(result.stdout)], ['novel', 'stove', 'lamp'], result.stderr)
-        self.assertEqual(cli('recommend', 'nope.json').returncode, 2)
+        self.assertEqual(cli('Recommend', 'nope.json').returncode, 2)
 
 
 if __name__ == '__main__':

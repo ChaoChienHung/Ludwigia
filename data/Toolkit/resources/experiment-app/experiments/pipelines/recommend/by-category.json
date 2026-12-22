@@ -1,7 +1,0 @@
-{
-  "nodes": {
-    "recall": { "use": "recall/popular", "depth": 50 },
-    "rank": { "use": "ranking/category", "inputs": ["recall"] }
-  },
-  "output": "rank"
-}

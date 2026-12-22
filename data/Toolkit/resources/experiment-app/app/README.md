@@ -3,19 +3,22 @@
 The part that can be used directly. It needs [Python 3.9+; list anything else].
 
 ```sh
-python3 cli.py <feature> <request.json>     # use - to read the request from stdin
+python3 cli.py <Feature> <request.json>     # use - to read the request from stdin
 ```
 
-| Feature | Request | Result |
-| --- | --- | --- |
-| `recommend` | `{"history": [item ids], "items": [{"id", "category", "popularity"}]}` | `[{"id", "score"}]`, best first |
+| Feature | Description |
+| --- | --- |
+| [`Recommend`](Recommend/README.md) | Suggest items the user has not seen |
 
 ## Files
 
-- `pipelines/<feature>.json`: the DAG in use.
-- `nodes/<stage>/<node>.py`: one file per node, with `run(request, inputs, params, context)`.
-- `core/`: the DAG runner and code shared by nodes.
-- `models/`: released models; see [models/README.md](models/README.md).
+- `<Feature>/`: one feature, with its README and its own `pipeline/`.
+  - `pipeline/pipeline.json`: the pipeline in use. There is only one per feature.
+  - `pipeline/nodes/<Stage>/<Family>/<variant>/node.py`: adopted nodes, with `run(request, inputs, params, context)`.
+  - `pipeline/models/`: adopted weights; see [the format](Recommend/pipeline/models/README.md).
+- `core/`: what features share: the pipeline runner and helpers. When a second feature needs the same node or model, move it to `core/nodes/` or `core/models/`; features look there after their own folder.
+
+Features do not import from each other.
 
 ## Web showcase
 

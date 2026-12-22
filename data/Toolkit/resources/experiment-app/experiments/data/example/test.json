@@ -1,0 +1,4 @@
+[
+  {"id": "t-camping", "group": "same category", "request": {"history": ["rope"], "items": [{"id": "lantern", "category": "camping", "popularity": 4}, {"id": "rope", "category": "camping", "popularity": 2}, {"id": "atlas", "category": "books", "popularity": 8}]}, "expected": ["lantern"]},
+  {"id": "t-new-user", "group": "popular", "request": {"history": [], "items": [{"id": "atlas", "category": "books", "popularity": 8}, {"id": "comics", "category": "books", "popularity": 1}]}, "expected": ["atlas"]}
+]

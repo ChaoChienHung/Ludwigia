@@ -1,0 +1,5 @@
+[
+  {"id": "t1", "group": "same category", "request": {"history": ["tent"], "items": [{"id": "tent", "category": "camping", "popularity": 5}, {"id": "stove", "category": "camping", "popularity": 3}, {"id": "novel", "category": "books", "popularity": 9}]}, "expected": ["stove"]},
+  {"id": "t2", "group": "same category", "request": {"history": ["novel"], "items": [{"id": "novel", "category": "books", "popularity": 9}, {"id": "poems", "category": "books", "popularity": 2}, {"id": "tent", "category": "camping", "popularity": 5}]}, "expected": ["poems"]},
+  {"id": "t3", "group": "same category", "request": {"history": ["lamp"], "items": [{"id": "lamp", "category": "home", "popularity": 1}, {"id": "rug", "category": "home", "popularity": 2}, {"id": "novel", "category": "books", "popularity": 9}]}, "expected": ["rug"]}
+]

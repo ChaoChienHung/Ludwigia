@@ -37,16 +37,30 @@ class TestExperimentAppTemplate(unittest.TestCase):
 
     def test_bundled_tests_pass(self):
         self.run_py(".", "-m", "unittest", "discover", "-s", "app/tests")
-        self.run_py(".", "-m", "unittest", "discover", "-s", "experiments/tests")
+        self.run_py(".", "-m", "unittest", "discover", "-s", "experiments", "-t", "experiments")
 
-    def test_readme_walkthrough(self):
-        self.assertEqual(json.loads(self.run_py(".", "app/cli.py", "recommend", "app/example-request.json"))[0]["id"], "novel")
-        self.run_py("experiments", "run.py", "recommend", "app", "example")
-        self.run_py("experiments", "run.py", "recommend", "by-category", "example")
-        self.run_py("experiments", "run.py", "recommend", "by-category", "example", "--output", "recall")
-        table = self.run_py("experiments", "evaluate.py", "example", "recommend/app", "recommend/by-category", "recommend/by-category@recall", "--k", "1")
-        self.assertIn("| recommend/by-category | 3/4 | 3/4 | 0.88 | 2/2 | 1/2 | +2 / -1, p=1.000 |", table)
-        self.assertIn("| recommend/by-category@recall | 2/4 | 2/4 |", table)
+    def test_readme_walkthrough_and_adoption(self):
+        request = ("app/cli.py", "Recommend", "app/example-request.json")
+        self.assertEqual(json.loads(self.run_py(".", *request))[0]["id"], "novel")
+        self.run_py("experiments", "-m", "Ranking.Affinity.baseline.train", "--run", "example")
+        self.run_py("experiments", "-m", "Pipeline.run", "Recommend", "app", "example")
+        self.run_py("experiments", "-m", "Pipeline.run", "Recommend", "popular-affinity", "example")
+        runs = "Pipeline/Recommend/{}/runs/{}"
+        table = self.run_py("experiments", "-m", "core.compare", "example", runs.format("app", "main"), runs.format("popular-affinity", "main"))
+        self.assertIn("| 1.000 | 1.000 | 4/4 | 2/2 | 2/2 | +2 / -0, p=0.500 |", table)
+
+        # Adopt the candidate the way README.md describes; the app must then behave like it.
+        root, use = self.temp.name, os.path.join("Ranking", "Affinity", "baseline")
+        variant, node = os.path.join(root, "experiments", use), os.path.join(root, "app", "Recommend", "pipeline", "nodes", use)
+        os.makedirs(node)
+        for name in ("node.py", "model.py"):
+            shutil.copy(os.path.join(variant, name), node)
+        shutil.copytree(os.path.join(variant, "runs", "example", "checkpoints"), os.path.join(root, "app", "Recommend", "pipeline", "models", use, "example"))
+        shutil.copy(os.path.join(root, "experiments", "Pipeline", "Recommend", "popular-affinity", "pipeline.json"), os.path.join(root, "app", "Recommend", "pipeline", "pipeline.json"))
+        self.assertEqual(json.loads(self.run_py(".", *request))[0]["id"], "stove")
+        self.run_py("experiments", "-m", "Pipeline.run", "Recommend", "app", "example", "--run", "adopted")
+        table = self.run_py("experiments", "-m", "core.compare", "example", runs.format("popular-affinity", "main"), runs.format("app", "adopted"))
+        self.assertIn("+0 / -0", table)
 
 
 if __name__ == "__main__":

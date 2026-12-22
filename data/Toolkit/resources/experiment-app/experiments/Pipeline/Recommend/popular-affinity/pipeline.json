@@ -1,0 +1,7 @@
+{
+  "nodes": {
+    "recall": { "use": "Recall/Popular/baseline", "depth": 50 },
+    "rank": { "use": "Ranking/Affinity/baseline", "run": "example", "inputs": ["recall"] }
+  },
+  "output": "rank"
+}

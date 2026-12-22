@@ -1,50 +1,71 @@
 # Experiments
 
-Compare methods on the same cases with the same scoring. Results are recorded in [Experiment-log.md](Experiment-log.md); conclusions that hold beyond one run go to [INSIGHT.md](INSIGHT.md).
+Compare methods on the same cases with the same scoring. Everything is organized by what is being studied: stage → family → variant. `Pipeline/` follows the same pattern, with a feature as the family and a candidate pipeline as the variant. Capitalized folders are what you study; lowercase ones are shared tools.
 
-## Run and compare
+Every level has a `README.md` and an `INSIGHT.md`; families and features also have an `Experiment-log.md`.
 
-Run these in `experiments/`. The DAG name `app` means the one the app uses now, which is the baseline.
+## Variants
 
-```sh
-python3 run.py <feature> <dag> <set>
-python3 run.py <feature> <dag> <set> --output <node>    # judge one node on its own
-python3 evaluate.py <set> <baseline run> <other run> --k 5
-```
+`<Stage>/<Family>/<variant>/` holds everything about one implementation: code, `tests/`, and `runs/`.
 
-Runs are saved to `runs/<set>/<feature>/<dag>[@node].json`.
+- The family folder holds only its three documents, so variants are compared in one place.
+- Variants do not import from each other. Shared code goes in `core/` or `<Stage>/core/`.
+- Use a new run for new settings. Copy the variant to change its behavior: once a logged result depends on it, it is frozen.
+- `node.py` makes a variant callable from a pipeline. Methods without training may consist of `node.py` alone.
+- Packages a variant needs go in its own `requirements.txt`.
+- Each folder that contains tests needs an `__init__.py`, or test discovery skips it without warning.
 
-## Pipelines and nodes
+## Pipelines
+
+`Pipeline/<Feature>/<candidate>/` connects variants from several stages, to see whether the final result improves. It holds no model code and trains nothing, only `pipeline.json`, a README, and `runs/`:
 
 ```json
 {
   "nodes": {
-    "recall": { "use": "recall/popular", "depth": 50 },
-    "rank": { "use": "ranking/category", "inputs": ["recall"] }
+    "recall": { "use": "Recall/Popular/baseline", "depth": 50 },
+    "rank": { "use": "Ranking/Affinity/baseline", "run": "example", "inputs": ["recall"] }
   },
   "output": "rank"
 }
 ```
 
-- `use` points to `nodes/<stage>/<node>.py`, here or in `app/`. `inputs` are upstream nodes. Everything else is that node's settings.
-- Agree on one output format per stage, so its nodes are interchangeable. The example uses `[{"id", "score"}]`, best first.
-- A node's result is reused while its code, settings, upstream, request, data fingerprint, and the shared code in `app/core/` stay the same. Random nodes need a fixed `seed` in their settings. Delete `cache/` after replacing weights under the same name.
-- If a corpus or catalog is too large to put in every request, load it in `load_context()` in `run.py` and return a fingerprint of it.
+- `use` is a variant, looked up here first and then in the app. `run` picks one of its trained runs. `inputs` are upstream nodes. Everything else is a setting.
+- The candidate name `app` means the pipeline in use. It runs with only the app's nodes and models, so it measures what ships.
+- Agree on one output format per stage, so its variants are interchangeable. The example uses `[{"id", "score"}]`, best first.
+- A node's result is reused while its code, settings, run name, upstream, request, data, and the shared code in `app/core/` stay the same. Never change the weights of an existing run; train a new one. Random nodes need a fixed `seed`.
 
-## Training methods
+## Runs
 
-When a node needs a trained model, keep the training code in `methods/<stage>/<method>/<variant>/`, with its own `Experiment-log.md`, `INSIGHT.md`, and `runs/`. Variants do not import from each other, and a variant is frozen once a logged result depends on it: copy it to change it. The node only loads the finished model and runs it.
+Variants and pipelines share one layout, so `core.compare` accepts both:
 
-## Datasets
+```text
+runs/<run>/
+├── settings.json            what this run is
+├── events.log               what happened
+├── train/  checkpoints/     training only; not in git
+├── validation/<set>/        metrics.json, outputs.json
+└── test/<set>/              same files, written once
+```
 
-`data/<set>/cases.json` is a list of `{"id", "group", "request", "expected"}`, where `expected` lists the correct ids.
+Reopening a run with different settings is refused. For long training, extend `core/runs.py` with resumable checkpoints that also save the random state.
 
-- **dev**: for building and tuning.
-- **test**: run once, for the final candidate. After you change something because of its results, it is a dev set.
+## Commands
 
-## Scoring
+Run these in `experiments/`.
 
-- Main metric: cases with a correct id in the top k. Also reported: top 1, MRR, and top k per group.
-- The last column counts cases gained and lost against the baseline, with an exact McNemar test. With few cases, "not significant" does not mean "equally good".
-- Compare the final stage as a whole pipeline, and compare rankers on the same recall results.
-- [Replace these metrics if the task is not ranking.]
+```sh
+python3 -m <Stage>.<Family>.<variant>.train --run <run>
+python3 -m Pipeline.run <Feature> <candidate> <set>
+python3 -m Pipeline.run <Feature> <candidate> <set> --output <node>    # judge one node
+python3 -m core.compare <set> <baseline run folder> <other run folder>
+python3 -m unittest discover -s . -t .
+```
+
+## Datasets and scoring
+
+`data/<set>/<split>.json` is a list of `{"id", "group", "request", "expected"}`. If a corpus or catalog is too large for every request, load it in `load_context()` in `core/data.py`.
+
+- **train** and **validation** are for building and choosing. **test** is run once per final candidate; after you change something because of its results, treat it as validation.
+- [Metric: what counts as solved, and what else is reported.] To change it, replace `core/scoring.py`; nothing else knows how results are judged. The example counts cases whose first result is correct.
+- The comparison counts cases gained and lost against the baseline, with an exact McNemar test. With few cases, "not significant" does not mean "equally good". For trained models, repeat with several seeds before claiming a gain.
+- Compare rankers on the same recall results.
