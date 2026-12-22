@@ -289,6 +289,74 @@
       "root_folder": "docs"
     },
     {
+      "id": "project-organizer-template",
+      "kind": "template",
+      "category": "workflow",
+      "title": {
+        "en": "Project Organizer",
+        "zh-Hant": "專案組織框架（Project Organizer）",
+        "zh-Hans": "项目组织框架（Project Organizer）"
+      },
+      "summary": {
+        "en": "A lightweight, pure-Markdown project organizer folder to drop into any repo for human-agent collaboration: goals, facts, unknowns, user model, reusable frameworks, agent policy, and tool specs.",
+        "zh-Hant": "可注入任何 repo 的輕量純 Markdown 專案組織框架，涵蓋目標、事實、未知問題、使用者模型、可重用框架、Agent 政策與工具規格，方便與 Agent 持續協作。",
+        "zh-Hans": "可注入任何 repo 的轻量纯 Markdown 项目组织框架，涵盖目标、事实、未知问题、用户模型、可复用框架、Agent 策略与工具规范，便于与 Agent 持续协作。"
+      },
+      "source": "data/Toolkit/resources/project-organizer/README.md",
+      "reference": "Ludwig",
+      "verified_with": null,
+      "verified_at": null,
+      "status": "active",
+      "replaced_by": null,
+      "root_folder": "project-organizer",
+      "files": [
+        {
+          "path": "README.md",
+          "label": "README.md"
+        },
+        {
+          "path": "goals/goal.md",
+          "label": "goals/goal.md"
+        },
+        {
+          "path": "goals/dashboard.md",
+          "label": "goals/dashboard.md"
+        },
+        {
+          "path": "goals/subgoals/subgoal-template.md",
+          "label": "goals/subgoals/subgoal-template.md"
+        },
+        {
+          "path": "goals/milestones/milestone-template.md",
+          "label": "goals/milestones/milestone-template.md"
+        },
+        {
+          "path": "facts/facts.md",
+          "label": "facts/facts.md"
+        },
+        {
+          "path": "unknown/open-questions.md",
+          "label": "unknown/open-questions.md"
+        },
+        {
+          "path": "model/user-context.md",
+          "label": "model/user-context.md"
+        },
+        {
+          "path": "frameworks/framework-template.md",
+          "label": "frameworks/framework-template.md"
+        },
+        {
+          "path": "agent/policy.md",
+          "label": "agent/policy.md"
+        },
+        {
+          "path": "tools/README.md",
+          "label": "tools/README.md"
+        }
+      ]
+    },
+    {
       "id": "ieee-conference-paper",
       "kind": "template",
       "category": "writing",
