@@ -1,0 +1,4 @@
+[
+  {"id": "test-1", "group": "changed", "request": {"input": "HI"}, "expected": "hello"},
+  {"id": "test-2", "group": "unchanged", "request": {"input": "Goodbye "}, "expected": "goodbye"}
+]

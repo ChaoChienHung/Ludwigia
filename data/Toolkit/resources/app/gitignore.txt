@@ -1,0 +1,5 @@
+__pycache__/
+.DS_Store
+# Weights stay out of git; release.json records where they came from
+**/models/*/*/*/*/*
+!**/models/*/*/*/*/release.json

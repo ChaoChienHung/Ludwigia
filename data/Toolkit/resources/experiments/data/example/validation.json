@@ -1,0 +1,6 @@
+[
+  {"id": "validation-1", "group": "changed", "request": {"input": " Hi "}, "expected": "hello"},
+  {"id": "validation-2", "group": "changed", "request": {"input": "THX"}, "expected": "thanks"},
+  {"id": "validation-3", "group": "unchanged", "request": {"input": " Goodbye"}, "expected": "goodbye"},
+  {"id": "validation-4", "group": "unchanged", "request": {"input": "Welcome"}, "expected": "welcome"}
+]

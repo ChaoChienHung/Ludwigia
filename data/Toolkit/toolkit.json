@@ -357,26 +357,26 @@
       ]
     },
     {
-      "id": "experiment-app-template",
+      "id": "experiments-template",
       "kind": "template",
       "category": "workflow",
       "title": {
-        "en": "Experiment + App Project",
-        "zh-Hant": "實驗與應用專案範本",
-        "zh-Hans": "实验与应用项目模板"
+        "en": "Experiments Folder",
+        "zh-Hant": "實驗範本",
+        "zh-Hans": "实验模板"
       },
       "summary": {
-        "en": "A runnable starter for model projects: study each variant on its own, compare whole pipelines as DAGs, then ship one selected pipeline per feature in the app.",
-        "zh-Hant": "可直接執行的模型專案起點：每個變體可以獨立實驗，用 DAG 比較整條鏈路，再把每個功能選定的那一條放進應用。",
-        "zh-Hans": "可直接运行的模型项目起点：每个变体可以独立实验，用 DAG 比较整条链路，再把每个功能选定的那一条放进应用。"
+        "en": "A runnable experiments/ folder: study each variant on its own, then compare whole pipelines on the same cases. Works alone or beside the App template.",
+        "zh-Hant": "可直接執行的 experiments/ 資料夾：每個變體可以獨立實驗，再用同一批題目比較整條鏈路。可單獨使用，也能搭配應用範本。",
+        "zh-Hans": "可直接运行的 experiments/ 文件夹：每个变体可以独立实验，再用同一批题目比较整条链路。可单独使用，也能搭配应用模板。"
       },
-      "source": "data/Toolkit/resources/experiment-app/README.md",
+      "source": "data/Toolkit/resources/experiments/README.md",
       "reference": "Ludwig",
       "verified_with": null,
       "verified_at": null,
       "status": "active",
       "replaced_by": null,
-      "root_folder": "experiment-app",
+      "root_folder": "experiments",
       "files": [
         {
           "path": "README.md",
@@ -391,220 +391,236 @@
           "label": ".gitignore"
         },
         {
-          "path": "app/__init__.py",
-          "label": "app/__init__.py"
+          "path": "core/__init__.py",
+          "label": "core/__init__.py"
         },
         {
-          "path": "app/cli.py",
-          "label": "app/cli.py"
+          "path": "core/compare.py",
+          "label": "core/compare.py"
         },
         {
-          "path": "app/core/__init__.py",
-          "label": "app/core/__init__.py"
+          "path": "core/data.py",
+          "label": "core/data.py"
         },
         {
-          "path": "app/core/pipeline.py",
-          "label": "app/core/pipeline.py"
+          "path": "core/runs.py",
+          "label": "core/runs.py"
         },
         {
-          "path": "app/example-request.json",
-          "label": "app/example-request.json"
+          "path": "core/scoring.py",
+          "label": "core/scoring.py"
         },
         {
-          "path": "app/README.md",
-          "label": "app/README.md"
+          "path": "core/tests/__init__.py",
+          "label": "core/tests/__init__.py"
         },
         {
-          "path": "app/Recommend/pipeline/models/README.md",
-          "label": "app/Recommend/pipeline/models/README.md"
+          "path": "core/tests/test_core.py",
+          "label": "core/tests/test_core.py"
         },
         {
-          "path": "app/Recommend/pipeline/nodes/Recall/Popular/baseline/node.py",
-          "label": "app/Recommend/pipeline/nodes/Recall/Popular/baseline/node.py"
+          "path": "data/Toolkit/resources/experiments/data/example/test.json",
+          "label": "data/example/test.json"
         },
         {
-          "path": "app/Recommend/pipeline/pipeline.json",
-          "label": "app/Recommend/pipeline/pipeline.json"
+          "path": "data/Toolkit/resources/experiments/data/example/train.json",
+          "label": "data/example/train.json"
         },
         {
-          "path": "app/Recommend/README.md",
-          "label": "app/Recommend/README.md"
+          "path": "data/Toolkit/resources/experiments/data/example/validation.json",
+          "label": "data/example/validation.json"
         },
         {
-          "path": "app/tests/test_pipeline.py",
-          "label": "app/tests/test_pipeline.py"
+          "path": "Pipeline/__init__.py",
+          "label": "Pipeline/__init__.py"
         },
         {
-          "path": "experiments/core/__init__.py",
-          "label": "experiments/core/__init__.py"
+          "path": "data/Toolkit/resources/app/core/pipeline.py",
+          "label": "Pipeline/core/pipeline.py"
         },
         {
-          "path": "experiments/core/compare.py",
-          "label": "experiments/core/compare.py"
+          "path": "Pipeline/Feature/baseline/pipeline.json",
+          "label": "Pipeline/Feature/baseline/pipeline.json"
         },
         {
-          "path": "experiments/core/data.py",
-          "label": "experiments/core/data.py"
+          "path": "Pipeline/Feature/candidate/pipeline.json",
+          "label": "Pipeline/Feature/candidate/pipeline.json"
         },
         {
-          "path": "experiments/core/runs.py",
-          "label": "experiments/core/runs.py"
-        },
-        {
-          "path": "experiments/core/scoring.py",
-          "label": "experiments/core/scoring.py"
-        },
-        {
-          "path": "experiments/core/tests/__init__.py",
-          "label": "experiments/core/tests/__init__.py"
-        },
-        {
-          "path": "experiments/core/tests/test_core.py",
-          "label": "experiments/core/tests/test_core.py"
-        },
-        {
-          "path": "experiments/data/example/test.json",
-          "label": "experiments/data/example/test.json"
-        },
-        {
-          "path": "experiments/data/example/train.json",
-          "label": "experiments/data/example/train.json"
-        },
-        {
-          "path": "experiments/data/example/validation.json",
-          "label": "experiments/data/example/validation.json"
-        },
-        {
-          "path": "experiments/Pipeline/__init__.py",
-          "label": "experiments/Pipeline/__init__.py"
-        },
-        {
-          "path": "experiments/Pipeline/README.md",
-          "label": "experiments/Pipeline/README.md"
-        },
-        {
-          "path": "experiments/Pipeline/Recommend/popular-affinity/pipeline.json",
-          "label": "experiments/Pipeline/Recommend/popular-affinity/pipeline.json"
-        },
-        {
-          "path": "experiments/Pipeline/Recommend/popular-affinity/README.md",
-          "label": "experiments/Pipeline/Recommend/popular-affinity/README.md"
-        },
-        {
-          "path": "experiments/Pipeline/Recommend/README.md",
-          "label": "experiments/Pipeline/Recommend/README.md"
+          "path": "Pipeline/Feature/candidate/README.md",
+          "label": "Pipeline/Feature/candidate/README.md"
         },
         {
           "path": "data/Toolkit/resources/experiment-log-template.md",
-          "label": "experiments/Pipeline/Recommend/Experiment-log.md"
+          "label": "Pipeline/Feature/Experiment-log.md"
         },
         {
           "path": "data/Toolkit/resources/insight-template.md",
-          "label": "experiments/Pipeline/Recommend/INSIGHT.md"
+          "label": "Pipeline/Feature/INSIGHT.md"
         },
         {
-          "path": "experiments/Pipeline/run.py",
-          "label": "experiments/Pipeline/run.py"
+          "path": "Pipeline/Feature/README.md",
+          "label": "Pipeline/Feature/README.md"
         },
         {
-          "path": "data/Toolkit/resources/insight-template.md",
-          "label": "experiments/Pipeline/INSIGHT.md"
+          "path": "Pipeline/README.md",
+          "label": "Pipeline/README.md"
         },
         {
-          "path": "experiments/Pipeline/tests/__init__.py",
-          "label": "experiments/Pipeline/tests/__init__.py"
+          "path": "Pipeline/run.py",
+          "label": "Pipeline/run.py"
         },
         {
-          "path": "experiments/Pipeline/tests/test_pipelines.py",
-          "label": "experiments/Pipeline/tests/test_pipelines.py"
+          "path": "Pipeline/tests/__init__.py",
+          "label": "Pipeline/tests/__init__.py"
         },
         {
-          "path": "experiments/Ranking/__init__.py",
-          "label": "experiments/Ranking/__init__.py"
+          "path": "Pipeline/tests/test_pipelines.py",
+          "label": "Pipeline/tests/test_pipelines.py"
         },
         {
-          "path": "experiments/Ranking/Affinity/__init__.py",
-          "label": "experiments/Ranking/Affinity/__init__.py"
+          "path": "StageA/Family/baseline/node.py",
+          "label": "StageA/Family/baseline/node.py"
         },
         {
-          "path": "experiments/Ranking/Affinity/baseline/__init__.py",
-          "label": "experiments/Ranking/Affinity/baseline/__init__.py"
+          "path": "StageA/Family/baseline/README.md",
+          "label": "StageA/Family/baseline/README.md"
         },
         {
-          "path": "experiments/Ranking/Affinity/baseline/model.py",
-          "label": "experiments/Ranking/Affinity/baseline/model.py"
+          "path": "StageA/Family/README.md",
+          "label": "StageA/Family/README.md"
         },
         {
-          "path": "experiments/Ranking/Affinity/baseline/node.py",
-          "label": "experiments/Ranking/Affinity/baseline/node.py"
+          "path": "StageA/README.md",
+          "label": "StageA/README.md"
         },
         {
-          "path": "experiments/Ranking/Affinity/baseline/README.md",
-          "label": "experiments/Ranking/Affinity/baseline/README.md"
+          "path": "StageB/__init__.py",
+          "label": "StageB/__init__.py"
         },
         {
-          "path": "experiments/Ranking/Affinity/baseline/tests/__init__.py",
-          "label": "experiments/Ranking/Affinity/baseline/tests/__init__.py"
+          "path": "StageB/Family/__init__.py",
+          "label": "StageB/Family/__init__.py"
         },
         {
-          "path": "experiments/Ranking/Affinity/baseline/tests/test_model.py",
-          "label": "experiments/Ranking/Affinity/baseline/tests/test_model.py"
+          "path": "StageB/Family/baseline/__init__.py",
+          "label": "StageB/Family/baseline/__init__.py"
         },
         {
-          "path": "experiments/Ranking/Affinity/baseline/train.py",
-          "label": "experiments/Ranking/Affinity/baseline/train.py"
+          "path": "StageB/Family/baseline/model.py",
+          "label": "StageB/Family/baseline/model.py"
         },
         {
-          "path": "experiments/Ranking/Affinity/README.md",
-          "label": "experiments/Ranking/Affinity/README.md"
+          "path": "StageB/Family/baseline/node.py",
+          "label": "StageB/Family/baseline/node.py"
+        },
+        {
+          "path": "StageB/Family/baseline/README.md",
+          "label": "StageB/Family/baseline/README.md"
+        },
+        {
+          "path": "StageB/Family/baseline/tests/__init__.py",
+          "label": "StageB/Family/baseline/tests/__init__.py"
+        },
+        {
+          "path": "StageB/Family/baseline/tests/test_model.py",
+          "label": "StageB/Family/baseline/tests/test_model.py"
+        },
+        {
+          "path": "StageB/Family/baseline/train.py",
+          "label": "StageB/Family/baseline/train.py"
         },
         {
           "path": "data/Toolkit/resources/experiment-log-template.md",
-          "label": "experiments/Ranking/Affinity/Experiment-log.md"
+          "label": "StageB/Family/Experiment-log.md"
         },
         {
           "path": "data/Toolkit/resources/insight-template.md",
-          "label": "experiments/Ranking/Affinity/INSIGHT.md"
+          "label": "StageB/Family/INSIGHT.md"
         },
         {
-          "path": "experiments/Ranking/README.md",
-          "label": "experiments/Ranking/README.md"
+          "path": "StageB/Family/README.md",
+          "label": "StageB/Family/README.md"
         },
         {
-          "path": "data/Toolkit/resources/insight-template.md",
-          "label": "experiments/Ranking/INSIGHT.md"
+          "path": "StageB/README.md",
+          "label": "StageB/README.md"
+        }
+      ]
+    },
+    {
+      "id": "app-template",
+      "kind": "template",
+      "category": "workflow",
+      "title": {
+        "en": "App Folder",
+        "zh-Hant": "應用範本",
+        "zh-Hans": "应用模板"
+      },
+      "summary": {
+        "en": "A runnable app/ folder: several features in one app, each with its own pipeline, sharing one core. Works alone or beside the Experiments template.",
+        "zh-Hant": "可直接執行的 app/ 資料夾：一個應用可以有多個功能，各有自己的鏈路，並共用 core/。可單獨使用，也能搭配實驗範本。",
+        "zh-Hans": "可直接运行的 app/ 文件夹：一个应用可以有多个功能，各有自己的链路，并共用 core/。可单独使用，也能搭配实验模板。"
+      },
+      "source": "data/Toolkit/resources/app/README.md",
+      "reference": "Ludwig",
+      "verified_with": null,
+      "verified_at": null,
+      "status": "active",
+      "replaced_by": null,
+      "root_folder": "app",
+      "files": [
+        {
+          "path": "README.md",
+          "label": "README.md"
         },
         {
-          "path": "experiments/README.md",
-          "label": "experiments/README.md"
+          "path": "AGENTS.md",
+          "label": "AGENTS.md"
         },
         {
-          "path": "experiments/Recall/Popular/baseline/node.py",
-          "label": "experiments/Recall/Popular/baseline/node.py"
+          "path": "gitignore.txt",
+          "label": ".gitignore"
         },
         {
-          "path": "experiments/Recall/Popular/baseline/README.md",
-          "label": "experiments/Recall/Popular/baseline/README.md"
+          "path": "__init__.py",
+          "label": "__init__.py"
         },
         {
-          "path": "experiments/Recall/Popular/README.md",
-          "label": "experiments/Recall/Popular/README.md"
+          "path": "cli.py",
+          "label": "cli.py"
         },
         {
-          "path": "data/Toolkit/resources/experiment-log-template.md",
-          "label": "experiments/Recall/Popular/Experiment-log.md"
+          "path": "example-request.json",
+          "label": "example-request.json"
         },
         {
-          "path": "data/Toolkit/resources/insight-template.md",
-          "label": "experiments/Recall/Popular/INSIGHT.md"
+          "path": "core/__init__.py",
+          "label": "core/__init__.py"
         },
         {
-          "path": "experiments/Recall/README.md",
-          "label": "experiments/Recall/README.md"
+          "path": "core/pipeline.py",
+          "label": "core/pipeline.py"
         },
         {
-          "path": "data/Toolkit/resources/insight-template.md",
-          "label": "experiments/Recall/INSIGHT.md"
+          "path": "Feature/pipeline/models/README.md",
+          "label": "Feature/pipeline/models/README.md"
+        },
+        {
+          "path": "Feature/pipeline/nodes/StageA/Family/baseline/node.py",
+          "label": "Feature/pipeline/nodes/StageA/Family/baseline/node.py"
+        },
+        {
+          "path": "Feature/pipeline/pipeline.json",
+          "label": "Feature/pipeline/pipeline.json"
+        },
+        {
+          "path": "Feature/README.md",
+          "label": "Feature/README.md"
+        },
+        {
+          "path": "tests/test_pipeline.py",
+          "label": "tests/test_pipeline.py"
         }
       ]
     },

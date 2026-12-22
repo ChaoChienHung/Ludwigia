@@ -17,13 +17,14 @@
     - 驗證：完整測試、瀏覽器檢查 Script 篩選與條目。
     - Review 重點：條目的來源欄位仍叫 `reference`，與種類無關，沒有改動。
 
-- [ ] 2026-12-22 Toolkit「實驗與應用專案範本」
+- [ ] 2026-12-23 Toolkit「實驗範本」與「應用範本」
     - 已完成：
-        - [x] 新增 `data/Toolkit/resources/experiment-app/` 並登錄 `toolkit.json`：`experiments/` 採 Kuriyo 的排法（階段 → 家族 → 變體；功能 → 候選鏈路），`app/` 每個功能只放選定的一份 DAG，兩邊共用同一支執行程式；內附一個可訓練的範例變體；`Experiment-log.md` 與 `INSIGHT.md` 直接引用既有範本。
+        - [x] 原本的「實驗與應用專案範本」拆成 `data/Toolkit/resources/experiments/` 與 `data/Toolkit/resources/app/`，各自上架、可單獨使用；推薦系統的名稱全部換成 `Feature`、`StageA`、`StageB`、`Family`。
+        - [x] `experiments/` 採 Kuriyo 的排法（階段 → 家族 → 變體；功能 → 候選鏈路），`app/` 每個功能只放選定的一份 DAG。
         - [x] `.assetsignore` 放行整個 `data/Toolkit/resources/`；先前 `project-organizer/tools/README.md` 也因 `tools/` 規則在 Cloudflare 部署中被排除，一併修正。
-        - [x] 新增 `tests/test_experiment_app_template.py`，並同步 `docs/specs/system-spec.md`。
-    - 驗證：範本測試（Python 3.12 與 3.9）、完整 `python3 cli.py test`、瀏覽器檢查 Toolkit 條目。
-    - Review 重點：資料夾分工與採用流程是否合用；結構已套用到 Kuriyo、Aletheia、Karen、Baymax、Latent、Scriba、Mneme 七個 repo。
+        - [x] `tests/test_project_templates.py` 涵蓋單獨使用、並排使用與採用流程，並同步 `docs/specs/system-spec.md`。
+    - 驗證：範本測試、完整測試、瀏覽器檢查兩個條目。
+    - Review 重點：通用名稱與兩份 README 是否好懂；結構已套用到 Kuriyo、Aletheia、Karen、Baymax、Latent、Scriba、Mneme 七個 repo，它們保留自己的實際名稱。
 
 - [ ] 2026-12-22 Toolkit「Project Organizer」範本對齊 Orbit
     - 已完成：

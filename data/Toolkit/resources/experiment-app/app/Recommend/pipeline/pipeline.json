@@ -1,6 +1,0 @@
-{
-  "nodes": {
-    "recall": { "use": "Recall/Popular/baseline", "depth": 50 }
-  },
-  "output": "recall"
-}

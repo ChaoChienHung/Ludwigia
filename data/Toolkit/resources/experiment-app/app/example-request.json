@@ -1,9 +1,0 @@
-{
-  "history": ["tent"],
-  "items": [
-    { "id": "tent", "category": "camping", "popularity": 5 },
-    { "id": "stove", "category": "camping", "popularity": 3 },
-    { "id": "novel", "category": "books", "popularity": 9 },
-    { "id": "lamp", "category": "home", "popularity": 1 }
-  ]
-}

@@ -1,0 +1,12 @@
+__pycache__/
+.DS_Store
+# Keep the settings and results of every run; leave out weights and training logs
+**/runs/*/*
+!**/runs/*/settings.json
+!**/runs/*/events.log
+!**/runs/*/validation/
+!**/runs/*/test/
+/cache/
+/data/*
+!/data/example/
+# If the data is private, ignore whole runs instead: **/runs/
