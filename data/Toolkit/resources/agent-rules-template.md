@@ -65,6 +65,8 @@ Repo-specific procedures go in `docs/workflows/`; portable, self-contained ones 
 
 ## Engineering discipline & tracking
 
+- **Capture repeated procedures**: When a similar procedure is performed a second time, check existing workflows and skills first. Reuse or improve the existing home; otherwise document a repo-specific procedure in `docs/workflows/`, or create a portable, independently triggerable skill in `skills/`. Record its trigger, inputs, steps, verification, and boundaries; route it through the existing index. Keep repo-wide invariants and permission boundaries in `AGENTS.md`, and automate deterministic checks where practical.
+
 - **Turn repeated mistakes into executable constraints**: Reproduce recurring bugs or review findings, tighten [API or module boundary] where feasible, and add a targeted automated check. Reserve prose rules for judgments that cannot be checked reliably.
 - **Documentation ownership**: `README.md` (Documentation ownership) is the only full map of which file owns what; elsewhere, link to it in one line. Do not duplicate file-by-file maps or backlogs; update `docs/README.md` when routing changes and the `README.md` Repository Map only when a folder's responsibility changes.
 

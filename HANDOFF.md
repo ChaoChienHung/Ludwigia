@@ -8,6 +8,8 @@
 
 ## 快照（Snapshot）
 
+- 2026-12-19：AGENTS 與 Toolkit 範本新增重複流程規則；跨 repo 文件同步與 Slurm skill 尚待比較整合。
+
 - 更新：2026-12-15。分支 `main`，已推到 `4bff44f`；12-11 Writing 入口整合（`a2203cb`）與 12-13 站根路徑／快取戳記（`6efa667`）都已提交，等 `REVIEW.md` 驗收。
 - 停點：repo 健檢修正（見下節）未 commit。`notes/mtgr/mtgr-zh-tw.html` 混有作者改動與新戳記，commit 時只提交戳記那幾行。
 - 工作區：`notes/mtgr/` 改動來源不明、`ludwigia-article-plan.md` 與 `notes/business-recsys-and-generative-retrieval-practice/` 含內部素材，三者都不提交。以 `git status --short` 核對。
