@@ -10,5 +10,5 @@ def fit(cases):
 
 
 def predict(answers, text):
-    """Inputs that were not in the training set are returned unchanged."""
-    return answers.get(text, text)
+    """Return the learned answer, or None for an input that was not in the training set."""
+    return answers.get(text.strip().lower())

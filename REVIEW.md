@@ -19,10 +19,11 @@
 
 - [ ] 2026-12-23 Toolkit「實驗框架」與「應用框架」
     - 已完成：
-        - [x] 原本的「實驗與應用專案範本」拆成 `data/Toolkit/resources/experiments/` 與 `data/Toolkit/resources/app/`，各自上架、可單獨使用；推薦系統的名稱全部換成 `Feature`、`StageA`、`StageB`、`Family`。
-        - [x] `experiments/` 採 Kuriyo 的排法（階段 → 家族 → 變體；功能 → 候選鏈路），`app/<功能>/` 直接放選定的 `pipeline.json` 與 `nodes/<名稱>/`（不分家族與變體），權重集中在 `app/models/<名稱>/`；執行程式叫 `runner.py`。
+        - [x] 原本的「實驗與應用專案範本」拆成 `data/Toolkit/resources/experiments/` 與 `data/Toolkit/resources/app/`，各自上架、可單獨使用；推薦系統的名稱全部換成 `Feature`、`ModuleA`、`Family`。
+        - [x] `experiments/` 採 Kuriyo 的排法（模組 → 家族 → 變體；功能 → 候選鏈路），`app/<功能>/` 直接放選定的 `pipeline.json` 與 `nodes/<名稱>/`（不分家族與變體），權重集中在 `app/models/<名稱>/`；執行程式叫 `runner.py`。
         - [x] `.assetsignore` 放行整個 `data/Toolkit/resources/`；先前 `project-organizer/tools/README.md` 也因 `tools/` 規則在 Cloudflare 部署中被排除，一併修正。
         - [x] `tests/test_project_templates.py` 涵蓋單獨使用、並排使用與採用流程，並同步 `docs/specs/system-spec.md`。
+        - [x] 階段（Stage）改稱模組（Module），避免誤以為只能串行；範例改成兩個平行模組再合併。
     - 驗證：範本測試、完整測試、瀏覽器檢查兩個條目。
     - Review 重點：通用名稱與兩份 README 是否好懂；結構已套用到 Kuriyo、Aletheia、Karen、Baymax、Latent、Scriba、Mneme 七個 repo，它們保留自己的實際名稱。
 

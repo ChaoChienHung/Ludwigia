@@ -431,6 +431,90 @@
           "label": "data/example/validation.json"
         },
         {
+          "path": "ModuleA/Family/baseline/node.py",
+          "label": "ModuleA/Family/baseline/node.py"
+        },
+        {
+          "path": "ModuleA/Family/baseline/README.md",
+          "label": "ModuleA/Family/baseline/README.md"
+        },
+        {
+          "path": "ModuleA/Family/README.md",
+          "label": "ModuleA/Family/README.md"
+        },
+        {
+          "path": "ModuleA/README.md",
+          "label": "ModuleA/README.md"
+        },
+        {
+          "path": "ModuleB/__init__.py",
+          "label": "ModuleB/__init__.py"
+        },
+        {
+          "path": "ModuleB/Family/__init__.py",
+          "label": "ModuleB/Family/__init__.py"
+        },
+        {
+          "path": "ModuleB/Family/baseline/__init__.py",
+          "label": "ModuleB/Family/baseline/__init__.py"
+        },
+        {
+          "path": "ModuleB/Family/baseline/model.py",
+          "label": "ModuleB/Family/baseline/model.py"
+        },
+        {
+          "path": "ModuleB/Family/baseline/node.py",
+          "label": "ModuleB/Family/baseline/node.py"
+        },
+        {
+          "path": "ModuleB/Family/baseline/README.md",
+          "label": "ModuleB/Family/baseline/README.md"
+        },
+        {
+          "path": "ModuleB/Family/baseline/tests/__init__.py",
+          "label": "ModuleB/Family/baseline/tests/__init__.py"
+        },
+        {
+          "path": "ModuleB/Family/baseline/tests/test_model.py",
+          "label": "ModuleB/Family/baseline/tests/test_model.py"
+        },
+        {
+          "path": "ModuleB/Family/baseline/train.py",
+          "label": "ModuleB/Family/baseline/train.py"
+        },
+        {
+          "path": "data/Toolkit/resources/experiment-log-template.md",
+          "label": "ModuleB/Family/Experiment-log.md"
+        },
+        {
+          "path": "data/Toolkit/resources/insight-template.md",
+          "label": "ModuleB/Family/INSIGHT.md"
+        },
+        {
+          "path": "ModuleB/Family/README.md",
+          "label": "ModuleB/Family/README.md"
+        },
+        {
+          "path": "ModuleB/README.md",
+          "label": "ModuleB/README.md"
+        },
+        {
+          "path": "ModuleC/Family/baseline/node.py",
+          "label": "ModuleC/Family/baseline/node.py"
+        },
+        {
+          "path": "ModuleC/Family/baseline/README.md",
+          "label": "ModuleC/Family/baseline/README.md"
+        },
+        {
+          "path": "ModuleC/Family/README.md",
+          "label": "ModuleC/Family/README.md"
+        },
+        {
+          "path": "ModuleC/README.md",
+          "label": "ModuleC/README.md"
+        },
+        {
           "path": "Pipeline/__init__.py",
           "label": "Pipeline/__init__.py"
         },
@@ -477,74 +561,6 @@
         {
           "path": "Pipeline/tests/test_pipelines.py",
           "label": "Pipeline/tests/test_pipelines.py"
-        },
-        {
-          "path": "StageA/Family/baseline/node.py",
-          "label": "StageA/Family/baseline/node.py"
-        },
-        {
-          "path": "StageA/Family/baseline/README.md",
-          "label": "StageA/Family/baseline/README.md"
-        },
-        {
-          "path": "StageA/Family/README.md",
-          "label": "StageA/Family/README.md"
-        },
-        {
-          "path": "StageA/README.md",
-          "label": "StageA/README.md"
-        },
-        {
-          "path": "StageB/__init__.py",
-          "label": "StageB/__init__.py"
-        },
-        {
-          "path": "StageB/Family/__init__.py",
-          "label": "StageB/Family/__init__.py"
-        },
-        {
-          "path": "StageB/Family/baseline/__init__.py",
-          "label": "StageB/Family/baseline/__init__.py"
-        },
-        {
-          "path": "StageB/Family/baseline/model.py",
-          "label": "StageB/Family/baseline/model.py"
-        },
-        {
-          "path": "StageB/Family/baseline/node.py",
-          "label": "StageB/Family/baseline/node.py"
-        },
-        {
-          "path": "StageB/Family/baseline/README.md",
-          "label": "StageB/Family/baseline/README.md"
-        },
-        {
-          "path": "StageB/Family/baseline/tests/__init__.py",
-          "label": "StageB/Family/baseline/tests/__init__.py"
-        },
-        {
-          "path": "StageB/Family/baseline/tests/test_model.py",
-          "label": "StageB/Family/baseline/tests/test_model.py"
-        },
-        {
-          "path": "StageB/Family/baseline/train.py",
-          "label": "StageB/Family/baseline/train.py"
-        },
-        {
-          "path": "data/Toolkit/resources/experiment-log-template.md",
-          "label": "StageB/Family/Experiment-log.md"
-        },
-        {
-          "path": "data/Toolkit/resources/insight-template.md",
-          "label": "StageB/Family/INSIGHT.md"
-        },
-        {
-          "path": "StageB/Family/README.md",
-          "label": "StageB/Family/README.md"
-        },
-        {
-          "path": "StageB/README.md",
-          "label": "StageB/README.md"
         }
       ]
     },
@@ -603,8 +619,8 @@
           "label": "core/runner.py"
         },
         {
-          "path": "Feature/nodes/StageA/node.py",
-          "label": "Feature/nodes/StageA/node.py"
+          "path": "Feature/nodes/ModuleA/node.py",
+          "label": "Feature/nodes/ModuleA/node.py"
         },
         {
           "path": "Feature/pipeline.json",

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Train and validate on its own: python3 -m StageB.Family.baseline.train --run example [--set example]"""
+"""Train and validate on its own: python3 -m ModuleB.Family.baseline.train --run example [--set example]"""
 import argparse
 from pathlib import Path
 
@@ -20,9 +20,9 @@ def main():
     answers = fit(cases)
     write_json(run.folder / 'checkpoints/best.json', answers)
 
-    # Judged alone, on inputs tidied the way the stage before it would.
+    # Judged alone, without the other modules.
     cases, version = load_cases(args.set, 'validation')
-    outputs = {c['id']: keep(predict(answers, c['request']['input'].strip().lower())) for c in cases}
+    outputs = {c['id']: keep(predict(answers, c['request']['input'])) for c in cases}
     metrics = score(cases, outputs)
     run.save('validation', args.set, {**metrics, 'data': version}, outputs)
     print(f'{run.folder.name}: {metrics}')

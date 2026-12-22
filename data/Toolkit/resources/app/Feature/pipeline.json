@@ -1,6 +1,6 @@
 {
   "nodes": {
-    "a": { "use": "StageA" }
+    "a": { "use": "ModuleA" }
   },
   "output": "a"
 }

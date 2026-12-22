@@ -6,4 +6,4 @@ from .model import predict
 
 def run(request, inputs, params, context):
     answers = json.loads((params['weights'] / 'best.json').read_text(encoding='utf-8'))
-    return predict(answers, inputs[0])
+    return predict(answers, request['input'])

@@ -6,5 +6,5 @@
 
 | Candidate | Status | Pipeline |
 | --- | --- | --- |
-| [`baseline/`](baseline/pipeline.json) | Example | StageA |
-| [`candidate/`](candidate/README.md) | Example | StageA → StageB |
+| [`baseline/`](baseline/pipeline.json) | Example | ModuleA |
+| [`candidate/`](candidate/README.md) | Example | ModuleA + ModuleB → ModuleC |

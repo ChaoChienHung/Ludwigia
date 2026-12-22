@@ -1,8 +1,8 @@
-# StageB
+# ModuleB
 
-- **Input**: the output of StageA.
+- **Input**: the request. It does not depend on ModuleA.
 - **Output**: [one format that every family returns]
-- **Judged by**: [what makes this stage good on its own]. Compare its families on the same StageA results.
+- **Judged by**: [what makes this module good on its own]
 
 | Family | Description |
 | --- | --- |

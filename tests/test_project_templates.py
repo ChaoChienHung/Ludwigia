@@ -49,7 +49,7 @@ class TestProjectTemplates(unittest.TestCase):
     def test_experiments_alone(self):
         folder = os.path.join(self.unpack("experiments"), "experiments")
         self.run_py(folder, "-m", "unittest", "discover", "-s", ".", "-t", ".")
-        self.run_py(folder, "-m", "StageB.Family.baseline.train", "--run", "example")
+        self.run_py(folder, "-m", "ModuleB.Family.baseline.train", "--run", "example")
         for candidate in ("baseline", "candidate"):
             self.run_py(folder, "-m", "Pipeline.run", "Feature", candidate, "example")
         table = self.run_py(folder, "-m", "core.compare", "example", RUN.format("baseline", "main"), RUN.format("candidate", "main"))
@@ -62,14 +62,16 @@ class TestProjectTemplates(unittest.TestCase):
         # The app's runner is used, so the bundled copy can go, as README.md says.
         os.remove(os.path.join(lab, "Pipeline", "core", "runner.py"))
         self.run_py(lab, "-m", "unittest", "discover", "-s", ".", "-t", ".")
-        self.run_py(lab, "-m", "StageB.Family.baseline.train", "--run", "example")
+        self.run_py(lab, "-m", "ModuleB.Family.baseline.train", "--run", "example")
         for candidate in ("app", "candidate"):
             self.run_py(lab, "-m", "Pipeline.run", "Feature", candidate, "example")
 
-        use, pipeline = os.path.join("StageB", "Family", "baseline"), os.path.join(app, "Feature")
-        os.makedirs(os.path.join(pipeline, "nodes", "StageB"))
+        use, pipeline = os.path.join("ModuleB", "Family", "baseline"), os.path.join(app, "Feature")
+        os.makedirs(os.path.join(pipeline, "nodes", "ModuleB"))
         for name in ("node.py", "model.py"):
-            shutil.copy(os.path.join(lab, use, name), os.path.join(pipeline, "nodes", "StageB"))
+            shutil.copy(os.path.join(lab, use, name), os.path.join(pipeline, "nodes", "ModuleB"))
+        os.makedirs(os.path.join(pipeline, "nodes", "ModuleC"))
+        shutil.copy(os.path.join(lab, "ModuleC", "Family", "baseline", "node.py"), os.path.join(pipeline, "nodes", "ModuleC"))
         shutil.copytree(os.path.join(lab, use, "runs", "example", "checkpoints"), os.path.join(app, "models", "example"))
         with open(os.path.join(lab, "Pipeline", "Feature", "candidate", "pipeline.json"), encoding="utf-8") as f:
             adopted = f.read().replace("/Family/baseline", "")
@@ -85,7 +87,7 @@ class TestProjectTemplates(unittest.TestCase):
         subprocess.run(["git", "init", "-q", root], check=True)
         def ignored(path):
             return subprocess.run(["git", "check-ignore", "-q", path], cwd=root).returncode == 0
-        run = "experiments/StageB/Family/baseline/runs/r/"
+        run = "experiments/ModuleB/Family/baseline/runs/r/"
         weights = "app/models/r/"
         for path in (run + "checkpoints/best.json", run + "train/log", "experiments/cache/x", "experiments/data/mine/test.json", weights + "best.pt"):
             self.assertTrue(ignored(path), path)

@@ -1,4 +1,4 @@
-"""Shared by every stage. If an app/ folder sits beside this one, it becomes importable as `app`."""
+"""Shared by every module. If an app/ folder sits beside this one, it becomes importable as `app`."""
 import sys
 from pathlib import Path
 

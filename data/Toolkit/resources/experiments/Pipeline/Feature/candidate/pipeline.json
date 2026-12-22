@@ -1,7 +1,8 @@
 {
   "nodes": {
-    "a": { "use": "StageA/Family/baseline" },
-    "b": { "use": "StageB/Family/baseline", "run": "example", "inputs": ["a"] }
+    "a": { "use": "ModuleA/Family/baseline" },
+    "b": { "use": "ModuleB/Family/baseline", "run": "example" },
+    "c": { "use": "ModuleC/Family/baseline", "inputs": ["a", "b"] }
   },
-  "output": "b"
+  "output": "c"
 }

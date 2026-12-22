@@ -1,8 +1,9 @@
 # Feature: candidate
 
-| Step | Variant | Trained run |
+| Module | Variant | Trained run |
 | --- | --- | --- |
-| StageA | [`StageA/Family/baseline`](../../../StageA/Family/baseline/README.md) | — |
-| StageB | [`StageB/Family/baseline`](../../../StageB/Family/baseline/README.md) | `example` |
+| ModuleA | [`ModuleA/Family/baseline`](../../../ModuleA/Family/baseline/README.md) | — |
+| ModuleB | [`ModuleB/Family/baseline`](../../../ModuleB/Family/baseline/README.md) | `example` |
+| ModuleC | [`ModuleC/Family/baseline`](../../../ModuleC/Family/baseline/README.md) | — |
 
-- **Changed from `baseline`**: adds StageB.
+- **Changed from `baseline`**: runs ModuleB beside ModuleA, and joins them in ModuleC.

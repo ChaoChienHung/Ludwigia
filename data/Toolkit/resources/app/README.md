@@ -1,6 +1,6 @@
 # [Project name] app
 
-> (Template note — remove before saving: App Framework is self-contained. Use it as a project of its own, or as `app/` in an existing repository, where it pairs with Experiment Framework. `Feature` and `StageA` are placeholders: rename them to your own. The code inside is only a tiny runnable example. Python 3.9+, no packages.)
+> (Template note — remove before saving: App Framework is self-contained. Use it as a project of its own, or as `app/` in an existing repository, where it pairs with Experiment Framework. `Feature` and `ModuleA` are placeholders: rename them to your own. The code inside is only a tiny runnable example. Python 3.9+, no packages.)
 
 The part that people and agents use. It needs [Python 3.9+; list anything else].
 
@@ -23,16 +23,16 @@ app/
 ├── models/<name>/                      # weights, shared by all features
 ├── <Feature>/
 │   ├── README.md
-│   ├── pipeline.json                   # the one pipeline in use: which nodes, in what order
-│   └── nodes/<name>/node.py            # one folder per step
+│   ├── pipeline.json                   # the one pipeline in use: which nodes, and how they connect
+│   └── nodes/<name>/node.py            # one folder per module
 ├── web/                                # optional showcase
 └── tests/
 ```
 
-- `pipeline.json` lists the steps, and `core/runner.py` carries them out; it is the same for every feature. `use` is a node, `inputs` are upstream nodes, `run` names a folder in `models/`, and everything else is a setting:
+- `pipeline.json` lists the nodes and how they connect, and `core/runner.py` carries them out; it is the same for every feature. `use` is a node, `inputs` are upstream nodes (none means it starts from the request, several means it joins branches), `run` names a folder in `models/`, and everything else is a setting:
 
   ```json
-  { "nodes": { "a": { "use": "StageA" } }, "output": "a" }
+  { "nodes": { "a": { "use": "ModuleA" } }, "output": "a" }
   ```
 
 - Name a node after what it does, such as `Retrieval` or `Ranking`. The app holds only the chosen method, so it needs no families or variants; where a node came from is noted in the feature's README.
