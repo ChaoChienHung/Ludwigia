@@ -10,6 +10,14 @@
 
 ## 待作者驗收（Awaiting review）
 
+- [ ] 2026-12-22 Toolkit「Project Organizer」範本對齊 Orbit
+    - 已完成：
+        - [x] `model/user-context.md` 改為 `user/observations.md`，專記 Agent 對使用者的觀察，並分開 Agent 觀察與使用者自己寫的內容。
+        - [x] `frameworks/framework-template.md` 改為 `playbooks/playbook-template.md`，欄位與章節採 Phronesis 的 Playbook 契約。
+        - [x] 同步套組內的引用、README、`agent/policy.md` 與 `toolkit.json` 的三語摘要和檔案清單；修正「與 Orbit 一對一對應」的說法。
+    - 驗證：`tests.test_toolkit_data`、`tests.test_toolkit_archive`、`tools/check_docs.py`。
+    - Review 重點：觀察紀錄的欄位是否合用；輕量版仍保留單檔紀錄與 milestones，和獨立版 Orbit 不同。
+
 - [ ] 2026-12-14 task-orchestrator skill、AGENTS 觸發表與 repo 健檢
     - 已完成：
         - [x] 新增可攜 skill `skills/task-orchestrator/`（合約 → 依賴圖 → 派工 → 親自驗收證據 → 整合；附 brief 範本與拆解判準），登錄 `skills/README.md` 與 `toolkit.json`；移除 `skills/multithread-conductor/`（`4bff44f`）。

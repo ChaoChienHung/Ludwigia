@@ -31,4 +31,4 @@ depends_on: [] # e.g. ["sg-000"]
 
 - **Facts relied on**: [Link entries in `../../facts/facts.md`.]
 - **Unknowns spawned**: [Link entries in `../../unknown/open-questions.md`.]
-- **Framework used**: [Link entry in `../../frameworks/`, if any.]
+- **Playbook used**: [Link entry in `../../playbooks/`, if any.]

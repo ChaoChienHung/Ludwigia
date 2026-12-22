@@ -10,7 +10,7 @@ target_date: YYYY-MM-DD
 tags:
   - "[domain]"
   - "[problem-type]"
-framework_refs: [] # e.g. ["frameworks/framework-template.md"]
+playbooks: [] # playbook ids, e.g. ["reading-a-paper"]
 ---
 
 # [Primary Goal Title]
@@ -42,7 +42,7 @@ framework_refs: [] # e.g. ["frameworks/framework-template.md"]
 
 - **Facts**: [../facts/facts.md](../facts/facts.md)
 - **Open unknowns**: [../unknown/open-questions.md](../unknown/open-questions.md)
-- **Frameworks applied**: [Link relevant files in `../frameworks/`, or `None yet`.]
+- **Playbooks applied**: [Link relevant files in `../playbooks/`, or `None yet`.]
 
 ## Decision Log
 

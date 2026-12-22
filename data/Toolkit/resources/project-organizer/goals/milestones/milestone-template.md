@@ -29,4 +29,4 @@ subgoals:
 ## Verification & Review Notes
 
 - **Evidence**: [Commands run, links, artifacts, or observations.]
-- **Retrospective**: [What worked, what should be distilled into `../../frameworks/` or `../../model/`.]
+- **Retrospective**: [What worked, what should be distilled into `../../playbooks/` or `../../user/`.]

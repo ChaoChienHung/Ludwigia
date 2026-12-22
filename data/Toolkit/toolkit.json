@@ -298,9 +298,9 @@
         "zh-Hans": "项目组织框架（Project Organizer）"
       },
       "summary": {
-        "en": "A lightweight, pure-Markdown project organizer folder to drop into any repo for human-agent collaboration: goals, facts, unknowns, user model, reusable frameworks, agent policy, and tool specs.",
-        "zh-Hant": "可注入任何 repo 的輕量純 Markdown 專案組織框架，涵蓋目標、事實、未知問題、使用者模型、可重用框架、Agent 政策與工具規格，方便與 Agent 持續協作。",
-        "zh-Hans": "可注入任何 repo 的轻量纯 Markdown 项目组织框架，涵盖目标、事实、未知问题、用户模型、可复用框架、Agent 策略与工具规范，便于与 Agent 持续协作。"
+        "en": "A lightweight, pure-Markdown project organizer folder to drop into any repo for human-agent collaboration: goals, facts, unknowns, observations about the user, reusable playbooks, agent policy, and tool specs.",
+        "zh-Hant": "可注入任何 repo 的輕量純 Markdown 專案組織框架，涵蓋目標、事實、未知問題、對使用者的觀察、可重用的 Playbook、Agent 政策與工具規格，方便與 Agent 持續協作。",
+        "zh-Hans": "可注入任何 repo 的轻量纯 Markdown 项目组织框架，涵盖目标、事实、未知问题、对用户的观察、可复用的 Playbook、Agent 策略与工具规范，便于与 Agent 持续协作。"
       },
       "source": "data/Toolkit/resources/project-organizer/README.md",
       "reference": "Ludwig",
@@ -339,12 +339,12 @@
           "label": "unknown/open-questions.md"
         },
         {
-          "path": "model/user-context.md",
-          "label": "model/user-context.md"
+          "path": "user/observations.md",
+          "label": "user/observations.md"
         },
         {
-          "path": "frameworks/framework-template.md",
-          "label": "frameworks/framework-template.md"
+          "path": "playbooks/playbook-template.md",
+          "label": "playbooks/playbook-template.md"
         },
         {
           "path": "agent/policy.md",

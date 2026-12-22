@@ -8,7 +8,7 @@
 | --- | --- | --- | --- |
 | `build_dashboard` | Parse YAML frontmatter in `../goals/` and regenerate `../goals/dashboard.md` deterministically | `../goals/**/*.md` | `../goals/dashboard.md` |
 | `check_organizer` | Validate frontmatter schema, broken internal links, and stale `in-progress` goals | `../` | Exit code + diagnostic report |
-| `sync_external` | Optional bridge for syncing `../facts/` with a knowledge base (e.g., Nexus) or `../model/` with a review system (e.g., Mentorion) | `../facts/`, `../model/` | Sync log / external refs |
+| `sync_external` | Optional bridge for syncing `../facts/` with a knowledge base (e.g., Nexus) or `../user/` with a review system (e.g., Mentorion) | `../facts/`, `../user/` | Sync log / external refs |
 
 ## Conventions
 
