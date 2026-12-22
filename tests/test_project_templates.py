@@ -67,11 +67,14 @@ class TestProjectTemplates(unittest.TestCase):
             self.run_py(lab, "-m", "Pipeline.run", "Feature", candidate, "example")
 
         use, pipeline = os.path.join("StageB", "Family", "baseline"), os.path.join(app, "Feature")
-        os.makedirs(os.path.join(pipeline, "nodes", use))
+        os.makedirs(os.path.join(pipeline, "nodes", "StageB"))
         for name in ("node.py", "model.py"):
-            shutil.copy(os.path.join(lab, use, name), os.path.join(pipeline, "nodes", use))
-        shutil.copytree(os.path.join(lab, use, "runs", "example", "checkpoints"), os.path.join(app, "models", use, "example"))
-        shutil.copy(os.path.join(lab, "Pipeline", "Feature", "candidate", "pipeline.json"), pipeline)
+            shutil.copy(os.path.join(lab, use, name), os.path.join(pipeline, "nodes", "StageB"))
+        shutil.copytree(os.path.join(lab, use, "runs", "example", "checkpoints"), os.path.join(app, "models", "example"))
+        with open(os.path.join(lab, "Pipeline", "Feature", "candidate", "pipeline.json"), encoding="utf-8") as f:
+            adopted = f.read().replace("/Family/baseline", "")
+        with open(os.path.join(pipeline, "pipeline.json"), "w", encoding="utf-8") as f:
+            f.write(adopted)
         self.assertEqual(json.loads(self.run_py(app, "cli.py", "Feature", "example-request.json")), "hello")
         self.run_py(lab, "-m", "Pipeline.run", "Feature", "app", "example", "--run", "adopted")
         table = self.run_py(lab, "-m", "core.compare", "example", RUN.format("candidate", "main"), RUN.format("app", "adopted"))
@@ -83,7 +86,7 @@ class TestProjectTemplates(unittest.TestCase):
         def ignored(path):
             return subprocess.run(["git", "check-ignore", "-q", path], cwd=root).returncode == 0
         run = "experiments/StageB/Family/baseline/runs/r/"
-        weights = "app/models/StageB/Family/baseline/r/"
+        weights = "app/models/r/"
         for path in (run + "checkpoints/best.json", run + "train/log", "experiments/cache/x", "experiments/data/mine/test.json", weights + "best.pt"):
             self.assertTrue(ignored(path), path)
         for path in (run + "settings.json", run + "validation/s/metrics.json", "experiments/data/example/test.json",

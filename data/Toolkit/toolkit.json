@@ -603,8 +603,8 @@
           "label": "core/runner.py"
         },
         {
-          "path": "Feature/nodes/StageA/Family/baseline/node.py",
-          "label": "Feature/nodes/StageA/Family/baseline/node.py"
+          "path": "Feature/nodes/StageA/node.py",
+          "label": "Feature/nodes/StageA/node.py"
         },
         {
           "path": "Feature/pipeline.json",

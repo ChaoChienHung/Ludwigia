@@ -96,7 +96,7 @@ When an `app/` folder sits beside this one:
 
 - Experiments use the app's own runner, `app/core/runner.py`. You can then delete `Pipeline/core/runner.py` and the fallback import in `Pipeline/run.py`.
 - The candidate name `app` means the pipeline in use. It runs with only the app's nodes and models, so it measures what ships. Use it as the baseline.
-- To adopt a candidate, copy its files as described in the app's README, then run `app` again and confirm that it scores the same.
+- To adopt a candidate, copy its files as described in the app's README. The app names each node after its step, without family and variant, because it holds only the chosen one. Then run `app` again and confirm that it scores the same.
 
 ## In an existing repository
 

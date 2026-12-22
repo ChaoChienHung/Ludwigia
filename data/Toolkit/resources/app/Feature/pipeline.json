@@ -1,6 +1,6 @@
 {
   "nodes": {
-    "a": { "use": "StageA/Family/baseline" }
+    "a": { "use": "StageA" }
   },
   "output": "a"
 }

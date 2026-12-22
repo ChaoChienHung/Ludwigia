@@ -1,8 +1,8 @@
 # Models
 
-Weights used by the app. Features that use the same run share one copy.
+Weights used by the app. Features that use the same weights share one copy.
 
-One folder per adopted run: `models/<Stage>/<Family>/<variant>/<run>/`, holding that run's weights. Git ignores everything in it except `release.json`, which keeps the origin traceable.
+One folder per set of weights, `models/<name>/`, with any clear name. Git ignores everything in it except `release.json`, which keeps the origin traceable.
 
 ```json
 {
@@ -16,4 +16,4 @@ One folder per adopted run: `models/<Stage>/<Family>/<variant>/<run>/`, holding 
 }
 ```
 
-A node whose settings contain `"run": "<run>"` finds this folder in `params["weights"]`.
+A node whose settings contain `"run": "<name>"` finds this folder in `params["weights"]`.
