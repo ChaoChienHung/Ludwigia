@@ -1,6 +1,6 @@
 # Experiments
 
-> (Template note — remove before saving: Put this folder in your repository as `experiments/`. It works alone, or beside the App template. `StageA`, `StageB`, `Family`, and `Feature` are placeholders: rename them to your own, such as `Retrieval/BM25/` and `Pipeline/Search/`. The code inside is only a tiny runnable example. Python 3.9+, no packages.)
+> (Template note — remove before saving: Experiment Framework is self-contained. Use it as a project of its own, or as `experiments/` in an existing repository, where it pairs with App Framework. `StageA`, `StageB`, `Family`, and `Feature` are placeholders: rename them to your own, such as `Retrieval/BM25/` and `Pipeline/Search/`. The code inside is only a tiny runnable example. Python 3.9+, no packages.)
 
 Compare methods on the same cases with the same scoring.
 
@@ -11,7 +11,7 @@ experiments/
 │   └── <Family>/               # one method: README, INSIGHT, Experiment-log
 │       └── <variant>/          # one implementation: code, node.py, tests/, runs/
 ├── Pipeline/                   # whole pipelines, laid out like a stage
-│   ├── core/pipeline.py        # runs a pipeline
+│   ├── core/runner.py          # runs a pipeline
 │   └── <Feature>/              # README, INSIGHT, Experiment-log
 │       └── <candidate>/        # pipeline.json, README, runs/
 └── data/<set>/{train,validation,test}.json
@@ -94,7 +94,7 @@ Reopening a run with different settings is refused. For long training, extend `c
 
 When an `app/` folder sits beside this one:
 
-- Experiments use the app's own runner, `app/core/pipeline.py`. You can then delete `Pipeline/core/pipeline.py` and the fallback import in `Pipeline/run.py`.
+- Experiments use the app's own runner, `app/core/runner.py`. You can then delete `Pipeline/core/runner.py` and the fallback import in `Pipeline/run.py`.
 - The candidate name `app` means the pipeline in use. It runs with only the app's nodes and models, so it measures what ships. Use it as the baseline.
 - To adopt a candidate, copy its files as described in the app's README, then run `app` again and confirm that it scores the same.
 

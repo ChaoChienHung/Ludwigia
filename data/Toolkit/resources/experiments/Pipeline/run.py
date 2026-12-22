@@ -14,9 +14,9 @@ from core.runs import Run
 from core.scoring import keep, score
 
 if HAS_APP:  # one runner for both, so what is measured is what ships
-    from app.core.pipeline import PipelineError, Runner, feature, plan
+    from app.core.runner import PipelineError, Runner, feature, plan
 else:
-    from Pipeline.core.pipeline import PipelineError, Runner, feature, plan
+    from Pipeline.core.runner import PipelineError, Runner, feature, plan
 
 
 def open_candidate(name, candidate, cache=None):

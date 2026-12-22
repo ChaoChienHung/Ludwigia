@@ -6,5 +6,5 @@
 
 - **Request**: `{"input": text}`
 - **Result**: text
-- **Pipeline**: [pipeline.json](pipeline/pipeline.json)
+- **Pipeline**: [pipeline.json](pipeline.json)
 - **Adopted from**: [run, date, and score]

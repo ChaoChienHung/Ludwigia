@@ -60,17 +60,17 @@ class TestProjectTemplates(unittest.TestCase):
         root = self.unpack("experiments", "app")
         lab, app = os.path.join(root, "experiments"), os.path.join(root, "app")
         # The app's runner is used, so the bundled copy can go, as README.md says.
-        os.remove(os.path.join(lab, "Pipeline", "core", "pipeline.py"))
+        os.remove(os.path.join(lab, "Pipeline", "core", "runner.py"))
         self.run_py(lab, "-m", "unittest", "discover", "-s", ".", "-t", ".")
         self.run_py(lab, "-m", "StageB.Family.baseline.train", "--run", "example")
         for candidate in ("app", "candidate"):
             self.run_py(lab, "-m", "Pipeline.run", "Feature", candidate, "example")
 
-        use, pipeline = os.path.join("StageB", "Family", "baseline"), os.path.join(app, "Feature", "pipeline")
+        use, pipeline = os.path.join("StageB", "Family", "baseline"), os.path.join(app, "Feature")
         os.makedirs(os.path.join(pipeline, "nodes", use))
         for name in ("node.py", "model.py"):
             shutil.copy(os.path.join(lab, use, name), os.path.join(pipeline, "nodes", use))
-        shutil.copytree(os.path.join(lab, use, "runs", "example", "checkpoints"), os.path.join(pipeline, "models", use, "example"))
+        shutil.copytree(os.path.join(lab, use, "runs", "example", "checkpoints"), os.path.join(app, "models", use, "example"))
         shutil.copy(os.path.join(lab, "Pipeline", "Feature", "candidate", "pipeline.json"), pipeline)
         self.assertEqual(json.loads(self.run_py(app, "cli.py", "Feature", "example-request.json")), "hello")
         self.run_py(lab, "-m", "Pipeline.run", "Feature", "app", "example", "--run", "adopted")
@@ -83,11 +83,11 @@ class TestProjectTemplates(unittest.TestCase):
         def ignored(path):
             return subprocess.run(["git", "check-ignore", "-q", path], cwd=root).returncode == 0
         run = "experiments/StageB/Family/baseline/runs/r/"
-        weights = "app/Feature/pipeline/models/StageB/Family/baseline/r/"
+        weights = "app/models/StageB/Family/baseline/r/"
         for path in (run + "checkpoints/best.json", run + "train/log", "experiments/cache/x", "experiments/data/mine/test.json", weights + "best.pt"):
             self.assertTrue(ignored(path), path)
         for path in (run + "settings.json", run + "validation/s/metrics.json", "experiments/data/example/test.json",
-                     "experiments/core/data.py", weights + "release.json", "app/Feature/pipeline/models/README.md"):
+                     "experiments/core/data.py", weights + "release.json", "app/models/README.md"):
             self.assertFalse(ignored(path), path)
 
 

@@ -1,4 +1,6 @@
-# Released models
+# Models
+
+Weights used by the app. Features that use the same run share one copy.
 
 One folder per adopted run: `models/<Stage>/<Family>/<variant>/<run>/`, holding that run's weights. Git ignores everything in it except `release.json`, which keeps the origin traceable.
 

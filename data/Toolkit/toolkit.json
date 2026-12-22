@@ -361,14 +361,14 @@
       "kind": "template",
       "category": "workflow",
       "title": {
-        "en": "Experiments Folder",
-        "zh-Hant": "實驗範本",
-        "zh-Hans": "实验模板"
+        "en": "Experiment Framework",
+        "zh-Hant": "實驗框架",
+        "zh-Hans": "实验框架"
       },
       "summary": {
-        "en": "A runnable experiments/ folder: study each variant on its own, then compare whole pipelines on the same cases. Works alone or beside the App template.",
-        "zh-Hant": "可直接執行的 experiments/ 資料夾：每個變體可以獨立實驗，再用同一批題目比較整條鏈路。可單獨使用，也能搭配應用範本。",
-        "zh-Hans": "可直接运行的 experiments/ 文件夹：每个变体可以独立实验，再用同一批题目比较整条链路。可单独使用，也能搭配应用模板。"
+        "en": "A self-contained setup for comparing methods: study each variant on its own, connect variants into pipelines, and judge them all on the same cases. Runs with Python alone and pairs with App Framework.",
+        "zh-Hant": "用來比較不同方法的完整架構：每個變體可以獨立實驗，也能接成鏈路，再用同一批題目評分。只需要 Python 就能執行，也可以搭配應用框架。",
+        "zh-Hans": "用来比较不同方法的完整架构：每个变体可以独立实验，也能接成链路，再用同一批题目评分。只需要 Python 就能运行，也可以搭配应用框架。"
       },
       "source": "data/Toolkit/resources/experiments/README.md",
       "reference": "Ludwig",
@@ -435,8 +435,8 @@
           "label": "Pipeline/__init__.py"
         },
         {
-          "path": "data/Toolkit/resources/app/core/pipeline.py",
-          "label": "Pipeline/core/pipeline.py"
+          "path": "data/Toolkit/resources/app/core/runner.py",
+          "label": "Pipeline/core/runner.py"
         },
         {
           "path": "Pipeline/Feature/baseline/pipeline.json",
@@ -553,14 +553,14 @@
       "kind": "template",
       "category": "workflow",
       "title": {
-        "en": "App Folder",
-        "zh-Hant": "應用範本",
-        "zh-Hans": "应用模板"
+        "en": "App Framework",
+        "zh-Hant": "應用框架",
+        "zh-Hans": "应用框架"
       },
       "summary": {
-        "en": "A runnable app/ folder: several features in one app, each with its own pipeline, sharing one core. Works alone or beside the Experiments template.",
-        "zh-Hant": "可直接執行的 app/ 資料夾：一個應用可以有多個功能，各有自己的鏈路，並共用 core/。可單獨使用，也能搭配實驗範本。",
-        "zh-Hans": "可直接运行的 app/ 文件夹：一个应用可以有多个功能，各有自己的链路，并共用 core/。可单独使用，也能搭配实验模板。"
+        "en": "A self-contained base for an app with several features: each feature has its own pipeline, and all of them share one core. Runs with Python alone and pairs with Experiment Framework.",
+        "zh-Hant": "一個應用、多個功能的完整架構：每個功能有自己的鏈路，並共用同一個核心。只需要 Python 就能執行，也可以搭配實驗框架。",
+        "zh-Hans": "一个应用、多个功能的完整架构：每个功能有自己的链路，并共用同一个核心。只需要 Python 就能运行，也可以搭配实验框架。"
       },
       "source": "data/Toolkit/resources/app/README.md",
       "reference": "Ludwig",
@@ -599,28 +599,28 @@
           "label": "core/__init__.py"
         },
         {
-          "path": "core/pipeline.py",
-          "label": "core/pipeline.py"
+          "path": "core/runner.py",
+          "label": "core/runner.py"
         },
         {
-          "path": "Feature/pipeline/models/README.md",
-          "label": "Feature/pipeline/models/README.md"
+          "path": "Feature/nodes/StageA/Family/baseline/node.py",
+          "label": "Feature/nodes/StageA/Family/baseline/node.py"
         },
         {
-          "path": "Feature/pipeline/nodes/StageA/Family/baseline/node.py",
-          "label": "Feature/pipeline/nodes/StageA/Family/baseline/node.py"
-        },
-        {
-          "path": "Feature/pipeline/pipeline.json",
-          "label": "Feature/pipeline/pipeline.json"
+          "path": "Feature/pipeline.json",
+          "label": "Feature/pipeline.json"
         },
         {
           "path": "Feature/README.md",
           "label": "Feature/README.md"
         },
         {
-          "path": "tests/test_pipeline.py",
-          "label": "tests/test_pipeline.py"
+          "path": "models/README.md",
+          "label": "models/README.md"
+        },
+        {
+          "path": "tests/test_runner.py",
+          "label": "tests/test_runner.py"
         }
       ]
     },
