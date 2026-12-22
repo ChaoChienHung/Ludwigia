@@ -10,6 +10,13 @@
 
 ## 待作者驗收（Awaiting review）
 
+- [ ] 2026-12-23 Toolkit 種類 Reference 改為 Script
+    - 已完成：
+        - [x] 沒有任何條目的 `reference` 種類換成 `script`（可直接執行的檔案），`check_docs.py` 由 Template 移入，標題改為「文件檢查器」；檔名不變，因為多個 repo 都在使用。
+        - [x] 同步 `README.md`、`docs/specs/system-spec.md`、`docs/design/labs-and-toolkit-design.md`、`docs/guide/toolkit-authoring-guide.md` 與測試。
+    - 驗證：完整測試、瀏覽器檢查 Script 篩選與條目。
+    - Review 重點：條目的來源欄位仍叫 `reference`，與種類無關，沒有改動。
+
 - [ ] 2026-12-22 Toolkit「實驗與應用專案範本」
     - 已完成：
         - [x] 新增 `data/Toolkit/resources/experiment-app/` 並登錄 `toolkit.json`：`experiments/` 採 Kuriyo 的排法（階段 → 家族 → 變體；功能 → 候選鏈路），`app/` 每個功能只放選定的一份 DAG，兩邊共用同一支執行程式；內附一個可訓練的範例變體；`Experiment-log.md` 與 `INSIGHT.md` 直接引用既有範本。

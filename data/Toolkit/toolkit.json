@@ -101,17 +101,17 @@
     },
     {
       "id": "check-docs-tool",
-      "kind": "template",
+      "kind": "script",
       "category": "workflow",
       "title": {
-        "en": "check_docs.py",
-        "zh-Hant": "check_docs.py",
-        "zh-Hans": "check_docs.py"
+        "en": "Docs Checker",
+        "zh-Hant": "文件檢查器",
+        "zh-Hans": "文档检查器"
       },
       "summary": {
-        "en": "A stdlib Python checker to drop into any repo's tools/: broken relative doc links, leftover template placeholders, AGENTS.md / HANDOFF.md size limits, and checked TODO items with open sub-items.",
-        "zh-Hant": "可直接放進任何 repo `tools/` 的 Python stdlib 檢查器：失效的文件相對連結、殘留的範本 placeholder、AGENTS.md／HANDOFF.md 大小上限，以及父項已勾但子項未完成的 TODO。",
-        "zh-Hans": "可直接放进任何 repo `tools/` 的 Python stdlib 检查器：失效的文档相对链接、残留的模板 placeholder、AGENTS.md／HANDOFF.md 大小上限，以及父项已勾但子项未完成的 TODO。"
+        "en": "check_docs.py, a stdlib Python checker to drop into any repo's tools/: broken relative doc links, leftover template placeholders, AGENTS.md / HANDOFF.md size limits, and checked TODO items with open sub-items.",
+        "zh-Hant": "check_docs.py，可直接放進任何 repo `tools/` 的 Python stdlib 檢查器：失效的文件相對連結、殘留的範本 placeholder、AGENTS.md／HANDOFF.md 大小上限，以及父項已勾但子項未完成的 TODO。",
+        "zh-Hans": "check_docs.py，可直接放进任何 repo `tools/` 的 Python stdlib 检查器：失效的文档相对链接、残留的模板 placeholder、AGENTS.md／HANDOFF.md 大小上限，以及父项已勾但子项未完成的 TODO。"
       },
       "source": "data/Toolkit/resources/check_docs.py",
       "reference": "Ludwig",

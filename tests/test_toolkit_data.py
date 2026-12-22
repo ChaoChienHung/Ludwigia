@@ -40,7 +40,7 @@ class TestToolkitData(unittest.TestCase):
         for item in self.data["items"]:
             label = item["id"]
             self.assertRegex(label, r"^[a-z0-9]+(?:-[a-z0-9]+)*$", "ids are used as DOM ids and download names")
-            self.assertIn(item.get("kind"), {"prompt", "skill", "template", "reference"}, label)
+            self.assertIn(item.get("kind"), {"prompt", "skill", "template", "script"}, label)
             self.assertIn(item.get("category"), category_ids, label)
             if item.get("format") is not None:
                 self.assertIn(item.get("format"), {"text", "artifact"}, label)

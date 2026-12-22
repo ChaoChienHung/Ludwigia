@@ -20,7 +20,7 @@ class TestToolkitArchive(unittest.TestCase):
                 label = lambda f: f if isinstance(f, str) else f.get("label", f["path"])
                 is_lang_set = len(files) > 1 and all(isinstance(f, dict) and f.get("lang") for f in files)
                 fmt = item.get("format") or (
-                    "artifact" if item["kind"] in {"skill", "template"} or (len(files) > 1 and not is_lang_set) else "text"
+                    "artifact" if item["kind"] in {"skill", "template", "script"} or (len(files) > 1 and not is_lang_set) else "text"
                 )
                 has_bundle = fmt == "artifact" and (
                     item["kind"] == "skill"
