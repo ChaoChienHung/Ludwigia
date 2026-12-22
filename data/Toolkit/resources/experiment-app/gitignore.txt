@@ -1,0 +1,10 @@
+__pycache__/
+.DS_Store
+# Weights are large; data, per-case results, and caches may be private
+app/models/**/weights/
+experiments/data/*
+!experiments/data/example/
+experiments/runs/
+experiments/cache/
+experiments/models/
+experiments/methods/**/runs/
