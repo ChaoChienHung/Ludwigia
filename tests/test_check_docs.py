@@ -20,12 +20,12 @@ class TestCheckDocs(unittest.TestCase):
         report = "\n".join(f"{p.relative_to(root)}:{n}: {m}" for p, n, m in errors)
         self.assertEqual(errors, [], "python3 tools/check_docs.py reports:\n" + report)
 
-    def test_toolkit_copy_matches_tool(self):
-        # The Toolkit resource is what other repos download; tools/ is the copy this repo runs.
+    def test_blueprint_copy_matches_tool(self):
+        # The blueprint is what other repos download; tools/ is the copy this repo runs.
         root = Path(__file__).resolve().parents[1]
-        self.assertEqual((root / "data/Toolkit/resources/check_docs.py").read_bytes(),
+        self.assertEqual((root / "blueprints/docs-checker/implementations/python/check_docs.py").read_bytes(),
                          (root / "tools/check_docs.py").read_bytes(),
-                         "copy tools/check_docs.py to data/Toolkit/resources/check_docs.py")
+                         "copy tools/check_docs.py to blueprints/docs-checker/implementations/python/check_docs.py")
 
 
 if __name__ == "__main__":

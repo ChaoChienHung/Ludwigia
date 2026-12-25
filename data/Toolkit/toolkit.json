@@ -101,7 +101,7 @@
     },
     {
       "id": "check-docs-tool",
-      "kind": "script",
+      "kind": "blueprint",
       "category": "workflow",
       "title": {
         "en": "Docs Checker",
@@ -113,7 +113,125 @@
         "zh-Hant": "check_docs.py，可直接放進任何 repo `tools/` 的 Python stdlib 檢查器：失效的文件相對連結、殘留的範本 placeholder、AGENTS.md／HANDOFF.md 大小上限，以及父項已勾但子項未完成的 TODO。",
         "zh-Hans": "check_docs.py，可直接放进任何 repo `tools/` 的 Python stdlib 检查器：失效的文档相对链接、残留的模板 placeholder、AGENTS.md／HANDOFF.md 大小上限，以及父项已勾但子项未完成的 TODO。"
       },
-      "source": "data/Toolkit/resources/check_docs.py",
+      "source": "blueprints/docs-checker/DESCRIPTION.md",
+      "files": [
+        "DESCRIPTION.md",
+        "implementations/python/check_docs.py"
+      ],
+      "reference": "Ludwig",
+      "verified_with": null,
+      "verified_at": null,
+      "status": "active",
+      "replaced_by": null
+    },
+    {
+      "id": "markdown-viewer",
+      "kind": "blueprint",
+      "category": "site-building",
+      "title": {
+        "en": "Markdown Viewer",
+        "zh-Hant": "Markdown Viewer",
+        "zh-Hans": "Markdown Viewer"
+      },
+      "summary": {
+        "en": "Show Markdown safely: LaTeX, scrolling tables, code, images, SVG and HTML figures that open full screen. Optional highlights and editing. Includes a framework-free TypeScript version.",
+        "zh-Hant": "安全地顯示 Markdown：LaTeX、可捲動表格、程式碼，以及能放大的圖片、SVG 與 HTML 圖；可選用畫重點和編輯。附不綁框架的 TypeScript 實作。",
+        "zh-Hans": "安全地显示 Markdown：LaTeX、可滚动表格、代码，以及能放大的图片、SVG 与 HTML 图；可选用画重点和编辑。附不绑框架的 TypeScript 实现。"
+      },
+      "source": "blueprints/markdown-viewer/DESCRIPTION.md",
+      "files": [
+        "DESCRIPTION.md",
+        "implementations/typescript/cases.test.ts",
+        "implementations/typescript/editor.ts",
+        "implementations/typescript/highlight.ts",
+        "implementations/typescript/highlights.ts",
+        "implementations/typescript/parse.ts",
+        "implementations/typescript/render.ts",
+        "implementations/typescript/style.css",
+        "implementations/typescript/viewer.ts"
+      ],
+      "reference": "Ludwig",
+      "verified_with": null,
+      "verified_at": null,
+      "status": "active",
+      "replaced_by": null
+    },
+    {
+      "id": "bm25-search",
+      "kind": "blueprint",
+      "category": "site-building",
+      "title": {
+        "en": "BM25 Search",
+        "zh-Hant": "BM25 搜尋",
+        "zh-Hans": "BM25 搜索"
+      },
+      "summary": {
+        "en": "Find the most relevant Markdown sections by keyword, offline, in Chinese and English. A good first choice. Stdlib Python.",
+        "zh-Hant": "離線用關鍵字找出最相關的 Markdown 段落，中英文都能用；第一次加入搜尋時建議從這份開始。只用 Python 標準函式庫。",
+        "zh-Hans": "离线用关键字找出最相关的 Markdown 段落，中英文都能用；第一次加入搜索时建议从这份开始。只用 Python 标准库。"
+      },
+      "source": "blueprints/bm25-search/DESCRIPTION.md",
+      "files": [
+        "DESCRIPTION.md",
+        "implementations/python/bm25_search.py",
+        "implementations/python/search_text.py",
+        "implementations/python/test_cases.py"
+      ],
+      "reference": "Ludwig",
+      "verified_with": null,
+      "verified_at": null,
+      "status": "active",
+      "replaced_by": null
+    },
+    {
+      "id": "tfidf-search",
+      "kind": "blueprint",
+      "category": "site-building",
+      "title": {
+        "en": "TF-IDF Search",
+        "zh-Hant": "TF-IDF 搜尋",
+        "zh-Hans": "TF-IDF 搜索"
+      },
+      "summary": {
+        "en": "Measure how alike two sections are, for related articles or near-duplicates. Same input and output as BM25 Search.",
+        "zh-Hant": "比較兩段內容有多像，適合找相關文章或重複內容；輸入與輸出和 BM25 搜尋相同。",
+        "zh-Hans": "比较两段内容有多像，适合找相关文章或重复内容；输入与输出和 BM25 搜索相同。"
+      },
+      "source": "blueprints/tfidf-search/DESCRIPTION.md",
+      "files": [
+        "DESCRIPTION.md",
+        "implementations/python/search_text.py",
+        "implementations/python/test_cases.py",
+        "implementations/python/tfidf_search.py"
+      ],
+      "reference": "Ludwig",
+      "verified_with": null,
+      "verified_at": null,
+      "status": "active",
+      "replaced_by": null
+    },
+    {
+      "id": "hybrid-search",
+      "kind": "blueprint",
+      "category": "site-building",
+      "title": {
+        "en": "Hybrid Search",
+        "zh-Hant": "Hybrid 搜尋",
+        "zh-Hans": "Hybrid 搜索"
+      },
+      "summary": {
+        "en": "Merge BM25 with semantic vectors to also find text that uses different words. Bring your own embedding model.",
+        "zh-Hant": "合併 BM25 與語意向量，用詞不同也找得到；向量模型由專案自備。",
+        "zh-Hans": "合并 BM25 与语义向量，用词不同也找得到；向量模型由项目自备。"
+      },
+      "source": "blueprints/hybrid-search/DESCRIPTION.md",
+      "files": [
+        "DESCRIPTION.md",
+        "implementations/python/bm25_search.py",
+        "implementations/python/hybrid_search.py",
+        "implementations/python/search_text.py",
+        "implementations/python/test_cases.py"
+      ],
       "reference": "Ludwig",
       "verified_with": null,
       "verified_at": null,

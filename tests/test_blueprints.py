@@ -1,6 +1,9 @@
-"""Blueprints follow the DESCRIPTION.md template, and every feature and boundary has a case."""
+"""Blueprints follow the DESCRIPTION.md template, every feature and boundary has a case, and implementations pass theirs."""
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 import re
+import subprocess
+import sys
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -29,6 +32,28 @@ class TestBlueprints(unittest.TestCase):
                 ids = [case for case, _ in cases]
                 self.assertEqual(ids, [f"C{n:02d}" for n in range(1, len(ids) + 1)])
                 self.assertIn(f"](" + f"{folder.name}/DESCRIPTION.md)", (ROOT / "blueprints/README.md").read_text(encoding="utf-8"))
+
+    def test_shared_search_code_is_identical(self):
+        # Each search blueprint carries its own copy so its folder works alone.
+        for name in ("search_text.py", "bm25_search.py"):
+            copies = {p.read_bytes() for p in (ROOT / "blueprints").glob(f"*/implementations/python/{name}")}
+            self.assertEqual(len(copies), 1, f"copy {name} to every search blueprint")
+
+    def test_implementations_pass_their_cases(self):
+        runs = [([sys.executable, "-B", "-m", "unittest", p.stem], p.parent)
+                for p in (ROOT / "blueprints").glob("*/implementations/python/test_cases.py")]
+        flag = "--experimental-strip-types"
+        if subprocess.run(["node", flag, "-e", "0"], capture_output=True).returncode == 0:
+            runs += [(["node", flag, "--no-warnings", "--test", p.name], p.parent)
+                     for p in (ROOT / "blueprints").glob("*/implementations/typescript/*.test.ts")]
+        else:
+            print("TypeScript blueprint cases skipped: they need Node 22.6 or later", file=sys.stderr)
+        self.assertTrue(runs)
+        run = lambda job: subprocess.run(job[0], cwd=job[1], capture_output=True, text=True, encoding="utf-8")
+        with ThreadPoolExecutor() as pool:
+            for (_, folder), result in zip(runs, pool.map(run, runs)):
+                with self.subTest(folder=str(folder.relative_to(ROOT))):
+                    self.assertEqual(result.returncode, 0, result.stdout[-3000:] + result.stderr[-3000:])
 
 
 if __name__ == "__main__":

@@ -30,4 +30,17 @@ blueprints/<name>/
 
 ## 目錄
 
-- [markdown-viewer](markdown-viewer/DESCRIPTION.md)：顯示 Markdown、LaTeX、表格、程式碼、圖片、SVG 與 HTML；可選用畫重點和編輯。目前只有規格，還沒有實作。
+- **顯示內容**
+  - [markdown-viewer](markdown-viewer/DESCRIPTION.md)：顯示 Markdown、LaTeX、表格、程式碼、圖片、SVG 與 HTML；可選用畫重點和編輯。附 TypeScript 實作。
+
+- **搜尋**（輸入、輸出與斷詞都相同，可以互換；怎麼選見 [bm25-search](bm25-search/DESCRIPTION.md#該選哪一個)）
+  - [bm25-search](bm25-search/DESCRIPTION.md)：用關鍵字找最相關的段落。附 Python 實作。
+  - [tfidf-search](tfidf-search/DESCRIPTION.md)：比較兩段內容有多像。附 Python 實作。
+  - [hybrid-search](hybrid-search/DESCRIPTION.md)：合併 BM25 與語意向量。附 Python 實作，向量模型由專案自備。
+
+- **檢查**
+  - [docs-checker](docs-checker/DESCRIPTION.md)：檢查文件的連結、範本殘留、大小與待辦清單。附 Python 實作。
+
+新增或移除檔案後，同步更新 `data/Toolkit/toolkit.json` 的檔案清單；所有 Blueprint 都會顯示在 Toolkit。
+
+三份搜尋各帶一份相同的 `search_text.py`，這樣任何一個資料夾都能單獨複製使用。修改時一起改，測試會檢查內容是否一致。

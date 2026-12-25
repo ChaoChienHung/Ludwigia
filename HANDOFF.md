@@ -14,10 +14,10 @@
 - 停點：repo 健檢修正（見下節）未 commit。`notes/mtgr/mtgr-zh-tw.html` 混有作者改動與新戳記，commit 時只提交戳記那幾行。
 - 工作區：`notes/mtgr/` 改動來源不明、`ludwigia-article-plan.md` 與 `notes/business-recsys-and-generative-retrieval-practice/` 含內部素材，三者都不提交。以 `git status --short` 核對。
 
-## 2026-12-25 Markdown Viewer 藍圖
+## 2026-12-25 藍圖
 
-- Status：`blueprints/`、`DESCRIPTION.md` 範本與 Toolkit 程式碼上色完成，見 `REVIEW.md`。`check_docs.py` 已修正長反引號區塊，其他 repo 的副本尚未更新。
-- Open Issues：Viewer 還沒有實作。搜尋藍圖拆法、Script 是否改成 Blueprint、因果鏈寫作規則、Nexus／Mentorion 的 Viewer 與離線搜尋，都待和作者討論。
+- Status：Viewer、BM25、TF-IDF、Hybrid 與文件檢查器都有規格和實作，Script 已併入 Blueprint；Mentorion、Nexus 已採用 Viewer，見 `REVIEW.md`。已 commit，尚未 push。
+- Open Issues：畫重點（O1）要先決定在 Mentorion／Nexus 怎麼儲存；其他 repo 的 `check_docs.py` 與 `persona.md` 尚未更新。
 
 ## 2026-12-15 Skill 讀取、文件檢查、巢狀 TODO
 
@@ -28,13 +28,6 @@
 
 - Status：`skills/task-orchestrator/` 新增、`multithread-conductor` 移除、`AGENTS.md` 直接列 `docs/`／`skills/` 觸發（已 push）。健檢修正：`.gitignore` 加 `secret.txt`、`.env` 並以 `tests/test_repo_hygiene.py` 守門（也禁止 `file://` 連結）；三份 docs 的本機絕對連結改相對；README 地圖補 `i18n/`、`scripts/`、`.githooks/`、`.github/`；Garden 開發入口路徑對齊部署頁；三個 Vite 原型移除未使用的 `GEMINI_API_KEY` 打包；`labs/GalaxyWhale.png` 去掉檔名空白；Projects 輪播 4 個 GIF 以 ffmpeg 轉 H.264 mp4（25.8 MB → 2.4 MB），改用 `<video autoplay muted loop playsinline>`，桌機與 375px 已驗證。
 - Open Issues：無。
-
-## 2026-12-04 Prompt 命名
-
-- Background：作者希望精簡並整合 Toolkit Prompt 庫（涵蓋閱讀、寫作、學習與分析工作流）。
-- Status：共 19 則 Prompt；`discussion-to-notes`（Note Extractor）與 `knowledge-scaffolding-review` 已納入因果邏輯鏈（`->`）規則。
-- Open Issues：無。
-- Next Steps：等待作者驗收 `REVIEW.md`。
 
 ## 2026-12-04 Toolkit 更新
 

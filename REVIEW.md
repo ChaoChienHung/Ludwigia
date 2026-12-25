@@ -10,9 +10,19 @@
 
 ## 待作者驗收（Awaiting review）
 
+- [ ] 2026-12-25 Viewer 實作、三份搜尋藍圖、Script 併入 Blueprint
+    - 已完成：
+        - [x] `blueprints/markdown-viewer/implementations/typescript/`：Mandatory 與三項 Optional 都有實作；Mentorion 與 Nexus 已採用。
+        - [x] `bm25-search`、`tfidf-search`、`hybrid-search` 三份藍圖與 Python 實作；輸入、輸出與斷詞相同。
+        - [x] Toolkit 種類 `script` 改為 `blueprint`；文件檢查器移到 `blueprints/docs-checker/`（取代下方「Reference 改為 Script」一項）。
+        - [x] 因果鏈寫作規則：`->` 只用在對作者說明，文章用完整句子或 SVG；寫入寫作指南、`docs/agents/persona.md` 與 Toolkit 範本。
+    - 驗證：各藍圖案例由 `tests.test_blueprints` 執行；完整測試；瀏覽器檢查示範頁（桌機、375px、深淺色）。
+    - 未驗證：真的手機觸控；Hybrid 只用測試用的向量函式，沒有接真的模型。
+    - Review 重點：Toolkit 的 Blueprint 條目是否好用；`persona.md` 只更新了 Ludwigia、Nexus、Nexus-Vault、Mentorion。
+
 - [ ] 2026-12-25 Markdown Viewer 藍圖、DESCRIPTION.md 範本與 Toolkit 程式碼上色
     - 已完成：
-        - [x] 新增 `blueprints/` 與 `blueprints/markdown-viewer/DESCRIPTION.md`：功能分 Mandatory／Optional，並寫明介面、安全邊界、案例與注意事項；還沒有實作。
+        - [x] 新增 `blueprints/` 與 `blueprints/markdown-viewer/DESCRIPTION.md`：功能分 Mandatory／Optional，並寫明介面、安全邊界、案例與注意事項。
         - [x] Toolkit 新增 `DESCRIPTION.md` 範本，共用欄位、Watchouts 與 Field Notes 沿用 Orbit Playbook 的寫法；Orbit 沒有改動。
         - [x] Toolkit 的程式檔加上語法上色與行號。
         - [x] `check_docs.py` 正確處理四個以上反引號的程式碼區塊，區塊裡的範例連結不再被誤報。

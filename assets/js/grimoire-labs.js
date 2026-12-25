@@ -19,7 +19,7 @@
       skillOne: 'Spell · Skill',
       skillDesc: (n) => `${n} skills for agents to follow.`,
       template: 'Patterns', templateOne: 'Pattern · Template', templateDesc: (n) => `${n} reusable templates.`,
-      script: 'Scripts', scriptOne: 'Script', scriptDesc: (n) => `${n} script${n === 1 ? '' : 's'} to run in any repo.`,
+      blueprint: 'Blueprints', blueprintOne: 'Blueprint', blueprintDesc: (n) => `${n} feature${n === 1 ? '' : 's'} with a spec and working code.`,
       reference: 'Reference',
       schools: 'Schools',
       all: 'All',
@@ -69,7 +69,7 @@
       skillOne: '法術 · Skill',
       skillDesc: (n) => `${n} 個給 Agent 遵循的 Skill。`,
       template: '範本', templateOne: '範本 · Template', templateDesc: (n) => `${n} 份可重用範本。`,
-      script: '腳本', scriptOne: '腳本 · Script', scriptDesc: (n) => `${n} 支可直接執行的腳本。`,
+      blueprint: '藍圖', blueprintOne: '藍圖 · Blueprint', blueprintDesc: (n) => `${n} 份附規格與程式的功能。`,
       reference: '參考資料',
       schools: '流派',
       all: '全部',
@@ -119,7 +119,7 @@
       skillOne: '法术 · Skill',
       skillDesc: (n) => `${n} 个给 Agent 遵循的 Skill。`,
       template: '模板', templateOne: '模板 · Template', templateDesc: (n) => `${n} 份可复用模板。`,
-      script: '脚本', scriptOne: '脚本 · Script', scriptDesc: (n) => `${n} 个可直接执行的脚本。`,
+      blueprint: '蓝图', blueprintOne: '蓝图 · Blueprint', blueprintDesc: (n) => `${n} 份附规格与程序的功能。`,
       reference: '参考资料',
       schools: '流派',
       all: '全部',
@@ -159,12 +159,12 @@
     en: {
       ...cipherText.en,
       kicker: 'Labs · Resources', title: 'Toolkit',
-      intro: 'Templates, scripts, prompts and skills I use or recommend. Organized into copy-ready text and structured file/folder artifacts.',
+      intro: 'Templates, blueprints, prompts and skills I use or recommend. Organized into copy-ready text and structured file/folder artifacts.',
       summaryKicker: 'Resource overview', summaryTitle: 'Browse the toolkit',
       summaryCaption: 'Choose a type and a purpose to narrow the collection.', totalSub: 'in this toolkit',
       prompt: 'Prompts', promptOne: 'Prompt', promptDesc: (n) => `${n} prompts for specific tasks.`,
       skill: 'Skills', skillOne: 'Skill', skillDesc: (n) => `${n} agent workflows.`,
-      template: 'Templates', templateOne: 'Template', script: 'Scripts', scriptOne: 'Script',
+      template: 'Templates', templateOne: 'Template', blueprint: 'Blueprints', blueprintOne: 'Blueprint',
       schools: 'Purpose', school: 'Purpose',
       formats: { text: 'Text', artifact: 'Artifact', archived: 'Archived' },
       open: 'Open', close: 'Close',
@@ -175,12 +175,12 @@
     'zh-Hant': {
       ...cipherText['zh-Hant'],
       kicker: 'Labs · 資源', title: '工具庫',
-      intro: '收錄可重用範本、腳本、Prompt 與 Skill。依種類與用途篩選，區分為純文字與 Artifact 兩類格式。',
+      intro: '收錄可重用範本、藍圖、Prompt 與 Skill。依種類與用途篩選，區分為純文字與 Artifact 兩類格式。',
       summaryKicker: '資源總覽', summaryTitle: '瀏覽工具庫',
       summaryCaption: '依種類與用途縮小範圍。', totalSub: '收錄於工具庫',
       prompt: 'Prompt', promptOne: 'Prompt', promptDesc: (n) => `${n} 則實用 Prompt。`,
       skill: 'Skill', skillOne: 'Skill', skillDesc: (n) => `${n} 份 Agent 工作流。`,
-      template: '範本', templateOne: '範本 · Template', script: '腳本', scriptOne: '腳本 · Script',
+      template: '範本', templateOne: '範本 · Template', blueprint: '藍圖', blueprintOne: '藍圖 · Blueprint',
       schools: '用途', school: '用途',
       formats: { text: '純文字', artifact: 'Artifact', archived: '已封存' },
       open: '展開', close: '收起',
@@ -191,12 +191,12 @@
     'zh-Hans': {
       ...cipherText['zh-Hans'],
       kicker: 'Labs · 资源', title: '工具库',
-      intro: '收录可复用模板、脚本、Prompt 与 Skill。按种类与用途筛选，区分为纯文本与 Artifact 两类格式。',
+      intro: '收录可复用模板、蓝图、Prompt 与 Skill。按种类与用途筛选，区分为纯文本与 Artifact 两类格式。',
       summaryKicker: '资源总览', summaryTitle: '浏览工具库',
       summaryCaption: '按种类与用途缩小范围。', totalSub: '收录于工具库',
       prompt: 'Prompt', promptOne: 'Prompt', promptDesc: (n) => `${n} 则实用 Prompt。`,
       skill: 'Skill', skillOne: 'Skill', skillDesc: (n) => `${n} 份 Agent 工作流。`,
-      template: '模板', templateOne: '模板 · Template', script: '脚本', scriptOne: '脚本 · Script',
+      template: '模板', templateOne: '模板 · Template', blueprint: '蓝图', blueprintOne: '蓝图 · Blueprint',
       schools: '用途', school: '用途',
       formats: { text: '纯文本', artifact: 'Artifact', archived: '已归档' },
       open: '展开', close: '收起',
@@ -206,7 +206,7 @@
     },
   };
 
-  const KIND_ICONS = { prompt: 'fa-solid fa-terminal', skill: 'fa-solid fa-list-check', template: 'fa-regular fa-file-lines', script: 'fa-solid fa-code' };
+  const KIND_ICONS = { prompt: 'fa-solid fa-terminal', skill: 'fa-solid fa-list-check', template: 'fa-regular fa-file-lines', blueprint: 'fa-solid fa-compass-drafting' };
   const ARCHIVED_ICON = 'fa-solid fa-box-archive';
 
   const state = {
@@ -282,7 +282,7 @@
   function resolveFormat(item, files) {
     if (item.format === 'text' || item.format === 'artifact') return item.format;
     const isLanguageSet = files.length > 1 && files.every((f) => f.lang);
-    return ['skill', 'template', 'script'].includes(item.kind) || (files.length > 1 && !isLanguageSet)
+    return ['skill', 'template', 'blueprint'].includes(item.kind) || (files.length > 1 && !isLanguageSet)
       ? 'artifact'
       : 'text';
   }
@@ -347,7 +347,7 @@
       statTile({ iconClass: KIND_ICONS.prompt, title: txt.prompt, desc: txt.promptDesc(count('prompt')), active: state.kind === 'prompt', onClick: toggleKind('prompt') }),
       statTile({ iconClass: KIND_ICONS.skill, title: txt.skill, desc: txt.skillDesc(count('skill')), active: state.kind === 'skill', onClick: toggleKind('skill') }),
       statTile({ iconClass: KIND_ICONS.template, title: txt.template, desc: txt.templateDesc(count('template')), active: state.kind === 'template', onClick: toggleKind('template') }),
-      statTile({ iconClass: KIND_ICONS.script, title: txt.script, desc: txt.scriptDesc(count('script')), active: state.kind === 'script', onClick: toggleKind('script') }),
+      statTile({ iconClass: KIND_ICONS.blueprint, title: txt.blueprint, desc: txt.blueprintDesc(count('blueprint')), active: state.kind === 'blueprint', onClick: toggleKind('blueprint') }),
     );
 
     const schools = root.querySelector('[data-grimoire-schools]');

@@ -50,5 +50,7 @@ REVIEW.md
 !skills/**/*.py
 # Toolkit resources are downloadable as they are, including nested *.py, tests/ and tools/.
 !data/Toolkit/resources/**
+# Toolkit also shows every blueprint file.
+!blueprints/**
 __pycache__/
 *.pyc

@@ -40,7 +40,7 @@ class TestToolkitData(unittest.TestCase):
         for item in self.data["items"]:
             label = item["id"]
             self.assertRegex(label, r"^[a-z0-9]+(?:-[a-z0-9]+)*$", "ids are used as DOM ids and download names")
-            self.assertIn(item.get("kind"), {"prompt", "skill", "template", "script"}, label)
+            self.assertIn(item.get("kind"), {"prompt", "skill", "template", "blueprint"}, label)
             self.assertIn(item.get("category"), category_ids, label)
             if item.get("format") is not None:
                 self.assertIn(item.get("format"), {"text", "artifact"}, label)
@@ -80,6 +80,8 @@ class TestToolkitData(unittest.TestCase):
                     self.assertRegex(source, r"^skills/[^/]+/SKILL\.md$", item["id"])
                 else:
                     self.assertTrue(source.startswith("data/Toolkit/"), item["id"])
+            elif item["kind"] == "blueprint":
+                self.assertRegex(source, r"^blueprints/[^/]+/DESCRIPTION\.md$", item["id"])
             elif item["kind"] == "prompt":
                 self.assertTrue(source.startswith("data/Toolkit/prompts/"), item["id"])
             else:
@@ -144,12 +146,12 @@ class TestToolkitData(unittest.TestCase):
         self.assertTrue(all(entry["path"] == entry["label"] for entry in ieee["files"]))
         self.assertEqual(urlparse(ieee["reference"]).hostname, "conferences.ieeeauthorcenter.ieee.org")
 
-    def test_skill_items_list_every_file_in_their_folder(self):
-        # The Toolkit page shows a skill as a folder tree built from `files`, so the list
-        # must cover the whole skill folder (SKILL.md, references/, scripts/, assets/, agents/).
+    def test_skills_and_blueprints_list_every_file_in_their_folder(self):
+        # The Toolkit page shows a skill or blueprint as a folder tree built from `files`, so the list
+        # must cover the whole folder (SKILL.md, references/, scripts/, assets/, agents/).
         for item in self.data["items"]:
             source = item.get("source", "")
-            if not source.startswith("skills/"):
+            if not source.startswith(("skills/", "blueprints/")):
                 continue
             root = os.path.join(REPO_ROOT, os.path.dirname(source))
             actual = sorted(
@@ -162,6 +164,11 @@ class TestToolkitData(unittest.TestCase):
             listed = [f if isinstance(f, str) else f["path"] for f in item.get("files", [])] or [os.path.basename(source)]
             with self.subTest(item=item["id"]):
                 self.assertEqual(sorted(listed), actual, f"{item['id']}: files must list every file in {os.path.dirname(source)}")
+
+    def test_every_blueprint_is_listed(self):
+        folders = {f"blueprints/{p}/DESCRIPTION.md" for p in os.listdir(os.path.join(REPO_ROOT, "blueprints"))
+                   if os.path.isdir(os.path.join(REPO_ROOT, "blueprints", p))}
+        self.assertEqual({i["source"] for i in self.data["items"] if i["kind"] == "blueprint"}, folders)
 
     def test_nojekyll_protects_frontmatter_markdown_sources(self):
         # Without .nojekyll at repo root, GitHub Pages runs Jekyll and converts YAML-frontmatter

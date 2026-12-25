@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Check a repository's agent-facing documentation. Python 3.8+ stdlib only.
 
-Portable: Ludwigia keeps the canonical copy at `tools/check_docs.py`; other repos
-copy it unchanged into their own `tools/`. Run from anywhere:
+Portable: this is the Python implementation of Ludwigia's `docs-checker` blueprint;
+repos copy it unchanged into their own `tools/`. Run from anywhere:
 
     python3 tools/check_docs.py            # check the repo this file lives in
     python3 tools/check_docs.py --root DIR # check another checkout
