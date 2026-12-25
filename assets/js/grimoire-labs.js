@@ -19,7 +19,7 @@
       skillOne: 'Spell · Skill',
       skillDesc: (n) => `${n} skills for agents to follow.`,
       template: 'Patterns', templateOne: 'Pattern · Template', templateDesc: (n) => `${n} reusable templates.`,
-      blueprint: 'Blueprints', blueprintOne: 'Blueprint', blueprintDesc: (n) => `${n} feature${n === 1 ? '' : 's'} with a spec and working code.`,
+      blueprint: 'Blueprints', blueprintOne: 'Blueprint', blueprintDesc: (n) => `${n} reusable feature${n === 1 ? '' : 's'}.`,
       reference: 'Reference',
       schools: 'Schools',
       all: 'All',
@@ -69,7 +69,7 @@
       skillOne: '法術 · Skill',
       skillDesc: (n) => `${n} 個給 Agent 遵循的 Skill。`,
       template: '範本', templateOne: '範本 · Template', templateDesc: (n) => `${n} 份可重用範本。`,
-      blueprint: '藍圖', blueprintOne: '藍圖 · Blueprint', blueprintDesc: (n) => `${n} 份附規格與程式的功能。`,
+      blueprint: '藍圖', blueprintOne: '藍圖 · Blueprint', blueprintDesc: (n) => `${n} 份可重用功能。`,
       reference: '參考資料',
       schools: '流派',
       all: '全部',
@@ -119,7 +119,7 @@
       skillOne: '法术 · Skill',
       skillDesc: (n) => `${n} 个给 Agent 遵循的 Skill。`,
       template: '模板', templateOne: '模板 · Template', templateDesc: (n) => `${n} 份可复用模板。`,
-      blueprint: '蓝图', blueprintOne: '蓝图 · Blueprint', blueprintDesc: (n) => `${n} 份附规格与程序的功能。`,
+      blueprint: '蓝图', blueprintOne: '蓝图 · Blueprint', blueprintDesc: (n) => `${n} 份可复用功能。`,
       reference: '参考资料',
       schools: '流派',
       all: '全部',
@@ -797,7 +797,10 @@
     row.append(el('h2', '', localized(item.title)));
     const badge = archivedBadge(item);
     if (badge) row.append(badge);
-    body.append(row, el('p', 'grimoire-entry-summary', localized(item.summary)));
+    const summary = el('p', 'grimoire-entry-summary');
+    // Text in backticks is shown as code; every part stays a text node.
+    localized(item.summary).split(/`([^`]+)`/).forEach((part, i) => summary.append(i % 2 ? el('code', '', part) : part));
+    body.append(row, summary);
     head.append(iconBox, body, icon('fa-solid fa-chevron-down grimoire-chevron'));
 
     head.addEventListener('click', () => {

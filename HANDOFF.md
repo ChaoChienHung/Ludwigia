@@ -16,8 +16,9 @@
 
 ## 2026-12-25 藍圖
 
-- Status：Viewer、BM25、TF-IDF、Hybrid 與文件檢查器都有規格和實作，Script 已併入 Blueprint；Mentorion、Nexus 已採用 Viewer，見 `REVIEW.md`。已 commit，尚未 push。
-- Open Issues：畫重點（O1）要先決定在 Mentorion／Nexus 怎麼儲存；其他 repo 的 `check_docs.py` 與 `persona.md` 尚未更新。
+- Status：Viewer、BM25、TF-IDF、Hybrid 與文件檢查器都有規格和實作，Script 已併入 Blueprint；Mentorion、Nexus 已採用 Viewer，見 `REVIEW.md`。已 push。
+- 決定（2026-12-26）：畫重點（O1）維持 Optional，Mentorion／Nexus 先不接。
+- Open Issues：其他 repo 的 `check_docs.py` 與 `persona.md` 尚未更新。
 
 ## 2026-12-15 Skill 讀取、文件檢查、巢狀 TODO
 

@@ -109,9 +109,9 @@
         "zh-Hans": "文档检查器"
       },
       "summary": {
-        "en": "check_docs.py, a stdlib Python checker to drop into any repo's tools/: broken relative doc links, leftover template placeholders, AGENTS.md / HANDOFF.md size limits, and checked TODO items with open sub-items.",
-        "zh-Hant": "check_docs.py，可直接放進任何 repo `tools/` 的 Python stdlib 檢查器：失效的文件相對連結、殘留的範本 placeholder、AGENTS.md／HANDOFF.md 大小上限，以及父項已勾但子項未完成的 TODO。",
-        "zh-Hans": "check_docs.py，可直接放进任何 repo `tools/` 的 Python stdlib 检查器：失效的文档相对链接、残留的模板 placeholder、AGENTS.md／HANDOFF.md 大小上限，以及父项已勾但子项未完成的 TODO。"
+        "en": "Check a repo's docs for broken relative links, leftover template placeholders, oversized `AGENTS.md` / `HANDOFF.md`, and TODO items checked before their sub-items. Includes a stdlib Python version.",
+        "zh-Hant": "檢查 repo 的文件：失效的相對連結、沒填完的範本欄位、過大的 `AGENTS.md`／`HANDOFF.md`，以及子項還沒完成就打勾的 TODO。附只用標準函式庫的 Python 實作。",
+        "zh-Hans": "检查 repo 的文档：失效的相对链接、没填完的模板字段、过大的 `AGENTS.md`／`HANDOFF.md`，以及子项还没完成就打勾的 TODO。附只用标准库的 Python 实现。"
       },
       "source": "blueprints/docs-checker/DESCRIPTION.md",
       "files": [
