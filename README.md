@@ -49,6 +49,7 @@ python3 -m http.server 8000
 - **Portals / Realm / 外部傳送門**：Portals 是通往其他境域的通道；Realm 是放在本 repo `portals/realms/` 的獨立境域（例如 Garden）；外部傳送門連到其他 repo 自己部署的網站（例如 Pensieve）。所有傳送門只登錄在 `data/Portals/portals.json`。
 - **Labs / Toolkit / Grimoire**：Labs 放實驗原型與可重用資源；Toolkit 是其中資源庫，Ludwig 密語模式才顯示為 Grimoire，兩者讀同一份 `data/Toolkit/toolkit.json`。
 - **Site shell / Runtime**：`pages/_shared/` 是共用 navbar、footer 等頁面外框來源；`core/site/` 是主站共用 JS。手寫頁面透過 `cli.py build-pages` 組裝 shell。
+- **Blueprint**：可重用功能的藍圖，放在 `blueprints/<name>/`；`DESCRIPTION.md` 寫功能、介面、安全邊界與案例，實作選用。Skill 說明怎麼做事，Blueprint 說明要做出什麼。
 - **Theme / Palette / Effects**：Theme 管整體表面、氛圍與可讀性；Palette 管 accent 與互動狀態色；Effects 控制可關閉動效；偏好存在瀏覽器端。
 - **生成物白名單**：部署直接需要的少數輸出必須進版控（搜尋索引、Portals／Garden 資產），完整清單見 `AGENTS.md`，其餘生成物一律忽略。
 - **AGENTS / HANDOFF / TODO / REVIEW**：Agent 指引與工作追蹤文件；各自負責什麼見下方「文件分工」。
@@ -76,6 +77,7 @@ Ludwigia/
 │   └── Ontology/              # 標籤與詞彙本體知識庫（tags-ontology.json、information-ontology.json）
 │
 ├── skills/                    # 可攜的 Agent Skills；本 repo 專屬流程在 docs/workflows/（入口：skills/README.md）
+├── blueprints/                # 可重用功能的規格與選用實作，不綁程式語言（入口：blueprints/README.md）
 ├── labs/                      # 原型實驗室與 Toolkit（Grimoire）展示入口
 ├── portals/                   # 境域導覽樞紐（Portals）、Realms 與子系統 AGENTS.md
 │   └── realms/garden/         # 數位花園（Digital Garden）境域
@@ -116,6 +118,7 @@ Ludwigia/
   - `README.md`：共用的專案入口，包含術語、地圖、快速開始與常用指令。
   - [docs/README.md](./docs/README.md)：文件分類，以及按任務查找規格、指南與實作資料夾。
   - [skills/README.md](./skills/README.md)：可攜 Skills 的用途與入口；各 skill 的 `SKILL.md` 承載執行流程；本 repo 專屬流程在 `docs/workflows/`。
+  - [blueprints/README.md](./blueprints/README.md)：可重用功能藍圖的用途與目錄；各藍圖的 `DESCRIPTION.md` 是該功能的唯一規格。
 
 - **Agent 指引與詳細文件**
   - `AGENTS.md`：Agent 必要指引、全站不可退化契約與文件入口。

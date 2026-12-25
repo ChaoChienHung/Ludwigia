@@ -205,6 +205,27 @@
       "replaced_by": null
     },
     {
+      "id": "description-template",
+      "kind": "template",
+      "category": "site-building",
+      "title": {
+        "en": "DESCRIPTION.md",
+        "zh-Hant": "DESCRIPTION.md",
+        "zh-Hans": "DESCRIPTION.md"
+      },
+      "summary": {
+        "en": "A language-neutral spec for a reusable feature: mandatory and optional features, interface, safety boundaries, acceptance cases, and pitfalls.",
+        "zh-Hant": "可重用功能的規格範本，不綁程式語言：必要與選用功能、介面、安全邊界、驗收案例與注意事項。",
+        "zh-Hans": "可复用功能的规格模板，不绑定编程语言：必要与可选功能、接口、安全边界、验收案例与注意事项。"
+      },
+      "source": "data/Toolkit/resources/description-template.md",
+      "reference": "Ludwig",
+      "verified_with": null,
+      "verified_at": null,
+      "status": "active",
+      "replaced_by": null
+    },
+    {
       "id": "docs-pack-template",
       "kind": "template",
       "category": "site-building",

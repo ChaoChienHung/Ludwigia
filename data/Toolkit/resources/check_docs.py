@@ -50,7 +50,7 @@ TODO_FILES = ("TODO.md", "REVIEW.md")
 DEFAULT_SKIP = ("data/Toolkit/resources/", "templates/", "docs/templates/")
 NEVER_SCAN = ("node_modules", "_floral_dist", "dist", "build", "venv", "__pycache__")
 
-FENCE = re.compile(r"^\s*(```|~~~)")
+FENCE = re.compile(r"^\s*(`{3,}|~{3,})(.*)$")
 # A code span closes on a backtick run of the same length (CommonMark).
 INLINE_CODE = re.compile(r"(?<!`)(`+)(?!`).*?(?<!`)\1(?!`)")
 LINK = re.compile(r"!?\[(?:[^\[\]]|\[[^\]]*\])*\]\(\s*<?([^)\s>]+)>?(?:\s+\"[^\"]*\")?\s*\)")
@@ -91,8 +91,8 @@ def prose_lines(text):
         if m:
             if in_fence is None:
                 in_fence = m.group(1)
-            elif m.group(1) == in_fence:
-                in_fence = None
+            elif m.group(1).startswith(in_fence) and not m.group(2).strip():
+                in_fence = None  # same marker, at least as long, nothing after it
             continue
         if in_fence is None:
             yield no, INLINE_CODE.sub(lambda c: " " * len(c.group(0)), line)
@@ -214,6 +214,7 @@ def self_test():
             "[ok](docs/ok.md) [gone](docs/missing.md) [web](https://x.y) [a](#top)\n"
             "`[not a link](nope.md)` - [ ] task [x]\n"
             "```\n[fenced](nope.md) [date]\n```\n"
+            "````md\n```js\n[nested](nope.md)\n````\n"
             "Math [x_{min}, x_{max}] [i] [doc.slug], code ```` ```json ```` `{{kept}}`\n"
             "> [!TIP]\n> note[^1]\n", encoding="utf-8")
         (root / "AGENTS.md").write_text("x" * (12 * 1024 + 1), encoding="utf-8")

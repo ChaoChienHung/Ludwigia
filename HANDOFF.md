@@ -14,6 +14,11 @@
 - 停點：repo 健檢修正（見下節）未 commit。`notes/mtgr/mtgr-zh-tw.html` 混有作者改動與新戳記，commit 時只提交戳記那幾行。
 - 工作區：`notes/mtgr/` 改動來源不明、`ludwigia-article-plan.md` 與 `notes/business-recsys-and-generative-retrieval-practice/` 含內部素材，三者都不提交。以 `git status --short` 核對。
 
+## 2026-12-25 Markdown Viewer 藍圖
+
+- Status：`blueprints/`、`DESCRIPTION.md` 範本與 Toolkit 程式碼上色完成，見 `REVIEW.md`。`check_docs.py` 已修正長反引號區塊，其他 repo 的副本尚未更新。
+- Open Issues：Viewer 還沒有實作。搜尋藍圖拆法、Script 是否改成 Blueprint、因果鏈寫作規則、Nexus／Mentorion 的 Viewer 與離線搜尋，都待和作者討論。
+
 ## 2026-12-15 Skill 讀取、文件檢查、巢狀 TODO
 
 - Status：完成並列入 `REVIEW.md`，均未 commit。其他 repo 只新增 `tools/check_docs.py` 與 `TODO.md` 規則兩行，各自 `git status` 可核對。
@@ -22,11 +27,6 @@
 ## 2026-12-14 task-orchestrator 與 repo 健檢
 
 - Status：`skills/task-orchestrator/` 新增、`multithread-conductor` 移除、`AGENTS.md` 直接列 `docs/`／`skills/` 觸發（已 push）。健檢修正：`.gitignore` 加 `secret.txt`、`.env` 並以 `tests/test_repo_hygiene.py` 守門（也禁止 `file://` 連結）；三份 docs 的本機絕對連結改相對；README 地圖補 `i18n/`、`scripts/`、`.githooks/`、`.github/`；Garden 開發入口路徑對齊部署頁；三個 Vite 原型移除未使用的 `GEMINI_API_KEY` 打包；`labs/GalaxyWhale.png` 去掉檔名空白；Projects 輪播 4 個 GIF 以 ffmpeg 轉 H.264 mp4（25.8 MB → 2.4 MB），改用 `<video autoplay muted loop playsinline>`，桌機與 375px 已驗證。
-- Open Issues：無。
-
-## 2026-12-13 Labs 語言切換
-
-- Status：Labs 首頁與 5 個子頁補上 `core/i18n.js`、`data-i18n-page` 與 preload，文案在 `i18n/labs.json`；`tag/index.html` 也補上 `core/i18n.js`，`tag-page.js` 補簡中並修正首次載入時標籤名未在地化。桌機與 375px 已驗證並已 push。
 - Open Issues：無。
 
 ## 2026-12-04 Prompt 命名

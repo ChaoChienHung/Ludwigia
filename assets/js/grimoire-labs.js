@@ -428,6 +428,25 @@
     return 0;
   }
 
+  // One block per line: CSS draws the line numbers, so selecting text never picks them up.
+  function renderCode(text, path) {
+    const pre = el('pre', 'grimoire-code');
+    const code = el('code');
+    const lines = window.CodeHighlight ? window.CodeHighlight.lines(text, path) : null;
+    if (!lines) {
+      code.textContent = text;
+    } else {
+      pre.style.setProperty('--grimoire-gutter', `${String(lines.length).length}ch`);
+      lines.forEach((tokens) => {
+        const line = el('span', 'grimoire-code-line');
+        tokens.forEach(([type, value]) => line.append(type ? el('span', `tok-${type}`, value) : value));
+        code.appendChild(line);
+      });
+    }
+    pre.appendChild(code);
+    return pre;
+  }
+
   function renderMarkdown(text, target, sourcePath) {
     const core = window.SearchCore;
     if (core && typeof core.renderMarkdownPreview === 'function') {
@@ -718,10 +737,7 @@
           if (activeFile.path.endsWith('.md')) {
             renderMarkdown(text, scroll, activeFile.path);
           } else {
-            const pre = el('pre', 'grimoire-code');
-            const codeEl = el('code', '', text);
-            pre.appendChild(codeEl);
-            scroll.replaceChildren(pre);
+            scroll.replaceChildren(renderCode(text, activeFile.path));
           }
           copyBtn.disabled = false;
         }

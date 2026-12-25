@@ -462,6 +462,38 @@
       padding: 0;
     }
 
+    /* Token hues rotate from the active Palette accent; plain accent is the fallback. */
+    .grimoire-sheet-scroll .grimoire-code {
+      --tok-base: color-mix(in srgb, var(--accent) 72%, var(--text));
+      counter-reset: grimoire-line;
+      background: color-mix(in srgb, var(--text) 5%, transparent);
+      overflow-wrap: anywhere;
+    }
+
+    .grimoire-code-line {
+      display: block;
+      position: relative;
+      min-height: 1.6em;
+      padding-left: calc(var(--grimoire-gutter, 2ch) + 2ch);
+      counter-increment: grimoire-line;
+    }
+
+    .grimoire-code-line::before {
+      content: counter(grimoire-line);
+      position: absolute;
+      left: 0;
+      width: var(--grimoire-gutter, 2ch);
+      text-align: right;
+      color: var(--grimoire-muted);
+      user-select: none;
+    }
+
+    .tok-comment { color: var(--grimoire-muted); font-style: italic; }
+    .tok-keyword { color: var(--tok-base); font-weight: 650; }
+    .tok-string { color: var(--tok-base); color: oklch(from var(--tok-base) l c calc(h + 110)); }
+    .tok-number { color: var(--tok-base); color: oklch(from var(--tok-base) l c calc(h - 70)); }
+    .tok-name { color: var(--tok-base); color: oklch(from var(--tok-base) l c calc(h + 200)); }
+
     .grimoire-sheet-scroll table {
       display: block;
       max-width: 100%;
@@ -947,6 +979,7 @@
   <script src="../../core/i18n.js?v=de1e5e47ce"></script>
   <script src="../../core/search-core.js?v=47dc42d6e4"></script>
   <script src="../../assets/js/toolkit-archive.js?v=f84cd686a7"></script>
-  <script src="../../assets/js/grimoire-labs.js?v=66bf4f8b65"></script>
+  <script src="../../assets/js/code-highlight.js?v=e37d4f823c"></script>
+  <script src="../../assets/js/grimoire-labs.js?v=3d3a8e8222"></script>
 </body>
 </html>

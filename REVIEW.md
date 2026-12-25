@@ -10,6 +10,15 @@
 
 ## 待作者驗收（Awaiting review）
 
+- [ ] 2026-12-25 Markdown Viewer 藍圖、DESCRIPTION.md 範本與 Toolkit 程式碼上色
+    - 已完成：
+        - [x] 新增 `blueprints/` 與 `blueprints/markdown-viewer/DESCRIPTION.md`：功能分 Mandatory／Optional，並寫明介面、安全邊界、案例與注意事項；還沒有實作。
+        - [x] Toolkit 新增 `DESCRIPTION.md` 範本，共用欄位、Watchouts 與 Field Notes 沿用 Orbit Playbook 的寫法；Orbit 沒有改動。
+        - [x] Toolkit 的程式檔加上語法上色與行號。
+        - [x] `check_docs.py` 正確處理四個以上反引號的程式碼區塊，區塊裡的範例連結不再被誤報。
+    - 驗證：`tests.test_blueprints`、`tests.test_code_highlight`、完整測試；瀏覽器檢查桌機與手機。
+    - Review 重點：Mandatory 與 Optional 的分界；使用者畫的重點和原文分開儲存；HTML 圖預設停用腳本；連結卡片預設不抓外站資料。
+
 - [ ] 2026-12-23 Toolkit 種類 Reference 改為 Script
     - 已完成：
         - [x] 沒有任何條目的 `reference` 種類換成 `script`（可直接執行的檔案），`check_docs.py` 由 Template 移入，標題改為「文件檢查器」；檔名不變，因為多個 repo 都在使用。
