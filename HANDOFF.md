@@ -18,7 +18,7 @@
 
 - Status：五份 Blueprint 完成，`skills/`、`blueprints/` 改為英文，均已 push，見 `REVIEW.md`。畫重點（O1）維持 Optional，不接 Mentorion／Nexus。
 - Status：27 個 repo 與文件範本新增 `docs/local/`（不進 Git），已 commit，有遠端的都已 push；Orbit、Planit、SingaRoar 的 `docs/README.md` 另有先前的修改。
-- Open Issues：其他 repo 的 `check_docs.py`、`persona.md` 較舊；更新 Viewer 副本時要傳入中文 `labels`。
+- Open Issues：其他 repo 的 `check_docs.py` 較舊（`persona.md` 只留在 Ludwigia，其他 repo 改為 `AGENTS.md` 的「合作方式」一行）；更新 Viewer 副本時要傳入中文 `labels`。
 
 ## 2026-12-15 Skill 讀取、文件檢查、巢狀 TODO
 
