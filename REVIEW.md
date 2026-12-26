@@ -10,6 +10,13 @@
 
 ## 待作者驗收（Awaiting review）
 
+- [ ] 2026-12-26 Toolkit「推理小遊戲」Prompt
+    - 已完成：
+        - [x] 新增 `data/Toolkit/prompts/reasoning-games.*.md`（英文、繁中）並登錄 `toolkit.json`：黑盒子、數列、分類規則、幾 A 幾 B 共用同一套出題、封存、計分與檢討規則。
+    - 驗證：`tests.test_toolkit_data`、`tests.test_toolkit_archive`、完整測試；瀏覽器檢查條目在桌機與手機的呈現。
+    - 未驗證：還沒有把 prompt 貼進其他模型實際玩一局。
+    - Review 重點：沒有工具的模型能不能正確寫出 ROT13 封存、逐步算對輸出；難度是否合適。
+
 - [ ] 2026-12-25 Viewer 實作、三份搜尋藍圖、Script 併入 Blueprint
     - 已完成：
         - [x] `blueprints/markdown-viewer/implementations/typescript/`：Mandatory 與三項 Optional 都有實作；Mentorion 與 Nexus 已採用。

@@ -1166,6 +1166,39 @@
       "replaced_by": null
     },
     {
+      "id": "reasoning-games",
+      "kind": "prompt",
+      "category": "learning",
+      "title": {
+        "en": "Reasoning Games",
+        "zh-Hant": "推理小遊戲",
+        "zh-Hans": "推理小游戏"
+      },
+      "summary": {
+        "en": "Four games about finding the hidden pattern in as few tests as possible: Black Box, Number Sequence, Sorting Rule, and Bulls and Cows, with scoring and a review.",
+        "zh-Hant": "用最少的測試找出隱藏的規律：黑盒子、數列、分類規則與幾 A 幾 B 四種遊戲，附計分與賽後檢討。",
+        "zh-Hans": "用最少的测试找出隐藏的规律：黑盒子、数列、分类规则与几 A 几 B 四种游戏，附计分与赛后复盘。"
+      },
+      "source": "data/Toolkit/prompts/reasoning-games.en.md",
+      "files": [
+        {
+          "path": "reasoning-games.en.md",
+          "label": "English",
+          "lang": "en"
+        },
+        {
+          "path": "reasoning-games.zh-Hant.md",
+          "label": "繁體中文",
+          "lang": "zh-Hant"
+        }
+      ],
+      "reference": "Ludwig",
+      "verified_with": null,
+      "verified_at": null,
+      "status": "active",
+      "replaced_by": null
+    },
+    {
       "id": "field-roadmap",
       "kind": "prompt",
       "category": "learning",
