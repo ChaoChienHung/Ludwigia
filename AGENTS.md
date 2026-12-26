@@ -33,6 +33,7 @@ For visual and interactive changes, also verify affected pages on desktop and mo
 - **Keep docs coherent**: When editing docs, read surrounding context and the documentation rules via `docs/README.md`; after changes, follow the documentation sync workflow there.
 - **Review before handoff**: Confirm diffs only include intended sources, required artifacts, and updated docs; report exact changes, checks run, and unverified areas. Summarize scope and checks in PR titles/descriptions.
 - **Maintain handoff snapshot**: Update `HANDOFF.md` on pause, handoff, or substantive status changes (state `None` explicitly when nothing remains). Use short headings with `Background / Status / Open Issues / Next Steps` (+ `Blockers` if external), keeping only verified facts within `<= 2,000` tokens and `<= 6 KiB` UTF-8 (`tests/test_handoff.py`).
+- **Keep personal content out of public repos**: write to this repo only what any visitor or cloner can see or use. The user's own preferences, drafts, internal material, and progress go to the related project's private Vault (sibling `../<Project>-Vault`, e.g. diary drafts to `../Vellichor-Vault`); with no matching Vault, use the Git-ignored `docs/local/`. When unsure, treat it as personal.
 
 ### Ask first
 

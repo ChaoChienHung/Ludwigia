@@ -31,6 +31,7 @@ python3 tools/check_docs.py       # Doc links, template leftovers, AGENTS/HANDOF
 - Keep documentation coherent as a whole: when editing any doc, read surrounding sections to prevent contradictions, duplication, or awkward local patches.
 - Review your diff, relevant tests, generated outputs, and user-visible behavior (desktop and mobile when UI changes) before finishing; report what was verified and what was not.
 - Update `HANDOFF.md` when in-progress state changes or when no work remains (target <= 2,000 tokens, hard limit 6 KiB UTF-8); never copy the backlog from `TODO.md`.
+- **Personal content goes to the Vault**: when a private Vault is mounted ([Vault path setting, e.g., `APP_VAULT_DIR` in `.env`]), read its `AGENTS.md` first and write anything personal there: the user's own preferences, writing guides, drafts, notes, and progress. Write to this repo only what anyone who clones it can use. With no Vault, use the Git-ignored `docs/local/`. When unsure, treat it as personal.
 
 ### Ask first
 
