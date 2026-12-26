@@ -14,12 +14,11 @@
 - 停點：repo 健檢修正（見下節）未 commit。`notes/mtgr/mtgr-zh-tw.html` 混有作者改動與新戳記，commit 時只提交戳記那幾行。
 - 工作區：`notes/mtgr/` 改動來源不明、`ludwigia-article-plan.md` 與 `notes/business-recsys-and-generative-retrieval-practice/` 含內部素材，三者都不提交。以 `git status --short` 核對。
 
-## 2026-12-25 藍圖
+## 2026-12-25 藍圖與 `docs/local/`
 
-- Status：Viewer、BM25、TF-IDF、Hybrid 與文件檢查器都有規格和實作，Script 已併入 Blueprint；Mentorion、Nexus 已採用 Viewer，見 `REVIEW.md`。已 push。
-- 決定（2026-12-26）：畫重點（O1）維持 Optional，Mentorion／Nexus 先不接。
-- 2026-12-26：`skills/`、`blueprints/` 全部改為英文（規則見兩邊 README，測試守門）；已 push。Mentorion／Nexus 的 Viewer 副本與 Mentorion 的搜尋副本仍是中文版，更新 Viewer 時要先傳入中文 `labels`。
-- Open Issues：其他 repo 的 `check_docs.py` 與 `persona.md` 尚未更新。
+- Status：五份 Blueprint 完成，`skills/`、`blueprints/` 改為英文，均已 push，見 `REVIEW.md`。畫重點（O1）維持 Optional，不接 Mentorion／Nexus。
+- Status：27 個 repo 與文件範本新增 `docs/local/`（不進 Git），已 commit；Aletheia 尚未 push；Orbit、Planit、SingaRoar 的 `docs/README.md` 另有先前的修改。
+- Open Issues：其他 repo 的 `check_docs.py`、`persona.md` 較舊；更新 Viewer 副本時要傳入中文 `labels`。
 
 ## 2026-12-15 Skill 讀取、文件檢查、巢狀 TODO
 

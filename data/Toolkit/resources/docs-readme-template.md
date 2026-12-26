@@ -44,6 +44,7 @@ This page maps `docs/` by purpose and routes each feature to its starting docume
 | `tech/` | Which technologies are used and how they are implemented now | Descriptive | tech stack, performance records |
 | `agents/` | Portable agent guardrails, Evals, workflows, failure log | Per file | the one exception folder; see below |
 | `miscellaneous/` | Current reference material that fits no folder above yet | Not binding | asset source lists; add a route in this index |
+| `local/` | Private or machine-only notes and drafts | Not binding; ignored by Git, and committed docs never link here | — |
 
 Placement rules:
 
@@ -53,6 +54,7 @@ Placement rules:
 - **No `plan/` or `archive/`**: a large initiative gets one design document (`design/`, roadmaps included) for its direction and trade-offs, while its steps live in `TODO.md` as a parent item with nested sub-items that links back to it; no parallel backlog. Delete outdated documents and rely on git history, recording decisions worth keeping in `design/`; kept-but-stale files show up in searches and get mistaken for current rules. Current content with no category yet goes to `miscellaneous/` with a route added here.
 - **Requirement vs origin**: the requirement lives in `rules/` or `guide/`; how it came about lives in `design/`, linked both ways.
 - **Templates**: `templates/` holds this repo's own templates only. Templates distributed to other repos live in [the distribution location], outside `docs/` if `docs/` is not deployed.
+- **`local/` stays out of Git**: private notes, internal material, and unsettled plans go here, with `/docs/local/` in the root `.gitignore`. It is missing from clones and new worktrees and has no Git backup, so anything the project or its agents rely on belongs in another folder. Committed docs never link to it.
 - **`agents/` exception**: it mirrors a portable template pack whose content is reusable across repos, so it stays a separate folder; each file still maps to a purpose (guardrails = rules, workflows = workflow, evals = acceptance, provenance = record). Link to `AGENTS.md` and `rules/` instead of repeating them.
 
 ## Maintenance

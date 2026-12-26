@@ -15,3 +15,6 @@ node_modules/
 # Local secrets; AGENTS.md requires this to stay ignored (tests/test_repo_hygiene.py).
 secret.txt
 .env
+
+# Private or machine-only notes
+/docs/local/

@@ -50,6 +50,7 @@
 | `docs/tech/` | 用了什麼技術、目前怎麼實作 | 描述現況 | 技術棧、搜推實作、效能紀錄 |
 | `docs/agents/` | 跨專案可攜的 Agent 護欄、驗收、工作流與踩坑紀錄 | 依各檔用途 | 唯一例外目錄，見下方說明 |
 | `docs/miscellaneous/` | 暫時不屬於以上類別的參考資料 | 不約束 | 視覺素材來源 |
+| `docs/local/` | 只留在這台電腦的私人筆記與草稿 | 不約束；不進 Git，正式文件不連到這裡 | — |
 
 放置判斷：
 
@@ -71,6 +72,8 @@
   - 文章模板、逆向拆解流程與種子參考文章放 [templates/writing-templates.md](templates/writing-templates.md)。
 
 - **範本放哪**：`docs/templates/` 只放本專案自己用的範本。Toolkit 對外提供的可攜範本（`AGENTS.md`、`README.md`、專案文件架構範本等）留在 `data/Toolkit/resources/`，因為 Toolkit 頁面在執行時讀取檔案，而 `.assetsignore` 會把整個 `docs/` 排除在部署之外。
+
+- **`docs/local/` 不進 Git**：放私人筆記、內部素材和還沒定案的計畫，由 `.gitignore` 忽略。clone 和新的 worktree 裡不會有，Git 也沒有備份，所以專案或 Agent 需要依賴的內容要放其他資料夾；正式文件不連到這裡。
 
 - **不設 `plan/` 與 `archive/`**：一個大方向的整體計畫，方向與取捨寫成 `design/` 的設計文件（例如 `design/refactor-roadmap-design.md`），要做的步驟寫成 `TODO.md` 的父項加巢狀子項並連回該文件，不另開一份平行待辦。過時的文件直接刪除、靠 git 歷史保留，值得記住的決策寫進 `design/design-journal.md` 或 `agents/provenance.md`；留著的舊文件會被搜尋找到並誤當成現行規則。暫時找不到類別、但仍是現行內容的文件放 `miscellaneous/`，並在這份索引補路由。
 - **要求 vs 由來**：要求本身留在 `rules/` 或 `guide/`；它的由來與思考演進放 `design/`，並以連結互指，不各寫一份要求。
