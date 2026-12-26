@@ -13,7 +13,7 @@ from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 PRELOAD = REPO_ROOT / "core" / "theme-preload.js"
-SKIP_PARTS = {"node_modules", ".git", "portals", "temp"}
+SKIP_PARTS = {"node_modules", ".git", "portals", "temp", "docs"}  # docs/ is never deployed
 
 
 def _site_pages():
