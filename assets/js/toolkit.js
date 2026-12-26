@@ -1,5 +1,5 @@
 (() => {
-  const rootSelector = '[data-grimoire-root]';
+  const rootSelector = '[data-toolkit-root]';
   const langRuntime = window.LudwigLanguage || null;
 
   const cipherText = {
@@ -11,7 +11,7 @@
       summaryTitle: 'Everything bound in this book',
       summaryCaption: 'Pick a kind or a school to narrow the pages.',
       totalLabel: 'entries',
-      totalSub: 'in the grimoire',
+      totalSub: 'in the toolkit',
       prompt: 'Incantations',
       promptOne: 'Incantation · Prompt',
       promptDesc: (n) => `${n} prompts to paste and cast.`,
@@ -48,7 +48,7 @@
       source: 'View raw file',
       fileTree: 'Files', filesCount: (n) => (n === 1 ? '1 file' : `${n} files`),
       loading: 'Turning the pages...',
-      loadFailed: 'The grimoire could not be opened right now.',
+      loadFailed: 'The toolkit could not be opened right now.',
       bodyFailed: 'This page could not be read right now.',
       empty: 'No pages match this filter.',
       back: 'Back to Labs',
@@ -254,21 +254,21 @@
   }
 
   function showToast(message, isError = false) {
-    let toast = document.getElementById('grimoire-toast');
+    let toast = document.getElementById('toolkit-toast');
     if (!toast) {
-      toast = el('div', 'grimoire-toast');
-      toast.id = 'grimoire-toast';
+      toast = el('div', 'toolkit-toast');
+      toast.id = 'toolkit-toast';
       toast.setAttribute('role', 'status');
       toast.setAttribute('aria-live', 'polite');
-      const iconWrap = el('span', 'grimoire-toast__icon');
+      const iconWrap = el('span', 'toolkit-toast__icon');
       iconWrap.appendChild(icon('fa-solid fa-check'));
-      const textEl = el('span', 'grimoire-toast__text');
+      const textEl = el('span', 'toolkit-toast__text');
       toast.appendChild(iconWrap);
       toast.appendChild(textEl);
       document.body.appendChild(toast);
     }
-    const iconEl = toast.querySelector('.grimoire-toast__icon i');
-    const textEl = toast.querySelector('.grimoire-toast__text');
+    const iconEl = toast.querySelector('.toolkit-toast__icon i');
+    const textEl = toast.querySelector('.toolkit-toast__text');
     if (iconEl) iconEl.className = isError ? 'fa-solid fa-triangle-exclamation' : 'fa-solid fa-check';
     if (textEl) textEl.textContent = String(message || '');
     toast.classList.toggle('is-error', Boolean(isError));
@@ -302,21 +302,21 @@
 
   function renderHeader() {
     const txt = t();
-    root.querySelector('[data-grimoire-kicker]').textContent = txt.kicker;
-    root.querySelector('[data-grimoire-title]').textContent = txt.title;
-    root.querySelector('[data-grimoire-intro]').textContent = txt.intro;
-    root.querySelector('[data-grimoire-summary-kicker]').textContent = txt.summaryKicker;
-    root.querySelector('[data-grimoire-summary-title]').textContent = txt.summaryTitle;
-    root.querySelector('[data-grimoire-summary-caption]').textContent = txt.summaryCaption;
-    root.querySelector('[data-grimoire-total-label]').textContent = txt.totalLabel;
-    root.querySelector('[data-grimoire-total-sub]').textContent = txt.totalSub;
-    root.querySelector('[data-grimoire-schools-title]').textContent = txt.schools;
-    root.querySelector('[data-grimoire-back]').textContent = txt.back;
+    root.querySelector('[data-toolkit-kicker]').textContent = txt.kicker;
+    root.querySelector('[data-toolkit-title]').textContent = txt.title;
+    root.querySelector('[data-toolkit-intro]').textContent = txt.intro;
+    root.querySelector('[data-toolkit-summary-kicker]').textContent = txt.summaryKicker;
+    root.querySelector('[data-toolkit-summary-title]').textContent = txt.summaryTitle;
+    root.querySelector('[data-toolkit-summary-caption]').textContent = txt.summaryCaption;
+    root.querySelector('[data-toolkit-total-label]').textContent = txt.totalLabel;
+    root.querySelector('[data-toolkit-total-sub]').textContent = txt.totalSub;
+    root.querySelector('[data-toolkit-schools-title]').textContent = txt.schools;
+    root.querySelector('[data-toolkit-back]').textContent = txt.back;
     document.title = `${txt.title} — Labs — Ludwig`;
   }
 
   function statTile({ iconClass, title, desc, active, onClick }) {
-    const tile = el(onClick ? 'button' : 'div', `tag-summary-stat grimoire-stat${onClick ? '' : ' grimoire-stat--static'}${active ? ' is-active' : ''}`);
+    const tile = el(onClick ? 'button' : 'div', `tag-summary-stat toolkit-stat${onClick ? '' : ' toolkit-stat--static'}${active ? ' is-active' : ''}`);
     if (onClick) {
       tile.type = 'button';
       tile.setAttribute('aria-pressed', String(Boolean(active)));
@@ -336,21 +336,21 @@
     const txt = t();
     const all = items();
     const count = (kind) => all.filter((item) => item.kind === kind).length;
-    root.querySelector('[data-grimoire-total]').textContent = String(all.length);
+    root.querySelector('[data-toolkit-total]').textContent = String(all.length);
 
     const toggleKind = (kind) => () => {
       state.kind = state.kind === kind ? 'all' : kind;
       state.openId = null;
       render();
     };
-    root.querySelector('[data-grimoire-stats]').replaceChildren(
+    root.querySelector('[data-toolkit-stats]').replaceChildren(
       statTile({ iconClass: KIND_ICONS.prompt, title: txt.prompt, desc: txt.promptDesc(count('prompt')), active: state.kind === 'prompt', onClick: toggleKind('prompt') }),
       statTile({ iconClass: KIND_ICONS.skill, title: txt.skill, desc: txt.skillDesc(count('skill')), active: state.kind === 'skill', onClick: toggleKind('skill') }),
       statTile({ iconClass: KIND_ICONS.template, title: txt.template, desc: txt.templateDesc(count('template')), active: state.kind === 'template', onClick: toggleKind('template') }),
       statTile({ iconClass: KIND_ICONS.blueprint, title: txt.blueprint, desc: txt.blueprintDesc(count('blueprint')), active: state.kind === 'blueprint', onClick: toggleKind('blueprint') }),
     );
 
-    const schools = root.querySelector('[data-grimoire-schools]');
+    const schools = root.querySelector('[data-toolkit-schools]');
     const pills = [{ id: 'all', label: txt.all, n: all.length }]
       .concat(categories().map((c) => ({ id: c.id, label: localized(c.title), n: all.filter((item) => item.category === c.id).length })));
     schools.replaceChildren(...pills.map(({ id, label, n }) => {
@@ -365,12 +365,12 @@
       });
       return pill;
     }));
-    root.querySelector('[data-grimoire-note]').textContent = txt.note;
+    root.querySelector('[data-toolkit-note]').textContent = txt.note;
   }
 
   function archivedBadge(item) {
     if (item.status !== 'deprecated') return null;
-    const badge = el('span', 'hub-card-cta grimoire-format is-sealed');
+    const badge = el('span', 'hub-card-cta toolkit-format is-sealed');
     badge.append(icon(ARCHIVED_ICON), document.createTextNode(t().formats.archived));
     return badge;
   }
@@ -430,15 +430,15 @@
 
   // One block per line: CSS draws the line numbers, so selecting text never picks them up.
   function renderCode(text, path) {
-    const pre = el('pre', 'grimoire-code');
+    const pre = el('pre', 'toolkit-code');
     const code = el('code');
     const lines = window.CodeHighlight ? window.CodeHighlight.lines(text, path) : null;
     if (!lines) {
       code.textContent = text;
     } else {
-      pre.style.setProperty('--grimoire-gutter', `${String(lines.length).length}ch`);
+      pre.style.setProperty('--toolkit-gutter', `${String(lines.length).length}ch`);
       lines.forEach((tokens) => {
-        const line = el('span', 'grimoire-code-line');
+        const line = el('span', 'toolkit-code-line');
         tokens.forEach(([type, value]) => line.append(type ? el('span', `tok-${type}`, value) : value));
         code.appendChild(line);
       });
@@ -454,9 +454,9 @@
       const match = text.match(/^(---\r?\n[\s\S]*?\r?\n---)(?:\r?\n|$)/);
       const body = match ? text.slice(match[0].length) : text;
       target.innerHTML = core.renderMarkdownPreview(body)
-        .replace(/\{\{([^{}]{1,120})\}\}/g, '<mark class="grimoire-slot">$1</mark>');
+        .replace(/\{\{([^{}]{1,120})\}\}/g, '<mark class="toolkit-slot">$1</mark>');
       if (match) {
-        const pre = el('pre', 'grimoire-frontmatter');
+        const pre = el('pre', 'toolkit-frontmatter');
         pre.textContent = match[1];
         target.prepend(pre);
       }
@@ -469,7 +469,7 @@
       });
       return;
     }
-    target.replaceChildren(el('pre', 'grimoire-raw', text));
+    target.replaceChildren(el('pre', 'toolkit-raw', text));
   }
 
   function flash(btn, label) {
@@ -480,7 +480,7 @@
   }
 
   function actionButton(iconClass, label, primary) {
-    const btn = el('button', `grimoire-action${primary ? ' grimoire-action--primary' : ''}`);
+    const btn = el('button', `toolkit-action${primary ? ' toolkit-action--primary' : ''}`);
     btn.type = 'button';
     const span = el('span', '', label);
     btn.dataset.label = label;
@@ -489,10 +489,10 @@
   }
 
   function ledgerBlock(label, value) {
-    const block = el('div', 'grimoire-ledger-block');
-    block.append(el('div', 'grimoire-ledger-label', label));
+    const block = el('div', 'toolkit-ledger-block');
+    block.append(el('div', 'toolkit-ledger-label', label));
     if (value instanceof Node) block.appendChild(value);
-    else block.appendChild(el('p', 'grimoire-ledger-value', value));
+    else block.appendChild(el('p', 'toolkit-ledger-value', value));
     return block;
   }
 
@@ -514,10 +514,10 @@
     const hasActive = (node) => node.files.some((f) => f.index === activeIndex) || [...node.folders.values()].some(hasActive);
 
     function renderNode(node) {
-      const list = el('ul', 'grimoire-tree-list');
+      const list = el('ul', 'toolkit-tree-list');
       node.files.forEach(({ name, file, index }) => {
-        const li = el('li', 'grimoire-tree-item');
-        const btn = el('button', `grimoire-tree-file${index === activeIndex ? ' is-active' : ''}`);
+        const li = el('li', 'toolkit-tree-item');
+        const btn = el('button', `toolkit-tree-file${index === activeIndex ? ' is-active' : ''}`);
         btn.type = 'button';
         btn.dataset.tree = '1';
         btn.title = file.label;
@@ -529,14 +529,14 @@
         list.appendChild(li);
       });
       [...node.folders.entries()].sort(([a], [b]) => a.localeCompare(b)).forEach(([name, child]) => {
-        const li = el('li', 'grimoire-tree-item');
+        const li = el('li', 'toolkit-tree-item');
         const mobile = window.matchMedia('(max-width: 767.98px)').matches;
         const expanded = hasActive(child) || (!mobile && countFiles(child) <= 6);
-        const btn = el('button', 'grimoire-tree-folder');
+        const btn = el('button', 'toolkit-tree-folder');
         btn.type = 'button';
         btn.setAttribute('aria-expanded', expanded ? 'true' : 'false');
         const folderIcon = icon(expanded ? 'fa-regular fa-folder-open' : 'fa-regular fa-folder');
-        btn.append(icon('fa-solid fa-chevron-right grimoire-tree-chevron'), folderIcon, el('span', '', name));
+        btn.append(icon('fa-solid fa-chevron-right toolkit-tree-chevron'), folderIcon, el('span', '', name));
         const children = renderNode(child);
         children.hidden = !expanded;
         btn.addEventListener('click', () => {
@@ -551,7 +551,7 @@
       return list;
     }
 
-    const nav = el('nav', 'grimoire-tree');
+    const nav = el('nav', 'toolkit-tree');
     nav.setAttribute('aria-label', t().fileTree);
     nav.appendChild(renderNode(root));
     return nav;
@@ -559,7 +559,7 @@
 
   function renderDetail(item) {
     const txt = t();
-    const detail = el('div', 'grimoire-detail');
+    const detail = el('div', 'toolkit-detail');
 
     const files = resolveItemFiles(item);
     const isLanguageSet = files.length > 1 && files.every((f) => f.lang);
@@ -574,10 +574,10 @@
     let currentBlob = null;
     let loadSequence = 0;
 
-    const sheet = el('div', 'grimoire-sheet');
-    const scroll = el('div', 'grimoire-sheet-scroll');
+    const sheet = el('div', 'toolkit-sheet');
+    const scroll = el('div', 'toolkit-sheet-scroll');
     scroll.setAttribute('role', 'tabpanel');
-    scroll.appendChild(el('p', 'grimoire-ledger-value', txt.loading));
+    scroll.appendChild(el('p', 'toolkit-ledger-value', txt.loading));
 
     const tabButtons = [];
     // Artifacts read as a browsable file/folder tree; text entries read as a clean sheet (or language tabs).
@@ -585,14 +585,14 @@
     let treeToggle = null;
     let tree = null;
     if (useTree) {
-      sheet.classList.add('grimoire-sheet--tree');
-      const header = el('div', 'grimoire-sheet-header grimoire-sheet-header--tree');
-      treeToggle = el('button', 'grimoire-tree-toggle');
+      sheet.classList.add('toolkit-sheet--tree');
+      const header = el('div', 'toolkit-sheet-header toolkit-sheet-header--tree');
+      treeToggle = el('button', 'toolkit-tree-toggle');
       treeToggle.type = 'button';
       treeToggle.setAttribute('aria-expanded', 'false');
       treeToggle.append(icon('fa-regular fa-folder-open'), el('span', '', txt.fileTree));
-      treePath = el('span', 'grimoire-tree-path');
-      header.append(treeToggle, treePath, el('span', 'grimoire-sheet-badge', txt.filesCount(files.length)));
+      treePath = el('span', 'toolkit-tree-path');
+      header.append(treeToggle, treePath, el('span', 'toolkit-sheet-badge', txt.filesCount(files.length)));
       sheet.appendChild(header);
 
       tree = buildFileTree(files, rootFolder, activeIndex, (index) => {
@@ -604,16 +604,16 @@
         const open = sheet.classList.toggle('is-tree-open');
         treeToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
       });
-      const body = el('div', 'grimoire-sheet-body');
+      const body = el('div', 'toolkit-sheet-body');
       body.append(tree, scroll);
       sheet.appendChild(body);
     } else if (files.length > 1) {
-      const header = el('div', 'grimoire-sheet-header');
-      const tabsContainer = el('div', 'grimoire-sheet-tabs');
+      const header = el('div', 'toolkit-sheet-header');
+      const tabsContainer = el('div', 'toolkit-sheet-tabs');
       tabsContainer.setAttribute('role', 'tablist');
 
       files.forEach((file, index) => {
-        const tabBtn = el('button', `grimoire-sheet-tab${index === activeIndex ? ' is-active' : ''}`);
+        const tabBtn = el('button', `toolkit-sheet-tab${index === activeIndex ? ' is-active' : ''}`);
         tabBtn.type = 'button';
         tabBtn.setAttribute('role', 'tab');
         tabBtn.setAttribute('aria-selected', index === activeIndex ? 'true' : 'false');
@@ -631,8 +631,8 @@
     }
     if (!useTree) sheet.appendChild(scroll);
 
-    const ledger = el('aside', 'grimoire-ledger');
-    const formatValue = el('p', 'grimoire-ledger-value');
+    const ledger = el('aside', 'toolkit-ledger');
+    const formatValue = el('p', 'toolkit-ledger-value');
     if (item.status === 'deprecated') formatValue.textContent = txt.formatExplain.archived();
     else if (format === 'text') formatValue.textContent = txt.formatExplain.text(isLanguageSet);
     else if (bundle) formatValue.textContent = txt.formatExplain.artifactFolder(files.length);
@@ -644,7 +644,7 @@
     const reference = item.reference;
     if (reference) {
       if (/^https:\/\//.test(reference)) {
-        const link = el('a', 'grimoire-ledger-reference', reference);
+        const link = el('a', 'toolkit-ledger-reference', reference);
         link.href = reference;
         link.target = '_blank';
         link.rel = 'noopener noreferrer';
@@ -658,10 +658,10 @@
       ledger.appendChild(ledgerBlock(txt.replacedBy, target ? localized(target.title) : item.replaced_by));
     }
 
-    const actions = el('div', 'grimoire-actions');
+    const actions = el('div', 'toolkit-actions');
     const copyBtn = actionButton('fa-regular fa-copy', txt.copy, true);
     const downloadBtn = actionButton('fa-solid fa-download', txt.download, false);
-    const sourceLink = el('a', 'grimoire-action');
+    const sourceLink = el('a', 'toolkit-action');
     sourceLink.target = '_blank';
     sourceLink.rel = 'noopener';
     sourceLink.append(icon('fa-solid fa-arrow-up-right-from-square'), el('span', '', txt.source));
@@ -718,7 +718,7 @@
       copyBtn.disabled = true;
       downloadBtn.disabled = true;
 
-      scroll.replaceChildren(el('p', 'grimoire-ledger-value', txt.loading));
+      scroll.replaceChildren(el('p', 'toolkit-ledger-value', txt.loading));
 
       try {
         const binary = /\.(?:docx|png|jpe?g|gif|webp|pdf|zip)$/i.test(activeFile.path);
@@ -728,7 +728,7 @@
           const blob = await response.blob();
           if (sequence !== loadSequence) return;
           currentBlob = blob;
-          scroll.replaceChildren(el('p', 'grimoire-ledger-value', txt.binaryNotice));
+          scroll.replaceChildren(el('p', 'toolkit-ledger-value', txt.binaryNotice));
         } else {
           const text = await loadFile(activeFile.path);
           if (sequence !== loadSequence) return;
@@ -743,7 +743,7 @@
         }
         downloadBtn.disabled = false;
       } catch (err) {
-        if (sequence === loadSequence) scroll.replaceChildren(el('p', 'grimoire-ledger-value', txt.bodyFailed));
+        if (sequence === loadSequence) scroll.replaceChildren(el('p', 'toolkit-ledger-value', txt.bodyFailed));
       }
     }
 
@@ -781,10 +781,10 @@
     const files = resolveItemFiles(item);
     const format = resolveFormat(item, files);
     const isOpen = state.openId === item.id;
-    const entry = el('article', `hub-card grimoire-entry is-format-${format}${item.status === 'deprecated' ? ' is-sealed' : ''}${isOpen ? ' is-open' : ''}`);
-    entry.id = `grimoire-${item.id}`;
+    const entry = el('article', `hub-card toolkit-entry is-format-${format}${item.status === 'deprecated' ? ' is-sealed' : ''}${isOpen ? ' is-open' : ''}`);
+    entry.id = `toolkit-${item.id}`;
 
-    const head = el('button', 'grimoire-entry-head');
+    const head = el('button', 'toolkit-entry-head');
     head.type = 'button';
     head.setAttribute('aria-expanded', String(isOpen));
     head.setAttribute('aria-label', `${isOpen ? txt.close : txt.open}: ${localized(item.title)}`);
@@ -792,22 +792,22 @@
     const iconBox = el('div', 'hub-card-icon');
     iconBox.appendChild(icon(KIND_ICONS[item.kind] || KIND_ICONS.prompt));
     const body = el('div', 'hub-card-body flex-grow-1');
-    body.appendChild(el('div', 'grimoire-entry-kind', txt[`${item.kind}One`] || item.kind));
+    body.appendChild(el('div', 'toolkit-entry-kind', txt[`${item.kind}One`] || item.kind));
     const row = el('div', 'hub-card-title-row');
     row.append(el('h2', '', localized(item.title)));
     const badge = archivedBadge(item);
     if (badge) row.append(badge);
-    const summary = el('p', 'grimoire-entry-summary');
+    const summary = el('p', 'toolkit-entry-summary');
     // Text in backticks is shown as code; every part stays a text node.
     localized(item.summary).split(/`([^`]+)`/).forEach((part, i) => summary.append(i % 2 ? el('code', '', part) : part));
     body.append(row, summary);
-    head.append(iconBox, body, icon('fa-solid fa-chevron-down grimoire-chevron'));
+    head.append(iconBox, body, icon('fa-solid fa-chevron-down toolkit-chevron'));
 
     head.addEventListener('click', () => {
       state.openId = isOpen ? null : item.id;
       renderList();
       if (state.openId) {
-        const opened = document.getElementById(`grimoire-${item.id}`);
+        const opened = document.getElementById(`toolkit-${item.id}`);
         const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         if (opened) opened.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
       }
@@ -820,13 +820,13 @@
 
   function renderList() {
     const txt = t();
-    const list = root.querySelector('[data-grimoire-list]');
+    const list = root.querySelector('[data-toolkit-list]');
     if (state.loadError) {
-      list.replaceChildren(el('p', 'grimoire-empty', txt.loadFailed));
+      list.replaceChildren(el('p', 'toolkit-empty', txt.loadFailed));
       return;
     }
     if (!state.data) {
-      list.replaceChildren(el('p', 'grimoire-empty', txt.loading));
+      list.replaceChildren(el('p', 'toolkit-empty', txt.loading));
       return;
     }
     const visible = items()
@@ -835,7 +835,7 @@
       // Sealed (deprecated) entries stay visible for reference but sink to the bottom.
       .sort((a, b) => Number(a.status === 'deprecated') - Number(b.status === 'deprecated'));
     if (!visible.length) {
-      list.replaceChildren(el('p', 'grimoire-empty', txt.empty));
+      list.replaceChildren(el('p', 'toolkit-empty', txt.empty));
       return;
     }
     list.replaceChildren(...visible.map(renderEntry));
@@ -851,7 +851,7 @@
   async function init() {
     root = document.querySelector(rootSelector);
     if (!root) return;
-    basePath = root.getAttribute('data-grimoire-root') || '';
+    basePath = root.getAttribute('data-toolkit-root') || '';
     render();
     try {
       const res = await fetch(`${basePath}data/Toolkit/toolkit.json`);

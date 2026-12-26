@@ -53,7 +53,7 @@ HAND_WRITTEN_PAGES = [
     "writing/index.html",
     "canvas/index.html",
     "labs/index.html",
-    "labs/grimoire/index.html",
+    "labs/toolkit/index.html",
     "labs/question-bank/index.html",
     "labs/shooting-mode/index.html",
     "labs/cosmic-flow/page.html",

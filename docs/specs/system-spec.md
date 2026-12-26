@@ -222,7 +222,7 @@ extras layer 的穩定降級規則：
 
 Timeline 是第一個明確採這條路的 page-scoped source data：source of truth 為 `data/Timeline/timeline.json`，`point` / `period` 事件、`scale` 可見性、`period` 投影、`end = "present"` 與 `references` 解析見 [timeline-design-spec.md](timeline-design-spec.md)。
 
-Labs Toolkit 工具庫（`labs/grimoire/index.html`，密語模式顯示 Grimoire 魔導書）也採同一條路：
+Labs Toolkit 工具庫（`labs/toolkit/index.html`，密語模式顯示 Grimoire 魔導書）也採同一條路：
 
 - source of truth：`data/Toolkit/toolkit.json`（`version`、`stale_after_days`、`categories`、`items`）
 - item 欄位：`id`（kebab-case）、`kind = template | blueprint | prompt | skill`（種類）、`category`（用途）、可選 `format = text | artifact`（覆寫預設展示格式）、三語 `title` / `summary`、`source`、`reference`、`verified_with`、`verified_at`（`YYYY-MM-DD` 或 null，兩者需同時設定或同時為 null）、`status = active | deprecated`、`replaced_by`。種類和用途是互不依賴的篩選維度；`reference` 對本站原創資源寫 `Ludwig`，外部引用／借鑑資源寫原始 HTTPS 網址，展開項目的資訊欄固定顯示 `Reference`

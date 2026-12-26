@@ -105,7 +105,7 @@ class TestToolkitData(unittest.TestCase):
             self.assertEqual(len(langs), len(set(langs)), f"{item['id']}: duplicate file lang")
 
     def test_prompt_slots_fit_the_highlighter(self):
-        # grimoire-labs.js highlights {{...}} slots of at most 120 characters without nested braces.
+        # toolkit.js highlights {{...}} slots of at most 120 characters without nested braces.
         for item in self.data["items"]:
             if item["kind"] != "prompt":
                 continue

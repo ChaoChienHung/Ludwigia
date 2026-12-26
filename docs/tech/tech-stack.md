@@ -50,7 +50,7 @@ Ludwigia 分成四層，越往下越獨立：
 - 搜尋與瀏覽：`search-page.js`、`search-ui.js`、`section-landing.js`、`tag-page.js`
 - 內容頁：`note-information.js`（`data/Ontology/information-ontology.json`）、`note-tags.js`
 - 站內助手：`copilot-base.js`、`copilot.js`、`companion.js`
-- Labs：`question-bank-labs.js`、`grimoire-labs.js`（`data/Toolkit/`）
+- Labs：`question-bank-labs.js`、`toolkit.js`（`data/Toolkit/`）
 - 設定：`settings-page.js`
 
 ### 樣式
@@ -112,7 +112,7 @@ Ludwigia 分成四層，越往下越獨立：
 
 ## Labs 原型（`labs/`）
 
-- `labs/index.html`、`labs/grimoire/`、`labs/question-bank/`、`labs/shooting-mode/`：主站同一套靜態技術。
+- `labs/index.html`、`labs/toolkit/`、`labs/question-bank/`、`labs/shooting-mode/`：主站同一套靜態技術。
 - `labs/massive-multiplayer-laser-tag/`、`labs/cosmic-flow/`：獨立原型，使用 React 19、Vite 6、three.js / React Three Fiber（含 drei、postprocessing、rapier 物理）、zustand；多人連線用 socket.io / ws，原型伺服器用 Express + better-sqlite3。這些依賴**只屬於原型**，主站不依賴它們。
 
 ## 部署與自動化

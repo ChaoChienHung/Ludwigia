@@ -236,7 +236,7 @@ class TestSiteRuntime(unittest.TestCase):
             self.skipTest("node is not installed")
         files = [str(REPO_ROOT / "core" / "site" / m) for m in self.modules]
         harness = str(REPO_ROOT / "tests" / "js" / "runtime_smoke.cjs")
-        for pathname in ("/index.html", "/notes/demo/demo.html", "/pages/settings.html", "/labs/grimoire/index.html"):
+        for pathname in ("/index.html", "/notes/demo/demo.html", "/pages/settings.html", "/labs/toolkit/index.html"):
             out = subprocess.run([node, harness, pathname, *files], capture_output=True, text=True, check=True).stdout
             result = json.loads(out)
             self.assertEqual(result["errors"], [], pathname)
@@ -259,7 +259,7 @@ class TestSiteRuntime(unittest.TestCase):
             ("http://localhost/", "/notes/mtgr/mtgr-zh-tw.html"),
             ("http://localhost/", "/portals/realms/garden/index.html"),
             ("http://localhost/Ludwigia/", "/Ludwigia/notes/demo/demo.html"),
-            ("http://localhost/Ludwigia/", "/Ludwigia/labs/grimoire/index.html"),
+            ("http://localhost/Ludwigia/", "/Ludwigia/labs/toolkit/index.html"),
         ]
         for base, pathname in cases:
             env = {**os.environ, "SITE_BASE": base}
