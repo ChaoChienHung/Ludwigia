@@ -10,7 +10,7 @@ Each Skill is its own folder and follows the Agent Skills standard:
     - `name`: kebab-case, the same as the folder name.
     - `description`: one passage that says what the skill does, then when to trigger it with `Use when ...`.
 - Body: one `# Title` after the frontmatter, then an opening paragraph stating the goal; organize the remaining sections as the workflow needs.
-- Language: write everything in English, including references; it costs agents fewer tokens. Skills still answer in the user's language. In Markdown, put any text that must stay in another language in code formatting; a test checks this.
+- Language: write everything in English, including references, so there is one language to maintain and the layout stays consistent. Skills still answer in the user's language. In Markdown, put any text that must stay in another language in code formatting; a test checks this.
 - Optional resources: `scripts/` (validation or automation), `references/` (rubrics, lookup tables, detailed specs), `assets/` (templates), `examples/` (worked examples), `agents/openai.yaml` (Codex interface settings).
 
 ## Ludwigia Skills

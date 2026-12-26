@@ -27,7 +27,7 @@ blueprints/<name>/
 - Features are either Mandatory (every implementation has them) or Optional (off by default; a project turns on what it needs).
 - Cases live in `DESCRIPTION.md`, and implementations in every language are accepted against the same cases.
 - Frontmatter, Watchouts, and Field Notes follow the Orbit Playbook format, so the two can reference each other.
-- Write everything in English, including code comments and default messages; it costs agents fewer tokens. Keep other languages only as data the feature needs, such as stopwords or test input. In Markdown, put that data in code formatting; a test checks this.
+- Write everything in English, including code comments and default messages, so there is one language to maintain and the layout stays consistent. Keep other languages only as data the feature needs, such as stopwords or test input. In Markdown, put that data in code formatting; a test checks this.
 
 ## Index
 
