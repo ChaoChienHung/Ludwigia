@@ -26,12 +26,21 @@ class TestBlueprints(unittest.TestCase):
                     if not title.startswith("C01"):
                         self.assertTrue(any(title in h for h in headings), f"missing section: {title}")
                 defined = set(re.findall(r"^\| ([MO]\d+) \|", body, re.M)) | set(re.findall(r"^- \*\*(S\d+) —", body, re.M))
-                cases = re.findall(r"^### (C\d+) — .*（(.+)）$", body, re.M)
-                covered = {ref for _, refs in cases for ref in refs.split("、")}
+                cases = re.findall(r"^### (C\d+) — .* \(([^()]+)\)$", body, re.M)
+                covered = {ref for _, refs in cases for ref in refs.split(", ")}
                 self.assertEqual(covered, defined, "cases and feature / boundary IDs must match")
                 ids = [case for case, _ in cases]
                 self.assertEqual(ids, [f"C{n:02d}" for n in range(1, len(ids) + 1)])
                 self.assertIn(f"](" + f"{folder.name}/DESCRIPTION.md)", (ROOT / "blueprints/README.md").read_text(encoding="utf-8"))
+
+    def test_skills_and_blueprints_are_written_in_english(self):
+        # Text that must stay in another language goes in code formatting.
+        chinese = re.compile(r"[\u3000-\u30ff\u3400-\u9fff\uff00-\uffef]")
+        for folder in ("skills", "blueprints"):
+            for path in (ROOT / folder).rglob("*.md"):
+                with self.subTest(file=str(path.relative_to(ROOT))):
+                    prose = re.sub(r"`[^`\n]*`", "", FENCE.sub("", path.read_text(encoding="utf-8")))
+                    self.assertEqual([line for line in prose.splitlines() if chinese.search(line)], [])
 
     def test_shared_search_code_is_identical(self):
         # Each search blueprint carries its own copy so its folder works alone.

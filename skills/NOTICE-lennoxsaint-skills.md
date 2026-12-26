@@ -1,6 +1,6 @@
 # Third-party notice: lennoxsaint/Skills
 
-The imported skills listed under「引用 Skills」in [README.md](./README.md) are adapted from [lennoxsaint/Skills](https://github.com/lennoxsaint/Skills). Local changes rename each skill to its folder name and update cross-references, state folders and environment variables to match; the method and wording are otherwise upstream.
+The imported skills listed under "Imported Skills" in [README.md](./README.md) are adapted from [lennoxsaint/Skills](https://github.com/lennoxsaint/Skills). Local changes rename each skill to its folder name and update cross-references, state folders and environment variables to match; the method and wording are otherwise upstream.
 
 The upstream license follows.
 

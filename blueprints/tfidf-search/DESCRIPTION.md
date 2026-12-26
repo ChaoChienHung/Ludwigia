@@ -1,104 +1,104 @@
 ---
 id: tfidf-search
 title: TF-IDF Search
-when: 需要比較兩段文字有多像，或離線找出相關文章
+when: You need to compare how similar two pieces of text are, or find related articles offline
 status: draft
 tags: [search, tf-idf, similarity]
 created: 2026-12-25
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 # TF-IDF Search
 
-把每段文字變成一組詞的權重，再比較兩段的方向有多接近。除了搜尋，也能直接找出「和這段最像的內容」。
+Turns each section into a set of word weights, then compares how closely two sections point in the same direction. Besides searching, it can directly find the content most similar to a given section.
 
-切段落、斷詞、介面、輸出和指令列都和 [BM25 Search](../bm25-search/DESCRIPTION.md) 相同，選擇方式也寫在那裡。這份只說明不同的部分。
+Section splitting, tokenizing, interface, output, and command line are the same as in [BM25 Search](../bm25-search/DESCRIPTION.md), which also explains how to choose between them. This file covers only the differences.
 
-## 範圍（Scope）
+## Scope
 
-- **負責**：TF-IDF 排名，以及段落之間的相似度。
-- **不負責**：理解意思相同但用詞不同的內容；需要時使用 [Hybrid Search](../hybrid-search/DESCRIPTION.md)。
+- **Does**: TF-IDF ranking and similarity between sections.
+- **Does not**: understand content with the same meaning but different words; use [Hybrid Search](../hybrid-search/DESCRIPTION.md) for that.
 
-## 功能（Features）
+## Features
 
 ### Mandatory
 
-| ID | 功能 | 預期行為 |
+| ID | Feature | Expected behavior |
 | --- | --- | --- |
-| M1 | 共用規則 | 符合 BM25 Search 的 M1、M2、M4、M5 和 M6 |
-| M2 | 餘弦相似度 | 分數在 0 到 1 之間；內容完全相同時接近 1，沒有共同的詞時不列出 |
-| M3 | 相似段落 | 給一個段落，回傳其他段落的排名，不包含自己 |
+| M1 | Shared rules | Meets M1, M2, M4, M5, and M6 of BM25 Search |
+| M2 | Cosine similarity | Scores are between 0 and 1; identical content scores close to 1, and sections with no shared words are not listed |
+| M3 | Similar sections | Given a section, returns a ranking of the other sections, without itself |
 
 ### Optional
 
-| ID | 功能 | 什麼專案需要 | 預期行為 |
+| ID | Feature | Enable when | Expected behavior |
 | --- | --- | --- | --- |
-| O1 | 預設搜尋範圍 | 每次都搜尋同一批資料夾 | 和 BM25 Search 的 O1 相同 |
+| O1 | Default search scope | The same folders are searched every time | Same as O1 of BM25 Search |
 
-## 介面（Interface）
+## Interface
 
-| 名稱 | 方向 | 必要 | 說明 |
+| Name | Direction | Required | Meaning |
 | --- | --- | --- | --- |
-| `search(query)` | 輸入與輸出 | 是 | 和 BM25 Search 相同 |
-| `similar(section_id)` | 輸入與輸出 | 是 | 輸入段落 `id`，回傳由高到低的 `{id, score}`；沒有這個段落是錯誤 |
+| `search(query)` | in and out | yes | Same as BM25 Search |
+| `similar(section_id)` | in and out | yes | Takes a section `id` and returns `{id, score}` from high to low; an unknown section is an error |
 
-## 運作方式（How it works）
+## How it works
 
-1. 用共用規則取得每段的詞數。
-2. 算出每個詞的權重，再把整段的長度縮放成 1。
+1. Get the word counts of each section with the shared rules.
+2. Compute the weight of each word, then scale the whole section to length 1.
 
    ```text
-   idf  = ln((段落總數 + 1) / (含有該詞的段落數 + 1)) + 1
-   權重 = (1 + ln(次數)) × idf
+   idf    = ln((sections + 1) / (sections with the word + 1)) + 1
+   weight = (1 + ln(count)) × idf
    ```
 
-3. 問題也用同一組 `idf` 轉換。文件裡沒出現過的詞略過。
-4. 分數是兩組權重的內積。
+3. Convert the question with the same `idf`. Words that never appear in the documents are ignored.
+4. The score is the dot product of the two sets of weights.
 
-## 安全邊界（Safety boundaries）
+## Safety boundaries
 
-- **S1 — 和 BM25 Search 相同**：只讀取、不連網，也不離開指定範圍。
+- **S1 — Same as BM25 Search**: read-only, offline, and stays within the given scope.
 
-## 案例（Cases）
+## Cases
 
-### C01 — 指令列與共用規則（M1、O1、S1）
+### C01 — Command line and shared rules (M1, O1, S1)
 
-輸入：和 BM25 Search 的 C06、C07 相同。
+Input: same as C06 and C07 of BM25 Search.
 
-預期：
+Expected:
 
-- 結果欄位、錯誤訊息和讀取範圍都相同。
+- Result fields, error messages, and the files read are the same.
 
-### C02 — 分數範圍（M2）
+### C02 — Score range (M2)
 
-輸入：三段內容，其中一段和問題完全相同，一段有部分相同的詞，一段沒有共同的詞。
+Input: three sections: one identical to the question, one sharing some words, and one sharing none.
 
-預期：
+Expected:
 
-- 完全相同的段落排第一，分數接近 1。
-- 部分相同的段落分數在 0 和 1 之間。
-- 沒有共同詞的段落不在結果裡。
+- The identical section ranks first with a score close to 1.
+- The partly matching section scores between 0 and 1.
+- The section with no shared words is not in the results.
 
-### C03 — 找相似段落（M3）
+### C03 — Finding similar sections (M3)
 
-輸入：兩段談「負採樣」，一段談「資料庫」；用第一段找相似段落。
+Input: two sections about "negative sampling" and one about "databases"; find sections similar to the first.
 
-預期：
+Expected:
 
-- 第二段排第一。
-- 結果不包含第一段自己。
+- The second section ranks first.
+- The results do not contain the first section itself.
 
-## 注意事項（Watchouts）
+## Watchouts
 
-- **很短的段落排太前面**：短段落只要有一個詞相同，分數就很高 → 搜尋文件時優先用 BM25；或先排除過短的段落。
-- **加入文件後分數改變**：`idf` 由整批文件決定 → 不要儲存分數後跨次比較，也不要用固定分數判斷是否重複。
+- **Very short sections rank too high**: one shared word is enough for a high score → prefer BM25 for document search, or exclude very short sections first.
+- **Scores change after adding documents**: `idf` depends on the whole set → do not store scores to compare across runs, and do not detect duplicates with a fixed score.
 
-## 實作（Implementations）
+## Implementations
 
-| 語言 | 位置 | Optional 功能 | 通過案例 |
+| Language | Location | Optional features | Cases passed |
 | --- | --- | --- | --- |
-| Python 3.9+，只用標準函式庫 | [implementations/python/](implementations/python/tfidf_search.py) | O1 | 3 / 3 |
+| Python 3.9+, standard library only | [implementations/python/](implementations/python/tfidf_search.py) | O1 | 3 / 3 |
 
-## 使用紀錄（Field Notes）
+## Field Notes
 
-尚無。
+None yet.

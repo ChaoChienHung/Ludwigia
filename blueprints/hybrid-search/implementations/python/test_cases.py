@@ -1,4 +1,4 @@
-"""DESCRIPTION.md 的案例。執行：python3 -m unittest test_cases"""
+"""Cases from DESCRIPTION.md. Run: python3 -m unittest test_cases"""
 import json
 import subprocess
 import sys
@@ -11,31 +11,31 @@ from hybrid_search import Hybrid
 from search_text import SearchError
 
 SCRIPT = Path(__file__).with_name('hybrid_search.py')
-SECTIONS = [{'id': 'gpu', 'title': '', 'heading': '', 'body': '顯示卡容量不足'},
-            {'id': 'history', 'title': '', 'heading': '', 'body': '記憶體的歷史'}]
+SECTIONS = [{'id': 'gpu', 'title': '', 'heading': '', 'body': 'graphics card capacity exceeded'},
+            {'id': 'history', 'title': '', 'heading': '', 'body': 'the history of memory'}]
 
 
 def embed(texts, kind):
-    return [[1, 0.1] if '不足' in t or '不夠' in t else [0.1, 1] for t in texts]
+    return [[1, 0.1] if 'exceeded' in t or 'enough' in t else [0.1, 1] for t in texts]
 
 
 class Cases(unittest.TestCase):
     def test_c01_command_line(self):
         with tempfile.TemporaryDirectory() as tmp:
-            Path(tmp, 'a.md').write_text('# 標題\n快取的說明\n', encoding='utf-8')
+            Path(tmp, 'a.md').write_text('# Title\nAbout the cache\n', encoding='utf-8')
             Path(tmp, 'my_model.py').write_text('def embed(texts, kind):\n    return [[1, 0] for _ in texts]\n', encoding='utf-8')
 
             def run(*args):
                 return subprocess.run([sys.executable, '-B', str(SCRIPT), *args], cwd=tmp, capture_output=True, text=True, encoding='utf-8')
 
-            hit = run('快取', '--json', '--embed', 'my_model:embed')
+            hit = run('cache', '--json', '--embed', 'my_model:embed')
             self.assertEqual([r['location'] for r in json.loads(hit.stdout)], ['./a.md:1'])
             for name in ('missing:embed', 'my_model:nothing', 'my_model'):
-                self.assertEqual(run('快取', '--embed', name).returncode, 2, name)
+                self.assertEqual(run('cache', '--embed', name).returncode, 2, name)
 
     def test_c02_different_words(self):
-        self.assertNotIn('gpu', [h['id'] for h in BM25(SECTIONS).search('記憶體不夠')])
-        self.assertEqual({h['id'] for h in Hybrid(SECTIONS, embed).search('記憶體不夠')}, {'gpu', 'history'})
+        self.assertNotIn('gpu', [h['id'] for h in BM25(SECTIONS).search('not enough memory')])
+        self.assertEqual({h['id'] for h in Hybrid(SECTIONS, embed).search('not enough memory')}, {'gpu', 'history'})
 
     def test_c03_query_and_passage(self):
         calls = []
@@ -45,8 +45,8 @@ class Cases(unittest.TestCase):
             return embed(texts, kind)
 
         engine = Hybrid(SECTIONS, spy)
-        engine.search('一')
-        engine.search('二')
+        engine.search('one')
+        engine.search('two')
         self.assertEqual(calls, [('passage', 2), ('query', 1), ('query', 1)])
 
     def test_c04_bad_vectors(self):
@@ -54,7 +54,7 @@ class Cases(unittest.TestCase):
             with self.assertRaises(SearchError):
                 Hybrid(SECTIONS, lambda texts, kind: bad)
         with self.assertRaises(SearchError):
-            Hybrid(SECTIONS, lambda texts, kind: [[1, 0]] * len(texts) if kind == 'passage' else [[1, 0, 0]]).search('一')
+            Hybrid(SECTIONS, lambda texts, kind: [[1, 0]] * len(texts) if kind == 'passage' else [[1, 0, 0]]).search('one')
 
 
 if __name__ == '__main__':

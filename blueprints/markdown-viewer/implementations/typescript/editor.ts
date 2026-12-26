@@ -7,7 +7,7 @@ export interface EditorOptions {
 }
 
 export function mountEditor(root: HTMLElement, options: EditorOptions) {
-  const labels = { source: '原始碼', preview: '預覽', unsaved: '尚未儲存', ...options.labels };
+  const labels = { source: 'Source', preview: 'Preview', unsaved: 'Unsaved', ...options.labels };
   let saved = options.source;
   let timer = 0;
   root.classList.add('mdv-editor');

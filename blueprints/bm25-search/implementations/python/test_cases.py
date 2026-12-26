@@ -1,4 +1,4 @@
-"""DESCRIPTION.md 的案例。執行：python3 -m unittest test_cases"""
+"""Cases from DESCRIPTION.md. Run: python3 -m unittest test_cases"""
 import json
 import subprocess
 import sys
@@ -22,38 +22,38 @@ def ids(hits):
 
 class Cases(unittest.TestCase):
     def test_c01_headings_and_lines(self):
-        title, sections = parse_sections('---\ntitle: 測試\n---\n# 一\n\n```sh\n# 不是標題\n```\n\n## 二\n內容\n')
-        self.assertEqual(title, '測試')
-        self.assertEqual([(s['line'], s['heading']) for s in sections], [(1, ''), (4, '一'), (10, '二')])
-        self.assertIn('# 不是標題', sections[1]['body'])
+        title, sections = parse_sections('---\ntitle: Test\n---\n# One\n\n```sh\n# not a heading\n```\n\n## Two\ncontent\n')
+        self.assertEqual(title, 'Test')
+        self.assertEqual([(s['line'], s['heading']) for s in sections], [(1, ''), (4, 'One'), (10, 'Two')])
+        self.assertIn('# not a heading', sections[1]['body'])
 
     def test_c02_tokens(self):
         self.assertEqual(tokenize('ＢＭ25 negatives 負採樣'), ['bm25', 'negative', '負採', '採樣'])
 
     def test_c03_rare_words_and_headings(self):
-        engine = BM25([section('a', '模型 訓練'), section('b', '模型 量化'), section('c', '模型 部署')])
-        self.assertEqual(ids(engine.search('模型 量化'))[0], 'b:1')
-        engine = BM25([section('a', '快取 說明'), section('b', '其他 說明', heading='快取')])
-        self.assertEqual(ids(engine.search('快取')), ['b:1', 'a:1'])
+        engine = BM25([section('a', 'model training'), section('b', 'model quantization'), section('c', 'model deployment')])
+        self.assertEqual(ids(engine.search('model quantization'))[0], 'b:1')
+        engine = BM25([section('a', 'cache guide'), section('b', 'other guide', heading='cache')])
+        self.assertEqual(ids(engine.search('cache')), ['b:1', 'a:1'])
 
     def test_c04_two_phrasings(self):
-        engine = BM25([section('zh', '負採樣的做法'), section('en', 'How negative sampling works'), section('x', '無關')])
+        engine = BM25([section('zh', '負採樣的做法'), section('en', 'How negative sampling works'), section('x', 'unrelated')])
         self.assertEqual(set(ids(search_all(engine, ['負採樣', 'negative sampling']))), {'zh:1', 'en:1'})
 
     def test_c05_per_file(self):
-        many = [{**section('a', '快取 快取'), 'id': f'a:{n}'} for n in range(1, 6)]
-        found = ids(search_all(BM25(many + [section('b', '快取 和很多其他說明')]), ['快取'], per_file=2))
+        many = [{**section('a', 'cache cache'), 'id': f'a:{n}'} for n in range(1, 6)]
+        found = ids(search_all(BM25(many + [section('b', 'cache and many other words')]), ['cache'], per_file=2))
         self.assertEqual((sum(i.startswith('a:') for i in found), 'b:1' in found), (2, True))
 
     def test_c06_and_c07_command_line(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp).resolve()
             outside = root / 'outside.md'
-            outside.write_text('# 外部\n快取\n', encoding='utf-8')
+            outside.write_text('# Outside\ncache\n', encoding='utf-8')
             docs = root / 'repo/docs'
             for name in ('a.md', '.hidden/b.md', 'node_modules/c.md'):
                 (docs / name).parent.mkdir(parents=True, exist_ok=True)
-                (docs / name).write_text('# 標題\n快取的說明\n', encoding='utf-8')
+                (docs / name).write_text('# Title\nAbout the cache\n', encoding='utf-8')
             (docs / 'link.md').symlink_to(outside)
             tools = root / 'repo/tools'
             tools.mkdir()
@@ -65,11 +65,11 @@ class Cases(unittest.TestCase):
             def run(*args):
                 return subprocess.run([sys.executable, '-B', str(tools / SCRIPT.name), *args], cwd=root, capture_output=True, text=True, encoding='utf-8')
 
-            hit = run('快取', '--json')
+            hit = run('cache', '--json')
             self.assertEqual([r['location'] for r in json.loads(hit.stdout)], ['repo/docs/a.md:1'])
             self.assertIn('../missing', hit.stderr)
             self.assertEqual(json.loads(run('zzzz', '--json').stdout), [])
-            for bad in ([' '], ['快取', '--in', 'nowhere'], ['快取', '--limit', '0']):
+            for bad in ([' '], ['cache', '--in', 'nowhere'], ['cache', '--limit', '0']):
                 result = run(*bad)
                 self.assertNotEqual(result.returncode, 0)
                 self.assertTrue(result.stderr.strip())

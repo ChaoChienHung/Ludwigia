@@ -4,9 +4,9 @@ export interface Highlight { id: string; quote: string; prefix: string; suffix: 
 export interface HighlightLabels { colors: Record<string, string>; remove: string; toolbar: string }
 
 export const HIGHLIGHT_LABELS: HighlightLabels = {
-  colors: { yellow: '黃色', green: '綠色', blue: '藍色', pink: '粉紅色' },
-  remove: '刪除重點',
-  toolbar: '畫重點',
+  colors: { yellow: 'Yellow', green: 'Green', blue: 'Blue', pink: 'Pink' },
+  remove: 'Delete highlight',
+  toolbar: 'Highlight',
 };
 
 export interface HighlightOptions {

@@ -5,125 +5,125 @@ description: Run one large task inside a single session as an orchestrator. Take
 
 # Task Orchestrator
 
-目標：在**同一個會話**裡把一件大任務做完。主代理只做四件事：定合約、拆工作、派工、驗收；大量讀檔、搜尋、實作交給子代理。這樣主代理的上下文只裝決策與證據，能撐很長的任務，互不相依的部分也能真的平行跑。
+Goal: finish one large task inside **a single session**. The main agent does only four things: set the contract, split the work, dispatch it, and verify it. Heavy file reading, searching, and implementation go to subagents. The main agent's context then holds only decisions and evidence, so it can sustain long tasks, and independent parts really do run in parallel.
 
-子代理說「完成了」不算完成。完成的定義永遠是：主代理親眼看過的證據符合合約寫的完成條件。
+A subagent saying "done" does not make it done. Done always means: evidence the main agent has seen itself meets the completion conditions in the contract.
 
-開始拆工作前先讀 [decomposition](references/decomposition.md)；派第一個子代理前讀 [brief-template](references/brief-template.md)。
+Read [decomposition](references/decomposition.md) before splitting the work, and [brief-template](references/brief-template.md) before dispatching the first subagent.
 
-## 何時使用
+## When to use
 
-- 任務會碰很多檔案、很多模組，一個上下文讀不完
-- 任務裡有幾塊彼此獨立、可以同時做的部分
-- 需要大範圍探索（掃 repo、讀文件、查資料）才能動手，但主線只需要結論
-- 使用者說「拆給子代理做」「用 orchestrator」「幫我編排這個任務」
+- The task touches many files or modules, more than one context can read
+- Some parts are independent and can be done at the same time
+- Wide exploration (scanning the repo, reading docs, looking things up) is needed first, but the main line needs only the conclusions
+- The user says something like "split this across subagents", "use an orchestrator", or "orchestrate this task"
 
-不要用在：幾個工具呼叫就能做完的小事（自己做比寫 brief 快）、要指揮已經開著的其他會話（用 session-orchestrator）、還沒想清楚要做什麼的探索性討論（先討論，合約定了再來）。
+Do not use it for: small jobs a few tool calls settle (doing them is faster than writing a brief), directing other sessions that are already open (use session-orchestrator), or open-ended discussion before it is clear what to build (discuss first, and return once the contract is set).
 
-## 1. 定合約
+## 1. Set the contract
 
-從使用者的請求整理出一份短合約，寫在帳本最上面：
+Turn the user's request into a short contract at the top of the ledger:
 
-- **目標**：一句話說要交付什麼結果。
-- **範圍**：可以動哪些目錄或系統，哪些明確不碰。
-- **完成條件**：可檢查的條件，例如哪些測試要過、哪個頁面要長什麼樣、哪個指令輸出什麼。
-- **授權**：哪些決定可以自己做（可逆、在範圍內），哪些一定要先問（push、部署、刪資料、裝新依賴、改範圍外的東西）。
-- **停止條件**：做到哪裡停，或遇到什麼情況停下來交還。
+- **Goal**: one sentence on the result to deliver.
+- **Scope**: which directories or systems may change, and which are explicitly off limits.
+- **Completion conditions**: checkable ones, such as which tests pass, what a page looks like, or what a command prints.
+- **Authorization**: which decisions you may make yourself (reversible and in scope), and which always need asking (push, deploy, delete data, install dependencies, change anything out of scope).
+- **Stop conditions**: where to stop, or what should make you stop and hand back.
 
-資訊夠就直接開始，不要重新訪談使用者。只有在「不問就無法安全往下做、而且檔案與先前對話都沒答案」時才問，一次問完。普通可逆的選擇自己決定，並在最後回報裡說你選了哪個。
+If there is enough information, start; do not interview the user again. Ask only when you cannot continue safely without an answer and neither the files nor the conversation has it, and ask everything at once. Make ordinary reversible choices yourself and say which ones in the final report.
 
-再確認手上的工具：這個環境怎麼開子代理、能不能平行、能不能指定模型、子代理能不能寫檔。先試一次，不要從工具名稱猜。
+Then check your tools: how this environment starts subagents, whether they run in parallel, whether you can choose the model, and whether they can write files. Try it once; do not guess from tool names.
 
-## 2. 拆成依賴圖
+## 2. Split into a dependency graph
 
-把工作拆成節點，每個節點寫清楚：
+Split the work into nodes, and write down for each:
 
-| 欄位 | 內容 |
+| Field | Content |
 |---|---|
-| id | 短代號，例如 `N3-api-client` |
-| 目的 | 這個節點交付什麼 |
-| 依賴 | 要等哪些節點的結果 |
-| 檔案範圍 | 允許寫入的檔案或目錄；只讀節點寫「唯讀」 |
-| 完成條件 | 可檢查的條件 |
-| 證據 | 要交回什麼：diff、測試輸出、檔案路徑與行號、查到的事實與出處 |
-| 執行者 | 自己、子代理（哪種模型） |
+| id | Short code, such as `N3-api-client` |
+| Purpose | What this node delivers |
+| Dependencies | Which nodes' results it waits for |
+| File scope | Files or directories it may write; "read-only" for read-only nodes |
+| Completion conditions | Checkable conditions |
+| Evidence | What to return: diff, test output, file paths and lines, facts found and their sources |
+| Executor | Yourself, or a subagent (and which model) |
 
-拆法的硬規則：
+Hard rules for splitting:
 
-- **一組檔案只有一個寫入者。** 兩個要同時跑的節點，檔案範圍不能重疊；重疊就串起來，或重切邊界。
-- **能平行才平行。** 沒有依賴、檔案不重疊的節點才同時派出。有依賴的等前一個驗收通過才派。
-- **小事自己做。** 寫 brief 加驗收比直接做還貴的節點，主代理自己做。
-- **整合點留給自己。** 跨節點的接縫（共用介面、設定、文件索引）由主代理最後處理，不要讓多個子代理各改一點。
+- **One writer per set of files.** Nodes that run at the same time must not overlap in file scope; if they do, run them in sequence or redraw the boundary.
+- **Parallel only when possible.** Dispatch together only nodes with no dependency and no shared files. A dependent node waits until the previous one is verified.
+- **Do small things yourself.** If writing the brief and verifying cost more than doing it, the main agent does it.
+- **Keep the integration points.** The main agent handles the seams between nodes last (shared interfaces, settings, doc indexes); do not let several subagents each change a little.
 
-細部判準（粒度、什麼該先探索、模型怎麼選）見 [decomposition](references/decomposition.md)。
+For finer criteria (granularity, what to explore first, how to choose models), see [decomposition](references/decomposition.md).
 
-## 3. 派工
+## 3. Dispatch
 
-每個子代理拿到一份照 [brief-template](references/brief-template.md) 寫的任務說明。子代理是冷啟動，看不到你的對話，所以 brief 必須完整到它不用回頭問：
+Each subagent gets a task description written from [brief-template](references/brief-template.md). Subagents start cold and cannot see your conversation, so the brief must be complete enough that they need not ask back:
 
-- 這個節點的目標，以及它在整件任務裡的位置
-- 主代理已經確認的事實（附路徑與行號），讓它不必重查
-- 可以讀什麼、可以寫什麼、明確不能碰什麼
-- 完成條件與要交回的證據格式
-- 遇到範圍外的問題怎麼辦：停下來回報，不要自己擴大範圍
+- The node's goal and its place in the whole task
+- Facts the main agent has confirmed (with paths and lines), so they are not checked again
+- What may be read, what may be written, and what must not be touched
+- Completion conditions and the format of the evidence to return
+- What to do about out-of-scope problems: stop and report, never widen the scope
 
-不要把「先讀完整個 repo 再說」丟給子代理；給它入口與範圍。不要一次只交代一個指令再等回報；給一個完整的結果目標。
+Do not tell a subagent to "read the whole repo first"; give it an entry point and a scope. Do not hand over one instruction at a time and wait; give one complete outcome.
 
-派出後，主代理不要閒等也不要輪詢：去做下一個不依賴它的節點，或處理已經回來的結果。
+After dispatching, neither idle nor poll: work on the next node that does not depend on it, or process results that have come back.
 
-## 4. 自己驗收
+## 4. Verify it yourself
 
-每個結果回來，主代理都要看原始證據，不是只看摘要：
+For every result, look at the raw evidence, not just the summary:
 
-- 實作節點：看實際 diff，確認只動了範圍內的檔案；自己跑（或讀原始輸出）它宣稱通過的檢查。
-- 探索節點：抽查它引用的路徑與行號是否真的存在、內容是否如它所說。
-- 對照完成條件逐條打勾；沒有證據的條件視為沒做。
+- Implementation nodes: read the actual diff, confirm only in-scope files changed, and run the checks it claims to pass (or read their raw output).
+- Exploration nodes: spot-check that the cited paths and lines exist and say what it claims.
+- Tick off the completion conditions one by one; a condition without evidence counts as not done.
 
-不合格就退回同一個執行者，附上具體失敗證據（哪一行、哪個輸出、差在哪）與修正後的完成條件。**同一個節點退兩次還不過，就停止重試**：重新拆節點、改由自己做，或把問題與證據交還使用者決定。不要換一個子代理把同一份任務再丟一次來碰運氣。
+If it fails, return it to the same executor with specific evidence (which line, which output, what is wrong) and corrected completion conditions. **If the same node fails after two returns, stop retrying**: split it again, do it yourself, or hand the problem and evidence to the user. Do not give the same task to another subagent and hope for better luck.
 
-驗收時發現的新工作，若在合約範圍內就加進依賴圖；範圍外的記下來，最後回報，不要順手做。
+New work found while verifying goes into the graph if it is within the contract; otherwise note it, report it at the end, and do not do it in passing.
 
-## 5. 整合與總驗收
+## 5. Integrate and run the final gate
 
-所有節點通過後，主代理處理接縫：共用介面、設定、索引、文件同步。然後跑一次專案完整的檢查（測試、建置、lint，或合約寫的驗收方式），看原始輸出。
+Once every node passes, the main agent handles the seams: shared interfaces, settings, indexes, and doc sync. Then run the project's full checks once (tests, build, lint, or whatever the contract names) and read the raw output.
 
-最後回報包含：
+The final report includes:
 
-- 交付了什麼，對照合約的完成條件
-- 每個節點的結果與證據位置
-- 跑了哪些檢查、結果如何
-- 自己做了哪些可逆的選擇
-- 沒驗證到的部分、範圍外發現的問題、需要使用者決定的事
+- What was delivered, against the contract's completion conditions
+- Each node's result and where its evidence is
+- Which checks ran and their results
+- Which reversible choices you made
+- What was not verified, out-of-scope problems found, and decisions the user needs to make
 
-不可逆的最後一步（push、合併、部署、寄出）停在前一步交還，除非合約已明確授權。
+Stop before the irreversible last step (push, merge, deploy, send) and hand it back, unless the contract explicitly authorizes it.
 
-## 帳本
+## Ledger
 
-全程維持一份小帳本（放在暫存目錄或專案允許的位置），每個節點一行：
+Keep one small ledger throughout (in a temporary directory or a location the project allows), one line per node:
 
 ```text
-## 合約
-目標：...   完成條件：...   授權：...   停止條件：...
+## Contract
+Goal: ...   Completion: ...   Authorization: ...   Stop: ...
 
-## 節點
-N1-scan-callers  | done     | sub(haiku)  | tries 1 | 證據: 呼叫點清單 12 處，抽查 3 處無誤
-N2-api-client    | running  | sub(sonnet) | tries 1 | 範圍: src/api/**
-N3-ui-wiring     | blocked  | -           | 等 N2   | 範圍: src/ui/**
-N4-docs          | pending  | self        |         | 整合時做
+## Nodes
+N1-scan-callers  | done     | sub(haiku)  | tries 1 | evidence: 12 call sites listed, 3 spot-checked, all correct
+N2-api-client    | running  | sub(sonnet) | tries 1 | scope: src/api/**
+N3-ui-wiring     | blocked  | -           | waits N2 | scope: src/ui/**
+N4-docs          | pending  | self        |         | during integration
 
-## 決定與發現
-- 選了 X 而不是 Y，因為 ...（可逆）
-- 範圍外：Z 模組的 bug，未處理
+## Decisions and findings
+- Chose X over Y because ... (reversible)
+- Out of scope: bug in module Z, not handled
 ```
 
-上下文被壓縮或任務中斷後，先讀帳本再繼續；帳本與實際檔案狀態不一致時，以檔案狀態為準並更新帳本。
+After the context is compacted or the task is interrupted, read the ledger before continuing; if it disagrees with the actual files, trust the files and update the ledger.
 
-## 硬規則
+## Hard rules
 
-- 一組檔案同時只有一個寫入者，包括主代理自己。
-- 子代理的報告是線索，不是證據；主代理親自看過的原始輸出才是證據。
-- 同一節點最多退回兩次，之後換做法或交還使用者。
-- 不擴大範圍：範圍外的發現記錄下來，不順手修。
-- 不可逆或對外的動作（push、部署、刪資料、寄信、裝依賴）一律先問，除非合約已明確授權。
-- 不換模型或開新子代理來繞過一次拒絕或一個安全限制。
-- 不重複啟動長時間的建置或測試，因為第一個跑得慢。
+- One writer at a time per set of files, including the main agent itself.
+- A subagent's report is a lead, not evidence; only raw output the main agent has seen itself is evidence.
+- Return a node at most twice, then change the approach or hand it to the user.
+- Do not widen the scope: record out-of-scope findings, do not fix them in passing.
+- Always ask before irreversible or external actions (push, deploy, delete data, send mail, install dependencies), unless the contract explicitly authorizes them.
+- Do not switch models or start a new subagent to get around a refusal or a safety limit.
+- Do not start a long build or test again just because the first one is slow.

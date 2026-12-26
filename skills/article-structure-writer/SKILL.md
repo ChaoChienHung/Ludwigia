@@ -5,115 +5,117 @@ description: Turn a given article structure, per-section details, and raw notes 
 
 # Article Structure Writer
 
-目標：當使用者提供「文章結構 + 每節細項 + 原始素材」時，幫他把這些內容轉寫成一篇真正可讀的文章，而不是只保留條列式筆記。
+Goal: when the user provides an article structure, details for each section, and raw material, turn them into an article people can actually read, not a set of bullet notes.
 
-## 何時使用
+Write in the language the user asks for; otherwise use the language of the request.
 
-- 使用者已經有一個明確的文章骨架，想把它寫成完整文章
-- 使用者手上有 bullets / notes / 方法比較 / paper takeaways，想轉成知識型文章
-- 使用者說「請根據這個結構幫我寫成文章」
+## When to use
 
-## 輸入
+- The user already has a clear skeleton and wants a full article
+- The user has bullets, notes, method comparisons, or paper takeaways and wants a knowledge article
+- The user says something like "write this up as an article based on this structure"
 
-- 文章結構（例如 `Why -> What -> How -> Limitation -> Comparison -> Key Takeaways`）
-- 每一節的細項
-- 原始素材（筆記、段落、條列、英文草稿、中文草稿皆可）
-- 可選：語氣（個人網站 / 教學文 / 正式 / 口語 / essay / 技術筆記）
-- 可選：輸出目標（只要文字 / 要轉成 Ludwigia pseudo-markdown）
+## Input
 
-## 輸出
+- Article structure (for example `Why -> What -> How -> Limitation -> Comparison -> Key Takeaways`)
+- Details for each section
+- Raw material (notes, paragraphs, bullets, or drafts in any language)
+- Optional: tone (personal site / tutorial / formal / conversational / essay / technical notes)
+- Optional: output target (text only / Ludwigia pseudo-markdown)
 
-- 一篇完整文章草稿
-- 若使用者明確要求，也可直接輸出成：
+## Output
+
+- A complete article draft
+- If the user explicitly asks, write it directly to:
   - `notes/<slug>/<slug>.md`
   - `writing/<slug>/<slug>.md`
-- 若已經在 Ludwigia repo 內工作，可順手用 `tools/create_content.py` 重生 `.html`
+- When already working in the Ludwigia repo, also regenerate the `.html` with `tools/create_content.py`
 
-## 工作流程
+## Workflow
 
-### 1) 先確認文章任務
+### 1) Confirm what the article is for
 
-至少先釐清：
+Clarify at least:
 
-- 這篇文章是要教什麼、說服什麼，還是整理什麼？
-- 目標讀者是誰？
-- 結構是固定模板，還是可以微調？
+- Does it teach, persuade, or organize?
+- Who is the target reader?
+- Is the structure fixed, or can it be adjusted?
 
-### 2) 把條列素材映射到章節
+### 2) Map the material to sections
 
-對每一節回答：
+For each section, answer:
 
-- 哪些內容是背景？
-- 哪些是定義？
-- 哪些是方法本體？
-- 哪些是限制、比較、或收束？
+- Which content is background?
+- Which is definition?
+- Which is the method itself?
+- Which is limitation, comparison, or conclusion?
 
-若素材順序混亂，要先重排，不要直接照貼。
+If the material is out of order, rearrange it first; do not paste it as is.
 
-### 3) 寫成「節與節之間會流動」的文章
+### 3) Write an article that flows between sections
 
-轉寫時要注意：
+While writing:
 
-- 不要把每節寫成互相斷裂的 bullet dump
-- 需要自然轉場，讓讀者知道為什麼現在要進入下一節
-- 保留結構感，但段落之間要有 narrative flow
+- Do not turn sections into disconnected bullet dumps
+- Use natural transitions so the reader knows why the next section comes now
+- Keep the structure visible, with narrative flow between paragraphs
 
-### 4) 保留結構，不保留條列腔
+### 4) Keep the structure, not the bullet style
 
-目標不是把 bullet 變長，而是把它們變成：
+The goal is not longer bullets, but:
 
-- 有主語與重點的段落
-- 有呼應上下文的節奏
-- 可讀性高的知識型文章
+- Paragraphs with a subject and a point
+- Pacing that connects to what comes before and after
+- A readable knowledge article
 
-### 5) 視情況加上強化元素
+### 5) Add supporting elements when useful
 
-若主題適合，可加入：
+If the topic suits, add:
 
-- 小結（mini-summary）
-- `<block>` 做 quick insight / quick notes
-- 比較表或比較清單
+- A mini-summary
+- `<block>` for a quick insight or quick notes
+- A comparison table or list
 - `Key Takeaways`
 
-## 風格原則
+## Style principles
 
-- 優先保留使用者原本想法，不要過度替作者發明觀點
-- 語氣要與文章目的相符：教學文就清楚、essay 就有節奏、技術文就準確
-- 若使用者要的是「知識型文章」，應優先讓文章結構清楚，而不是追求花俏句型
+- Keep the user's original ideas; do not invent opinions for the author
+- Match the tone to the purpose: tutorials are clear, essays have rhythm, technical writing is precise
+- For a knowledge article, put clear structure ahead of fancy sentences
 
-## 建議輸出格式
+## Suggested output formats
 
-### A. 只要文章草稿
+### A. Article draft only
 
-- 直接輸出完整文章
+- Output the complete article directly
 
-### B. 要 Ludwigia pseudo-markdown
+### B. Ludwigia pseudo-markdown
 
-- 補 `<meta>`
-- 用 `# Title`、`## Section`、必要時加 `<block>`
-- 需要時用 `tools/create_content.py --source ... --force` 重生 `.html`
+- Add `<meta>`
+- Use `# Title`, `## Section`, and `<block>` where needed
+- When needed, regenerate the `.html` with `tools/create_content.py --source ... --force`
 
-## 常見失敗
+## Common failures
 
-- 只是把 bullet 串成長句，沒有真正整理結構
-- 每節都像摘要，缺少主次關係
-- `Comparison` 與 `Limitation` 寫得太晚，讓文章前半像單向介紹
-- 只顧語句漂亮，忽略 technical correctness
+- Joining bullets into long sentences without really organizing them
+- Every section reads like a summary, with no sense of what matters most
+- `Comparison` and `Limitation` come too late, so the first half reads like a one-sided introduction
+- Polishing sentences while neglecting technical correctness
 
-## 例子
+## Example
 
-### 使用者請求
+### User request
 
 ```text
-請根據這個結構和底下素材，幫我寫成一篇知識型文章。
+Write a knowledge article based on this structure and the material below.
 ```
 
-### 理想輸出
+### Ideal output
 
-- 一篇完整文章
-- 若在 Ludwigia 內，可再輸出成 `notes/**.md` 或 `writing/**.md`
+- A complete article
+- Inside Ludwigia, optionally also `notes/**.md` or `writing/**.md`
 
-## 與其它技能的關係
+## Related skills
 
-- 如果目標是「從好文章反推結構模板」，請改用 `article-structure-extractor`
-- 如果目標是「已經有結構與素材，要轉成文章」，才用本技能
+- To work out a template from a good article, use `article-structure-extractor`
+- Use this skill only when the structure and material already exist and need to become an article

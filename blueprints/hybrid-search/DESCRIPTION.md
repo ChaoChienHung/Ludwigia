@@ -1,114 +1,114 @@
 ---
 id: hybrid-search
 title: Hybrid Search
-when: 關鍵字搜尋常漏掉意思相同但用詞不同的內容，而且專案已有向量模型
+when: Keyword search often misses content with the same meaning but different words, and the project already has an embedding model
 status: draft
 tags: [search, bm25, embeddings]
 created: 2026-12-25
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 # Hybrid Search
 
-同時用 BM25 找相同的詞、用語意向量找相近的意思，再合併兩份排名。
+Finds matching words with BM25 and similar meanings with semantic vectors, then merges the two rankings.
 
-切段落、斷詞、輸出和指令列都和 [BM25 Search](../bm25-search/DESCRIPTION.md) 相同，選擇方式也寫在那裡。這份只說明不同的部分。
+Section splitting, tokenizing, output, and command line are the same as in [BM25 Search](../bm25-search/DESCRIPTION.md), which also explains how to choose between them. This file covers only the differences.
 
-## 範圍（Scope）
+## Scope
 
-- **負責**：語意排名、合併兩份排名，以及檢查向量是否有效。
-- **不負責**：
-  - 選擇、下載或執行向量模型；由專案提供函式。
-  - 儲存向量；資料量大時由專案加上快取。
+- **Does**: semantic ranking, merging the two rankings, and checking that vectors are valid.
+- **Does not**:
+  - Choose, download, or run an embedding model; the project provides a function.
+  - Store vectors; the project adds a cache when there is a lot of data.
 
-## 功能（Features）
+## Features
 
 ### Mandatory
 
-| ID | 功能 | 預期行為 |
+| ID | Feature | Expected behavior |
 | --- | --- | --- |
-| M1 | 共用規則 | 符合 BM25 Search 的 M1、M2、M4、M5 和 M6 |
-| M2 | 語意排名 | 用餘弦相似度比較問題和段落的向量 |
-| M3 | 合併排名 | 兩份排名各取前 50 筆，用 Reciprocal Rank Fusion 合併；只被其中一種方法找到的段落仍會出現 |
-| M4 | 自備模型 | 專案提供 `embed`；沒有綁定任何模型或服務 |
+| M1 | Shared rules | Meets M1, M2, M4, M5, and M6 of BM25 Search |
+| M2 | Semantic ranking | Compares the question and section vectors by cosine similarity |
+| M3 | Merged ranking | Takes the top 50 of each ranking and merges them with Reciprocal Rank Fusion; a section found by only one method still appears |
+| M4 | Bring your own model | The project provides `embed`; no model or service is built in |
 
 ### Optional
 
-| ID | 功能 | 什麼專案需要 | 預期行為 |
+| ID | Feature | Enable when | Expected behavior |
 | --- | --- | --- | --- |
-| O1 | 預設搜尋範圍 | 每次都搜尋同一批資料夾 | 和 BM25 Search 的 O1 相同 |
+| O1 | Default search scope | The same folders are searched every time | Same as O1 of BM25 Search |
 
-## 介面（Interface）
+## Interface
 
-| 名稱 | 方向 | 必要 | 說明 |
+| Name | Direction | Required | Meaning |
 | --- | --- | --- | --- |
-| `embed(texts, kind)` | 輸入 | 是 | 每段文字回傳一個向量；`kind` 是 `query` 或 `passage`，因為有些模型要求不同的前綴 |
-| `search(query)` | 輸入與輸出 | 是 | 和 BM25 Search 相同 |
+| `embed(texts, kind)` | in | yes | Returns one vector per text; `kind` is `query` or `passage`, because some models need different prefixes |
+| `search(query)` | in and out | yes | Same as BM25 Search |
 
-## 運作方式（How it works）
+## How it works
 
-1. 每段的文件標題、段落標題和內文合成一段文字，交給 `embed`，並把向量長度縮放成 1。
-2. 問題分別送進 BM25 和語意排名。
-3. 兩份排名各取前 50 筆，每段的分數是 `1 / (60 + 名次)` 的總和。
+1. Join each section's document title, heading, and body into one text, pass it to `embed`, and scale the vector to length 1.
+2. Send the question to both BM25 and the semantic ranking.
+3. Take the top 50 of each ranking; a section's score is the sum of `1 / (60 + rank)`.
 
-合併時只看名次，因為 BM25 分數和餘弦相似度的單位不同，不能直接相加。
+Merging uses only ranks, because BM25 scores and cosine similarity have different units and cannot be added.
 
-## 安全邊界（Safety boundaries）
+## Safety boundaries
 
-- **S1 — 搜尋程式本身不連網**：和 BM25 Search 相同。`embed` 如果呼叫外部服務，文件內容會離開電腦，專案必須先取得使用者同意。
-- **S2 — 壞掉的向量不能混進結果**：數量不符、長度不同、空的或無效的向量都要停止並說明，不能默默退回只用關鍵字。
+- **S1 — The search itself stays offline**: same as BM25 Search. If `embed` calls an external service, document content leaves the computer, so the project must get the user's consent first.
+- **S2 — Broken vectors never reach the results**: a wrong count, mismatched lengths, and empty or invalid vectors all stop with an explanation; never fall back silently to keywords only.
 
-## 案例（Cases）
+## Cases
 
-測試用的 `embed` 可以用固定的對照表，不需要真的模型。
+The `embed` used for testing can be a fixed lookup; no real model is needed.
 
-### C01 — 指令列與共用規則（M1、O1、S1）
+### C01 — Command line and shared rules (M1, O1, S1)
 
-輸入：和 BM25 Search 的 C06、C07 相同，並提供測試用的 `embed`。
+Input: same as C06 and C07 of BM25 Search, with a test `embed`.
 
-預期：
+Expected:
 
-- 結果欄位、錯誤訊息和讀取範圍都相同。
+- Result fields, error messages, and the files read are the same.
 
-### C02 — 用詞不同仍找得到（M2、M3）
+### C02 — Found despite different words (M2, M3)
 
-輸入：一段寫「顯示卡容量不足」，一段寫「記憶體」但主題不同；`embed` 讓問題「記憶體不夠」和第一段最接近。
+Input: one section says "graphics card capacity exceeded", and another contains "memory" but is about another topic; `embed` places the question "not enough memory" closest to the first section.
 
-預期：
+Expected:
 
-- 只用 BM25 時找不到第一段。
-- Hybrid 的結果同時有兩段。
+- BM25 alone does not find the first section.
+- Hybrid returns both sections.
 
-### C03 — 分清楚問題與段落（M4）
+### C03 — Questions and passages are told apart (M4)
 
-輸入：一個會記錄參數的 `embed`。
+Input: an `embed` that records its arguments.
 
-預期：
+Expected:
 
-- 段落用 `passage`，問題用 `query`。
-- 段落的向量只計算一次，再次搜尋時不重算。
+- Sections use `passage` and questions use `query`.
+- Section vectors are computed once and not again on the next search.
 
-### C04 — 無效的向量（S2）
+### C04 — Invalid vectors (S2)
 
-輸入：`embed` 分別回傳數量不足、長度不同、空白和含有 `NaN` 的向量。
+Input: `embed` returns too few vectors, vectors of different lengths, empty vectors, and vectors containing `NaN`.
 
-預期：
+Expected:
 
-- 每一種都停止並說明原因。
+- Each one stops and explains why.
 
-## 注意事項（Watchouts）
+## Watchouts
 
-- **加了向量卻沒有變好**：關鍵字原本就夠用 → 先用真實問題比較 BM25 和 Hybrid，有進步才採用。
-- **每次搜尋都很慢**：每次都重算所有段落的向量 → 用「模型名稱加段落內容」當鍵值儲存向量。
-- **長段落後半找不到**：模型只讀開頭一部分文字 → 確認模型的長度上限，必要時把長段落再切小。
-- **永遠都有結果**：語意排名對任何問題都會給分數 → 不要把「有結果」當成「有答案」。
+- **Vectors added but nothing improved**: keywords were already enough → compare BM25 and Hybrid on real questions first, and adopt Hybrid only if it does better.
+- **Every search is slow**: all section vectors are recomputed each time → cache vectors, keyed by model name plus section content.
+- **The second half of long sections is never found**: the model reads only the beginning → check the model's length limit and split long sections if needed.
+- **There is always a result**: semantic ranking scores every question → do not treat "has results" as "has an answer".
 
-## 實作（Implementations）
+## Implementations
 
-| 語言 | 位置 | Optional 功能 | 通過案例 |
+| Language | Location | Optional features | Cases passed |
 | --- | --- | --- | --- |
-| Python 3.9+，只用標準函式庫 | [implementations/python/](implementations/python/hybrid_search.py) | O1 | 4 / 4 |
+| Python 3.9+, standard library only | [implementations/python/](implementations/python/hybrid_search.py) | O1 | 4 / 4 |
 
-## 使用紀錄（Field Notes）
+## Field Notes
 
-尚無。
+None yet.

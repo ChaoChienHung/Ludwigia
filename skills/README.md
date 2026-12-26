@@ -1,39 +1,40 @@
 # Skills
 
-這個資料夾放的是「給人或 AI 助手使用的操作手冊（Skill）」，每一份 Skill 都描述一個可重複的工作流，讓輸入與輸出保持一致與高可靠性。**只收可攜的 skill**：能帶到其他 repo 使用、可單獨觸發執行；只在 Ludwigia 有意義的流程放 `docs/workflows/`（分界見 [docs/README.md](../docs/README.md) 的放置規則）。是否附 `references/`、`scripts/`、`assets/` 不影響歸屬。Labs Toolkit 直接讀這裡的 `SKILL.md`，目錄文案與引用來源由 `data/Toolkit/toolkit.json` 維護，不在這裡複製第二份。依下列用途找到適合的 skill，再讀其 `SKILL.md`；內容契約與專案文件入口見 [docs/README.md](../docs/README.md)。
+Operating procedures (Skills) for people and AI assistants. Each Skill describes one repeatable workflow so that inputs and outputs stay consistent and reliable. **Portable skills only**: usable in other repos and triggered on their own. Procedures that only make sense in Ludwigia go in `docs/workflows/` (see the placement rules in [docs/README.md](../docs/README.md)). Having `references/`, `scripts/`, or `assets/` does not change where a skill belongs. The Labs Toolkit reads these `SKILL.md` files directly; its catalog text and source credits live in `data/Toolkit/toolkit.json`, so do not keep a second copy here. Pick the skill that fits below, then read its `SKILL.md`; for content contracts and project docs, start from [docs/README.md](../docs/README.md).
 
-## 目錄結構標準
+## Folder standard
 
-每個 Skill 為獨立資料夾，遵守 Agent Skills 標準約定：
+Each Skill is its own folder and follows the Agent Skills standard:
 
-- 主入口：固定命名為大寫 `SKILL.md`，開頭是 YAML frontmatter：
-    - `name`：與資料夾名稱相同的 kebab-case 名稱。
-    - `description`：一段英文，先說做什麼，再以 `Use when ...` 說明觸發時機。
-- 正文：frontmatter 後接一個 `# Title`，再接一段說明目標的開場；其餘章節依工作流需要組織。
-- 附帶資源（可選）：`scripts/`（輔助驗證或自動化工具）、`references/`（規準、查表或細部規格）、`assets/`（範本）、`examples/`（示範案例）、`agents/openai.yaml`（Codex 介面設定）。
+- Entry point: always `SKILL.md` in capitals, starting with YAML frontmatter:
+    - `name`: kebab-case, the same as the folder name.
+    - `description`: one passage that says what the skill does, then when to trigger it with `Use when ...`.
+- Body: one `# Title` after the frontmatter, then an opening paragraph stating the goal; organize the remaining sections as the workflow needs.
+- Language: write everything in English, including references; it costs agents fewer tokens. Skills still answer in the user's language. In Markdown, put any text that must stay in another language in code formatting; a test checks this.
+- Optional resources: `scripts/` (validation or automation), `references/` (rubrics, lookup tables, detailed specs), `assets/` (templates), `examples/` (worked examples), `agents/openai.yaml` (Codex interface settings).
 
 ## Ludwigia Skills
 
-本站原創，正文以中文撰寫。搜尋/過濾語意以 `core/search-core.js`（SearchCore）為準；內容資料流（Notes/Writing/Canvas → indexer → Search/Garden）見根目錄 `README.md`。
+Original to this site. `core/search-core.js` (SearchCore) defines search and filter semantics; for the content data flow (Notes/Writing/Canvas → indexer → Search/Garden), see the root `README.md`.
 
-- [article-structure-extractor](./article-structure-extractor/SKILL.md)：給一篇好文章，逆向拆出骨架、每節功能、細項與可重用模板。
-- [article-structure-writer](./article-structure-writer/SKILL.md)：給一個既定結構、每節細項與素材，轉寫成一篇完整文章。
-- [nus-soc-slurm](./nus-soc-slurm/SKILL.md)：在 NUS SoC Slurm 叢集提交、監看與排解 GPU job，含節點故障判斷、透過 Git 交換 log、同時跑多個 job。
-- [task-orchestrator](./task-orchestrator/SKILL.md)：在同一個會話裡當編排者：定合約、把大任務拆成依賴圖、派給子代理平行處理、親自驗收證據後整合。
+- [article-structure-extractor](./article-structure-extractor/SKILL.md): reverse-engineers a good article into its skeleton, the purpose and details of each section, and a reusable template.
+- [article-structure-writer](./article-structure-writer/SKILL.md): turns a given structure, per-section details, and material into a full article.
+- [nus-soc-slurm](./nus-soc-slurm/SKILL.md): submits, monitors, and troubleshoots GPU jobs on the NUS SoC Slurm cluster, including node failures, exchanging logs through Git, and running several jobs at once.
+- [task-orchestrator](./task-orchestrator/SKILL.md): orchestrates within one session: sets a contract, splits a large task into a dependency graph, dispatches subagents in parallel, and integrates after checking the evidence itself.
 
-## 引用 Skills
+## Imported Skills
 
-引用自 [lennoxsaint/Skills](https://github.com/lennoxsaint/Skills)，正文維持原文（英文）。名稱已依用途完整改名：資料夾、`name`、標題、`agents/openai.yaml` 的呼叫名稱、Skill 之間的互相引用，以及腳本的狀態資料夾與環境變數都用新名稱；括號內保留上游名稱與原始來源連結。上游以 MIT License 授權，版權聲明見 [NOTICE-lennoxsaint-skills.md](./NOTICE-lennoxsaint-skills.md)。
+Imported from [lennoxsaint/Skills](https://github.com/lennoxsaint/Skills), with the body text kept as upstream. Names were changed throughout to match their purpose: folders, `name`, titles, the invocation name in `agents/openai.yaml`, cross-references between skills, and the scripts' state folders and environment variables. The upstream name and source link are in parentheses. Upstream is under the MIT License; see [NOTICE-lennoxsaint-skills.md](./NOTICE-lennoxsaint-skills.md) for the copyright notice.
 
-- [adversarial-review](./adversarial-review/SKILL.md)：紅隊對抗式獨立審查（上游：[adversarial-review](https://github.com/lennoxsaint/Skills/tree/main/adversarial-review)）。
-- [benchmark-climb](./benchmark-climb/SKILL.md)：以真實資料建立鎖定題庫並跑分爬升（上游：[hill-climb](https://github.com/lennoxsaint/Skills/tree/main/hill-climb)）。
-- [bounded-goal-planner](./bounded-goal-planner/SKILL.md)：把計畫轉成有邊界的自主執行目標（上游：[goal](https://github.com/lennoxsaint/Skills/tree/main/goal)）。
-- [council-review](./council-review/SKILL.md)：三家 AI 實驗室的模型評審同一版本，循環到全數過關（上游：[council](https://github.com/lennoxsaint/Skills/tree/main/council)）。
-- [cost-audit](./cost-audit/SKILL.md)：訂閱與雲端用量盤點（上游：[save-10-percent](https://github.com/lennoxsaint/Skills/tree/main/save-10-percent)）。
-- [draft-refiner](./draft-refiner/SKILL.md)：依 100 分規準迭代修改草稿（上游：[loop](https://github.com/lennoxsaint/Skills/tree/main/loop)）。
-- [email-triage](./email-triage/SKILL.md)：郵件安全分類與回覆草稿（上游：[email-triage-pro](https://github.com/lennoxsaint/Skills/tree/main/email-triage-pro)）。
-- [high-stakes-task](./high-stakes-task/SKILL.md)：高投入任務推進並由外部評審驗收（上游：[ambitious](https://github.com/lennoxsaint/Skills/tree/main/ambitious)）。
-- [session-orchestrator](./session-orchestrator/SKILL.md)：協調既有的 Claude Code 會話直到完成（上游：[claude-conductor](https://github.com/lennoxsaint/Skills/tree/main/claude-conductor)）。
-- [ship-ready](./ship-ready/SKILL.md)：做完、驗證、通過評審團並備妥寄送或合併，停在最後一步交還（上游：[ship-ready](https://github.com/lennoxsaint/Skills/tree/main/ship-ready)）。
-- [strategy-evaluator](./strategy-evaluator/SKILL.md)：方案比較與盲點挑戰（上游：[strategy-prompt](https://github.com/lennoxsaint/Skills/tree/main/strategy-prompt)）。
-- [verify-and-complete](./verify-and-complete/SKILL.md)：任務驗收與交付證明（上游：[finish-work](https://github.com/lennoxsaint/Skills/tree/main/finish-work)）。
+- [adversarial-review](./adversarial-review/SKILL.md): independent red-team review (upstream: [adversarial-review](https://github.com/lennoxsaint/Skills/tree/main/adversarial-review)).
+- [benchmark-climb](./benchmark-climb/SKILL.md): builds a locked question set from real data and climbs the score (upstream: [hill-climb](https://github.com/lennoxsaint/Skills/tree/main/hill-climb)).
+- [bounded-goal-planner](./bounded-goal-planner/SKILL.md): turns a plan into a bounded goal for autonomous work (upstream: [goal](https://github.com/lennoxsaint/Skills/tree/main/goal)).
+- [council-review](./council-review/SKILL.md): models from three AI labs review the same version, looping until all pass (upstream: [council](https://github.com/lennoxsaint/Skills/tree/main/council)).
+- [cost-audit](./cost-audit/SKILL.md): audits subscriptions and cloud usage (upstream: [save-10-percent](https://github.com/lennoxsaint/Skills/tree/main/save-10-percent)).
+- [draft-refiner](./draft-refiner/SKILL.md): revises a draft iteratively against a 100-point rubric (upstream: [loop](https://github.com/lennoxsaint/Skills/tree/main/loop)).
+- [email-triage](./email-triage/SKILL.md): sorts email safely and drafts replies (upstream: [email-triage-pro](https://github.com/lennoxsaint/Skills/tree/main/email-triage-pro)).
+- [high-stakes-task](./high-stakes-task/SKILL.md): drives high-effort tasks, accepted by outside reviewers (upstream: [ambitious](https://github.com/lennoxsaint/Skills/tree/main/ambitious)).
+- [session-orchestrator](./session-orchestrator/SKILL.md): coordinates existing Claude Code sessions until they finish (upstream: [claude-conductor](https://github.com/lennoxsaint/Skills/tree/main/claude-conductor)).
+- [ship-ready](./ship-ready/SKILL.md): finishes, verifies, passes the review council, and prepares to send or merge, then hands back before the last step (upstream: [ship-ready](https://github.com/lennoxsaint/Skills/tree/main/ship-ready)).
+- [strategy-evaluator](./strategy-evaluator/SKILL.md): compares options and challenges blind spots (upstream: [strategy-prompt](https://github.com/lennoxsaint/Skills/tree/main/strategy-prompt)).
+- [verify-and-complete](./verify-and-complete/SKILL.md): task acceptance and proof of delivery (upstream: [finish-work](https://github.com/lennoxsaint/Skills/tree/main/finish-work)).

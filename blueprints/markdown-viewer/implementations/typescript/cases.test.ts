@@ -15,7 +15,7 @@ const spec = readFileSync(new URL('../../DESCRIPTION.md', import.meta.url), 'utf
 /** The exact input written in the spec, so spec and test cannot drift apart. */
 function input(id: string): string {
   const section = spec.slice(spec.indexOf(`### ${id} `));
-  const m = /輸入：\n\n(`{3,})markdown\n([\s\S]*?)\n\1\n/.exec(section);
+  const m = /Input:\n\n(`{3,})markdown\n([\s\S]*?)\n\1\n/.exec(section);
   assert.ok(m, `${id} has no input`);
   return m[2];
 }
@@ -35,29 +35,29 @@ test('C02 task list', () => {
   const out = html(input('C02'));
   assert.equal(count(out, '<input type="checkbox" disabled'), 2);
   assert.equal(count(out, ' checked'), 1);
-  assert.match(out, /aria-label="已完成"/);
+  assert.match(out, /aria-label="Completed"/);
 });
 test('C03 inline formats and escapes', () => {
-  assert.equal(html(input('C03')), '<p><strong>粗體</strong> <del>刪除</del> <mark>重點</mark> *不是斜體* <code>**原文**</code></p>');
+  assert.equal(html(input('C03')), '<p><strong>bold</strong> <del>deleted</del> <mark>key point</mark> *not italic* <code>**source**</code></p>');
 });
 test('C04 formula and prices', () => {
   const out = html(input('C04'));
   assert.equal(count(out, '<math>'), 1);
-  assert.match(out, /\$5 到 \$10/);
+  assert.match(out, /\$5 to \$10/);
 });
 test('C05 broken formula', () => {
   const out = html(input('C05'));
-  assert.match(out, /前面 <span class="mdv-math-error"[^>]*>\$\\frac\{1\}\{\$<\/span> 後面/);
-  assert.match(out, /<p>下一段<\/p>/);
+  assert.match(out, /Before <span class="mdv-math-error"[^>]*>\$\\frac\{1\}\{\$<\/span> after/);
+  assert.match(out, /<p>Next paragraph<\/p>/);
 });
 test('C06 wide table: markup', () => {
   const out = html(input('C06'));
   assert.match(out, /^<div class="mdv-table" tabindex="0" role="region"/);
-  assert.match(out, /<th style="text-align:center">第二欄/);
-  assert.match(out, /<th style="text-align:right">數量/);
+  assert.match(out, /<th style="text-align:center">A long title for column two/);
+  assert.match(out, /<th style="text-align:right">Quantity/);
 });
 test('C07 pipes and missing cells', () => {
-  assert.match(html(input('C07')), /<tr><td>x \| y<\/td><td><strong>z<\/strong><\/td><\/tr><tr><td>只有一格<\/td><td><\/td><\/tr>/);
+  assert.match(html(input('C07')), /<tr><td>x \| y<\/td><td><strong>z<\/strong><\/td><\/tr><tr><td>only one cell<\/td><td><\/td><\/tr>/);
 });
 test('C07 escaped pipes inside code, links and formulas', () => {
   const table = '| A |\n| - |\n| `a \\| b` [[x\\|y]] $\\|w\\|$ |';
@@ -71,11 +71,11 @@ test('C08 code stays as written', () => {
   const out = html(input('C08'));
   assert.match(out, /data-language="Python"/);
   assert.equal(count(out, 'class="mdv-line"'), 2);
-  assert.equal(text(/<code>.*<\/code>/s.exec(out)![0]), '# 註解\nprint("<b>**hi**</b>")');
+  assert.equal(text(/<code>.*<\/code>/s.exec(out)![0]), '# comment\nprint("<b>**hi**</b>")');
 });
 test('C09 unclosed fence', () => {
   const [block] = parseMarkdown(input('C09'));
-  assert.deepEqual(block, { type: 'code', language: 'unknown-lang', preview: false, text: '還沒寫完' });
+  assert.deepEqual(block, { type: 'code', language: 'unknown-lang', preview: false, text: 'not finished yet' });
 });
 test('C11 SVG only as an image', () => {
   const out = html(input('C11'));
@@ -94,12 +94,12 @@ test('C15 URL forms', () => {
   const out = html(input('C15'));
   assert.equal(count(out, 'rel="noopener noreferrer"'), 3);
   assert.match(out, /href="https:\/\/example\.com\/a\/very\/long\/path\?x=1"/);
-  assert.match(out, /<\/a>。<\/p>/);
+  assert.match(out, /<\/a>\.<\/p>/);
   assert.match(out, /class="mdv-card" href="https:\/\/example\.com\/report"/);
 });
 test('C16 dangerous URLs', () => {
   const out = html(input('C16'), { baseUrl: 'https://site.test/notes/' });
-  assert.equal(out, '<p>一 二 三 <a href="https://site.test/notes/docs/a.md">四</a></p>');
+  assert.equal(out, '<p>one two three <a href="https://site.test/notes/docs/a.md">four</a></p>');
   for (const url of ['java\tscript:alert(1)', '\u0003javascript:alert(1)', 'vbscript:x', 'data:image/svg+xml,x', 'file:///etc/passwd']) {
     assert.doesNotMatch(html(`[a](<${url}>) ![b](<${url}>)`), /href|src=/, url);
   }
@@ -108,10 +108,10 @@ test('C16 dangerous URLs', () => {
 test('C17 raw HTML is text', () => {
   const out = html(input('C17'));
   assert.doesNotMatch(out, /<img/);
-  assert.equal(text(out), '<img src=x onerror="window.hacked = true"> 文字');
+  assert.equal(text(out), '<img src=x onerror="window.hacked = true"> text');
 });
 test('C18 hostile input stays fast and readable', () => {
-  assert.match(html(`${'>'.repeat(10000)}字`), /字/);
+  assert.match(text(html(`${'>'.repeat(10000)}word`)), /word/);
   const n = 20000;
   for (const source of ['['.repeat(n), '*a '.repeat(n), '**a '.repeat(n), '`'.repeat(n), '$a'.repeat(n), '_a'.repeat(n), '![['.repeat(n), '- '.repeat(n), '|'.repeat(n) + '\n' + '|-'.repeat(n), '\\'.repeat(n), '`a``b'.repeat(n), '$$\n'.repeat(n), '[a]('.repeat(n), '*_'.repeat(n), '<https://'.repeat(n), '# '.repeat(n)]) {
     const start = performance.now();
@@ -122,23 +122,25 @@ test('C18 hostile input stays fast and readable', () => {
 });
 test('C19 empty input', () => assert.equal(html(''), ''));
 test('C20 and C21 highlight positions', () => {
-  const before = '今天學 BM25，明天也學 BM25。';
+  const before = 'Learn BM25 today, and BM25 again tomorrow.';
   const at = before.lastIndexOf('BM25');
-  const mark = { quote: 'BM25', prefix: before.slice(0, at), suffix: '。' };
-  assert.equal(locate(`筆記：${before}`, mark), at + 3);
-  assert.equal(locate('今天休息。', mark), -1);
+  const mark = { quote: 'BM25', prefix: before.slice(0, at), suffix: ' again tomorrow.' };
+  assert.equal(locate(`Note: ${before}`, mark), at + 6);
+  assert.equal(locate('Rest today.', mark), -1);
   assert.equal(locate('BM25 BM25', { quote: 'BM25', prefix: 'x', suffix: 'y' }), -1);
 });
 test('C23 wiki links', () => {
-  const resolveWikiLink = ({ target }: { target: string }) => (target === '已存在' ? { label: '標題', href: '/n/1' } : null);
-  assert.equal(html(input('C23'), { resolveWikiLink }), '<p><a href="/n/1">標題</a> <span class="mdv-missing">不存在</span></p>');
-  assert.equal(html(input('C23')), '<p>[[已存在]] [[不存在]]</p>');
+  const resolveWikiLink = ({ target }: { target: string }) => (target === 'Existing' ? { label: 'Title', href: '/n/1' } : null);
+  assert.equal(html(input('C23'), { resolveWikiLink }), '<p><a href="/n/1">Title</a> <span class="mdv-missing">Missing</span></p>');
+  assert.equal(html(input('C23')), '<p>[[Existing]] [[Missing]]</p>');
 });
 test('more syntax', () => {
   assert.equal(html('***a*** 2 * 3 * 4 snake_case_name __b__'), '<p><strong><em>a</em></strong> 2 * 3 * 4 snake_case_name <strong>b</strong></p>');
   assert.equal(html('**a [b](c.md) `**`**'), '<p><strong>a <a href="c.md">b</a> <code>**</code></strong></p>');
   assert.equal(html('（___）和（___）'), '<p>（___）和（___）</p>');
   assert.equal(html('if x==1 and y==2, a === b === c'), '<p>if x==1 and y==2, a === b === c</p>');
+  // Chinese has no spaces around words, and its punctuation ends a URL.
+  assert.match(html('見 https://example.com/a。'), /href="https:\/\/example\.com\/a"[^]*<\/a>。<\/p>/);
   assert.equal(html('這是==重點==喔'), '<p>這是<mark>重點</mark>喔</p>');
   assert.equal(renderInlineMarkdown('**a** `b`'), '<strong>a</strong> <code>b</code>');
   assert.equal(html('a\nb  \nc'), '<p>a\nb<br>c</p>');
@@ -146,9 +148,9 @@ test('more syntax', () => {
   assert.equal(parseMarkdown('1. a\n\n2. b\n\ntext').length, 2);
   const [list] = parseMarkdown('- a\n\n  ```js\n  x\n\n  y\n  ```\n- b') as [List];
   assert.deepEqual([list.items.length, (list.items[0].children[1] as { text: string }).text], [2, 'x\n\ny']);
-  assert.match(html('![圖](a.html)'), /class="mdv-html-file" data-mdv-src="a.html"/);
-  assert.doesNotMatch(html('![圖](https://x.test/a.html)'), /mdv-html-file|iframe/);
-  assert.doesNotMatch(html('![圖](https://x.test/a.png)', { allowRemoteImages: false }), /<img/);
+  assert.match(html('![x](a.html)'), /class="mdv-html-file" data-mdv-src="a.html"/);
+  assert.doesNotMatch(html('![x](https://x.test/a.html)'), /mdv-html-file|iframe/);
+  assert.doesNotMatch(html('![x](https://x.test/a.png)', { allowRemoteImages: false }), /<img/);
   assert.equal(html('\ue0000\ue001 `x`'), '<p>\ufffd0\ufffd <code>x</code></p>');
   for (const lang of ['python', 'ts', 'cpp', 'bash', 'json', 'yaml', 'html', 'css', 'tex', 'sql', 'constructor']) {
     assert.equal(tokenLines(spec, lang).flat().map((t) => t[1]).join(''), spec, lang);

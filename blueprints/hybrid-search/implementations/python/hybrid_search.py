@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Hybrid Search：合併 BM25 關鍵字排名與語意向量排名。
+"""Hybrid Search: merge a BM25 keyword ranking with a semantic vector ranking.
 
-向量由專案提供的函式計算，這裡不綁任何模型：
+A function from your project computes the vectors; no model is built in:
 
-    def embed(texts, kind):  # kind 是 "query" 或 "passage"
-        return [[0.1, 0.2, ...], ...]  # 每段文字一個向量
+    def embed(texts, kind):  # kind is "query" or "passage"
+        return [[0.1, 0.2, ...], ...]  # one vector per text
 
-    python3 hybrid_search.py "怎麼避免記憶體不足" --in docs --embed my_model:embed
+    python3 hybrid_search.py "how to avoid running out of memory" --in docs --embed my_model:embed
 """
 import importlib
 import math
@@ -23,7 +23,7 @@ def unit(vector):
     values = [float(v) for v in vector]
     length = math.sqrt(sum(v * v for v in values))
     if not values or not math.isfinite(length):
-        raise SearchError('embed 回傳了空的或無效的向量。')
+        raise SearchError('embed returned an empty or invalid vector.')
     return [v / (length or 1) for v in values]
 
 
@@ -36,13 +36,13 @@ class Semantic:
     def encode(self, texts, kind):
         vectors = [unit(v) for v in self.embed(texts, kind)] if texts else []
         if len(vectors) != len(texts):
-            raise SearchError(f'embed 收到 {len(texts)} 段文字，卻回傳 {len(vectors)} 個向量。')
+            raise SearchError(f'embed received {len(texts)} texts but returned {len(vectors)} vectors.')
         return vectors
 
     def search(self, query):
         [wanted] = self.encode([query], 'query')
         if any(len(v) != len(wanted) for v in self.vectors):
-            raise SearchError('問題和段落的向量長度不同，請確認使用同一個模型。')
+            raise SearchError('Query and section vectors differ in length; use the same model for both.')
         return ranked({i: sum(a * b for a, b in zip(wanted, v)) for i, v in zip(self.ids, self.vectors)})
 
 
@@ -60,9 +60,9 @@ def load_embed(name):
     try:
         return getattr(importlib.import_module(module), function)
     except (ImportError, AttributeError, ValueError) as error:
-        raise SearchError(f'無法載入 --embed {name}：{error}') from None
+        raise SearchError(f'Cannot load --embed {name}: {error}') from None
 
 
 if __name__ == '__main__':
-    sys.exit(run_cli(__file__, 'Hybrid Search：BM25 加語意向量', lambda sections, args: Hybrid(sections, load_embed(args.embed)),
-                     lambda parser: parser.add_argument('--embed', required=True, metavar='MODULE:FUNCTION', help='計算向量的函式')))
+    sys.exit(run_cli(__file__, 'Hybrid Search: BM25 plus semantic vectors', lambda sections, args: Hybrid(sections, load_embed(args.embed)),
+                     lambda parser: parser.add_argument('--embed', required=True, metavar='MODULE:FUNCTION', help='function that computes vectors')))

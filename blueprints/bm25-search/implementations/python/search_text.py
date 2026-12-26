@@ -1,6 +1,6 @@
-"""BM25、TF-IDF 與 Hybrid Search 共用：切段落、斷詞、合併排名與指令列。只用標準函式庫。
+"""Shared by BM25, TF-IDF and Hybrid Search: sections, tokenizer, rank merging and command line. Standard library only.
 
-三份藍圖各帶一份相同的檔案，才能單獨複製使用；要改就一起改。
+Each of the three blueprints carries an identical copy so its folder works alone; change them together.
 """
 import argparse
 import json
@@ -31,16 +31,16 @@ STOPWORDS = frozenset((
 
 
 class SearchError(Exception):
-    """使用者可以自己修正的問題，直接顯示訊息。"""
+    """A problem the user can fix; the message is shown as is."""
 
 
-# ---------------------------------------------------------------- 文字
+# ---------------------------------------------------------------- text
 
 def tokenize(text):
     lower = unicodedata.normalize('NFKC', text).lower()
-    # 只去掉英文複數的 s，讓 negatives 找得到 negative
+    # Strip only a plural s, so negatives finds negative
     tokens = [w[:-1] if PLURAL.fullmatch(w) else w for w in WORD.findall(lower) if len(w) > 1]
-    # 中日韓文字沒有空格，切成相鄰兩字
+    # Chinese, Japanese and Korean have no spaces: split into adjacent pairs
     for run in CJK.findall(lower):
         tokens += [run] if len(run) == 1 else [run[i:i + 2] for i in range(len(run) - 1)]
     return tokens
@@ -52,7 +52,7 @@ def query_terms(query):
 
 
 def term_counts(section):
-    """段落裡每個詞的次數；文件標題和段落標題的詞權重較高。"""
+    """Word counts of a section; words in the title and heading weigh more."""
     counts = Counter(tokenize(section['body']))
     title, heading = section.get('title', ''), section.get('heading', '')
     for text, weight in ((title, TITLE_WEIGHT), (heading if heading != title else '', HEADING_WEIGHT)):
@@ -61,7 +61,7 @@ def term_counts(section):
     return counts
 
 
-# ---------------------------------------------------------------- 段落
+# ---------------------------------------------------------------- sections
 
 def list_markdown(target):
     if os.path.isfile(target):
@@ -75,7 +75,7 @@ def list_markdown(target):
 
 
 def parse_sections(text, fallback=''):
-    """依標題切段，回傳（文件標題, 段落）。段落有 line（從 1 起算）、heading 與 body。"""
+    """Split at headings and return (title, sections). A section has line (from 1), heading and body."""
     lines = text.replace('\r\n', '\n').split('\n')
     start, title = 0, ''
     if lines[0].strip() == '---':
@@ -95,7 +95,7 @@ def parse_sections(text, fallback=''):
         elif head := HEADING.match(lines[i]):
             heads.append({'line': i + 1, 'level': len(head[1]), 'heading': head[2]})
     title = title or next((h['heading'] for h in heads if h['level'] == 1), fallback)
-    # 第一個標題之前的內容（含 frontmatter）自成一段
+    # Content before the first heading, frontmatter included, is its own section
     if not heads or heads[0]['line'] != 1:
         heads.insert(0, {'line': 1, 'level': 0, 'heading': ''})
     sections = []
@@ -107,7 +107,7 @@ def parse_sections(text, fallback=''):
 
 
 def load_sections(targets):
-    """讀進所有段落，id 是「檔案:行號」。沒有內容的段落略過。"""
+    """Load every section, with id "file:line". Empty sections are skipped."""
     out = []
     for file in dict.fromkeys(f for t in targets for f in list_markdown(t)):
         title, sections = parse_sections(Path(file).read_text(encoding='utf-8', errors='replace'), Path(file).stem)
@@ -115,15 +115,15 @@ def load_sections(targets):
     return out
 
 
-# ---------------------------------------------------------------- 排名
+# ---------------------------------------------------------------- ranking
 
 def ranked(scores):
-    """{id: 分數} → 由高到低；同分時依 id，結果才會固定。"""
+    """{id: score} → high to low; ties sort by id so results are stable."""
     return [{'id': i, 'score': s} for i, s in sorted(scores.items(), key=lambda x: (-x[1], x[0])) if s > 0]
 
 
 def fuse(rankings, k=60):
-    """Reciprocal Rank Fusion：只看名次，所以分數單位不同也能合併。"""
+    """Reciprocal Rank Fusion: uses only ranks, so scores in different units can be merged."""
     scores = {}
     for hits in rankings:
         for rank, hit in enumerate(hits, 1):
@@ -132,7 +132,7 @@ def fuse(rankings, k=60):
 
 
 def trim(hits, limit, per_file):
-    """同一個檔案最多 per_file 段，避免結果都來自同一篇。"""
+    """At most per_file sections per file, so one file cannot fill the results."""
     seen, out = Counter(), []
     for hit in hits:
         name = hit['id'].rsplit(':', 1)[0]
@@ -145,12 +145,12 @@ def trim(hits, limit, per_file):
 
 
 def search_all(engine, queries, limit=8, per_file=2):
-    """每個問法各自排名再合併，所以中英文可以一起問。"""
+    """Rank each phrasing, then merge, so one search can mix languages."""
     rankings = [engine.search(q) for q in queries if q.strip()]
     return trim(rankings[0] if len(rankings) == 1 else fuse(rankings), limit, per_file)
 
 
-# ---------------------------------------------------------------- 指令列
+# ---------------------------------------------------------------- command line
 
 def snippet(body, terms):
     plain = ' '.join(body.split())
@@ -163,42 +163,42 @@ def snippet(body, terms):
 
 
 def default_targets(script):
-    """程式旁的 search.json 可以設定預設範圍：{"paths": ["../docs"]}，路徑從該檔所在位置算起。"""
+    """search.json next to the script sets the default scope: {"paths": ["../docs"]}, relative to that file."""
     config = Path(script).resolve().with_name('search.json')
     if not config.is_file():
         return ['.']
     try:
         paths = json.loads(config.read_text(encoding='utf-8'))['paths']
     except (ValueError, KeyError, TypeError):
-        raise SearchError(f'{config} 的格式應為 {{"paths": ["資料夾"]}}') from None
+        raise SearchError(f'{config} must look like {{"paths": ["folder"]}}') from None
     found = [os.path.relpath(config.parent / p) for p in paths if (config.parent / p).exists()]
     for p in paths:
         if not (config.parent / p).exists():
-            print(f'略過不存在的範圍：{p}', file=sys.stderr)
+            print(f'Skipping missing path: {p}', file=sys.stderr)
     if not found:
-        raise SearchError(f'{config} 裡的範圍都不存在。')
+        raise SearchError(f'None of the paths in {config} exist.')
     return found
 
 
 def run_cli(script, description, build, add_options=lambda parser: None):
-    """build(sections, args) 回傳有 search(query) 的搜尋引擎。"""
+    """build(sections, args) returns an engine with search(query)."""
     parser = argparse.ArgumentParser(description=description)
-    parser.add_argument('queries', nargs='+', help='要找的內容；可以給好幾種問法')
-    parser.add_argument('--in', dest='targets', nargs='+', metavar='PATH', help='要搜尋的檔案或資料夾')
-    parser.add_argument('--limit', type=int, default=8, help='最多列出幾段（預設 8）')
-    parser.add_argument('--per-file', type=int, default=2, help='同一個檔案最多幾段（預設 2）')
-    parser.add_argument('--json', action='store_true', help='輸出 JSON，給程式或 Agent 使用')
+    parser.add_argument('queries', nargs='+', help='what to find; several phrasings are allowed')
+    parser.add_argument('--in', dest='targets', nargs='+', metavar='PATH', help='files or folders to search')
+    parser.add_argument('--limit', type=int, default=8, help='maximum number of results (default 8)')
+    parser.add_argument('--per-file', type=int, default=2, help='maximum sections per file (default 2)')
+    parser.add_argument('--json', action='store_true', help='print JSON for programs and agents')
     add_options(parser)
     args = parser.parse_args()
     try:
         if args.limit < 1 or args.per_file < 1:
-            raise SearchError('--limit 和 --per-file 必須大於 0。')
+            raise SearchError('--limit and --per-file must be greater than 0.')
         if not any(q.strip() for q in args.queries):
-            raise SearchError('請輸入要搜尋的內容。')
+            raise SearchError('Enter something to search for.')
         targets = args.targets or default_targets(script)
         for target in targets:
             if not os.path.exists(target):
-                raise SearchError(f'找不到搜尋範圍：{target}')
+                raise SearchError(f'Path not found: {target}')
         sections = load_sections(targets)
         by_id = {s['id']: s for s in sections}
         hits = search_all(build(sections, args), args.queries, args.limit, args.per_file)
@@ -211,7 +211,7 @@ def run_cli(script, description, build, add_options=lambda parser: None):
     if args.json:
         print(json.dumps(rows, ensure_ascii=False, indent=2))
     elif not rows:
-        print('沒有找到。換個說法，或同時用中文和英文各問一次。')
+        print('No results. Try other words, or ask in more than one language at once.')
     else:
         print('\n\n'.join(f"{r['location']}\n  {' > '.join(dict.fromkeys(x for x in (r['title'], r['heading']) if x))}\n  {r['snippet']}" for r in rows))
     return 0

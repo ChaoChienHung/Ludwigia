@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""BM25 關鍵字搜尋：找出 Markdown 裡最相關的段落。離線執行，只用標準函式庫。
+"""BM25 keyword search: find the most relevant Markdown sections. Offline, standard library only.
 
-    python3 bm25_search.py "負採樣" "negative sampling" --in docs notes
+    python3 bm25_search.py "negative sampling" "hard negatives" --in docs notes
 """
 import math
 import sys
@@ -31,4 +31,4 @@ class BM25:
 
 
 if __name__ == '__main__':
-    sys.exit(run_cli(__file__, 'BM25 關鍵字搜尋', lambda sections, args: BM25(sections)))
+    sys.exit(run_cli(__file__, 'BM25 keyword search', lambda sections, args: BM25(sections)))

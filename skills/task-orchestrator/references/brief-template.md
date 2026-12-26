@@ -1,54 +1,54 @@
-# 子代理任務說明範本
+# Subagent Brief Template
 
-子代理冷啟動，只看得到這份 brief。寫完後自問：如果我是一個完全沒看過這段對話的工程師，能不能只靠這份說明做完、交回我要的證據？不能就補。
+A subagent starts cold and sees only this brief. After writing it, ask yourself: could an engineer who has never seen this conversation finish the work and return the evidence I want from this alone? If not, add what is missing.
 
-## 範本
+## Template
 
 ```markdown
-## 任務：<節點 id> — <一句話目標>
+## Task: <node id> — <goal in one sentence>
 
-### 背景
-<整件任務在做什麼（1–2 句），這個節點在其中負責哪一塊，做完後誰會用到它的結果。>
+### Background
+<What the whole task is doing (1-2 sentences), which part this node owns, and who will use its result.>
 
-### 已確認的事實
-- <事實>（`path/to/file.ext:行號`）
-- <事實>（`path/to/other.ext:行號`）
-<只列主代理親自確認過的；推測要標明是推測。>
+### Confirmed facts
+- <fact> (`path/to/file.ext:line`)
+- <fact> (`path/to/other.ext:line`)
+<Only what the main agent has confirmed itself; mark guesses as guesses.>
 
-### 範圍
-- 可讀：<目錄或檔案；或「整個 repo，但從 X 開始」>
-- 可寫：<明確的檔案或目錄；唯讀任務寫「不寫任何檔案」>
-- 不能碰：<例如 生成檔、共用設定、其他節點的檔案範圍>
+### Scope
+- May read: <directories or files; or "the whole repo, starting from X">
+- May write: <specific files or directories; for read-only tasks, "write no files">
+- Must not touch: <for example generated files, shared settings, other nodes' file scope>
 
-### 要做的事
-<完整的結果目標，不是一步一步的指令。必要的限制寫清楚：沿用哪個既有元件、遵守哪份規範、不要引入新依賴。>
+### What to do
+<The complete outcome, not step-by-step instructions. State necessary limits: which existing component to reuse, which rules to follow, no new dependencies.>
 
-### 完成條件
-- [ ] <可檢查的條件>
-- [ ] <可檢查的條件>
+### Completion conditions
+- [ ] <checkable condition>
+- [ ] <checkable condition>
 
-### 交回格式
-- 改了哪些檔案（每個一行，說明改了什麼）
-- 跑了哪些檢查，貼上原始輸出的關鍵段落（含失敗）
-- 沒做到或不確定的部分，直接說
-- 範圍外的發現：列出，但不要處理
+### What to return
+- Files changed (one per line, with what changed)
+- Checks run, with the key parts of their raw output (including failures)
+- Anything not done or uncertain, stated directly
+- Out-of-scope findings: list them, but do not act on them
 
-### 遇到問題時
-範圍外的問題、與已確認事實矛盾的情況、需要做不可逆動作時：停下來，在回報裡說明，不要自己擴大範圍或繞過。
+### If there is a problem
+For out-of-scope problems, anything that contradicts the confirmed facts, or a need for an irreversible action: stop and explain it in the report. Do not widen the scope or work around it.
 ```
 
-## 寫法要點
+## Writing tips
 
-- **事實附位置。** 「設定在 `config/app.json:42`」比「設定檔裡有」省掉子代理一輪搜尋，也讓你驗收時好對照。
-- **給結果，不給腳本。** 寫「讓 X 頁面在手機寬度不溢出，並通過 Y 測試」，不要寫「打開 A 檔，改第 10 行」。後者等於你自己做完了，不如不要派。
-- **範圍寫成路徑。** 「只改 API 相關的」是模糊的；`src/api/**` 是清楚的。
-- **交回格式要可驗。** 要求原始輸出片段與路徑，不要只要「成功/失敗」。
-- **退回時附證據。** 退回的 brief 只寫差異：哪一條完成條件沒過、證據是什麼、修正後的條件，其餘沿用。
+- **Give facts a location.** "The setting is at `config/app.json:42`" saves the subagent a search compared with "it is in the config file", and makes verification easier for you.
+- **Give the outcome, not a script.** Write "page X does not overflow at phone width and passes test Y", not "open file A and change line 10". The latter means you have already done the work, so there is no point dispatching it.
+- **Write the scope as paths.** "Only change API-related code" is vague; `src/api/**` is clear.
+- **Make the return format verifiable.** Ask for raw output and paths, not just "pass/fail".
+- **Attach evidence when returning work.** Write only the differences: which completion condition failed, the evidence, and the corrected condition; the rest carries over.
 
-## 探索型 brief 的差異
+## Differences for exploration briefs
 
-只讀、查資料、盤點類的節點：
+For nodes that only read, look things up, or take inventory:
 
-- 「可寫」寫「不寫任何檔案」
-- 交回格式改成：結論、每項結論的出處（路徑:行號或網址）、沒查到的部分與查過的地方
-- 明說要結論，不要原文傾倒：「回報呼叫點清單與各自用途，不要貼整個檔案」
+- Under "May write", put "write no files"
+- Change the return format to: conclusions, the source of each one (path:line or URL), what was not found, and where you looked
+- Say that you want conclusions, not raw text: "report the list of call sites and what each is for; do not paste whole files"

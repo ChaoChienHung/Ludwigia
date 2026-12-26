@@ -1,61 +1,61 @@
-# 拆解判準
+# Decomposition Criteria
 
-`SKILL.md` 與本檔衝突時，以 `SKILL.md` 為準。
+Where this file conflicts with `SKILL.md`, follow `SKILL.md`.
 
-## 先探索，再拆實作
+## Explore first, then split the implementation
 
-對 codebase 還不熟時，第一批節點通常是唯讀探索：找入口、找既有元件、找會受影響的呼叫點、找相關規範。探索結果回來、主代理確認過，再拆實作節點。沒看清地形就派實作，最常見的結果是子代理各自發明一套、整合時互相打架。
+When you do not know the codebase yet, the first nodes are usually read-only exploration: find the entry points, existing components, affected call sites, and relevant rules. Split the implementation only after the results are back and the main agent has confirmed them. Dispatching implementation before seeing the terrain usually ends with each subagent inventing its own approach and the pieces clashing at integration.
 
-探索節點可以大膽平行（不寫檔，不會衝突）；實作節點才需要嚴格的檔案範圍。
+Exploration nodes can run in parallel freely (they write nothing, so they cannot conflict); only implementation nodes need a strict file scope.
 
-## 粒度
+## Granularity
 
-一個好節點大致符合：
+A good node roughly meets these:
 
-- **一個子代理一次做得完**：不需要中途回頭問主代理。
-- **結果可以獨立驗收**：有自己的完成條件，不必等其他節點做完才知道對不對。
-- **檔案範圍說得出口**：能用幾條路徑描述。說不出口，通常是切錯邊界。
+- **One subagent can finish it in one go**, without coming back to ask the main agent.
+- **Its result can be verified on its own**: it has its own completion conditions and can be judged before other nodes finish.
+- **Its file scope can be stated** in a few paths. If it cannot, the boundary is usually wrong.
 
-太細的訊號：brief 比要改的程式碼還長；驗收它比自己做還久。合併節點，或自己做。
+Signs of too fine: the brief is longer than the code to change, or verifying takes longer than doing it. Merge the nodes or do it yourself.
 
-太粗的訊號：完成條件超過五六條、範圍橫跨多個不相關模組、子代理回報常常「做了一半」。再切。
+Signs of too coarse: more than five or six completion conditions, a scope across several unrelated modules, or subagents often reporting "half done". Split again.
 
-## 什麼時候自己做
+## When to do it yourself
 
-主代理自己做的情況：
+The main agent does it when it is:
 
-- 幾個工具呼叫就能完成的小改動
-- 跨節點的接縫：共用型別或介面、設定、索引、路由表、文件地圖
-- 需要整段對話脈絡才能判斷的決定
-- 退回兩次仍不過、而問題其實在 brief 或拆法的節點
+- A small change that a few tool calls finish
+- A seam between nodes: shared types or interfaces, settings, indexes, routing tables, doc maps
+- A decision that needs the context of the whole conversation
+- A node that still fails after two returns, where the real problem is the brief or the split
 
-主代理自己做時，同樣遵守「一組檔案一個寫入者」：自己在改的檔案，不能同時在某個子代理的範圍裡。
+"One writer per set of files" applies here too: files you are editing must not be in any subagent's scope at the same time.
 
-## 平行的條件
+## Conditions for running in parallel
 
-兩個節點可以同時派出，必須同時成立：
+Two nodes may be dispatched together only if all of these hold:
 
-1. 彼此沒有依賴（不需要對方的結果）
-2. 可寫範圍不重疊
-3. 不共用會互相干擾的資源（同一個 dev server port、同一個資料庫、同一個建置輸出目錄、同一個 lock file）
+1. Neither depends on the other's result
+2. Their writable scopes do not overlap
+3. They share no resource that would interfere (the same dev server port, database, build output directory, or lock file)
 
-不確定第 3 點時，串起來做。平行省下的時間，通常比不上一次衝突的清理成本。
+If unsure about 3, run them in sequence. The time saved is usually less than the cost of cleaning up one conflict.
 
-## 模型怎麼分
+## Choosing models
 
-- **唯讀探索、盤點、格式整理**：較便宜、較快的模型就夠。
-- **一般實作**：中階模型。
-- **設計判斷、棘手的除錯、跨模組的整合**：最強的模型，或主代理自己。
-- **獨立審查**：最好用一個沒寫過這段程式碼的模型，避免同一個盲點看兩次。
+- **Read-only exploration, inventory, formatting**: a cheaper, faster model is enough.
+- **Ordinary implementation**: a mid-tier model.
+- **Design judgment, hard debugging, cross-module integration**: the strongest model, or the main agent itself.
+- **Independent review**: preferably a model that did not write the code, so the same blind spot is not repeated.
 
-環境不能指定模型時，略過這段，照常拆。
+If the environment cannot choose a model, skip this section and split as usual.
 
-## 常見拆法
+## Common splits
 
-**大型重構**：探索（找所有呼叫點）→ 主代理定新介面 → 依模組切實作節點（各自範圍）→ 主代理整合與總驗收。
+**Large refactor**: explore (find all call sites) → main agent defines the new interface → implementation nodes per module (each with its own scope) → main agent integrates and runs the final gate.
 
-**新功能跨前後端**：探索（既有元件、API 慣例）→ 主代理定介面契約 → 後端節點、前端節點平行（範圍不重疊，靠契約對齊）→ 主代理接線與端到端驗證。
+**New feature across frontend and backend**: explore (existing components, API conventions) → main agent defines the interface contract → backend and frontend nodes in parallel (scopes do not overlap; the contract keeps them aligned) → main agent wires them together and verifies end to end.
 
-**大量同質修改**（例如幾十個檔案套同一個改法）：主代理先自己改一個當樣板並驗收 → 依目錄切成幾批平行派出，brief 附上樣板 diff → 逐批抽查驗收。
+**Many similar changes** (such as the same change across dozens of files): main agent changes one as a sample and verifies it → batches split by directory run in parallel, with the sample diff in each brief → spot-check batch by batch.
 
-**研究或文件型任務**：每個子題一個唯讀節點平行查 → 主代理比對、解決矛盾 → 主代理自己寫最後的整合文件（綜合判斷不外包）。
+**Research or documentation**: one read-only node per subtopic in parallel → main agent compares and resolves contradictions → main agent writes the final document itself (synthesis is not delegated).

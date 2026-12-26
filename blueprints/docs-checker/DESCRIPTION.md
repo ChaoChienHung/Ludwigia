@@ -1,118 +1,118 @@
 ---
 id: docs-checker
 title: Docs Checker
-when: repo 有給人或 Agent 閱讀的文件，想自動找出失效連結、沒填完的範本和過大的檔案
+when: A repo has documents read by people or agents, and you want to catch broken links, unfilled templates, and oversized files automatically
 status: active
 tags: [documentation, agents, checks]
 created: 2026-12-25
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 # Docs Checker
 
-檢查一個 repo 的文件，列出需要修正的檔案和行號。可以手動執行，也可以放進測試或提交前的檢查。
+Checks the documents in a repo and lists the files and lines that need fixing. Run it by hand, or add it to tests or a pre-commit check.
 
-它只處理有固定答案的問題。文件內容對不對、好不好讀，仍然由人或 Agent 判斷。
+It handles only problems with a definite answer. Whether a document is correct or readable is still for a person or agent to judge.
 
-## 範圍（Scope）
+## Scope
 
-- **負責**：檢查連結、範本殘留、檔案大小和待辦清單。
-- **不負責**：
-  - 修改文件。
-  - 確認外部網址還能不能打開。
-  - 檢查文法和內容。
+- **Does**: check links, template leftovers, file sizes, and task lists.
+- **Does not**:
+  - Edit documents.
+  - Check whether external URLs still open.
+  - Check grammar or content.
 
-## 功能（Features）
+## Features
 
 ### Mandatory
 
-| ID | 功能 | 預期行為 |
+| ID | Feature | Expected behavior |
 | --- | --- | --- |
-| M1 | 相對連結 | Markdown 連結和圖片指向的檔案或資料夾必須存在；外部網址、頁內錨點和程式碼裡的範例略過 |
-| M2 | 範本殘留 | 根目錄文件和 `docs/` 裡不能留下範本說明、雙大括號欄位或方括號欄位 |
-| M3 | 檔案大小 | `AGENTS.md` 預設最多 12 KiB，`HANDOFF.md` 預設最多 6 KiB |
-| M4 | 待辦清單 | 在 `TODO.md` 和 `REVIEW.md` 裡，已勾選的項目不能有還沒勾選的子項 |
-| M5 | 報告 | 每個問題一行，格式是 `檔案:行號: 說明`；有問題時以代碼 1 結束，沒有時為 0 |
+| M1 | Relative links | Files and folders that Markdown links and images point to must exist; external URLs, in-page anchors, and examples inside code are skipped |
+| M2 | Template leftovers | Root documents and `docs/` must not contain template notes, double-brace fields, or square-bracket fields |
+| M3 | File size | By default, `AGENTS.md` is at most 12 KiB and `HANDOFF.md` at most 6 KiB |
+| M4 | Task lists | In `TODO.md` and `REVIEW.md`, a checked item must not have unchecked sub-items |
+| M5 | Report | One line per problem, as `file:line: message`; exits with 1 when there are problems and 0 when there are none |
 
 ### Optional
 
-| ID | 功能 | 什麼專案需要 | 預期行為 |
+| ID | Feature | Enable when | Expected behavior |
 | --- | --- | --- | --- |
-| O1 | 自訂大小上限 | repo 有自己的上限 | 在 `tools/check_docs.json` 設定位元組或估計的 token 數 |
+| O1 | Custom size limits | The repo has its own limits | Set bytes or estimated tokens in `tools/check_docs.json` |
 
-## 介面（Interface）
+## Interface
 
-| 名稱 | 方向 | 必要 | 說明 |
+| Name | Direction | Required | Meaning |
 | --- | --- | --- | --- |
-| `--root` | 輸入 | 否 | 要檢查的 repo；預設是程式上一層的資料夾，所以要放在 `tools/` |
-| `--skip` | 輸入 | 否 | 不檢查的路徑開頭，可以重複；預設略過範本資料夾 |
-| `--self-test` | 輸入 | 否 | 在暫存資料夾執行內建案例 |
+| `--root` | in | no | The repo to check; defaults to the folder above the program, so place it in `tools/` |
+| `--skip` | in | no | Path prefix to skip, repeatable; template folders are skipped by default |
+| `--self-test` | in | no | Runs the built-in cases in a temporary folder |
 
-## 運作方式（How it works）
+## How it works
 
-1. 用 Git 列出 Markdown 檔案；不是 Git repo 時直接走訪資料夾。
-2. 去掉程式碼區塊和行內程式碼，避免把範例當成內容。
-3. 逐行檢查連結、範本殘留和待辦清單，再檢查檔案大小。
+1. List Markdown files with Git; walk the folder when it is not a Git repo.
+2. Remove code blocks and inline code, so examples are not mistaken for content.
+3. Check links, template leftovers, and task lists line by line, then check file sizes.
 
-## 安全邊界（Safety boundaries）
+## Safety boundaries
 
-- **S1 — 只讀取，不連網**：不修改文件，也不打開外部網址。
+- **S1 — Read-only and offline**: does not edit documents or open external URLs.
 
-## 案例（Cases）
+## Cases
 
-這些案例都放在程式的 `--self-test`。
+All of these cases are in the program's `--self-test`.
 
-### C01 — 連結與程式碼範例（M1、M5、S1）
+### C01 — Links and code examples (M1, M5, S1)
 
-輸入：一份文件同時有正確連結、失效連結、外部網址，以及放在程式碼區塊裡的假連結；其中一個區塊用四個反引號包住三個反引號。
+Input: a document with a valid link, a broken link, an external URL, and fake links inside code blocks; one of the blocks uses four backticks to wrap three.
 
-預期：
+Expected:
 
-- 只回報失效連結和它的行號。
-- 執行前後，文件內容相同。
+- Only the broken link and its line number are reported.
+- The document is identical before and after the run.
 
-### C02 — 沒填完的範本（M2）
+### C02 — Unfilled template (M2)
 
-輸入：`HANDOFF.md` 留有範本說明、雙大括號欄位和方括號欄位。
+Input: `HANDOFF.md` still has a template note, a double-brace field, and a square-bracket field.
 
-預期：
+Expected:
 
-- 三個問題分別列出。
+- The three problems are listed separately.
 
-### C03 — 檔案太大（M3、O1）
+### C03 — Files that are too large (M3, O1)
 
-輸入：`AGENTS.md` 比 12 KiB 多一個位元組；`HANDOFF.md` 超過 `tools/check_docs.json` 設定的 token 上限。
+Input: `AGENTS.md` is one byte over 12 KiB; `HANDOFF.md` exceeds the token limit set in `tools/check_docs.json`.
 
-預期：
+Expected:
 
-- 兩個檔案都被回報，並寫出目前大小和上限。
+- Both files are reported with their current size and limit.
 
-### C04 — 父項太早勾選（M4）
+### C04 — Parent checked too early (M4)
 
-輸入：
+Input:
 
 ```markdown
-- [x] 父項
-  - [x] 完成
-  - [ ] 未完成
+- [x] Parent
+  - [x] Done
+  - [ ] Not done
 ```
 
-預期：
+Expected:
 
-- 回報父項的行號。
+- The parent's line number is reported.
 
-## 注意事項（Watchouts）
+## Watchouts
 
-- **教學文件一直被誤報**：範例連結寫在一般段落裡 → 放進程式碼區塊，或用 `--skip` 排除整個範本資料夾。
-- **副本各自修改**：不同 repo 的檢查結果開始不同 → 先改這份藍圖，再把程式原樣複製過去。
-- **放錯位置**：預設檢查範圍不對 → 放在 repo 的 `tools/`，或明確指定 `--root`。
+- **Tutorials keep getting false reports**: example links are written in normal paragraphs → put them in code blocks, or exclude the whole template folder with `--skip`.
+- **Copies edited separately**: checks start to differ between repos → change this blueprint first, then copy the program over unchanged.
+- **Placed in the wrong folder**: the default scope is wrong → put it in the repo's `tools/`, or pass `--root`.
 
-## 實作（Implementations）
+## Implementations
 
-| 語言 | 位置 | Optional 功能 | 通過案例 |
+| Language | Location | Optional features | Cases passed |
 | --- | --- | --- | --- |
-| Python 3.8+，只用標準函式庫 | [implementations/python/](implementations/python/check_docs.py) | O1 | 4 / 4 |
+| Python 3.8+, standard library only | [implementations/python/](implementations/python/check_docs.py) | O1 | 4 / 4 |
 
-## 使用紀錄（Field Notes）
+## Field Notes
 
-- `2026-12-25`：Ludwigia 的規格文件用四個反引號包住範例時被誤報；改成比對反引號數量後修正，並加入 C01。
+- `2026-12-25`: A Ludwigia spec that wrapped examples in four backticks was reported by mistake; fixed by comparing the number of backticks, and added to C01.

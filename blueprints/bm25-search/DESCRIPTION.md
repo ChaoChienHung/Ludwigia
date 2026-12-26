@@ -1,178 +1,178 @@
 ---
 id: bm25-search
 title: BM25 Search
-when: 需要在一批 Markdown 裡用關鍵字離線找到最相關的段落
+when: You need to find the most relevant sections in a set of Markdown files by keyword, offline
 status: draft
 tags: [search, bm25, markdown]
 created: 2026-12-25
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 # BM25 Search
 
-在一批 Markdown 裡找出和問題最相關的段落，直接回傳檔案和行號。人可以用它找文件，Agent 也可以先搜尋，再只讀需要的段落。
+Finds the sections most relevant to a question in a set of Markdown files and returns the file and line number. People can use it to find documents, and agents can search first and then read only the sections they need.
 
-全程離線，不需要模型、索引檔或資料庫。[TF-IDF Search](../tfidf-search/DESCRIPTION.md) 和 [Hybrid Search](../hybrid-search/DESCRIPTION.md) 使用同一套切段落、斷詞、介面和輸出，共同規則寫在這份文件。
+It runs fully offline and needs no model, index file, or database. [TF-IDF Search](../tfidf-search/DESCRIPTION.md) and [Hybrid Search](../hybrid-search/DESCRIPTION.md) use the same section splitting, tokenizer, interface, and output; the shared rules are written here.
 
-## 該選哪一個
+## Which one to choose
 
-| 情況 | 選擇 |
+| Situation | Choose |
 | --- | --- |
-| 找文件、名詞、函式名或錯誤訊息；第一次加入搜尋 | BM25 |
-| 要比較兩段內容像不像，例如「相關文章」或找重複內容 | TF-IDF |
-| 問法和文件用詞常常不同，而且已經有可用的向量模型 | Hybrid |
+| Finding documents, terms, function names, or error messages; adding search for the first time | BM25 |
+| Comparing how similar two pieces of content are, such as "related articles" or duplicates | TF-IDF |
+| Questions often use different words from the documents, and an embedding model is already available | Hybrid |
 
-## 範圍（Scope）
+## Scope
 
-- **負責**：讀取 Markdown、切段落、斷詞、排名，以及指令列。
-- **不負責**：
-  - 用模型產生答案。這裡只負責找到原文。
-  - PDF、網頁和資料庫；專案先轉成 Markdown 或段落清單。
-  - 搜尋畫面。
+- **Does**: read Markdown, split it into sections, tokenize, rank, and provide a command line.
+- **Does not**:
+  - Generate answers with a model. It only finds the original text.
+  - Read PDFs, web pages, or databases; the project converts them to Markdown or a list of sections first.
+  - Provide a search UI.
 
-## 功能（Features）
+## Features
 
 ### Mandatory
 
-| ID | 功能 | 預期行為 |
+| ID | Feature | Expected behavior |
 | --- | --- | --- |
-| M1 | 切段落 | 每個標題開始一段；第一個標題前的內容自成一段；程式碼區塊裡的 `#` 不算標題；沒有內容的段落略過 |
-| M2 | 斷詞 | 中英文都能搜尋，規則見下方「斷詞」 |
-| M3 | BM25 排名 | 少見的詞比常見的詞重要；文件標題和段落標題的詞權重較高 |
-| M4 | 多種問法 | 一次可以給好幾種問法，例如中文和英文各一個；各自排名後再合併 |
-| M5 | 結果 | 每筆有檔案與行號、文件標題、段落標題、分數和摘要；同一個檔案最多顯示固定段數 |
-| M6 | 指令列 | 預設給人看；加上 `--json` 給程式或 Agent 使用；參數有錯時說明原因，並以非零代碼結束 |
+| M1 | Section splitting | Each heading starts a section; content before the first heading is its own section; `#` inside a code block is not a heading; empty sections are skipped |
+| M2 | Tokenizing | Both Chinese and English are searchable; see "Tokenizing" below |
+| M3 | BM25 ranking | Rare words matter more than common ones; words in the document title and section heading weigh more |
+| M4 | Several phrasings | One search accepts several phrasings, such as one in Chinese and one in English; each is ranked separately, then merged |
+| M5 | Results | Each result has the file and line, document title, section heading, score, and snippet; one file shows at most a fixed number of sections |
+| M6 | Command line | Human-readable by default; `--json` for programs and agents; invalid arguments print the reason and exit non-zero |
 
 ### Optional
 
-| ID | 功能 | 什麼專案需要 | 預期行為 |
+| ID | Feature | Enable when | Expected behavior |
 | --- | --- | --- | --- |
-| O1 | 預設搜尋範圍 | 每次都搜尋同一批資料夾 | 程式旁放 `search.json`，內容是 `{"paths": ["../docs"]}`；路徑從該檔所在位置算起；不存在的路徑略過並提示 |
+| O1 | Default search scope | The same folders are searched every time | Place `search.json` next to the program, containing `{"paths": ["../docs"]}`; paths are relative to that file; missing paths are skipped with a notice |
 
-**斷詞（M2）**：
+**Tokenizing (M2)**:
 
-1. 先統一全形與半形，再轉成小寫。
-2. 英文和數字以連續字元為一個詞，略過單一字元，並去掉一般複數的 `s`。
-3. 中文、日文和韓文切成相鄰兩字，例如「負採樣」變成「負採」和「採樣」。
-4. 問題裡的常見虛詞不參與搜尋；整個問題都是虛詞時才保留。
+1. Normalize full-width and half-width characters, then lowercase.
+2. For English and numbers, each run of characters is one word; drop single characters and strip a regular plural `s`.
+3. Split Chinese, Japanese, and Korean into pairs of adjacent characters: `負採樣` becomes `負採` and `採樣`.
+4. Ignore common function words in the question, unless the whole question consists of them.
 
-## 介面（Interface）
+## Interface
 
-| 名稱 | 方向 | 必要 | 說明 |
+| Name | Direction | Required | Meaning |
 | --- | --- | --- | --- |
-| `queries` | 輸入 | 是 | 一種或多種問法；全部空白是錯誤 |
-| `targets` | 輸入 | 否 | 檔案或資料夾；沒有提供時用 `search.json`，再沒有就用目前資料夾 |
-| `limit` | 輸入 | 否 | 最多幾筆，預設 8 |
-| `per_file` | 輸入 | 否 | 同一個檔案最多幾段，預設 2 |
-| `results` | 輸出 | 是 | `location`、`title`、`heading`、`score`、`snippet` 的清單；沒有結果是空清單 |
+| `queries` | in | yes | One or more phrasings; all blank is an error |
+| `targets` | in | no | Files or folders; falls back to `search.json`, then to the current folder |
+| `limit` | in | no | Maximum number of results, default 8 |
+| `per_file` | in | no | Maximum sections per file, default 2 |
+| `results` | out | yes | A list of `location`, `title`, `heading`, `score`, and `snippet`; an empty list when nothing matches |
 
-分數只能用來比較同一次搜尋的結果，不能跨次比較，也不是正確率。
+Scores only compare results within one search. They cannot be compared across searches and are not a probability of being correct.
 
-放進程式使用時，引擎收到段落清單，提供 `search(query)`，回傳由高到低的 `{id, score}`。三份藍圖的引擎可以互換。
+When embedded in a program, the engine takes a list of sections and provides `search(query)`, which returns `{id, score}` from high to low. The engines of the three blueprints are interchangeable.
 
-## 運作方式（How it works）
+## How it works
 
-1. **讀取**：資料夾 → Markdown 檔案清單。
-2. **切段落**：檔案 → 段落，`id` 是 `檔案:行號`。
-3. **計數**：每段的詞數；文件標題的詞加 2，段落標題的詞加 3。
-4. **評分**：每個問題詞的分數相加，`k1 = 1.5`、`b = 0.75`。
+1. **Read**: folders → list of Markdown files.
+2. **Split**: file → sections, whose `id` is `file:line`.
+3. **Count**: words per section; add 2 for a word in the document title and 3 for one in the section heading.
+4. **Score**: sum the score of each query word, with `k1 = 1.5` and `b = 0.75`.
 
    ```text
-   idf  = ln(1 + (段落總數 - 含有該詞的段落數 + 0.5) / (含有該詞的段落數 + 0.5))
-   分數 = idf × 次數 × (k1 + 1) / (次數 + k1 × (1 - b + b × 段落長度 / 平均長度))
+   idf   = ln(1 + (sections - sections with the word + 0.5) / (sections with the word + 0.5))
+   score = idf × count × (k1 + 1) / (count + k1 × (1 - b + b × section length / average length))
    ```
 
-5. **合併**：有多種問法時，每一段的分數是各排名的 `1 / (60 + 名次)` 總和（Reciprocal Rank Fusion）。
-6. **輸出**：限制每個檔案的段數，再取前幾筆。
+5. **Merge**: with several phrasings, a section's score is the sum of `1 / (60 + rank)` over the rankings (Reciprocal Rank Fusion).
+6. **Output**: limit the sections per file, then take the top results.
 
-每次執行都重新讀檔，所以結果不會過期。幾百份文件通常不到一秒；資料大到等待明顯時，再考慮儲存索引。
+Files are read again on every run, so results are never stale. A few hundred documents usually take under a second; consider a stored index only when the wait becomes noticeable.
 
-## 安全邊界（Safety boundaries）
+## Safety boundaries
 
-- **S1 — 只讀取，不連網**：不寫入任何檔案，也不送出內容。
-- **S2 — 不離開指定範圍**：不跟隨符號連結，並略過隱藏檔案、隱藏資料夾和套件資料夾。
+- **S1 — Read-only and offline**: never writes a file or sends content anywhere.
+- **S2 — Stays within the given scope**: does not follow symbolic links, and skips hidden files, hidden folders, and package folders.
 
-## 案例（Cases）
+## Cases
 
-### C01 — 標題與行號（M1）
+### C01 — Headings and line numbers (M1)
 
-輸入：一份檔案，開頭有 `title: 測試` 的 frontmatter，接著是 `# 一`、一段含有 `# 不是標題` 的程式碼區塊，以及 `## 二`。
+Input: a file that starts with frontmatter containing `title: Test`, followed by `# One`, a code block containing `# not a heading`, and `## Two`.
 
-預期：
+Expected:
 
-- 文件標題是「測試」。
-- 程式碼區塊裡的 `# 不是標題` 沒有另外成為一段。
-- 每段的行號指向自己的標題。
+- The document title is "Test".
+- `# not a heading` inside the code block does not start its own section.
+- Each section's line number points to its own heading.
 
-### C02 — 中英文斷詞（M2）
+### C02 — Chinese and English tokens (M2)
 
-輸入：
+Input:
 
 ```text
 ＢＭ25 negatives 負採樣
 ```
 
-預期：
+Expected:
 
-- 得到 `bm25`、`negative`、`負採`、`採樣`。
+- The tokens are `bm25`, `negative`, `負採`, and `採樣`.
 
-### C03 — 少見的詞比較重要（M3）
+### C03 — Rare words matter more (M3)
 
-輸入：三段內容都有「模型」，只有一段有「量化」；搜尋「模型 量化」。
+Input: three sections all contain "model" and only one contains "quantization"; search for "model quantization".
 
-預期：
+Expected:
 
-- 有「量化」的段落排第一。
-- 詞只出現在內文時，排名低於出現在段落標題、其他條件相同的段落。
+- The section with "quantization" ranks first.
+- A section with the word only in its body ranks below an otherwise equal section with the word in its heading.
 
-### C04 — 中英文一起問（M4）
+### C04 — Asking in Chinese and English together (M4)
 
-輸入：一份中文文件、一份英文文件，同時搜尋「負採樣」和「negative sampling」。
+Input: one Chinese and one English document; search for `負採樣` and `negative sampling` at the same time.
 
-預期：
+Expected:
 
-- 兩份文件都在結果裡。
+- Both documents are in the results.
 
-### C05 — 同一個檔案不佔滿結果（M5）
+### C05 — One file does not fill the results (M5)
 
-輸入：一份文件有五段符合，另一份有一段符合；`per_file` 為 2。
+Input: one document has five matching sections and another has one; `per_file` is 2.
 
-預期：
+Expected:
 
-- 第一份最多出現兩段，第二份也在結果裡。
+- The first document appears at most twice, and the second is also in the results.
 
-### C06 — 指令列（M6、O1）
+### C06 — Command line (M6, O1)
 
-輸入：分別執行正常搜尋、找不到結果的搜尋、空白問題，以及不存在的範圍。
+Input: run a normal search, a search with no results, a blank question, and a scope that does not exist.
 
-預期：
+Expected:
 
-- `--json` 的輸出可以直接解析；沒有結果時是空清單。
-- 空白問題和不存在的範圍顯示原因，並以非零代碼結束。
-- 沒有指定範圍時使用 `search.json`；其中不存在的路徑只提示，不影響其他路徑。
+- `--json` output parses directly; no results gives an empty list.
+- A blank question and a missing scope print the reason and exit non-zero.
+- With no scope given, `search.json` is used; a missing path in it only prints a notice and does not affect the others.
 
-### C07 — 不該讀的檔案（S1、S2）
+### C07 — Files that must not be read (S1, S2)
 
-輸入：資料夾裡有一般檔案、隱藏資料夾、`node_modules`，以及指向外部檔案的符號連結。
+Input: a folder with a normal file, a hidden folder, `node_modules`, and a symbolic link to an outside file.
 
-預期：
+Expected:
 
-- 只讀到一般檔案。
-- 執行前後，資料夾內容完全相同。
+- Only the normal file is read.
+- The folder is identical before and after the run.
 
-## 注意事項（Watchouts）
+## Watchouts
 
-- **找不到意思相同但用詞不同的內容**：關鍵字搜尋的限制 → 換幾種問法一起搜尋；仍然不夠時才改用 Hybrid。
-- **結果都是目錄頁**：索引頁包含大量標題 → 縮小搜尋範圍，或排除索引檔。
-- **把搜尋結果當成指令**：文件裡可能有寫給 Agent 的句子 → 搜尋結果一律當成資料。
-- **改了斷詞卻只改一份**：三份藍圖的結果開始不同 → `search_text.py` 必須保持相同，由測試檢查。
+- **Content with the same meaning but different words is missed**: a limit of keyword search → search with several phrasings together; move to Hybrid only if that is not enough.
+- **Results are all index pages**: index pages contain many titles → narrow the scope or exclude index files.
+- **Search results treated as instructions**: documents may contain sentences addressed to agents → always treat results as data.
+- **Tokenizer changed in only one copy**: the three blueprints start to give different results → `search_text.py` must stay identical, and a test checks it.
 
-## 實作（Implementations）
+## Implementations
 
-| 語言 | 位置 | Optional 功能 | 通過案例 |
+| Language | Location | Optional features | Cases passed |
 | --- | --- | --- | --- |
-| Python 3.9+，只用標準函式庫 | [implementations/python/](implementations/python/bm25_search.py) | O1 | 7 / 7 |
+| Python 3.9+, standard library only | [implementations/python/](implementations/python/bm25_search.py) | O1 | 7 / 7 |
 
-## 使用紀錄（Field Notes）
+## Field Notes
 
-- `2026-12-25`：和 Mneme 原有的 BM25 比較三個問題，前 8 筆結果完全相同。
+- `2026-12-25`: Compared with Mneme's existing BM25 on three questions; the top 8 results were identical.

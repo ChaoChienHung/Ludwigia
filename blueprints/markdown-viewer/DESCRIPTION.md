@@ -1,143 +1,144 @@
 ---
 id: markdown-viewer
 title: Markdown Viewer
-when: 專案需要在畫面上安全地顯示 Markdown，並支援公式、表格、程式碼或圖
+when: A project needs to show Markdown safely on screen, with formulas, tables, code, or diagrams
 status: draft
 tags: [markdown, viewer, ui]
 created: 2026-12-25
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 # Markdown Viewer
 
-把一段 Markdown 變成好讀、可互動的畫面。內容可能來自使用者、Agent 或外部檔案，所以一律當成不可信任的輸入處理。
+Turns Markdown into a readable, interactive view. The content may come from users, agents, or external files, so it is always treated as untrusted input.
 
-目前好幾個專案各自寫了一份，支援的語法和安全規則都不一樣。這份藍圖統一行為，各專案再用自己的語言和框架實作。
+Several projects each wrote their own version, with different syntax support and safety rules. This blueprint unifies the behavior; each project implements it in its own language and framework.
 
-## 範圍（Scope）
+## Scope
 
-- **負責**：解析 Markdown、顯示內容、放大圖表，以及選用的畫重點和編輯介面。
-- **不負責**：
-  - 讀寫檔案、資料庫、登入與權限，由使用它的專案處理。
-  - 解讀 YAML frontmatter；專案先拿掉，再傳入正文。
-  - 所見即所得的編輯器。
-  - 執行文件裡的程式碼。
+- **Does**: parse Markdown, display it, enlarge diagrams, and provide optional highlighting and editing.
+- **Does not**:
+  - Handle files, databases, sign-in, or permissions; the host project does.
+  - Interpret YAML frontmatter; the project removes it and passes only the body.
+  - Provide a WYSIWYG editor.
+  - Run code found in the document.
 
-## 功能（Features）
+## Features
 
-Mandatory 每個實作都要有。Optional 預設關閉，專案需要才打開。
+Every implementation has all Mandatory features. Optional features are off by default, and a project turns on what it needs.
 
 ### Mandatory
 
-| ID | 功能 | 預期行為 |
+| ID | Feature | Expected behavior |
 | --- | --- | --- |
-| M1 | 基本區塊 | 標題、段落、引言、分隔線、有序與無序清單、巢狀清單、待辦清單 |
-| M2 | 行內格式 | 粗體、斜體、刪除線、行內程式碼、換行、跳脫字元，以及作者用 `==文字==` 標的重點 |
-| M3 | LaTeX | 行內 `$...$` 和獨立 `$$...$$`；公式寫錯時顯示原文，不影響其他內容 |
-| M4 | 可捲動表格 | 支援左中右對齊；太寬時只有表格橫向捲動，頁面不會被撐開；可以用鍵盤捲動 |
-| M5 | 程式碼 | 語法上色、語言名稱、行號與複製按鈕；複製的內容不含行號；不認得的語言照原文顯示 |
-| M6 | 圖片 | 依畫面寬度縮放，顯示圖說；載入失敗時顯示替代文字 |
-| M7 | SVG | 用 `![圖說](檔案.svg)` 或 `svg preview` 程式碼區塊顯示成圖 |
-| M8 | HTML 圖 | 用 `![圖說](檔案.html)` 或 `html preview` 程式碼區塊，在隔離的框架裡顯示 |
-| M9 | 連結與 URL | 見下方「URL 的呈現」 |
-| M10 | 放大檢視 | 圖片、SVG 和 HTML 圖都能放大；可以縮放和拖曳；用 Esc、關閉按鈕或點背景關閉，關閉後焦點回到原本的位置 |
-| M11 | 主題與無障礙 | 顏色由專案的樣式變數決定；深色與淺色都清楚；所有互動都能用鍵盤操作 |
+| M1 | Basic blocks | Headings, paragraphs, quotes, rules, ordered and unordered lists, nested lists, task lists |
+| M2 | Inline formats | Bold, italic, strikethrough, inline code, line breaks, escapes, and author highlights written as `==text==` |
+| M3 | LaTeX | Inline `$...$` and display `$$...$$`; a broken formula shows its source and does not affect other content |
+| M4 | Scrollable tables | Left, center, and right alignment; when too wide, only the table scrolls sideways and the page does not widen; scrollable by keyboard |
+| M5 | Code | Syntax colors, language name, line numbers, and a copy button; copied text has no line numbers; unknown languages show as plain text |
+| M6 | Images | Scale to the view width and show a caption; show the alt text when loading fails |
+| M7 | SVG | Shown as an image through `![caption](file.svg)` or an `svg preview` code block |
+| M8 | HTML diagrams | Shown in an isolated frame through `![caption](file.html)` or an `html preview` code block |
+| M9 | Links and URLs | See "How URLs appear" below |
+| M10 | Enlarged view | Images, SVG, and HTML diagrams can be enlarged, zoomed, and dragged; close with Esc, the close button, or a click on the background, and focus returns to where it was |
+| M11 | Theme and accessibility | Colors come from the project's style variables; clear in dark and light; every interaction works by keyboard |
 
-**`preview` 的意思**：只寫 `html` 或 `svg` 的程式碼區塊顯示原始碼，加上 `preview` 才顯示成圖。這樣教學文章裡的 HTML 範例不會突然變成畫面。
+**What `preview` means**: a code block marked only `html` or `svg` shows its source; adding `preview` shows it as a picture. This keeps HTML examples in tutorials from turning into live content.
 
-**URL 的呈現**：
+**How URLs appear**:
 
-- 有文字的連結 `[文字](網址)` 顯示文字；連到外站時加上外連圖示。
-- 句子裡的裸網址變成連結，顯示網域和縮短的路徑，完整網址放在提示文字裡。
-- 單獨佔一段的裸網址顯示成小卡片，包含網域和路徑。
-- Viewer 不會自己連到該網址抓標題或縮圖。專案可以用 `resolveLink` 提供這些資料。
+- A link with text, `[text](url)`, shows the text, plus an external-link icon when it leaves the site.
+- A bare URL inside a sentence becomes a link showing the domain and a shortened path, with the full URL in the tooltip.
+- A bare URL alone in a paragraph becomes a small card with the domain and path.
+- The Viewer never contacts the URL to fetch a title or thumbnail. The project can supply these through `resolveLink`.
 
 ### Optional
 
-| ID | 功能 | 什麼專案需要 | 預期行為 |
+| ID | Feature | Enable when | Expected behavior |
 | --- | --- | --- | --- |
-| O1 | 使用者畫重點 | 使用者會反覆閱讀和複習，例如 Mentorion、Nexus | 見下方「畫重點」 |
-| O2 | 編輯 | 使用者可以修改內容 | 原始碼和即時預覽並排，手機改用分頁切換；Viewer 只回傳新內容，由專案儲存；有未儲存的修改時清楚標示 |
-| O3 | 專案自訂連結 | 專案有自己的內部連結，例如 `[[筆記]]` | 專案提供 `resolveWikiLink`，把名稱轉成標題和網址；找不到時顯示成一般文字並標示 |
+| O1 | User highlights | Users reread and review content, as in Mentorion and Nexus | See "Highlighting" below |
+| O2 | Editing | Users can change the content | Source and live preview side by side, or in tabs on phones; the Viewer only returns the new content and the project saves it; unsaved changes are clearly marked |
+| O3 | Project links | The project has internal links such as `[[note]]` | The project provides `resolveWikiLink` to turn a name into a title and URL; names not found show as marked plain text |
 
-**畫重點（O1）**：
+**Highlighting (O1)**:
 
-1. 桌機選取文字，手機長按選取文字。
-2. 選取範圍旁出現小工具列，可以選顏色。至少提供黃、綠、藍、粉四種，並附上顏色名稱。
-3. 點選既有的重點，可以換顏色或刪除。
+1. Select text on desktop, or long-press to select on a phone.
+2. A small toolbar appears next to the selection with colors to choose from: at least yellow, green, blue, and pink, each with its name.
+3. Click an existing highlight to change its color or delete it.
 
-重點和原文分開儲存，不會改動 Markdown。每筆重點記錄選取的文字、前後各一小段文字和顏色，原文稍微修改後仍能找回位置。找不到時標記為「失去位置」並回報給專案，不能自動刪除。
+Highlights are stored separately and never change the Markdown. Each one records the selected text, a short piece of text before and after it, and its color, so it can be found again after small edits. When it cannot be found, mark it as "lost" and report it to the project; never delete it automatically.
 
-`==文字==`（M2）是作者寫在原文裡的重點，和使用者畫的重點是兩回事。
+`==text==` (M2) is a highlight the author wrote in the source, which is separate from highlights made by users.
 
-## 介面（Interface）
+## Interface
 
-名稱可以依語言習慣調整，意思不能變。
+Names may follow language conventions, but their meaning must not change.
 
-| 名稱 | 方向 | 必要 | 說明 |
+| Name | Direction | Required | Meaning |
 | --- | --- | --- | --- |
-| `source` | 輸入 | 是 | Markdown 正文；空字串顯示空內容，不是錯誤 |
-| `baseUrl` | 輸入 | 否 | 解析相對路徑的起點；沒有提供時以目前頁面為準 |
-| `features` | 輸入 | 否 | 要打開的 Optional 功能；預設全部關閉 |
-| `allowRemoteImages` | 輸入 | 否 | 是否直接載入外站圖片；預設為是。關閉時先顯示網域，點一下才載入 |
-| `loadText` | 輸入 | 否 | 專案提供的讀檔函式，用來讀取 `.html` 圖；沒有提供時顯示成連結 |
-| `resolveLink` | 輸入 | 否 | 替 URL 卡片提供標題等資料；失敗時退回網域和路徑 |
-| `resolveUrl` | 輸入 | 否 | 把相對路徑換成專案自己的網址，例如讀取圖片的 API；換完仍要通過網址檢查 |
-| `renderMath` | 輸入 | 否 | 專案提供的公式函式；沒有提供時顯示公式原文 |
-| `resolveWikiLink` | 輸入 | O3 | 把內部名稱轉成標題和網址 |
-| `highlights` | 輸入 | O1 | 目前的重點清單 |
-| `onHighlightsChange` | 輸出 | O1 | 新增、換色或刪除後的完整清單，以及失去位置的項目 |
-| `onSourceChange` | 輸出 | O2 | 編輯後的 Markdown |
+| `source` | in | yes | Markdown body; an empty string shows nothing and is not an error |
+| `baseUrl` | in | no | Base for relative paths; defaults to the current page |
+| `features` | in | no | Optional features to turn on; all off by default |
+| `labels` | in | no | Interface text such as button names; defaults to English, so a project in another language passes its own |
+| `allowRemoteImages` | in | no | Whether to load external images directly; defaults to yes. When off, show the domain first and load on click |
+| `loadText` | in | no | Project function that reads a file, used for `.html` diagrams; without it, they show as links |
+| `resolveLink` | in | no | Supplies data such as titles for URL cards; falls back to domain and path on failure |
+| `resolveUrl` | in | no | Turns a relative path into the project's own URL, such as an image API; the result must still pass the URL check |
+| `renderMath` | in | no | Project function that renders formulas; without it, the formula source is shown |
+| `resolveWikiLink` | in | O3 | Turns an internal name into a title and URL |
+| `highlights` | in | O1 | Current list of highlights |
+| `onHighlightsChange` | out | O1 | The full list after adding, recoloring, or deleting, plus the lost ones |
+| `onSourceChange` | out | O2 | The edited Markdown |
 
-重點的資料格式：
+Highlight data format:
 
 ```json
 {
   "id": "h1",
-  "quote": "選取的文字",
-  "prefix": "前面一小段",
-  "suffix": "後面一小段",
+  "quote": "selected text",
+  "prefix": "a short piece before",
+  "suffix": "a short piece after",
   "color": "yellow"
 }
 ```
 
-## 運作方式（How it works）
+## How it works
 
-1. **解析**：`source` → 語法樹。這一步是純函式，不碰畫面、網路或框架。
-2. **檢查**：語法樹裡的每個網址都經過同一個檢查函式，標記為允許或拒絕。
-3. **顯示**：語法樹 → 畫面元素。文字一律先跳脫：可以建立文字節點，也可以輸出 HTML 字串，但所有文字和屬性都要經過同一個跳脫函式。
-4. **加強**：語法上色、公式、放大檢視和畫重點最後才加上。任何一項失敗，內容仍然讀得到。
+1. **Parse**: `source` → syntax tree. This is a pure function that touches no screen, network, or framework.
+2. **Check**: every URL in the tree goes through one check function and is marked allowed or rejected.
+3. **Display**: syntax tree → screen elements. Always escape text first: either create text nodes or output an HTML string, but all text and attributes must go through one escape function.
+4. **Enhance**: syntax colors, formulas, the enlarged view, and highlights come last. If any of them fails, the content is still readable.
 
-解析和顯示要分開。換框架時只需要重寫顯示，案例也可以直接測語法樹。
+Keep parsing and display separate. Changing frameworks then only needs a new display step, and cases can test the syntax tree directly.
 
-可以使用成熟的套件來解析 Markdown、顯示公式和上色，但結果仍要通過下面的安全邊界和案例。
+Mature packages may parse Markdown, render formulas, and color code, but the result must still meet the safety boundaries and cases below.
 
-## 安全邊界（Safety boundaries）
+## Safety boundaries
 
-- **S1 — 原始 HTML 不執行**：Markdown 裡直接寫的 HTML 標籤顯示成文字。
-- **S2 — 只允許已知的網址種類**：
-  - 連結：`http`、`https`、`mailto`、相對路徑與頁內錨點。
-  - 圖片：`http`、`https`、相對路徑，以及 PNG、JPEG、GIF、WebP 的 `data:` 圖片。
-  - 用標準 URL 解析器判斷，不能只檢查字串開頭。被拒絕的連結只留下文字。
+- **S1 — Raw HTML never runs**: HTML tags written directly in Markdown show as text.
+- **S2 — Only known kinds of URL are allowed**:
+  - Links: `http`, `https`, `mailto`, relative paths, and in-page anchors.
+  - Images: `http`, `https`, relative paths, and `data:` images in PNG, JPEG, GIF, or WebP.
+  - Decide with a standard URL parser, not by checking how the string starts. A rejected link keeps only its text.
 
-- **S3 — SVG 只當圖片載入**：放進圖片元素，不能插入頁面的 DOM。這樣 SVG 裡的腳本不會執行。
-- **S4 — HTML 圖要隔離**：
-  - 放進設有空白 `sandbox` 屬性的 iframe，腳本、表單和彈出視窗都停用。
-  - 框架內容最前面加上 CSP：`default-src 'none'; style-src 'unsafe-inline'; img-src data:`，避免連到外站。
-  - 專案確定需要腳本時，才能另外允許 `allow-scripts`，CSP 也要一起放寬。`allow-scripts` 和 `allow-same-origin` 不能同時使用。
-  - 外站的 HTML 不嵌入，只顯示成連結。
+- **S3 — SVG loads only as an image**: put it in an image element, never in the page's DOM, so scripts inside it do not run.
+- **S4 — HTML diagrams are isolated**:
+  - Use an iframe with an empty `sandbox` attribute, which disables scripts, forms, and pop-ups.
+  - Put a CSP at the very start of the frame content: `default-src 'none'; style-src 'unsafe-inline'; img-src data:`, so it cannot reach other sites.
+  - Only when a project definitely needs scripts may it allow `allow-scripts`, and the CSP must be relaxed with it. Never combine `allow-scripts` with `allow-same-origin`.
+  - External HTML is not embedded, only linked.
 
-- **S5 — 公式不開放危險指令**：關閉公式套件的信任模式，並限制巨集展開次數和尺寸。
-- **S6 — 外連不洩漏頁面資訊**：在新分頁開啟的外部連結加上 `noopener noreferrer`。
-- **S7 — 惡意內容不能卡住畫面**：限制巢狀深度，超過時當成一般文字；解析時間要隨內容長度大致等比增加。
+- **S5 — Formulas cannot use dangerous commands**: turn off the formula package's trust mode, and limit macro expansion and size.
+- **S6 — External links leak no page information**: external links that open in a new tab have `noopener noreferrer`.
+- **S7 — Hostile content cannot freeze the page**: limit nesting depth and treat anything deeper as plain text; parsing time must grow roughly in proportion to content length.
 
-## 案例（Cases）
+## Cases
 
-任何語言的實作都用這組案例驗收。Mandatory 案例要全部通過；Optional 案例只在打開該功能時適用。
+Implementations in every language are accepted against these cases. All Mandatory cases must pass; Optional cases apply only when the feature is on.
 
-### C01 — 巢狀清單後接回上層（M1）
+### C01 — Returning to the outer list after nesting (M1)
 
-輸入：
+Input:
 
 ```markdown
 - A
@@ -145,146 +146,146 @@ Mandatory 每個實作都要有。Optional 預設關閉，專案需要才打開�
 - C
 ```
 
-預期：
+Expected:
 
-- 外層清單有 A 和 C 兩項。
-- B 在 A 裡面的清單，不和 A 同層。
+- The outer list has two items, A and C.
+- B is in a list inside A, not at the same level as A.
 
-### C02 — 待辦清單（M1）
+### C02 — Task list (M1)
 
-輸入：
+Input:
 
 ```markdown
-- [x] 完成
-- [ ] 未完成
+- [x] Done
+- [ ] Not done
 ```
 
-預期：
+Expected:
 
-- 顯示兩個核取方塊，第一個已勾選。
-- 核取方塊不能操作，並有可讀的狀態名稱。
+- Two checkboxes appear, the first one checked.
+- The checkboxes cannot be operated and have readable state names.
 
-### C03 — 行內格式與跳脫字元（M2）
+### C03 — Inline formats and escapes (M2)
 
-輸入：
+Input:
 
 ```markdown
-**粗體** ~~刪除~~ ==重點== \*不是斜體\* `**原文**`
+**bold** ~~deleted~~ ==key point== \*not italic\* `**source**`
 ```
 
-預期：
+Expected:
 
-- 粗體、刪除線和重點各自套用格式。
-- `*不是斜體*` 顯示星號。
-- 行內程式碼顯示 `**原文**`，不變成粗體。
+- Bold, strikethrough, and highlight each get their format.
+- `*not italic*` shows its asterisks.
+- The inline code shows `**source**` and does not become bold.
 
-### C04 — 公式與金額（M3）
+### C04 — Formulas and prices (M3)
 
-輸入：
+Input:
 
 ```markdown
-面積是 $\pi r^2$，價格是 $5 到 $10。
+The area is $\pi r^2$, and the price is $5 to $10.
 ```
 
-預期：
+Expected:
 
-- `\pi r^2` 顯示成公式。
-- `$5 到 $10` 顯示成一般文字。
+- `\pi r^2` shows as a formula.
+- `$5 to $10` shows as plain text.
 
-### C05 — 寫錯的公式（M3）
+### C05 — A broken formula (M3)
 
-輸入：
+Input:
 
 ```markdown
-前面 $\frac{1}{$ 後面
+Before $\frac{1}{$ after
 
-下一段
+Next paragraph
 ```
 
-預期：
+Expected:
 
-- 顯示公式原文，並標示有錯。
-- 「前面」、「後面」和「下一段」都正常顯示。
+- The formula source is shown and marked as an error.
+- "Before", "after", and "Next paragraph" all show normally.
 
-### C06 — 寬表格（M4）
+### C06 — Wide table (M4)
 
-輸入：
+Input:
 
 ```markdown
-| 名稱 | 第一欄很長的標題 | 第二欄很長的標題 | 第三欄很長的標題 | 數量 |
+| Name | A long title for column one | A long title for column two | A long title for column three | Quantity |
 | :--- | --- | :---: | --- | ---: |
-| 甲 | averyveryverylongvalue | averyveryverylongvalue | averyveryverylongvalue | 12 |
+| A | averyveryverylongvalue | averyveryverylongvalue | averyveryverylongvalue | 12 |
 ```
 
-預期：
+Expected:
 
-- 畫面寬 375px 時，表格區域可以橫向捲動，整個頁面不能橫向捲動。
-- 表格區域可以取得鍵盤焦點，並用方向鍵捲動。
-- 「第二欄」置中，「數量」靠右。
+- At a width of 375px, the table area scrolls sideways and the page does not.
+- The table area can take keyboard focus and scroll with the arrow keys.
+- "Column two" is centered and "Quantity" is right-aligned.
 
-### C07 — 儲存格裡的直線與缺少的欄位（M4）
+### C07 — Pipes inside cells and missing cells (M4)
 
-輸入：
+Input:
 
 ```markdown
 | A | B |
 | --- | --- |
 | x \| y | **z** |
-| 只有一格 |
+| only one cell |
 ```
 
-預期：
+Expected:
 
-- 第一列第一格顯示 `x | y`，第二格是粗體 z。
-- 第二列仍有兩格，第二格是空的。
+- In the first row, the first cell shows `x | y` and the second a bold z.
+- The second row still has two cells, the second one empty.
 
-### C08 — 程式碼內容保持原樣（M5、S1）
+### C08 — Code stays as written (M5, S1)
 
-輸入：
+Input:
 
 ````markdown
 ```python
-# 註解
+# comment
 print("<b>**hi**</b>")
 ```
 ````
 
-預期：
+Expected:
 
-- 顯示兩行程式碼、行號和語言名稱 Python。
-- `<b>` 和 `**` 照原文顯示。
-- 按下複製後，內容是原本的兩行，不含行號。
+- Two lines of code, line numbers, and the language name Python appear.
+- `<b>` and `**` show as written.
+- Copying gives the original two lines without line numbers.
 
-### C09 — 沒有結尾的程式碼區塊（M5）
+### C09 — Code block without an end (M5)
 
-輸入：
+Input:
 
 ````markdown
 ```unknown-lang
-還沒寫完
+not finished yet
 ````
 
-預期：
+Expected:
 
-- 「還沒寫完」顯示在程式碼區塊，沒有錯誤。
-- 不認得的語言不上色。
+- "not finished yet" appears in a code block, with no error.
+- The unknown language gets no colors.
 
-### C10 — 圖片載入失敗（M6）
+### C10 — Image fails to load (M6)
 
-輸入：
+Input:
 
 ```markdown
-![系統架構](missing.png)
+![System architecture](missing.png)
 ```
 
-預期：
+Expected:
 
-- 顯示「系統架構」和載入失敗的提示。
-- 前後內容的位置不會重疊。
+- "System architecture" and a loading-failed message appear.
+- The content before and after does not overlap.
 
-### C11 — SVG 裡有腳本（M7、S3）
+### C11 — Script inside an SVG (M7, S3)
 
-輸入：
+Input:
 
 ````markdown
 ```svg preview
@@ -295,204 +296,205 @@ print("<b>**hi**</b>")
 ```
 ````
 
-預期：
+Expected:
 
-- 顯示圓形，可以放大。
-- 頁面上的 `window.hacked` 沒有被設定。
-- 頁面 DOM 裡找不到來自這段內容的 `script`。
+- The circle appears and can be enlarged.
+- `window.hacked` is not set on the page.
+- The page's DOM has no `script` from this content.
 
-### C12 — HTML 原始碼與 HTML 圖（M5、M8）
+### C12 — HTML source and HTML diagram (M5, M8)
 
-輸入：
+Input:
 
 ````markdown
 ```html
-<p>原始碼</p>
+<p>Source</p>
 ```
 
 ```html preview
-<p style="color: green">畫面</p>
+<p style="color: green">Rendered</p>
 ```
 ````
 
-預期：
+Expected:
 
-- 第一個區塊顯示原始碼。
-- 第二個區塊在 iframe 裡顯示綠色的「畫面」，並有放大按鈕。
+- The first block shows source code.
+- The second shows a green "Rendered" in an iframe, with an enlarge button.
 
-### C13 — HTML 圖不能碰到頁面（M8、S4）
+### C13 — HTML diagrams cannot reach the page (M8, S4)
 
-輸入：
+Input:
 
 ````markdown
 ```html preview
 <script>parent.document.title = "hacked"</script>
 <img src="https://example.com/track.png">
-<p>內容</p>
+<p>Content</p>
 ```
 ````
 
-預期：
+Expected:
 
-- 顯示「內容」，頁面標題不變。
-- 沒有送出到 `example.com` 的請求。
-- iframe 的 `sandbox` 屬性存在，而且是空的。
+- "Content" appears and the page title does not change.
+- No request goes to `example.com`.
+- The iframe has a `sandbox` attribute, and it is empty.
 
-### C14 — 放大檢視（M10、M11）
+### C14 — Enlarged view (M10, M11)
 
-輸入：
+Input:
 
 ```markdown
-![流程圖](flow.svg)
+![Flowchart](flow.svg)
 ```
 
-預期：
+Expected:
 
-- 用滑鼠、觸控和鍵盤都能打開放大檢視。
-- 可以縮放和拖曳，並顯示圖說「流程圖」。
-- 開啟時焦點留在檢視裡；按 Esc 關閉後，焦點回到原本的圖。
+- It opens by mouse, touch, and keyboard.
+- It can be zoomed and dragged, and shows the caption "Flowchart".
+- Focus stays inside while it is open; after closing with Esc, focus returns to the original image.
 
-### C15 — URL 的三種呈現（M9、S6）
+### C15 — Three ways URLs appear (M9, S6)
 
-輸入：
+Input:
 
 ```markdown
-請看 [說明](https://example.com/docs)，或 https://example.com/a/very/long/path?x=1。
+See [the docs](https://example.com/docs), or https://example.com/a/very/long/path?x=1.
 
 https://example.com/report
 ```
 
-預期：
+Expected:
 
-- 「說明」是外部連結。
-- 句子裡的裸網址顯示網域和縮短的路徑，句號不算在網址裡。
-- 最後一段顯示成卡片。
-- 三個連結都有 `noopener noreferrer`，而且 Viewer 沒有連線到 `example.com`。
+- "the docs" is an external link.
+- The bare URL in the sentence shows the domain and a shortened path, and the period is not part of the URL.
+- The last paragraph shows as a card.
+- All three links have `noopener noreferrer`, and the Viewer never contacts `example.com`.
 
-### C16 — 危險網址（M9、S2）
+### C16 — Dangerous URLs (M9, S2)
 
-輸入：
-
-```markdown
-[一](javascript:alert(1)) [二](JaVaScRiPt:alert(1)) [三](data:text/html,hi) [四](docs/a.md)
-```
-
-預期：
-
-- 前三個只顯示文字，不能點選。
-- 第四個依 `baseUrl` 轉成正確的連結。
-
-### C17 — 原始 HTML（S1）
-
-輸入：
+Input:
 
 ```markdown
-<img src=x onerror="window.hacked = true"> 文字
+[one](javascript:alert(1)) [two](JaVaScRiPt:alert(1)) [three](data:text/html,hi) [four](docs/a.md)
 ```
 
-預期：
+Expected:
 
-- 整個標籤顯示成文字。
-- `window.hacked` 沒有被設定，也沒有送出圖片請求。
+- The first three show only text and cannot be clicked.
+- The fourth becomes a correct link based on `baseUrl`.
 
-### C18 — 大量巢狀（S7）
+### C17 — Raw HTML (S1)
 
-輸入：連續 10,000 個 `>`，後面接一個字。
-
-預期：
-
-- 不會當掉或卡住畫面。
-- 最後那個字仍然看得到。
-
-### C19 — 空內容（M1）
-
-輸入：空字串。
-
-預期：
-
-- 顯示空內容，沒有錯誤訊息。
-
-### C20 — 畫重點與還原（O1）
-
-步驟：
-
-1. 顯示 `今天學 BM25，明天也學 BM25。`。
-2. 選取第二個 `BM25`，選黃色。
-3. 在最前面加上「筆記：」，用同一份重點重新顯示。
-
-預期：
-
-- `onHighlightsChange` 收到一筆黃色重點，`source` 沒有改變。
-- 重新顯示後，標記仍在第二個 `BM25`，不是第一個。
-
-### C21 — 重點失去位置（O1）
-
-步驟：接續 C20，把原文換成 `今天休息。`。
-
-預期：
-
-- 不顯示標記，也不標到其他文字。
-- 該筆重點回報為失去位置，資料沒有被刪除。
-
-### C22 — 編輯（O2）
-
-步驟：把 `# A` 改成 `# B`，不儲存。
-
-預期：
-
-- 預覽顯示 B，`onSourceChange` 收到 `# B`。
-- 畫面標示有未儲存的修改。
-- 沒有打開 O2 時，畫面上沒有任何編輯入口。
-
-### C23 — 內部連結（O3）
-
-輸入：
+Input:
 
 ```markdown
-[[已存在]] [[不存在]]
+<img src=x onerror="window.hacked = true"> text
 ```
 
-預期：
+Expected:
 
-- 「已存在」顯示專案提供的標題，並連到正確的位置。
-- 「不存在」顯示成有標示的文字，不能點選。
-- 沒有打開 O3 時，兩者都照原文顯示。
+- The whole tag shows as text.
+- `window.hacked` is not set, and no image request is sent.
 
-### C24 — 公式裡的危險指令（M3、S5）
+### C18 — Heavy nesting (S7)
 
-輸入：
+Input: 10,000 `>` characters in a row, followed by one word.
+
+Expected:
+
+- The page does not crash or freeze.
+- The final word is still visible.
+
+### C19 — Empty content (M1)
+
+Input: an empty string.
+
+Expected:
+
+- Nothing is shown, with no error message.
+
+### C20 — Highlighting and restoring (O1)
+
+Steps:
+
+1. Show `Learn BM25 today, and BM25 again tomorrow.`.
+2. Select the second `BM25` and choose yellow.
+3. Add `Note: ` at the very beginning and show it again with the same highlights.
+
+Expected:
+
+- `onHighlightsChange` receives one yellow highlight, and `source` is unchanged.
+- After showing it again, the mark is still on the second `BM25`, not the first.
+
+### C21 — A lost highlight (O1)
+
+Steps: continue from C20 and replace the text with `Rest today.`.
+
+Expected:
+
+- No mark appears, and no other text is marked.
+- The highlight is reported as lost, and its data is not deleted.
+
+### C22 — Editing (O2)
+
+Steps: change `# A` to `# B` without saving.
+
+Expected:
+
+- The preview shows B, and `onSourceChange` receives `# B`.
+- The screen marks the change as unsaved.
+- With O2 off, no way to edit appears on screen.
+
+### C23 — Internal links (O3)
+
+Input:
 
 ```markdown
-$\href{javascript:alert(1)}{x}$ 後面
+[[Existing]] [[Missing]]
 ```
 
-預期：
+Expected:
 
-- 沒有產生可以點選的連結。
-- 「後面」正常顯示。
+- "Existing" shows the title provided by the project and links to the right place.
+- "Missing" shows as marked text and cannot be clicked.
+- With O3 off, both show as written.
 
-## 注意事項（Watchouts）
+### C24 — Dangerous commands in formulas (M3, S5)
 
-- **表格撐開整個頁面**：手機上整頁可以左右滑 → 讓表格外層負責捲動，並允許它的父層縮小。
-- **一條長公式撐開整個頁面**：句子裡的公式不能換行 → 只讓太寬的那條公式自己捲動；公式套件藏起來的無障礙文字也要留在捲動範圍內。
-- **SVG 顯示成 0 寬**：只有 `viewBox`、沒有寬度的 SVG 會跟著外層縮小 → 讓外層佔滿可用寬度。
-- **表格公式裡的 `\|` 有兩種意思**：可能是跳脫的直線，也可能是範數符號 → 預設當成直線；內容習慣寫範數的專案再改設定。
-- **`x==1` 被當成重點**：程式比較符號和 `==文字==` 很像 → 兩個等號緊貼著文字、而且成對出現才算重點。
-- **SVG 在深色主題看不清楚**：圖片裡的 SVG 讀不到頁面的顏色 → 替圖表提供固定底色，不要為了換色把 SVG 插進頁面。
-- **HTML 圖的高度不對**：關閉腳本後，框架無法回報內容高度 → 使用固定高度，加上框架內捲動和放大按鈕。
-- **點 HTML 圖沒有反應**：iframe 會接走點擊 → 把放大按鈕放在 iframe 外面。
-- **手機的選取選單擋住畫重點工具列**：系統選單和工具列重疊 → 保留系統選單，把工具列放在選取範圍下方。
-- **重點標到錯的地方**：同一個詞出現很多次 → 比對前後文字，不要只找第一個相同的詞。
-- **編輯時畫面卡頓**：每按一個鍵就重算整份文件 → 等短暫停頓後再更新預覽。
-- **換了套件後安全規則消失**：套件的預設值可能允許原始 HTML → 升級或更換套件後，重跑 C11、C13、C16 和 C17。
+Input:
 
-## 實作（Implementations）
+```markdown
+$\href{javascript:alert(1)}{x}$ after
+```
 
-| 語言 | 位置 | Optional 功能 | 通過案例 |
+Expected:
+
+- No clickable link is produced.
+- "after" shows normally.
+
+## Watchouts
+
+- **A table widens the whole page**: the page slides sideways on phones → let the table's wrapper scroll, and allow its parent to shrink.
+- **One long formula widens the whole page**: inline formulas cannot wrap → let only the formula that is too wide scroll; keep the formula package's hidden accessibility text inside the scroll area too.
+- **SVG shows at zero width**: an SVG with a `viewBox` but no width shrinks with its container → make the container fill the available width.
+- **`\|` in table formulas has two meanings**: an escaped pipe or a norm symbol → treat it as a pipe by default; projects that often write norms change the setting.
+- **`x==1` treated as a highlight**: comparison operators look like `==text==` → require the equals signs to touch the text and come in pairs.
+- **SVG unreadable in dark themes**: an SVG inside an image cannot read the page's colors → give diagrams a fixed background; do not insert the SVG into the page to recolor it.
+- **Wrong height for HTML diagrams**: without scripts, the frame cannot report its content height → use a fixed height with scrolling inside the frame and an enlarge button.
+- **Clicking an HTML diagram does nothing**: the iframe takes the click → put the enlarge button outside the iframe.
+- **The phone's selection menu covers the highlight toolbar**: the two overlap → keep the system menu and place the toolbar below the selection.
+- **Highlight lands in the wrong place**: the same word appears many times → compare the text before and after, not just the first match.
+- **Editing stutters**: the whole document is processed on every key → update the preview after a short pause.
+- **Safety rules disappear after changing a package**: its defaults may allow raw HTML → rerun C11, C13, C16, and C17 after upgrading or replacing one.
+
+## Implementations
+
+| Language | Location | Optional features | Cases passed |
 | --- | --- | --- | --- |
-| TypeScript，不依賴框架；公式由專案傳入 KaTeX | [implementations/typescript/](implementations/typescript/render.ts) | O1、O2、O3 | 24 項中 23 項；C14 的觸控操作還沒用真的手機檢查 |
+| TypeScript, no framework; the project passes in KaTeX for formulas | [implementations/typescript/](implementations/typescript/render.ts) | O1, O2, O3 | 23 of 24; touch in C14 has not been checked on a real phone |
 
-## 使用紀錄（Field Notes）
+## Field Notes
 
-- `2026-12-25`：Mentorion 和 Nexus 改用 TypeScript 實作，各自複製一份到 `src/markdown-viewer/`。兩邊都只用 Mandatory 和 O3，O1、O2 還沒接上。
-- `2026-12-25`：用新舊版本顯示 Mentorion 的 10,174 段文字，10,161 段相同；其餘是舊版沒顯示出來的公式和圖片，或縮短後的網址。
+- `2026-12-26`: Default labels changed from Chinese to English. The copies in Mentorion and Nexus still have the Chinese defaults and pass no `labels`; before copying a newer version, pass Chinese `labels` there or their interface text turns English.
+- `2026-12-25`: Mentorion and Nexus moved to the TypeScript implementation, each with its own copy in `src/markdown-viewer/`. Both use only Mandatory and O3; O1 and O2 are not connected.
+- `2026-12-25`: Showed 10,174 pieces of text from Mentorion with the old and new versions; 10,161 were identical. The rest were formulas and images the old version failed to show, or shortened URLs.
