@@ -59,7 +59,7 @@ Every implementation has all Mandatory features. Optional features are off by de
 | O1 | User highlights | Users reread and review content, as in Mentorion and Nexus | See "Highlighting" below |
 | O2 | Editing | Users can change the content | Source and live preview side by side, or in tabs on phones; the Viewer only returns the new content and the project saves it; unsaved changes are clearly marked |
 | O3 | Project links | The project has internal links such as `[[note]]` | The project provides `resolveWikiLink` to turn a name into a title and URL; names not found show as marked plain text |
-| O4 | Outline | Articles are long enough to jump around in | A handle at the right edge opens the list of headings on hover, tap, or keyboard, marks the current one, and jumps on click; hidden when there are fewer than two headings |
+| O4 | Outline | Articles are long enough to jump around in | A handle at the right edge opens the list of headings as a full-height sidebar on hover, tap, or keyboard, marks the current one, and jumps on click; hidden when there are fewer than two headings |
 
 **Highlighting (O1)**:
 
