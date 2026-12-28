@@ -11,8 +11,8 @@
   <meta name="site:tag_concepts" content="concept.recommender_systems,concept.mtgr,concept.meituan,concept.ranking,concept.hstu">
   <meta name="site:tag_labels" content="{&quot;concept.recommender_systems&quot;:{&quot;en&quot;:&quot;Recommender Systems&quot;,&quot;zh-Hant&quot;:&quot;推薦系統&quot;,&quot;zh-Hans&quot;:&quot;推荐系统&quot;},&quot;concept.mtgr&quot;:{&quot;en&quot;:&quot;MTGR&quot;,&quot;zh-Hant&quot;:&quot;多任務生成式推薦模型&quot;,&quot;zh-Hans&quot;:&quot;多任务生成式推荐模型&quot;},&quot;concept.meituan&quot;:{&quot;en&quot;:&quot;Meituan&quot;,&quot;zh-Hant&quot;:&quot;美團&quot;,&quot;zh-Hans&quot;:&quot;美团&quot;},&quot;concept.ranking&quot;:{&quot;en&quot;:&quot;Ranking&quot;,&quot;zh-Hant&quot;:&quot;精排&quot;,&quot;zh-Hans&quot;:&quot;精排&quot;},&quot;concept.hstu&quot;:{&quot;en&quot;:&quot;HSTU&quot;,&quot;zh-Hant&quot;:&quot;階層式循序轉換器單元&quot;,&quot;zh-Hans&quot;:&quot;分层顺序转换器单元&quot;}}">
   <meta name="site:canonical_id" content="mtgr">
-  <meta name="site:last_modified_at" content="2026-10-09">
-  <meta name="site:reading_time_minutes" content="7">
+  <meta name="site:last_modified_at" content="2026-11-27">
+  <meta name="site:reading_time_minutes" content="11">
   <meta name="site:source" content="notes/mtgr/mtgr-zh-tw.md">
   <script src="../../core/theme-preload.js?v=b48d4301ee"></script>
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
@@ -39,7 +39,7 @@
       <span class="visually-hidden">Outline</span>
     </button>
 
-    <a class="navbar-brand fw-bold custom-brand" href="../../index.html"><img class="brand-logo" src="../../assets/images/logo/ludwigia-logo.svg" alt="Ludwigia" width="28" height="28"><span>Ludwig</span></a>
+    <a class="navbar-brand fw-bold custom-brand" href="../../index.html">Ludwigia</a>
 
     <button
       type="button"
@@ -73,26 +73,8 @@
           </ul>
         </li>
 
-        <li class="nav-item dropdown">
-          <a class="nav-link dropdown-toggle mx-2" href="../../pages/projects.html" id="projectsDropdown" role="button"
-            data-bs-toggle="dropdown" aria-expanded="false">
-            Projects
-          </a>
-          <ul class="dropdown-menu dropdown-menu-dark" aria-labelledby="projectsDropdown">
-            <li><a class="dropdown-item" href="../../pages/projects.html#spaceshipX">SpaceshipX</a></li>
-            <li><a class="dropdown-item" href="../../pages/projects.html#ludwigia">Ludwigia</a></li>
-            <li><a class="dropdown-item" href="../../pages/projects.html#karen">Karen</a></li>
-            <li><a class="dropdown-item" href="../../pages/projects.html#mentorion">Mentorion</a></li>
-            <li><a class="dropdown-item" href="../../pages/projects.html#detoxio">Detox.io</a></li>
-            <li><a class="dropdown-item" href="../../pages/projects.html#piggynest">PiggyNest</a></li>
-            <li><a class="dropdown-item" href="../../pages/projects.html#scriba">Scriba</a></li>
-            <li><a class="dropdown-item" href="../../pages/projects.html#sesame">Sesame</a></li>
-            <li><a class="dropdown-item" href="../../pages/projects.html#vellichor">Vellichor</a></li>
-          </ul>
-        </li>
-
         <li class="nav-item">
-          <a class="nav-link mx-2" href="../../notes/index.html">Notes</a>
+          <a class="nav-link mx-2" href="../../pages/projects.html">Projects</a>
         </li>
 
         <li class="nav-item">
@@ -137,6 +119,7 @@
             <a class="note-toc-link level-1" href="#1">1. 資料先分成共用與候選專屬</a>
 <a class="note-toc-link level-1" href="#2-mask">2. Mask 為何需要按時間變化？</a>
 <a class="note-toc-link level-1" href="#3">3. 為何能提高計算量卻控制資源？</a>
+<a class="note-toc-link level-1" href="#4-meta-hstu-trade-offs">4. 與 Meta HSTU 的工業落地折衷（Trade-offs）</a>
 <a class="note-toc-link level-1" href="#references">參考資料（References）</a>
           </nav>
         </div>
@@ -160,7 +143,7 @@
           <div class="note-meta-section">
             <div class="note-meta-label">Dates</div>
             <div class="note-meta-dates">
-              <div class="note-date-menu-shell" data-last-modified-at="2026-10-09"><div class="note-meta-item"><i class="fa-regular fa-pen-to-square"></i><span>Last Modified: 2026-10-09</span></div></div>
+              <div class="note-date-menu-shell" data-last-modified-at="2026-11-27"><div class="note-meta-item"><i class="fa-regular fa-pen-to-square"></i><span>Last Modified: 2026-11-27</span></div></div>
             </div>
           </div>
           <div class="note-meta-section">
@@ -214,6 +197,58 @@
 <h3 class="mb-3">3. 為何能提高計算量卻控制資源？</h3>
 
 <p class="mb-3">關鍵是以使用者為粒度聚合樣本，讓多個候選和曝光共用歷史計算；再配合 embedding 查詢、負載平衡與算子方面的優化。論文報告大型版本單樣本前向 FLOPs 約為基線的 65 倍，但訓練成本相近、線上推理資源較低；這些是其特定系統與基線下的結果，不能把 FLOPs 當成實際延遲的同義詞。<a class="note-inline-link" href="https://arxiv.org/html/2505.18654" target="_blank" rel="noopener noreferrer">原論文實驗</a></p>
+</section>
+
+<section id="4-meta-hstu-trade-offs" class="note-section" data-aos="fade-up" data-aos-delay="120">
+<h3 class="mb-3">4. 與 Meta HSTU 的工業落地折衷（Trade-offs）</h3>
+
+<p class="mb-3">若把 <a class="note-content-link" data-canonical-id="hstu" href="../hstu/hstu-zh-tw.html">Meta HSTU<span class="note-content-link-preview" aria-hidden="true"><span class="note-content-link-preview-thumb"><img src="../../assets/images/defaults/Notes.png" alt="" loading="lazy" decoding="async"></span><span class="note-content-link-preview-body"><span class="note-content-link-preview-kind">Notes</span><span class="note-content-link-preview-title">HSTU：把推薦改寫為使用者行為的序列預測</span><span class="note-content-link-preview-meta"><span class="note-content-link-preview-tag">推薦系統</span><span class="note-content-link-preview-tag">...</span></span><span class="note-content-link-preview-summary">從逐候選打分的重複計算出發，理解 HSTU 的序列轉導、pointwise aggregated attention、長序列工程，以及它與後續排序模型的邊界。</span></span></span></a> 與美團 MTGR 放在同一條精排演進軸上比較，兩者面對的其實是同一個問題——<strong>如何在推薦系統中吃下序列模型的 Scaling 紅利</strong>——但工程取捨明顯不同：</p>
+
+<ul class="note-list">
+<li><strong>Meta HSTU 偏基礎模型（Foundation Model）路線</strong>：將排序重寫為純序列轉導，以交錯排列的 item token 與 action token 建模超長行為鏈，追求更純粹的自回歸擴展性；代價是序列長度與算力開銷急劇放大，且既有工業排序長期累積的候選側交叉特徵難以直接沿用，整體架構轉型成本高。<a class="note-inline-link" href="https://arxiv.org/html/2402.17152" target="_blank" rel="noopener noreferrer">HSTU 原論文 §2–3</a></li>
+<li><strong>美團 MTGR 偏工業精排平滑升級路線</strong>：針對線上延遲、算力預算與既有 DLRM 資產，做出四項務實折衷：
+<p class="mb-2">1. <strong>用戶粒度樣本壓縮（User-level Aggregation）</strong>：把同一使用者的多筆曝光／候選聚成單一序列，共用昂貴的使用者與歷史編碼，使推理成本對候選數呈次線性成長。<a class="note-inline-link" href="https://arxiv.org/html/2505.18654" target="_blank" rel="noopener noreferrer">原論文 §4.1</a></p>
+<p class="mb-2">2. <strong>不拆分獨立 Action Token，改為打包式異質 Token</strong>：相較 HSTU 以 <code>(item, action)</code> 交錯展開序列，MTGR 將每筆歷史／即時互動壓成單一 token，並把候選特徵與 user–item 交叉特徵一起打包進 target token，避免序列長度無謂翻倍。<a class="note-inline-link" href="https://arxiv.org/html/2505.18654" target="_blank" rel="noopener noreferrer">原論文 §4.1</a></p>
+<p class="mb-2">3. <strong>只在 Target 側施加判別式監督</strong>：歷史 token 只作為上下文參與表示學習，不在歷史位置額外計算自回歸 next-token 預測損失，而是直接對候選 target token 計算判別式排序 loss（常被口語概括為「不對歷史做生成監督」；注意論文並未在反向傳播中凍結歷史編碼器梯度，梯度仍會經由骨幹回傳更新歷史表示）。這讓模型能無縫對接既有精排的 CTR／CVR 多任務標籤。</p>
+<p class="mb-2">4. <strong>引入異質 GLN 與動態遮罩</strong>：以 Group-Layer Normalization 分組對齊不同語意空間的 token 分布，搭配動態遮罩切分靜態共用、即時因果與候選隔離，讓傳統 DLRM 交叉特徵能穩定融入 HSTU 類骨幹。<a class="note-inline-link" href="https://arxiv.org/html/2505.18654" target="_blank" rel="noopener noreferrer">原論文 §4.2</a></p></li>
+</ul>
+
+<div class="note-table-wrap mb-3">
+  <table class="note-table">
+    <thead><tr>
+<th>比較維度</th>
+<th>Meta HSTU（純序列轉導路線）</th>
+<th>美團 MTGR（工業混合精排路線）</th>
+    </tr></thead>
+    <tbody>
+<tr>
+<td>建模哲學</td>
+<td>基礎模型導向，追求極長序列與純自回歸 Scaling</td>
+<td>務實升級導向，在序列骨幹上相容既有 DLRM 特徵資產</td>
+</tr>
+<tr>
+<td>Token 組織</td>
+<td>Item 與 Action Token 交錯排列，序列較長</td>
+<td><code>U / S / R / Target</code> 域內打包，不另拆 Action Token</td>
+</tr>
+<tr>
+<td>監督目標</td>
+<td>序列轉導與自回歸行為預測</td>
+<td>僅對候選 Target Token 施加判別式排序 Loss</td>
+</tr>
+<tr>
+<td>異質特徵處理</td>
+<td>弱化手工交叉特徵，依賴超長序列端到端學習</td>
+<td>保留候選側交叉特徵，以 GLN 對齊異質語意空間</td>
+</tr>
+<tr>
+<td>落地代價</td>
+<td>算力開銷與既有排序體系改造門檻較高</td>
+<td>性價比高，易於在既有工業精排體系上平滑遷移</td>
+</tr>
+    </tbody>
+  </table>
+</div>
 
 <p class="mb-3"><a class="note-content-link" data-canonical-id="mtfm" href="../mtfm/mtfm-zh-tw.html">MTFM<span class="note-content-link-preview" aria-hidden="true"><span class="note-content-link-preview-thumb"><img src="../../assets/images/defaults/Notes.png" alt="" loading="lazy" decoding="async"></span><span class="note-content-link-preview-body"><span class="note-content-link-preview-kind">Notes</span><span class="note-content-link-preview-title">MTFM：跨業務共用行為骨幹並擴大 Target 表示</span><span class="note-content-link-preview-meta"><span class="note-content-link-preview-tag">推薦系統</span><span class="note-content-link-preview-tag">...</span></span><span class="note-content-link-preview-summary">從美團多場景推薦的特徵不一致與長序列成本出發，理解 H/R/T tokens、動態遮罩、Hybrid Target Attention 與 Target Scale-Up。</span></span></span></a> 進一步把問題擴展到多個外賣業務場景，並擴大 target token 的表示；它不是 MTGR 的別名。</p>
 </section>
@@ -223,6 +258,7 @@
 
 <ol class="mb-3">
 <li>Han, R., et al. (2025). MTGR: Industrial-Scale Generative Recommendation Framework in Meituan. <em>Proceedings of the 34th ACM International Conference on Information and Knowledge Management (CIKM 2025)</em>. <a class="note-inline-link" href="https://doi.org/10.1145/3746252.3761565" target="_blank" rel="noopener noreferrer">DOI</a>；<a class="note-inline-link" href="https://arxiv.org/abs/2505.18654" target="_blank" rel="noopener noreferrer">arXiv:2505.18654</a>。</li>
+<li>Zhai, J., et al. (2024). Actions Speak Louder than Words: Trillion-Parameter Sequential Transducers for Generative Recommendations. <em>Proceedings of the 41st International Conference on Machine Learning (ICML 2024)</em>. <a class="note-inline-link" href="https://arxiv.org/abs/2402.17152" target="_blank" rel="noopener noreferrer">arXiv:2402.17152</a>。</li>
 </ol>
 </section>
 
@@ -246,6 +282,7 @@
 <li>MTGR 將長行為序列與工業排序的候選、交叉特徵放進同一骨幹。</li>
 <li>即時行為需依曝光時間遮罩，候選之間也要隔離，避免資訊洩漏。</li>
 <li>論文的排序目標是判別式預測，不等於生成式召回逐步輸出 SID。</li>
+<li>相較 HSTU 的純自回歸基礎模型路線，MTGR 以用戶粒度壓縮、打包 token（不拆 Action Token）、目標側判別式監督與異質 GLN，換取工業精排的高性價比與平滑升級。</li>
 </ul></div>
       </div>
       <div class="tab-pane fade note-reviewkit-pane note-reviewkit-pane-prompt" id="review-kit--prompt-pane" role="tabpanel" aria-labelledby="review-kit--prompt-tab" tabindex="0" data-md-exclude="1">

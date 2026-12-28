@@ -9,13 +9,13 @@ EstimatedReadingTime: true
 Lang: zh-tw
 Tags: recommender systems, MTGR, Meituan, ranking, HSTU
 Status: drafting
-LastModified: 2026-10-09
+LastModified: 2026-11-27
 </meta>
 
 <draft>
-- TLDR：MTGR 借用序列模型的擴展能力，仍保留候選側交叉特徵與判別式打分。
-- MainFlow：序列與交叉特徵的兩難 → U/S/R/Target 組織 → mask／GLN → user-level 效率 → MTFM。
-- Scope：原始 MTGR，不把 MTFM 多場景特性倒灌。
+- TLDR：MTGR 借用 HSTU 類序列骨幹的擴展能力，同時透過用戶粒度聚合、域內打包 token、異質 GLN 與目標側判別式監督，保留 DLRM 交叉特徵並控制工業精排的遷移與算力成本。
+- NarrativeArc：序列與交叉特徵的兩難 → U/S/R/Target 組織 → 動態 mask 與 GLN → user-level 計算效率 → 與 HSTU 的工業落地折衷對照 → MTFM 邊界。
+- Scope：原始 MTGR（arXiv:2505.18654）及其相對 Meta HSTU 的工業精排工程取捨；不把 MTFM 多場景特性倒灌。
 - FollowUps：作者全盤 proofread；確認生成式命名與判別式 loss 的敘述。
 </draft>
 
@@ -45,17 +45,38 @@ LastModified: 2026-10-09
 
 關鍵是以使用者為粒度聚合樣本，讓多個候選和曝光共用歷史計算；再配合 embedding 查詢、負載平衡與算子方面的優化。論文報告大型版本單樣本前向 FLOPs 約為基線的 65 倍，但訓練成本相近、線上推理資源較低；這些是其特定系統與基線下的結果，不能把 FLOPs 當成實際延遲的同義詞。[原論文實驗](https://arxiv.org/html/2505.18654)
 
+## 4. 與 Meta HSTU 的工業落地折衷（Trade-offs）
+
+若把 <content-link canonical="hstu">Meta HSTU</content-link> 與美團 MTGR 放在同一條精排演進軸上比較，兩者面對的其實是同一個問題——**如何在推薦系統中吃下序列模型的 Scaling 紅利**——但工程取捨明顯不同：
+
+- **Meta HSTU 偏基礎模型（Foundation Model）路線**：將排序重寫為純序列轉導，以交錯排列的 item token 與 action token 建模超長行為鏈，追求更純粹的自回歸擴展性；代價是序列長度與算力開銷急劇放大，且既有工業排序長期累積的候選側交叉特徵難以直接沿用，整體架構轉型成本高。[HSTU 原論文 §2–3](https://arxiv.org/html/2402.17152)
+- **美團 MTGR 偏工業精排平滑升級路線**：針對線上延遲、算力預算與既有 DLRM 資產，做出四項務實折衷：
+    1. **用戶粒度樣本壓縮（User-level Aggregation）**：把同一使用者的多筆曝光／候選聚成單一序列，共用昂貴的使用者與歷史編碼，使推理成本對候選數呈次線性成長。[原論文 §4.1](https://arxiv.org/html/2505.18654)
+    2. **不拆分獨立 Action Token，改為打包式異質 Token**：相較 HSTU 以 `(item, action)` 交錯展開序列，MTGR 將每筆歷史／即時互動壓成單一 token，並把候選特徵與 user–item 交叉特徵一起打包進 target token，避免序列長度無謂翻倍。[原論文 §4.1](https://arxiv.org/html/2505.18654)
+    3. **只在 Target 側施加判別式監督**：歷史 token 只作為上下文參與表示學習，不在歷史位置額外計算自回歸 next-token 預測損失，而是直接對候選 target token 計算判別式排序 loss（常被口語概括為「不對歷史做生成監督」；注意論文並未在反向傳播中凍結歷史編碼器梯度，梯度仍會經由骨幹回傳更新歷史表示）。這讓模型能無縫對接既有精排的 CTR／CVR 多任務標籤。
+    4. **引入異質 GLN 與動態遮罩**：以 Group-Layer Normalization 分組對齊不同語意空間的 token 分布，搭配動態遮罩切分靜態共用、即時因果與候選隔離，讓傳統 DLRM 交叉特徵能穩定融入 HSTU 類骨幹。[原論文 §4.2](https://arxiv.org/html/2505.18654)
+
+| 比較維度 | Meta HSTU（純序列轉導路線） | 美團 MTGR（工業混合精排路線） |
+| --- | --- | --- |
+| 建模哲學 | 基礎模型導向，追求極長序列與純自回歸 Scaling | 務實升級導向，在序列骨幹上相容既有 DLRM 特徵資產 |
+| Token 組織 | Item 與 Action Token 交錯排列，序列較長 | `U / S / R / Target` 域內打包，不另拆 Action Token |
+| 監督目標 | 序列轉導與自回歸行為預測 | 僅對候選 Target Token 施加判別式排序 Loss |
+| 異質特徵處理 | 弱化手工交叉特徵，依賴超長序列端到端學習 | 保留候選側交叉特徵，以 GLN 對齊異質語意空間 |
+| 落地代價 | 算力開銷與既有排序體系改造門檻較高 | 性價比高，易於在既有工業精排體系上平滑遷移 |
+
 <content-link canonical="mtfm">MTFM</content-link> 進一步把問題擴展到多個外賣業務場景，並擴大 target token 的表示；它不是 MTGR 的別名。
 
 ## 參考資料（References）
 
 1. Han, R., et al. (2025). MTGR: Industrial-Scale Generative Recommendation Framework in Meituan. *Proceedings of the 34th ACM International Conference on Information and Knowledge Management (CIKM 2025)*. [DOI](https://doi.org/10.1145/3746252.3761565)；[arXiv:2505.18654](https://arxiv.org/abs/2505.18654)。
+2. Zhai, J., et al. (2024). Actions Speak Louder than Words: Trillion-Parameter Sequential Transducers for Generative Recommendations. *Proceedings of the 41st International Conference on Machine Learning (ICML 2024)*. [arXiv:2402.17152](https://arxiv.org/abs/2402.17152)。
 
 <reviewkit>
 <takeaways>
 - MTGR 將長行為序列與工業排序的候選、交叉特徵放進同一骨幹。
 - 即時行為需依曝光時間遮罩，候選之間也要隔離，避免資訊洩漏。
 - 論文的排序目標是判別式預測，不等於生成式召回逐步輸出 SID。
+- 相較 HSTU 的純自回歸基礎模型路線，MTGR 以用戶粒度壓縮、打包 token（不拆 Action Token）、目標側判別式監督與異質 GLN，換取工業精排的高性價比與平滑升級。
 </takeaways>
 <qprompt/>
 </reviewkit>
