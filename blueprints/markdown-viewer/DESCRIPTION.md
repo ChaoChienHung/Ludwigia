@@ -5,7 +5,7 @@ when: A project needs to show Markdown safely on screen, with formulas, tables, 
 status: draft
 tags: [markdown, viewer, ui]
 created: 2026-12-25
-updated: 2026-12-26
+updated: 2026-12-28
 ---
 
 # Markdown Viewer
@@ -36,7 +36,7 @@ Every implementation has all Mandatory features. Optional features are off by de
 | M3 | LaTeX | Inline `$...$` and display `$$...$$`; a broken formula shows its source and does not affect other content |
 | M4 | Scrollable tables | Left, center, and right alignment; when too wide, only the table scrolls sideways and the page does not widen; scrollable by keyboard |
 | M5 | Code | Syntax colors, language name, line numbers, and a copy button; copied text has no line numbers; unknown languages show as plain text |
-| M6 | Images | Scale to the view width and show a caption; show the alt text when loading fails |
+| M6 | Images | Scale to the view width and show a caption; show the alt text when loading fails; two or more images in one paragraph stand side by side and move under each other on a narrow screen |
 | M7 | SVG | Shown as an image through `![caption](file.svg)` or an `svg preview` code block |
 | M8 | HTML diagrams | Shown in an isolated frame through `![caption](file.html)` or an `html preview` code block |
 | M9 | Links and URLs | See "How URLs appear" below |
@@ -59,6 +59,7 @@ Every implementation has all Mandatory features. Optional features are off by de
 | O1 | User highlights | Users reread and review content, as in Mentorion and Nexus | See "Highlighting" below |
 | O2 | Editing | Users can change the content | Source and live preview side by side, or in tabs on phones; the Viewer only returns the new content and the project saves it; unsaved changes are clearly marked |
 | O3 | Project links | The project has internal links such as `[[note]]` | The project provides `resolveWikiLink` to turn a name into a title and URL; names not found show as marked plain text |
+| O4 | Outline | Articles are long enough to jump around in | A handle at the right edge opens the list of headings on hover, tap, or keyboard, marks the current one, and jumps on click; hidden when there are fewer than two headings |
 
 **Highlighting (O1)**:
 
@@ -86,6 +87,7 @@ Names may follow language conventions, but their meaning must not change.
 | `resolveUrl` | in | no | Turns a relative path into the project's own URL, such as an image API; the result must still pass the URL check |
 | `renderMath` | in | no | Project function that renders formulas; without it, the formula source is shown |
 | `resolveWikiLink` | in | O3 | Turns an internal name into a title and URL |
+| `joinQuotes` | in | no | Joins quotes that have only blank lines between them into one; off by default, as in standard Markdown |
 | `highlights` | in | O1 | Current list of highlights |
 | `onHighlightsChange` | out | O1 | The full list after adding, recoloring, or deleting, plus the lost ones |
 | `onSourceChange` | out | O2 | The edited Markdown |
@@ -101,6 +103,22 @@ Highlight data format:
   "color": "yellow"
 }
 ```
+
+## Where images live
+
+Each note has its own folder, and its images go in `img/` inside it:
+
+```text
+<note>/
+├── index.md
+└── img/
+    └── overview.png
+```
+
+- Write `![Overview](img/overview.png)`, relative to `index.md`, so the note also works in any other Markdown tool.
+- Moving, copying, or deleting the folder takes the images along, and two notes can both have an `overview.png`.
+- The project turns the relative path into its own URL with `resolveUrl`, and serves only known image types from inside that folder.
+- To place images side by side, write them on the same line or on consecutive lines, with no blank line between them.
 
 ## How it works
 
@@ -472,6 +490,52 @@ Expected:
 - No clickable link is produced.
 - "after" shows normally.
 
+### C25 — Images side by side (M6)
+
+Input:
+
+```markdown
+![Before](img/screen shot 1.png)
+![After](img/after.png)
+
+![Alone](img/alone.png)
+```
+
+Expected:
+
+- "Before" and "After" stand side by side, each with its caption and its own enlarged view; at 375px they are under each other.
+- "Alone" has its own row.
+- The space in the file name does not break the image.
+
+### C26 — Quote over several lines (M1)
+
+Input:
+
+```markdown
+> one
+two
+
+> three
+
+after
+```
+
+Expected:
+
+- "two" belongs to the first quote.
+- With `joinQuotes`, everything up to "three" is one quote with two paragraphs; without it, there are two quotes.
+- "after" is outside the quote.
+
+### C27 — Outline (O4)
+
+Steps: show an article with `##` and `###` headings, then hover over the handle at the right edge.
+
+Expected:
+
+- The list shows the headings, indented by level, with the current one marked.
+- Clicking one scrolls to it; leaving the list or pressing Esc closes it.
+- It also opens by tap and by keyboard, and does not cover the text while closed on a wide screen.
+
 ## Watchouts
 
 - **A table widens the whole page**: the page slides sideways on phones → let the table's wrapper scroll, and allow its parent to shrink.
@@ -491,10 +555,11 @@ Expected:
 
 | Language | Location | Optional features | Cases passed |
 | --- | --- | --- | --- |
-| TypeScript, no framework; the project passes in KaTeX for formulas | [implementations/typescript/](implementations/typescript/render.ts) | O1, O2, O3 | 23 of 24; touch in C14 has not been checked on a real phone |
+| TypeScript, no framework; the project passes in KaTeX for formulas | [implementations/typescript/](implementations/typescript/render.ts) | O1, O2, O3, O4 | 26 of 27; touch in C14 has not been checked on a real phone |
 
 ## Field Notes
 
+- `2026-12-28`: Added image rows, the outline, `joinQuotes`, and the `img/` folder layout, after using the Viewer in Mentorion. Mentorion and Nexus both use O3, O4, and `joinQuotes`.
 - `2026-12-26`: Default labels changed from Chinese to English. The copies in Mentorion and Nexus still have the Chinese defaults and pass no `labels`; before copying a newer version, pass Chinese `labels` there or their interface text turns English.
 - `2026-12-25`: Mentorion and Nexus moved to the TypeScript implementation, each with its own copy in `src/markdown-viewer/`. Both use only Mandatory and O3; O1 and O2 are not connected.
 - `2026-12-25`: Showed 10,174 pieces of text from Mentorion with the old and new versions; 10,161 were identical. The rest were formulas and images the old version failed to show, or shortened URLs.

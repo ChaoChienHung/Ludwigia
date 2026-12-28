@@ -145,6 +145,7 @@
         "implementations/typescript/editor.ts",
         "implementations/typescript/highlight.ts",
         "implementations/typescript/highlights.ts",
+        "implementations/typescript/outline.ts",
         "implementations/typescript/parse.ts",
         "implementations/typescript/render.ts",
         "implementations/typescript/style.css",

@@ -134,6 +134,23 @@ test('C23 wiki links', () => {
   assert.equal(html(input('C23'), { resolveWikiLink }), '<p><a href="/n/1">Title</a> <span class="mdv-missing">Missing</span></p>');
   assert.equal(html(input('C23')), '<p>[[Existing]] [[Missing]]</p>');
 });
+test('C25 pictures side by side', () => {
+  const out = html(input('C25'));
+  assert.equal(count(out, 'class="mdv-row"'), 1);
+  assert.equal(count(out.split('</div>')[0], '<figure'), 2);
+  assert.equal(count(out, '<figure'), 3);
+  assert.match(out, /src="img\/screen shot 1.png"/);
+  assert.doesNotMatch(html('![a](a.png) and ![b](b.png)'), /mdv-row/);
+  assert.match(html('- ![a](a.png) ![b](b.png)'), /<li><div class="mdv-row">/);
+  assert.equal(html('[a](b c.md)'), '<p>[a](b c.md)</p>');
+});
+test('C26 quotes over several lines', () => {
+  assert.equal(html(input('C26'), { joinQuotes: true }), '<blockquote><p>one\ntwo</p>\n<p>three</p></blockquote>\n<p>after</p>');
+  assert.equal(count(html(input('C26')), '<blockquote>'), 2);
+  assert.equal(count(html('> a\n- b'), '<ul>'), 1);
+  assert.equal(html('> a\n- b').indexOf('</blockquote>') < html('> a\n- b').indexOf('<ul>'), true);
+  assert.match(html('> ```\n> x\n> ```\nafter'), /<\/blockquote>\n<p>after<\/p>/);
+});
 test('more syntax', () => {
   assert.equal(html('***a*** 2 * 3 * 4 snake_case_name __b__'), '<p><strong><em>a</em></strong> 2 * 3 * 4 snake_case_name <strong>b</strong></p>');
   assert.equal(html('**a [b](c.md) `**`**'), '<p><strong>a <a href="c.md">b</a> <code>**</code></strong></p>');

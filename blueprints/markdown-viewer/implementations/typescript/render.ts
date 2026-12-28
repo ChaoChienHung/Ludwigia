@@ -120,6 +120,11 @@ export function renderInlineMarkdown(source: string, options: RenderOptions = {}
   return new Renderer(options).inline(parseInline(source));
 }
 
+/** Two or more pictures with nothing else in the paragraph are shown side by side. */
+const isImageRow = (nodes: Inline[]): boolean =>
+  nodes.filter((n) => n.type === 'image').length > 1
+  && nodes.every((n) => n.type === 'image' || n.type === 'br' || n.type === 'softbreak' || (n.type === 'text' && !n.text.trim()));
+
 class Renderer {
   private options: RenderOptions;
   private labels: Labels;
@@ -158,6 +163,9 @@ class Renderer {
   }
 
   private paragraph(nodes: Inline[]): string {
+    if (isImageRow(nodes)) {
+      return tag('div', { class: 'mdv-row' }, nodes.map((n) => (n.type === 'image' ? this.image(n.src, n.alt, true) : '')).join(''));
+    }
     if (nodes.length === 1) {
       const [only] = nodes;
       if (only.type === 'image') return this.image(only.src, only.alt, true);
@@ -172,7 +180,7 @@ class Renderer {
     const lettered = list.ordered && depth === 0 && this.numbered && this.options.letterListsUnderNumberedHeadings;
     const items = list.items.map((item) => {
       const [first, ...rest] = item.children;
-      const lead = first?.type === 'paragraph' && !(first.children.length === 1 && first.children[0].type === 'image')
+      const lead = first?.type === 'paragraph' && !(first.children.length === 1 && first.children[0].type === 'image') && !isImageRow(first.children)
         ? this.inline(first.children)
         : first ? this.block(first, depth + 1) : '';
       const box = item.checked === null ? '' : tag('input', {
