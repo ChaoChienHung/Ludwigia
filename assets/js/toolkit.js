@@ -873,7 +873,7 @@
         state.page = target;
         state.openId = null;
         renderList();
-        scrollToNode(root.querySelector('[data-toolkit-toolbar]'));
+        scrollToNode(root.querySelector('[data-toolkit-count]'));
       },
     });
     if (!visible.length) list.replaceChildren(el('p', 'toolkit-empty', txt.empty));
