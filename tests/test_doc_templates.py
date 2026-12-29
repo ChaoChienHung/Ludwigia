@@ -77,6 +77,21 @@ class TestDocTemplates(unittest.TestCase):
                         with self.subTest(document=document.relative_to(root), link=link):
                             self.assertTrue((document.parent / path).is_file())
 
+    def test_agent_entry_order_and_size(self):
+        expected = [
+            "Project Context", "Getting Started", "Commands",
+            "Project-Specific Instructions", "Boundaries",
+            "Non-Regression Invariants", "Documentation & Skills",
+            "Verification & Handoff",
+        ]
+        for path in (f"{RESOURCES}/agent-rules-template.md", "AGENTS.md"):
+            with self.subTest(path=path):
+                content = _read(path)
+                headings = [title for level, title in _instance_headings(content)
+                            if level == 2]
+                self.assertEqual([h for h in headings if h in expected], expected)
+                self.assertLessEqual(len(content.encode("utf-8")), 12 * 1024)
+
     def test_instance_keeps_template_headings(self):
         for template_path, instance_path in TEMPLATE_INSTANCE_PAIRS:
             instance = _instance_headings(_read(instance_path))

@@ -10,11 +10,11 @@
 
 ### Background
 
-Labs → Toolkit → Templates 新增可攜的 UNKNOWN.md，記錄學習與決策時尚未解開的問題。
+Toolkit AGENTS.md 調整首次使用順序與專案特有規則的位置。
 
 ### Status
 
-2026-12-29 英文與繁體中文共用 Learning 分類下的一張卡片。指定 text 格式顯示語言分頁，下載檔名均為 UNKNOWN.md。驗證見 REVIEW.md。
+2026-12-29 範本和本站根指引採八個章節，已補章節順序與體積測試。詳見 REVIEW.md。
 
 ## In-progress work
 
