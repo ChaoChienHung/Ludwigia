@@ -164,7 +164,7 @@ Search page 目前有兩層排序來源：
 
 ## Section Landing
 
-`notes/index.html`、`writing/index.html`、`canvas/index.html` 共用 `assets/js/section-landing.js`。
+`notes/index.html`、`writing/index.html`、`canvas/index.html` 共用 `assets/js/section-landing.js`；分頁由 `assets/js/list-view.js` 提供，與 Toolkit 共用。
 
 它們不是全文搜尋，而是 scoped listing：
 

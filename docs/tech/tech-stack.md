@@ -44,10 +44,11 @@ Ludwigia 分成四層，越往下越獨立：
 
 ### 頁面專用腳本（`assets/js/`）
 
-每個檔案只服務一個頁面或區塊，並從自己的 source JSON 讀資料：
+除了標明共用的檔案，每個檔案只服務一個頁面或區塊，並從自己的 source JSON 讀資料：
 
 - 首頁：`about-skills.js`（`data/Skills/`）、`about-credentials.js`（`data/Credentials/`）、`about-timeline.js`（`data/Timeline/`）
 - 搜尋與瀏覽：`search-page.js`、`search-ui.js`、`section-landing.js`、`tag-page.js`
+- 列表共用：`list-view.js`（分頁、`?page=` 與文字比對；`section-landing.js` 與 `toolkit.js` 使用）
 - 內容頁：`note-information.js`（`data/Ontology/information-ontology.json`）、`note-tags.js`
 - 站內助手：`copilot-base.js`、`copilot.js`、`companion.js`
 - Labs：`question-bank-labs.js`、`toolkit.js`（`data/Toolkit/`）

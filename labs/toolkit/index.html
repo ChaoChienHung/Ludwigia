@@ -87,6 +87,28 @@
       color: var(--toolkit-muted);
     }
 
+    .toolkit-toolbar {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      scroll-margin-top: 96px;
+    }
+
+    .toolkit-toolbar .section-landing-search {
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+
+    .toolkit-toolbar .section-landing-search i {
+      padding-left: 18px;
+      color: var(--toolkit-muted);
+    }
+
+    .toolkit-toolbar .section-landing-count {
+      flex: none;
+      align-self: center;
+    }
+
     /* Entry grid: an opened entry spans the full row; dense flow back-fills gaps. */
     .toolkit-list {
       grid-auto-flow: row dense;
@@ -956,7 +978,16 @@
         </div>
       </div>
 
-      <div class="hub-grid hub-grid--wide toolkit-list mt-4" data-toolkit-list></div>
+      <div class="toolkit-toolbar mt-4" data-toolkit-toolbar>
+        <div class="section-landing-search">
+          <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+          <input class="section-landing-search-input" type="search" autocomplete="off" data-toolkit-search>
+        </div>
+        <div class="section-landing-count" role="status" data-toolkit-count></div>
+      </div>
+
+      <div class="hub-grid hub-grid--wide toolkit-list mt-3" data-toolkit-list></div>
+      <nav data-toolkit-pagination hidden></nav>
 
       <div class="text-center mt-4">
         <a class="hub-callout-link" href="../index.html" data-toolkit-back>Back to Labs</a>
@@ -990,6 +1021,7 @@
   <script src="../../core/search-core.js?v=47dc42d6e4"></script>
   <script src="../../assets/js/toolkit-archive.js?v=f84cd686a7"></script>
   <script src="../../assets/js/code-highlight.js?v=e37d4f823c"></script>
-  <script src="../../assets/js/toolkit.js?v=28e1cec504"></script>
+  <script src="../../assets/js/list-view.js?v=284f2c9b75"></script>
+  <script src="../../assets/js/toolkit.js?v=95ece47581"></script>
 </body>
 </html>

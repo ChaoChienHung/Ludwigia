@@ -1,6 +1,8 @@
 (() => {
   const rootSelector = '[data-toolkit-root]';
   const langRuntime = window.LudwigLanguage || null;
+  const listView = window.LudwigListView;
+  const PAGE_SIZE = 12;
 
   const cipherText = {
     en: {
@@ -50,6 +52,8 @@
       loading: 'Turning the pages...',
       loadFailed: 'The toolkit could not be opened right now.',
       bodyFailed: 'This page could not be read right now.',
+      searchPlaceholder: 'Search the pages by name or summary...',
+      resultCount: (n) => `${n} ${n === 1 ? 'entry' : 'entries'}`,
       empty: 'No pages match this filter.',
       back: 'Back to Labs',
     },
@@ -100,6 +104,8 @@
       loading: '正在翻頁...',
       loadFailed: '目前無法翻開魔導書。',
       bodyFailed: '目前無法讀取這一頁。',
+      searchPlaceholder: '搜尋書頁名稱與摘要...',
+      resultCount: (n) => `${n} 項`,
       empty: '沒有符合篩選條件的頁面。',
       back: '回到 Labs',
     },
@@ -150,6 +156,8 @@
       loading: '正在翻页...',
       loadFailed: '目前无法翻开魔导书。',
       bodyFailed: '目前无法读取这一页。',
+      searchPlaceholder: '搜索书页名称与摘要...',
+      resultCount: (n) => `${n} 项`,
       empty: '没有符合筛选条件的页面。',
       back: '回到 Labs',
     },
@@ -170,6 +178,7 @@
       open: 'Open', close: 'Close',
       lastTested: 'Last tested', loading: 'Loading resource...',
       loadFailed: 'Resources are unavailable right now.', bodyFailed: 'This resource could not be loaded.',
+      searchPlaceholder: 'Search by name or summary...',
       empty: 'No resources match these filters.',
     },
     'zh-Hant': {
@@ -186,6 +195,7 @@
       open: '展開', close: '收起',
       lastTested: '最後驗證', loading: '正在載入資源...',
       loadFailed: '目前無法載入資源。', bodyFailed: '目前無法讀取此資源。',
+      searchPlaceholder: '搜尋名稱與摘要...',
       empty: '沒有符合篩選條件的資源。',
     },
     'zh-Hans': {
@@ -202,6 +212,7 @@
       open: '展开', close: '收起',
       lastTested: '最后验证', loading: '正在载入资源...',
       loadFailed: '目前无法载入资源。', bodyFailed: '目前无法读取此资源。',
+      searchPlaceholder: '搜索名称与摘要...',
       empty: '没有符合筛选条件的资源。',
     },
   };
@@ -214,6 +225,8 @@
     loadError: false,
     kind: 'all',
     school: 'all',
+    query: '',
+    page: listView.readPage(),
     openId: null,
     bodies: new Map(),
   };
@@ -312,6 +325,9 @@
     root.querySelector('[data-toolkit-total-sub]').textContent = txt.totalSub;
     root.querySelector('[data-toolkit-schools-title]').textContent = txt.schools;
     root.querySelector('[data-toolkit-back]').textContent = txt.back;
+    const search = root.querySelector('[data-toolkit-search]');
+    search.placeholder = txt.searchPlaceholder;
+    search.setAttribute('aria-label', txt.searchPlaceholder.replace('...', ''));
     document.title = `${txt.title} — Labs — Ludwig`;
   }
 
@@ -332,6 +348,12 @@
     return tile;
   }
 
+  /** Any change of kind, purpose or query starts again from a closed first page. */
+  function resetList() {
+    state.page = 1;
+    state.openId = null;
+  }
+
   function renderSummary() {
     const txt = t();
     const all = items();
@@ -340,7 +362,7 @@
 
     const toggleKind = (kind) => () => {
       state.kind = state.kind === kind ? 'all' : kind;
-      state.openId = null;
+      resetList();
       render();
     };
     root.querySelector('[data-toolkit-stats]').replaceChildren(
@@ -360,7 +382,7 @@
       pill.append(document.createTextNode(`${label} `), el('span', 'garden-tag-count', String(n)));
       pill.addEventListener('click', () => {
         state.school = id;
-        state.openId = null;
+        resetList();
         render();
       });
       return pill;
@@ -776,6 +798,11 @@
     return detail;
   }
 
+  function scrollToNode(node) {
+    const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (node) node.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+  }
+
   function renderEntry(item) {
     const txt = t();
     const files = resolveItemFiles(item);
@@ -806,11 +833,7 @@
     head.addEventListener('click', () => {
       state.openId = isOpen ? null : item.id;
       renderList();
-      if (state.openId) {
-        const opened = document.getElementById(`toolkit-${item.id}`);
-        const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        if (opened) opened.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
-      }
+      if (state.openId) scrollToNode(document.getElementById(`toolkit-${item.id}`));
     });
 
     entry.appendChild(head);
@@ -832,13 +855,29 @@
     const visible = items()
       .filter((item) => state.kind === 'all' || item.kind === state.kind)
       .filter((item) => state.school === 'all' || item.category === state.school)
+      // Every language is searched, so an English name is found from the Chinese page.
+      .filter((item) => listView.matchesText([item.title, item.summary].flatMap((field) => Object.values(field)), state.query))
       // Sealed (deprecated) entries stay visible for reference but sink to the bottom.
       .sort((a, b) => Number(a.status === 'deprecated') - Number(b.status === 'deprecated'));
-    if (!visible.length) {
-      list.replaceChildren(el('p', 'toolkit-empty', txt.empty));
-      return;
-    }
-    list.replaceChildren(...visible.map(renderEntry));
+    const { page, totalPages, items: pageItems } = listView.paginate(visible, state.page, PAGE_SIZE);
+    state.page = page;
+    listView.syncPage(page);
+    root.querySelector('[data-toolkit-count]').textContent = txt.resultCount(visible.length);
+    listView.renderPagination(root.querySelector('[data-toolkit-pagination]'), {
+      page,
+      totalPages,
+      totalItems: visible.length,
+      lang: getLang(),
+      unit: getLang() === 'zh-Hans' ? '项' : '項',
+      onPage: (target) => {
+        state.page = target;
+        state.openId = null;
+        renderList();
+        scrollToNode(root.querySelector('[data-toolkit-toolbar]'));
+      },
+    });
+    if (!visible.length) list.replaceChildren(el('p', 'toolkit-empty', txt.empty));
+    else list.replaceChildren(...pageItems.map(renderEntry));
   }
 
   function render() {
@@ -852,6 +891,13 @@
     root = document.querySelector(rootSelector);
     if (!root) return;
     basePath = root.getAttribute('data-toolkit-root') || '';
+    const search = root.querySelector('[data-toolkit-search]');
+    state.query = search.value;
+    search.addEventListener('input', () => {
+      state.query = search.value;
+      resetList();
+      renderList();
+    });
     render();
     try {
       const res = await fetch(`${basePath}data/Toolkit/toolkit.json`);

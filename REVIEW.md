@@ -10,6 +10,14 @@
 
 ## 待作者驗收（Awaiting review）
 
+- [ ] 2026-12-29 Toolkit 分頁與搜尋框
+    - 已完成：
+        - [x] 每頁 12 項，頁碼寫在 `?page=`；搜尋框跨頁比對三語名稱與摘要，可與種類、用途篩選疊加。
+        - [x] 文章列表原有的分頁抽成 `assets/js/list-view.js`，兩邊共用。
+    - 驗證：`tests.test_list_view`、完整測試；瀏覽器檢查 Toolkit（桌機、375px）的換頁、搜尋、空結果、篩選重設，以及文章列表換頁。
+    - 未驗證：真的手機觸控；淺色 Theme 與密語模式的畫面。
+    - Review 重點：每頁 12 項是否合適；搜尋框放在篩選卡片與清單之間是否順手。
+
 - [ ] 2026-12-26 Toolkit「推理小遊戲」Prompt
     - 已完成：
         - [x] 新增 `data/Toolkit/prompts/reasoning-games.*.md`（英文、繁中）並登錄 `toolkit.json`：黑盒子、數列、分類規則、幾 A 幾 B 共用同一套出題、封存、計分與檢討規則。
