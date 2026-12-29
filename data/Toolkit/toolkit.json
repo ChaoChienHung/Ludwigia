@@ -282,6 +282,40 @@
       "replaced_by": null
     },
     {
+      "id": "unknown-template",
+      "format": "text",
+      "kind": "template",
+      "category": "learning",
+      "title": {
+        "en": "UNKNOWN.md",
+        "zh-Hant": "UNKNOWN.md",
+        "zh-Hans": "UNKNOWN.md"
+      },
+      "summary": {
+        "en": "Map the limits of your understanding. Capture an unfamiliar term, a puzzling sentence, or a decision you can’t make yet. Remove each question once it’s settled.",
+        "zh-Hant": "記下自己的認知邊界。從陌生的詞、讀不懂的一句話，到還拿不定主意的決定，想通後就移除。",
+        "zh-Hans": "记下自己的认知边界。从陌生的词、读不懂的一句话，到还拿不定主意的决定，想通后就移除。"
+      },
+      "source": "data/Toolkit/resources/unknown/UNKNOWN.md",
+      "files": [
+        {
+          "path": "UNKNOWN.md",
+          "label": "English",
+          "lang": "en"
+        },
+        {
+          "path": "zh-Hant/UNKNOWN.md",
+          "label": "繁體中文",
+          "lang": "zh-Hant"
+        }
+      ],
+      "reference": "Ludwig",
+      "verified_with": null,
+      "verified_at": null,
+      "status": "active",
+      "replaced_by": null
+    },
+    {
       "id": "insight-template",
       "kind": "template",
       "category": "workflow",
