@@ -1,6 +1,6 @@
 # Blueprints
 
-Reusable feature blueprints. Each one describes what to build, independent of any programming language, and may include implementations in one or more languages.
+Reusable blueprints for a feature or for a framework (how the parts of a system fit together). Each one describes what to build, independent of any programming language, and may include implementations in one or more languages.
 
 ## Related
 
@@ -10,9 +10,21 @@ Reusable feature blueprints. Each one describes what to build, independent of an
 
 ## Where things go
 
-- Describes a feature to build that several projects can use → `blueprints/`.
+- Describes a feature or framework that several projects can build → `blueprints/`.
+- Gives files to copy and fill in → a Template in `data/Toolkit/resources/`.
 - Describes how to get something done → `skills/`.
 - A spec that only makes sense in Ludwigia → `docs/specs/`.
+
+### Blueprint or Template
+
+Look at how much is left open, and at how you know the work is finished.
+
+| | Already decided | Left to the project | Finished when |
+| --- | --- | --- | --- |
+| Template | The skeleton and format | Small blanks | Every blank is filled in |
+| Blueprint | What it must do, and what must never go wrong | How to build it: language, structure, and look | Every case passes |
+
+A framework can be either one. Ready-made folders to fill in are a Template; rules for how the parts divide the work and connect are a Blueprint, such as [three-track-ai](three-track-ai/DESCRIPTION.md).
 
 ## Structure
 
@@ -25,7 +37,8 @@ blueprints/<name>/
 
 - `DESCRIPTION.md` is the source of truth. When an implementation disagrees with it, decide which one is right, then fix both together.
 - Features are either Mandatory (every implementation has them) or Optional (off by default; a project turns on what it needs).
-- Cases live in `DESCRIPTION.md`, and implementations in every language are accepted against the same cases.
+- A case is a question with a checkable answer: given this input or situation, this must happen. Every Blueprint has cases, and they live in `DESCRIPTION.md`. For a framework, a case can be a change to make, such as "add a provider → only one new file".
+- An implementation is code that answers the cases in one language. It is optional, and every language is accepted against the same cases. Use it as it is, change it, or write your own.
 - Frontmatter, Watchouts, and Field Notes follow the Orbit Playbook format, so the two can reference each other.
 - Write everything in English, including code comments and default messages, so there is one language to maintain and the layout stays consistent. Keep other languages only as data the feature needs, such as stopwords or test input. In Markdown, put that data in code formatting; a test checks this.
 
