@@ -39,6 +39,9 @@ blueprints/<name>/
   - [tfidf-search](tfidf-search/DESCRIPTION.md): compares how similar two pieces of content are. Includes a Python implementation.
   - [hybrid-search](hybrid-search/DESCRIPTION.md): combines BM25 with semantic vectors. Includes a Python implementation; the project supplies the embedding model.
 
+- **AI**
+  - [three-track-ai](three-track-ai/DESCRIPTION.md): runs one AI feature by copied prompt, local model, or cloud API. Spec only.
+
 - **Checks**
   - [docs-checker](docs-checker/DESCRIPTION.md): checks documentation links, template leftovers, sizes, and task lists. Includes a Python implementation.
 

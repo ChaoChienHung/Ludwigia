@@ -6,27 +6,33 @@ Keep only questions that are still open. Write each one as a single question: sa
 
 ## Inbox
 
-- [ ] [A term, a question, or two observations that don’t seem to fit.]
+- [ ] [Something that caught your attention but isn't a clear question yet.]
 
-## Open questions
+## Needs research
 
-- [ ] [What I can justify, then what I can’t explain, do, or decide?] ([source])
+- [ ] U-001 [A question that a document, a paper, the code, or public data should answer?]
+  - Impact: [Which decision or step is waiting for this?]
+  - Where to look: [The most likely source.]
 
-## Exploring
+## Needs clarification
 
-- [ ] [Move the question here when you start working on it.]
-  - Next step — [The smallest check that could answer it.]
+- [ ] U-002 [A clear question that only a certain person can answer?]
+  - Impact: [Which decision or step is waiting for this?]
+  - Confirm with: [Who is most likely to know?]
+  - Already checked: [Where you looked, and what was missing.]
 
-## Deferred
+## Needs validation
 
-- [ ] [A question worth coming back to.]
-  - Revisit when — [A specific event, result, or date.]
+- [ ] U-003 [A question nobody can answer without trying it?]
+  - Impact: [Which decision or step is waiting for this?]
+  - Method: [The smallest test that could answer it.]
+  - Decision rule: [Which result leads to which choice?]
 
 ---
 
 ## How do I write the question?
 
-One line is enough. Move it between sections without copying it.
+The question itself fits on one line. Move an entry between sections without copying it.
 
 - **Definition** — What is the definition of inductive bias?
 - **Meaning here** — “Alignment improved by 5%” (Table 3): what is the meaning of alignment here, and what is the baseline?
@@ -37,28 +43,67 @@ One line is enough. Move it between sections without copying it.
 
 Name what you’re asking for: a definition, a meaning, a reason, a condition, a step, or a standard. Then the question shows what’s missing without a separate label.
 
-If you can’t ask a question yet, leave what caught your attention in the Inbox. Move it to Open questions once you can.
+If you can’t ask a question yet, leave what caught your attention in the Inbox. Once you can, move it to the section that matches where the answer is.
 
 If no answer fits, doubt the part you took as known. “What is the reason adding X improves the result?” already assumes that it does.
+
+## Where is the answer?
+
+The section says how you expect to get the answer.
+
+- **Needs research** — Someone has already written it down. Look it up and note the source.
+- **Needs clarification** — A person has it: a requirement, the reason for a past decision, or what a term means internally. The question is already clear; if it isn’t, it belongs in the Inbox.
+- **Needs validation** — There is no answer yet. Only a test or a trial will give you one.
+
+If you can’t tell, start with Needs research. If that turns up nothing, move the entry to Needs clarification and fill in “Already checked”. If the person doesn’t know either, move it to Needs validation.
+
+An agent looks up the first kind itself. For the second, it prepares the question for the user and never guesses the answer. For the third, it proposes the smallest test.
+
+## What do I fill in?
+
+- **ID** — Give a question an ID such as `U-004` when it leaves the Inbox: one higher than the largest in the file. Keep the ID when the entry moves or the wording changes.
+- **Impact** — If nothing is waiting for the answer, you may not need the question.
+- **Working assumption** (optional) — What you’ll go with until you have the answer.
+- **Progress** (optional) — For example `Asked, waiting for a reply` or `Deferred until 2027-02-01`. A deferred question stays in its section.
+- **Answer** (optional) — What someone replied. Keep it here until it is checked and the entry is settled.
+
+Skip a line you can’t fill in yet, except “Confirm with”.
 
 ## Examples
 
 Each pair shows a raw thought and the entry it becomes. An agent can follow the same pattern. Use only what the person said or the source shows, and don’t answer the question in the entry.
 
-**A vague question → Open questions**
+**It should be written down → Needs research**
 
-> The paper says they “freeze the encoder”. I know what freezing is, but why do it here?
+> The paper says they “freeze the encoder”. I know what freezing is, but why do it here? I need to know before I copy their setup.
 
 ```md
-- [ ] What is the authors’ reason for freezing the encoder? (Section 3.2)
+- [ ] U-004 What is the authors’ reason for freezing the encoder? (Section 3.2)
+  - Impact: Whether to copy their setup.
+  - Where to look: The paper’s ablations and appendix.
 ```
 
-**A choice without a standard → Open questions**
+**It isn’t written down, but someone knows → Needs clarification**
 
-> Should I use SQLite or Postgres? Only I use the app right now.
+> The design doc and the PR both say Redis, but not why we didn’t stay on Postgres. The backend team decided that. I can’t remove the cache layer until I know, so I’m leaving it in.
 
 ```md
-- [ ] SQLite is enough for one user. What is the condition for switching to Postgres?
+- [ ] U-005 What is the reason the design chose Redis over the existing Postgres?
+  - Impact: Whether the cache layer can be removed.
+  - Confirm with: The backend team.
+  - Already checked: The design doc and the PR; neither gives a reason.
+  - Working assumption: Keep Redis.
+```
+
+**Nobody can know without trying → Needs validation**
+
+> The API is slow on the first call only. If it’s the connection, I’ll open one at startup. I’ll log the connection time and see.
+
+```md
+- [ ] U-006 Is connection time the reason only the first API call is slow?
+  - Impact: Whether to open a connection at startup.
+  - Method: Log the connection time for the first and second calls.
+  - Decision rule: If it accounts for most of the difference, open the connection at startup.
 ```
 
 **Something feels off, but there’s no question yet → Inbox**
@@ -69,22 +114,13 @@ Each pair shows a raw thought and the entry it becomes. An agent can follow the 
 - [ ] Training loss keeps falling, but the samples look worse.
 ```
 
-**A check is under way → Exploring**
+**It can wait → same section, with “Progress”**
 
-> The API is slow on the first call only. I’ll log the connection time and see.
-
-```md
-- [ ] What is the reason only the first API call is slow?
-  - Next step — Log the connection time for the first and second calls.
-```
-
-**It can wait → Deferred**
-
-> No idea how many people will sign up. I’ll look again after launch.
+> No idea how many people will sign up. I’ll look at the numbers on February 1.
 
 ```md
-- [ ] What is the number of sign-ups in the first month?
-  - Revisit when — One week after launch.
+- [ ] U-007 What is the number of sign-ups in the first month?
+  - Progress: Deferred until 2027-02-01
 ```
 
 ## When a question is settled

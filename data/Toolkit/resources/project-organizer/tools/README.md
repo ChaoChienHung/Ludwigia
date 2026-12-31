@@ -1,13 +1,21 @@
 # Tools & Utilities
 
-> This lightweight edition ships as pure Markdown with zero runtime dependencies. Use this directory when you want scripts or utilities that extend `project-organizer/` beyond standalone agent execution.
+> Scripts for `project-organizer/`. They need Python 3.9 or later and no packages.
+
+## Dashboard
+
+```bash
+python3 project-organizer/tools/dashboard.py
+python3 project-organizer/tools/dashboard.py launch-beta
+python3 project-organizer/tools/dashboard.py --write
+```
+
+Reads every `goal.md`, `UNKNOWN.md`, and `facts/index.md` under `goals/` and prints a Markdown dashboard. With `--write`, it saves the full dashboard to `project-organizer/dashboard.md` instead, and refuses to replace a file it didn't generate. Questions with an `Answer` are listed separately until an agent settles them. `goal-template/` is skipped.
 
 ## Planned / Optional Utilities
 
 | Tool | Purpose | Inputs | Outputs |
 | --- | --- | --- | --- |
-| `build_dashboard` | Parse YAML frontmatter in `../goals/` and regenerate `../goals/dashboard.md` deterministically | `../goals/**/*.md` | `../goals/dashboard.md` |
-| `check_organizer` | Validate frontmatter schema, broken internal links, and stale `in-progress` goals | `../` | Exit code + diagnostic report |
 | `sync_external` | Optional bridge for syncing `../facts/` with a knowledge base (e.g., Nexus) or `../user/` with a review system (e.g., Mentorion) | `../facts/`, `../user/` | Sync log / external refs |
 
 ## Conventions

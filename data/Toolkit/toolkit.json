@@ -240,6 +240,30 @@
       "replaced_by": null
     },
     {
+      "id": "three-track-ai",
+      "kind": "blueprint",
+      "category": "site-building",
+      "title": {
+        "en": "Three-Track AI",
+        "zh-Hant": "三軌 AI",
+        "zh-Hans": "三轨 AI"
+      },
+      "summary": {
+        "en": "Run one AI feature three ways: copy a prompt, use a local model, or call a cloud API, all from the same rules. Spec and test cases only.",
+        "zh-Hant": "同一個 AI 功能有三種用法：複製 Prompt、本機模型、雲端 API，三種共用同一套規則。只有規格與測試案例，不附程式。",
+        "zh-Hans": "同一个 AI 功能有三种用法：复制 Prompt、本地模型、云端 API，三种共用同一套规则。只有规格与测试案例，不附程序。"
+      },
+      "source": "blueprints/three-track-ai/DESCRIPTION.md",
+      "files": [
+        "DESCRIPTION.md"
+      ],
+      "reference": "Ludwig",
+      "verified_with": null,
+      "verified_at": null,
+      "status": "active",
+      "replaced_by": null
+    },
+    {
       "id": "project-review-template",
       "kind": "template",
       "category": "workflow",
@@ -292,9 +316,9 @@
         "zh-Hans": "UNKNOWN.md"
       },
       "summary": {
-        "en": "Map the limits of your understanding. Capture an unfamiliar term, a puzzling sentence, or a decision you can’t make yet. Remove each question once it’s settled.",
-        "zh-Hant": "記下自己的認知邊界。從陌生的詞、讀不懂的一句話，到還拿不定主意的決定，想通後就移除。",
-        "zh-Hans": "记下自己的认知边界。从陌生的词、读不懂的一句话，到还拿不定主意的决定，想通后就移除。"
+        "en": "Map the limits of your understanding. Capture an unfamiliar term, a puzzling sentence, or a decision you can’t make yet. Sort each question by how to get the answer: research, clarification, or validation. Remove it once it’s settled.",
+        "zh-Hant": "記下自己的認知邊界。從陌生的詞、讀不懂的一句話，到還拿不定主意的決定，依答案的取得方式分成待查證、待釐清、待驗證，想通後就移除。",
+        "zh-Hans": "记下自己的认知边界。从陌生的词、读不懂的一句话，到还拿不定主意的决定，按答案的获取方式分成待查证、待澄清、待验证，想通后就移除。"
       },
       "source": "data/Toolkit/resources/unknown/UNKNOWN.md",
       "files": [
@@ -472,9 +496,9 @@
         "zh-Hans": "项目组织框架（Project Organizer）"
       },
       "summary": {
-        "en": "A lightweight, pure-Markdown project organizer folder to drop into any repo for human-agent collaboration: goals, facts, unknowns, observations about the user, reusable playbooks, agent policy, and tool specs.",
-        "zh-Hant": "可注入任何 repo 的輕量純 Markdown 專案組織框架，涵蓋目標、事實、未知問題、對使用者的觀察、可重用的 Playbook、Agent 政策與工具規格，方便與 Agent 持續協作。",
-        "zh-Hans": "可注入任何 repo 的轻量纯 Markdown 项目组织框架，涵盖目标、事实、未知问题、对用户的观察、可复用的 Playbook、Agent 策略与工具规范，便于与 Agent 持续协作。"
+        "en": "A lightweight Markdown project organizer folder to drop into any repo for human-agent collaboration. Every goal and subgoal keeps its own schedule, facts, and open questions, alongside shared facts, observations about the user and AI models, playbooks, and agent policy.",
+        "zh-Hant": "可注入任何 repo 的輕量 Markdown 專案組織框架，方便與 Agent 持續協作。每個目標和子目標都有自己的排程、事實和未解問題，另有共用事實、對使用者和模型的觀察、Playbook 與 Agent 政策。",
+        "zh-Hans": "可注入任何 repo 的轻量 Markdown 项目组织框架，便于与 Agent 持续协作。每个目标和子目标都有自己的排期、事实和未解问题，另有共用事实、对用户和模型的观察、Playbook 与 Agent 策略。"
       },
       "source": "data/Toolkit/resources/project-organizer/README.md",
       "reference": "Ludwig",
@@ -489,32 +513,28 @@
           "label": "README.md"
         },
         {
-          "path": "goals/goal.md",
-          "label": "goals/goal.md"
+          "path": "goals/goal-template/goal.md",
+          "label": "goals/goal-template/goal.md"
         },
         {
-          "path": "goals/dashboard.md",
-          "label": "goals/dashboard.md"
+          "path": "goals/goal-template/UNKNOWN.md",
+          "label": "goals/goal-template/UNKNOWN.md"
         },
         {
-          "path": "goals/subgoals/subgoal-template.md",
-          "label": "goals/subgoals/subgoal-template.md"
+          "path": "goals/goal-template/facts/index.md",
+          "label": "goals/goal-template/facts/index.md"
         },
         {
-          "path": "goals/milestones/milestone-template.md",
-          "label": "goals/milestones/milestone-template.md"
-        },
-        {
-          "path": "facts/facts.md",
-          "label": "facts/facts.md"
-        },
-        {
-          "path": "unknown/open-questions.md",
-          "label": "unknown/open-questions.md"
+          "path": "facts/fact-template.md",
+          "label": "facts/fact-template.md"
         },
         {
           "path": "user/observations.md",
           "label": "user/observations.md"
+        },
+        {
+          "path": "model/observations.md",
+          "label": "model/observations.md"
         },
         {
           "path": "playbooks/playbook-template.md",
@@ -527,6 +547,10 @@
         {
           "path": "tools/README.md",
           "label": "tools/README.md"
+        },
+        {
+          "path": "tools/dashboard.py",
+          "label": "tools/dashboard.py"
         }
       ]
     },

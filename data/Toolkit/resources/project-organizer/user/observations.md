@@ -1,6 +1,6 @@
 # User Observations
 
-> What agents have observed about the user: traits, preferences, and decision habits that change how to collaborate. One observation per entry, based on real interactions. Notes the user writes themselves go here too, marked `author: user`.
+> What agents have observed about the user: abilities, habits, and preferences that change how to collaborate. An agent's own memory stays with that agent; this file lets every agent read the same notes. One observation per entry, based on real interactions. Notes the user writes themselves go here too, marked `author: user`.
 
 ## Rules of Use
 
@@ -11,8 +11,9 @@
 
 ## Observations
 
-### `O-001` — [One-line trait, preference, or habit]
+### `O-001` — [One-line ability, habit, or preference]
 
+- **Kind**: `ability` | `habit` | `preference`
 - **Status**: `observed` | `confirmed` | `outdated`
 - **Author**: `agent` | `user`
 - **Logged**: `YYYY-MM-DD`
