@@ -13,6 +13,7 @@
 Compare each deliverable with what was promised, then read the review focus. To accept, tick the top checkbox. To ask for changes, add a `**Feedback:**` line under the entry. The agent then removes accepted entries and works on the rest.
 
 - [ ] T-001 [P0–P4] [Task title, same as in `TODO.md`]
+  - **Goal:** [goal-id. Leave out if there is no `project-organizer/`.]
   - **Context:** [Kept from `TODO.md`.]
   - **Acceptance:** [Kept from `TODO.md`.]
   - **Deliverables:**

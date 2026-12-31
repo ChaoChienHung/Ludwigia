@@ -11,6 +11,7 @@
 1. Confirm the requested outcome and scope. Read the terminology, repository map and ownership sections of `README.md`. Follow Documentation & Skills before substantive work.
 2. Inspect `git status --short` and the relevant source. When resuming, reconcile `HANDOFF.md` with the latest request and current files. Preserve unrelated work.
 3. Identify [authoritative input], [expected output] and [observable acceptance criterion]. Confirm the applicable contract before editing.
+4. Retrieve before reasoning. For questions or work that depend on existing knowledge, find and read the relevant passages first, starting from `docs/README.md`, then [search command] with several phrasings. Cite `path:line` and state what was not found. Skip this for trivial edits.
 
 ## Commands
 

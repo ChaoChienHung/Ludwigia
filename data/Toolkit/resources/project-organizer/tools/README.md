@@ -10,7 +10,7 @@ python3 project-organizer/tools/dashboard.py launch-beta
 python3 project-organizer/tools/dashboard.py --write
 ```
 
-Reads every `goal.md`, `TODO.md`, `REVIEW.md`, `UNKNOWN.md`, and `facts/index.md` under `goals/` and prints a Markdown dashboard. With `--write`, it saves the full dashboard to `project-organizer/dashboard.md` instead, and refuses to replace a file it didn't generate. Questions with an `Answer` are listed separately until an agent settles them, and so are finished tasks that wait for the user. `goal-template/` is skipped.
+Reads every `goal.md`, `UNKNOWN.md`, and `facts/index.md` under `goals/`, plus `TODO.md` and `REVIEW.md` in the repository root, and prints a Markdown dashboard. A task belongs to a goal when it has a `Goal` line with the goal's id; with a goal id, only that goal's tasks are shown. With `--write`, it saves the full dashboard to `project-organizer/dashboard.md` instead, and refuses to replace a file it didn't generate. Questions with an `Answer` are listed separately until an agent settles them, and so are finished tasks that wait for the user. `goal-template/` is skipped.
 
 ## Planned / Optional Utilities
 

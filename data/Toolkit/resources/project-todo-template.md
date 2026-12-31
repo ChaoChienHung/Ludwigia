@@ -28,6 +28,7 @@
 ## Agent-friendly
 
 - [ ] T-001 [P0–P4] [Task title]
+  - **Goal:** [goal-id. Leave out if there is no `project-organizer/`.]
   - **Context:** [What problem this solves, and why it matters now.]
   - **Scope:** [Affected feature or files. Leave out if obvious.]
   - **Acceptance:** [How to tell that it works.]

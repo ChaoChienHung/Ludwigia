@@ -10,16 +10,38 @@
 
 ## 待作者驗收（Awaiting review）
 
-- [ ] 2026-12-31 TODO.md、REVIEW.md 範本改成可以逐項對照，並放進每個目標
+- [ ] 2026-12-31 回答前先檢索
+    - 背景與動機：搜尋工具已經有了，但規則沒有要求 Agent 使用，回答常常只靠當下想到的內容。
+    - 驗收：Agent 回答這個 repo 的問題時，先讀相關段落並附上出處；簡單的修改不受影響。
+    - 交付內容：
+        - [x] 一條規則 — `AGENTS.md` 的 Getting Started
+        - [x] 完整步驟 — `docs/workflows/knowledge-retrieval-workflow.md`，用現有的 BM25 藍圖
+        - [x] 範本也加上 — `data/Toolkit/resources/agent-rules-template.md`
+    - 驗證：用四個真實問題試搜 `docs/`，三個在前五筆找到相關文件；「為什麼不做 plan 資料夾」沒有找到，所以流程先看索引。
+    - 未驗證：還沒觀察 Agent 是否每次都照做；其他 repo 沒有動。
+    - 驗收重點：「要」和「不用」的界線是否合適。
+
+- [ ] 2026-12-31 精簡 skills：評審合成一個，移除 draft-refiner
+    - 背景與動機：匯入的 skill 有幾個互相重疊；評審流程一定要三家公司的模型，在沒有那些工具的電腦上跑不完。
+    - 驗收：只靠 subagents 就能走完整個評審流程；Toolkit 和說明裡沒有指向已移除 skill 的連結。
+    - 交付內容：
+        - [x] `ship-ready` 併入 `council-review` — `skills/council-review/SKILL.md`，三個全新的 subagents 分別看正確性、受眾和風險，最多兩輪
+        - [x] 移除 `draft-refiner` 和 `ship-ready` — 目錄與互相引用已更新
+    - 驗證：`python3 cli.py test`。
+    - 未驗證：還沒用新的 `council-review` 實際評審過一份成果。
+    - 驗收重點：三個角度是否合用；改成只給「可以出去／要修改」而不打分數是否合適。
+
+- [ ] 2026-12-31 TODO.md、REVIEW.md 範本改成可以逐項對照，並能連到目標
     - 背景與動機：驗收時看不到原本說好要交付什麼，也不知道為什麼要做，得翻好幾份檔案。
     - 驗收：先在 `TODO.md` 寫好背景、交付內容和驗收；做完整筆移到 `REVIEW.md`，在同一筆就能對照承諾與成果。
     - 交付內容：
         - [x] 獨立的 `TODO.md`、`REVIEW.md` 範本 — `data/Toolkit/resources/project-todo-template.md`、`project-review-template.md`
-        - [x] 每個目標各一份，格式相同 — `project-organizer/goals/goal-template/`；`goal.md` 不再另寫下一步
+        - [x] 待辦與驗收留在 repo 根目錄，用選填的 `Goal` 連到目標 — 原本放進每個目標，但其他 Agent 會找不到，所以改回來；`goal.md` 不再另寫下一步
+        - [x] 對話紀錄的格式與規則 — `project-organizer/README.md` 的 Conversation Records，Orbit 會讀取
         - [x] dashboard 工具列出等你確認和要你決定的工作 — `project-organizer/tools/dashboard.py`
         - [x] 應用框架只留「執行選定的做法」 — 評測與挑選的說明移到實驗框架
     - 驗證：`tests.test_organizer_dashboard`、`tests.test_toolkit_data`、`tests.test_doc_templates`、`tests.test_project_templates`。
-    - 未驗證：只有 Orbit 換成新格式，其他專案的 `TODO.md` 與 `REVIEW.md` 沒有動。
+    - 未驗證：對話紀錄還沒在真實工作中用過；只有 Orbit 換成新格式，其他專案的 `TODO.md` 與 `REVIEW.md` 沒有動。
     - 驗收重點：欄位會不會太多；應用框架與實驗框架的界線是否清楚。
 
 - [ ] 2026-12-31 Toolkit Project Organizer 改為每個目標一個資料夾

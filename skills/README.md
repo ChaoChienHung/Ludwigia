@@ -24,17 +24,15 @@ Original to this site. `core/search-core.js` (SearchCore) defines search and fil
 
 ## Imported Skills
 
-Imported from [lennoxsaint/Skills](https://github.com/lennoxsaint/Skills), with the body text kept as upstream. Names were changed throughout to match their purpose: folders, `name`, titles, the invocation name in `agents/openai.yaml`, cross-references between skills, and the scripts' state folders and environment variables. The upstream name and source link are in parentheses. Upstream is under the MIT License; see [NOTICE-lennoxsaint-skills.md](./NOTICE-lennoxsaint-skills.md) for the copyright notice.
+Imported from [lennoxsaint/Skills](https://github.com/lennoxsaint/Skills), with the body text kept as upstream unless noted. Names were changed throughout to match their purpose: folders, `name`, titles, the invocation name in `agents/openai.yaml`, cross-references between skills, and the scripts' state folders and environment variables. The upstream name and source link are in parentheses. Upstream is under the MIT License; see [NOTICE-lennoxsaint-skills.md](./NOTICE-lennoxsaint-skills.md) for the copyright notice.
 
 - [adversarial-review](./adversarial-review/SKILL.md): independent red-team review (upstream: [adversarial-review](https://github.com/lennoxsaint/Skills/tree/main/adversarial-review)).
 - [benchmark-climb](./benchmark-climb/SKILL.md): builds a locked question set from real data and climbs the score (upstream: [hill-climb](https://github.com/lennoxsaint/Skills/tree/main/hill-climb)).
 - [bounded-goal-planner](./bounded-goal-planner/SKILL.md): turns a plan into a bounded goal for autonomous work (upstream: [goal](https://github.com/lennoxsaint/Skills/tree/main/goal)).
-- [council-review](./council-review/SKILL.md): models from three AI labs review the same version, looping until all pass (upstream: [council](https://github.com/lennoxsaint/Skills/tree/main/council)).
+- [council-review](./council-review/SKILL.md): three fresh subagents review the same version from different angles, and can prepare it to one step before it goes out. Rewritten here from two upstream skills ([council](https://github.com/lennoxsaint/Skills/tree/main/council) and [ship-ready](https://github.com/lennoxsaint/Skills/tree/main/ship-ready)).
 - [cost-audit](./cost-audit/SKILL.md): audits subscriptions and cloud usage (upstream: [save-10-percent](https://github.com/lennoxsaint/Skills/tree/main/save-10-percent)).
-- [draft-refiner](./draft-refiner/SKILL.md): revises a draft iteratively against a 100-point rubric (upstream: [loop](https://github.com/lennoxsaint/Skills/tree/main/loop)).
 - [email-triage](./email-triage/SKILL.md): sorts email safely and drafts replies (upstream: [email-triage-pro](https://github.com/lennoxsaint/Skills/tree/main/email-triage-pro)).
 - [high-stakes-task](./high-stakes-task/SKILL.md): drives high-effort tasks, accepted by outside reviewers (upstream: [ambitious](https://github.com/lennoxsaint/Skills/tree/main/ambitious)).
 - [session-orchestrator](./session-orchestrator/SKILL.md): coordinates existing Claude Code sessions until they finish (upstream: [claude-conductor](https://github.com/lennoxsaint/Skills/tree/main/claude-conductor)).
-- [ship-ready](./ship-ready/SKILL.md): finishes, verifies, passes the review council, and prepares to send or merge, then hands back before the last step (upstream: [ship-ready](https://github.com/lennoxsaint/Skills/tree/main/ship-ready)).
 - [strategy-evaluator](./strategy-evaluator/SKILL.md): compares options and challenges blind spots (upstream: [strategy-prompt](https://github.com/lennoxsaint/Skills/tree/main/strategy-prompt)).
 - [verify-and-complete](./verify-and-complete/SKILL.md): task acceptance and proof of delivery (upstream: [finish-work](https://github.com/lennoxsaint/Skills/tree/main/finish-work)).

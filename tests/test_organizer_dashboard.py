@@ -1,5 +1,4 @@
 import importlib.util
-import re
 import tempfile
 import unittest
 from datetime import date
@@ -26,9 +25,11 @@ class TestOrganizerDashboard(unittest.TestCase):
             f'---\nid: {folder.name}\ntitle: "{folder.name.title()}" # note\nstatus: {status} # planned | active\n'
             f"start: {start}\ndue: {due}\ndepends_on: {after} # ids\n---\n\n## Next Step\n\n- [x] Old\n- [ ] {step}\n", encoding="utf-8")
         (folder / "UNKNOWN.md").write_text(files.get("unknown", ""), encoding="utf-8")
-        for name in ("TODO", "REVIEW"):
-            (folder / f"{name}.md").write_text(files.get(name.lower(), ""), encoding="utf-8")
         (folder / "facts/index.md").write_text(files.get("facts", ""), encoding="utf-8")
+
+    def work(self, todo="", review=""):
+        (self.root / "TODO.md").write_text(todo, encoding="utf-8")
+        (self.root / "REVIEW.md").write_text(review, encoding="utf-8")
 
     def part(self, title, only=None):
         return dashboard.render(self.root, TODAY, only).partition(f"## {title}\n")[2].partition("\n## ")[0]
@@ -101,29 +102,45 @@ class TestOrganizerDashboard(unittest.TestCase):
                 self.assertRegex(text, rf"  - (?:{'|'.join(labels)})[:：]")
 
     def test_tasks_and_reviews(self):
-        todo = ("## Agent-friendly\n\n- [ ] T-001 P2 Later\n- [ ] T-002 P1 Sooner\n  - **Deliverables:**\n    - [ ] A page\n\n"
-                "## Author-driven\n\n- [ ] T-003 Colour\n  - **Decision needed:** Green or blue\n\n## Discussion\n\n- [ ] Someday\n")
-        self.goal("app", step="[x]", todo=todo, review="## Awaiting review\n\n- [ ] T-004 Map\n  - **Review focus:** The scale\n- [x] T-005 Old\n")
-        self.goal("site", step="[x]", todo="## 可以交給 Agent\n\n- [ ] T-001 寫首頁\n", review="## 等待確認\n\n- [ ] T-001 選字型\n  - **意見：** 再大一點\n- [ ] 沒編號\n")
-        now, fix = self.part("Do Now"), self.part("Fix in the files")
+        self.goal("app", step="[x]")
+        self.goal("site", step="[x]")
+        self.work("## Agent-friendly\n\n- [ ] T-001 P2 Later\n  - **Goal:** app\n- [ ] T-002 P1 Sooner\n  - **Goal:** `app`\n  - **Deliverables:**\n    - [ ] A page\n\n"
+                  "## Author-driven\n\n- [ ] T-003 Colour\n  - **Goal:** app\n  - **Decision needed:** Green or blue\n- [ ] T-009 Name\n\n## Discussion\n\n- [ ] Someday\n",
+                  "## 等待確認\n\n- [ ] T-004 Map\n  - **目標：** app\n  - **請確認：** 比例\n- [x] T-005 Old\n- [ ] T-006 選字型\n  - **目標：** site\n  - **意見：** 再大一點\n")
+        now = self.part("Do Now")
         self.assertIn("| Sooner |", now)
         self.assertIn("| 選字型 |", now)
-        self.assertIn("| Map | app T-004 | The scale |", self.part("Waiting for your review"))
+        self.assertIn("| Map | app T-004 | 比例 |", self.part("Waiting for your review"))
         self.assertNotIn("選字型", self.part("Waiting for your review"))
         self.assertIn("**Colour** (app T-003): Green or blue", self.part("Needs a decision"))
+        self.assertIn("**Name** (T-009)", self.part("Needs a decision"))
+        self.assertNotIn("Name", dashboard.render(self.root, TODAY, "app"))
+        self.assertNotIn("Colour", dashboard.render(self.root, TODAY, "site"))
         self.assertNotIn("Someday", dashboard.render(self.root, TODAY))
-        for text in ("`T-001` is used twice", '"沒編號" has no ID'):
-            self.assertIn(text, fix)
+        self.assertNotIn("Fix in the files", dashboard.render(self.root, TODAY))
 
-    def test_goal_and_standalone_templates_share_one_format(self):
-        labels = lambda text: set(re.findall(r"^  - \*\*([^*]+):\*\*", text, re.M))
+    def test_tasks_that_do_not_line_up(self):
+        self.goal("app")
+        (self.root / "goals/app/TODO.md").write_text("", encoding="utf-8")
+        self.work("## Agent-friendly\n\n- [ ] T-001 A\n  - **Goal:** gone\n- [ ] T-001 B\n- [ ] C\n")
+        fix = self.part("Fix in the files")
+        for text in ("names the goal `gone`", "`T-001` is used twice", '"C" has no ID', "`TODO.md` next to it is not read"):
+            self.assertIn(text, fix)
+        self.work("## Agent-friendly\n\n- [ ] A\n- [ ] B\n")
+        self.assertNotIn("has no ID", dashboard.render(self.root, TODAY))
+
+    def test_tasks_are_read_next_to_the_organizer_folder(self):
+        folder = self.root / "project-organizer"
+        (folder / "goals").mkdir(parents=True)
+        self.work("## Agent-friendly\n\n- [ ] T-001 Outside\n")
+        self.assertIn("Next task without a goal: Outside", dashboard.render(folder, TODAY))
+
+    def test_task_templates_use_headings_the_tool_reads(self):
         for name, titles in (("todo", (dashboard.AGENT, dashboard.AUTHOR)), ("review", (dashboard.AWAITING,))):
-            alone = (ORGANIZER.parent / f"project-{name}-template.md").read_text(encoding="utf-8")
-            goal = (ORGANIZER / f"goals/goal-template/{name.upper()}.md").read_text(encoding="utf-8")
-            self.assertEqual(labels(alone), labels(goal), name)
-            for text in (alone, goal):
-                for heading in titles:
-                    self.assertIn("**Deliverables:**" if heading != dashboard.AUTHOR else "**Decision needed:**", dashboard.section(text, *heading))
+            text = (ORGANIZER.parent / f"project-{name}-template.md").read_text(encoding="utf-8")
+            self.assertIn("  - **Goal:** ", text)
+            for heading in titles:
+                self.assertIn("**Deliverables:**" if heading != dashboard.AUTHOR else "**Decision needed:**", dashboard.section(text, *heading))
 
     def test_closed_parent_hides_subgoals_and_finished_subgoals_ask(self):
         self.goal("old", "dropped")

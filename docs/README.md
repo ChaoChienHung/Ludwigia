@@ -10,6 +10,7 @@
 
 ## 依任務查找（Find by task）
 
+- 回答和本 repo 有關的問題，或不確定該讀哪份文件：依 [workflows/knowledge-retrieval-workflow.md](workflows/knowledge-retrieval-workflow.md) 先檢索再回答。
 - 修改專案文件前：讀 [rules/documentation-rules.md](rules/documentation-rules.md)，並閱讀受影響文件的上下文。
 - 完成涉及行為、介面、資料、工作流程或文件的變更時：依 [workflows/documentation-sync-workflow.md](workflows/documentation-sync-workflow.md) 檢查需要同步的文件。
 - 修改功能或子系統前：依下方功能導覽閱讀對應契約；修改 `portals/` 時另讀 `portals/AGENTS.md`。

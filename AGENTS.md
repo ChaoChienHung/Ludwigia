@@ -8,6 +8,7 @@ Ludwigia is a multilingual static site for publishing, discovery and reusable to
 
 - **Enter through the indexes first (unconditional)**: before any non-trivial task, do both steps in Documentation & Skills (`docs/README.md` routes, `skills/` triggers) and read `README.md` (Terminology, Repository Map, Documentation ownership). When resuming work, read `HANDOFF.md` and reconcile it against the user's latest request, `git status --short`, and current source.
 - **Read contracts before editing**: Read the matching subsystem contract via `docs/README.md` and adjacent code; keep edits focused and reuse existing components, data flows, and design tokens.
+- **Retrieve before reasoning**: before answering a question about this repo or starting work that depends on what it already knows, find and read the relevant passages first per `docs/workflows/knowledge-retrieval-workflow.md` (index, then search in both languages), cite `path:line`, and say what was not found. Skip it for trivial edits or content already read in this conversation.
 
 ## Commands
 
