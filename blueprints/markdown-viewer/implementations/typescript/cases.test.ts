@@ -151,6 +151,21 @@ test('C26 quotes over several lines', () => {
   assert.equal(html('> a\n- b').indexOf('</blockquote>') < html('> a\n- b').indexOf('<ul>'), true);
   assert.match(html('> ```\n> x\n> ```\nafter'), /<\/blockquote>\n<p>after<\/p>/);
 });
+test('C28 indents', () => {
+  assert.equal(html(input('C28'), { breaks: true }), '<p>one<br><span class="mdv-gap" style="--mdv-steps:1"></span>two</p>\n<p class="mdv-indent" style="--mdv-steps:1">three</p>');
+  assert.equal(html(input('C28')).split('</p>')[0], '<p>one\ntwo');
+  for (const list of ['- a\n\n  b', '- a\n\n    b', '1. a\n\n    b', '1. a\n   b']) assert.doesNotMatch(html(list, { breaks: true }), /mdv-(?:indent|gap)/, list);
+});
+test('C29 heading numbers', () => {
+  const numbers = (source: string) => [...html(source, { numberHeadings: true }).matchAll(/<h\d([^>]*)>([^<]*)/g)]
+    .map(([, a, t]) => (/number="([^"]*)"/.exec(a)?.[1] ?? '') + (a.includes('joined') || !a ? '' : ' ') + t);
+  assert.deepEqual(numbers(input('C29')), ['Title', '1. Why', '1.1. First', '1.2. Second', '2. How', '2.1. Setup']);
+  assert.deepEqual(numbers('## 1. A\n### B\n## C\n### D'), ['1. A', '1.1. B', 'C', 'D']);
+  assert.deepEqual(numbers('## 一、A\n### B\n## 2.1 C\n### D'), ['一、A', 'B', '2.1 C', '2.1.1. D']);
+  assert.deepEqual(numbers('## 2022 in review\n#### Deep\n## 3D'), ['1. 2022 in review', '1.1. Deep', '2. 3D']);
+  assert.deepEqual(numbers('# Title\n## Only'), ['Title', 'Only']);
+  assert.doesNotMatch(html(input('C29')), /data-mdv/);
+});
 test('more syntax', () => {
   assert.equal(html('***a*** 2 * 3 * 4 snake_case_name __b__'), '<p><strong><em>a</em></strong> 2 * 3 * 4 snake_case_name <strong>b</strong></p>');
   assert.equal(html('**a [b](c.md) `**`**'), '<p><strong>a <a href="c.md">b</a> <code>**</code></strong></p>');

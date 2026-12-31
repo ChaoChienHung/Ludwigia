@@ -5,7 +5,7 @@ when: A project needs to show Markdown safely on screen, with formulas, tables, 
 status: draft
 tags: [markdown, viewer, ui]
 created: 2026-12-25
-updated: 2026-12-28
+updated: 2026-12-31
 ---
 
 # Markdown Viewer
@@ -31,7 +31,7 @@ Every implementation has all Mandatory features. Optional features are off by de
 
 | ID | Feature | Expected behavior |
 | --- | --- | --- |
-| M1 | Basic blocks | Headings, paragraphs, quotes, rules, ordered and unordered lists, nested lists, task lists |
+| M1 | Basic blocks | Headings, paragraphs, quotes, rules, ordered and unordered lists, nested lists, task lists; a paragraph or line the author moved right with two or more spaces stays indented |
 | M2 | Inline formats | Bold, italic, strikethrough, inline code, line breaks, escapes, and author highlights written as `==text==` |
 | M3 | LaTeX | Inline `$...$` and display `$$...$$`; a broken formula shows its source and does not affect other content |
 | M4 | Scrollable tables | Left, center, and right alignment; when too wide, only the table scrolls sideways and the page does not widen; scrollable by keyboard |
@@ -60,16 +60,25 @@ Every implementation has all Mandatory features. Optional features are off by de
 | O2 | Editing | Users can change the content | Source and live preview side by side, or in tabs on phones; the Viewer only returns the new content and the project saves it; unsaved changes are clearly marked |
 | O3 | Project links | The project has internal links such as `[[note]]` | The project provides `resolveWikiLink` to turn a name into a title and URL; names not found show as marked plain text |
 | O4 | Outline | Articles are long enough to jump around in | A handle at the right edge opens the list of headings as a full-height sidebar on hover, tap, or keyboard, marks the current one, and jumps on click; hidden when there are fewer than two headings |
+| O5 | Heading numbers | Long articles whose authors do not number every heading | Headings show 1., 1.1., and so on, without changing the text; see "Heading numbers" below |
 
 **Highlighting (O1)**:
 
 1. Select text on desktop, or long-press to select on a phone.
 2. A small toolbar appears next to the selection with colors to choose from: at least yellow, green, blue, and pink, each with its name.
-3. Click an existing highlight to change its color or delete it.
+3. The toolbar also has a **B** button that makes the text bold. Text can be bold and colored at once; these are two highlights, and the bold one has the color `bold`.
+4. Click an existing highlight to change its color, switch bold on or off, or delete it.
 
 Highlights are stored separately and never change the Markdown. Each one records the selected text, a short piece of text before and after it, and its color, so it can be found again after small edits. When it cannot be found, mark it as "lost" and report it to the project; never delete it automatically.
 
 `==text==` (M2) is a highlight the author wrote in the source, which is separate from highlights made by users.
+
+**Heading numbers (O5)**:
+
+- A single top-level heading at the start is the title and gets no number.
+- Numbers the author wrote stay. If any heading in a group (same parent) has one, the others in that group get none, so numbers never collide.
+- `### 1. Setup` under the second section shows as `2.1. Setup`: only the parent's part is added in front.
+- Numbers are drawn, not written into the text: copying, highlights, and links to a heading see only what the author wrote. The outline shows them too.
 
 ## Interface
 
@@ -88,6 +97,7 @@ Names may follow language conventions, but their meaning must not change.
 | `renderMath` | in | no | Project function that renders formulas; without it, the formula source is shown |
 | `resolveWikiLink` | in | O3 | Turns an internal name into a title and URL |
 | `joinQuotes` | in | no | Joins quotes that have only blank lines between them into one; off by default, as in standard Markdown |
+| `numberHeadings` | in | O5 | Turns on heading numbers |
 | `highlights` | in | O1 | Current list of highlights |
 | `onHighlightsChange` | out | O1 | The full list after adding, recoloring, or deleting, plus the lost ones |
 | `onSourceChange` | out | O2 | The edited Markdown |
@@ -536,7 +546,59 @@ Expected:
 - Clicking one scrolls to it; leaving the list or pressing Esc closes it.
 - It also opens by tap and by keyboard, and does not cover the text while closed on a wide screen.
 
+### C28 — Indents (M1)
+
+Input:
+
+```markdown
+one
+  two
+
+    three
+```
+
+Expected:
+
+- "two" starts on its own line when line breaks are shown, one step further right than "one".
+- "three" is a paragraph moved one step to the right, not code.
+- Text that belongs to a list item is not moved a second time.
+
+### C29 — Heading numbers (O5)
+
+Input:
+
+```markdown
+# Title
+
+## Why
+
+### 1. First
+
+### 2. Second
+
+## How
+
+### Setup
+```
+
+Expected:
+
+- "Why" shows `1.`, "How" shows `2.`, "Setup" shows `2.1.`, and the title shows none.
+- "1. First" shows as `1.1. First`.
+- The text of the headings, as copied or searched, is unchanged.
+
+### C30 — Bold by a reader (O1)
+
+Steps: select a word and choose **B**, then click it and choose yellow, then click it and choose **B** again.
+
+Expected:
+
+- The word is bold, then bold and yellow, then only yellow.
+- `source` is unchanged.
+
 ## Watchouts
+
+- **Long notes with many formulas open slowly**: each formula is hundreds of elements, all laid out at once → let the host set `content-visibility: auto` on blocks that contain formulas; the Viewer measures them only when they come near the screen, and jumping to a heading is instant, because a smooth scroll would miss while heights change. Leave room for list numbers, which would otherwise be cut off.
 
 - **A table widens the whole page**: the page slides sideways on phones → let the table's wrapper scroll, and allow its parent to shrink.
 - **One long formula widens the whole page**: inline formulas cannot wrap → let only the formula that is too wide scroll; keep the formula package's hidden accessibility text inside the scroll area too.
@@ -555,10 +617,11 @@ Expected:
 
 | Language | Location | Optional features | Cases passed |
 | --- | --- | --- | --- |
-| TypeScript, no framework; the project passes in KaTeX for formulas | [implementations/typescript/](implementations/typescript/render.ts) | O1, O2, O3, O4 | 26 of 27; touch in C14 has not been checked on a real phone |
+| TypeScript, no framework; the project passes in KaTeX for formulas | [implementations/typescript/](implementations/typescript/render.ts) | O1, O2, O3, O4, O5 | 29 of 30; touch in C14 has not been checked on a real phone |
 
 ## Field Notes
 
+- `2026-12-31`: Added indents, heading numbers (O5), and bold by readers (O1), after using the Viewer in Mentorion. The copy in Nexus does not have them yet.
 - `2026-12-28`: Added image rows, the outline, `joinQuotes`, and the `img/` folder layout, after using the Viewer in Mentorion. Mentorion and Nexus both use O3, O4, and `joinQuotes`.
 - `2026-12-26`: Default labels changed from Chinese to English. The copies in Mentorion and Nexus still have the Chinese defaults and pass no `labels`; before copying a newer version, pass Chinese `labels` there or their interface text turns English.
 - `2026-12-25`: Mentorion and Nexus moved to the TypeScript implementation, each with its own copy in `src/markdown-viewer/`. Both use only Mandatory and O3; O1 and O2 are not connected.
