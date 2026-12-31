@@ -2,7 +2,7 @@
 
 > (Template note — remove before saving: App Framework is self-contained. Use it as a project of its own, or as `app/` in an existing repository, where it pairs with Experiment Framework. `Feature` and `ModuleA` are placeholders: rename them to your own. The code inside is only a tiny runnable example. Python 3.9+, no packages.)
 
-The part that people and agents use. It needs [Python 3.9+; list anything else].
+The part that people and agents use. It runs methods that were already chosen: training, experiments, and comparisons happen outside this folder. It needs [Python 3.9+; list anything else].
 
 ```sh
 python3 cli.py <Feature> <request.json>     # use - to read the request from stdin
@@ -43,11 +43,10 @@ app/
 
 ## Changing a pipeline
 
-Each feature has exactly one pipeline, so there is never a question about what is live. To adopt a better one:
+Each feature has exactly one pipeline, so there is never a question about what is live. Choosing a better one is not done here. Once the owner has chosen it:
 
-1. Show that it is better on a test set that was not used to build it, at an acceptable speed and size.
-2. When the owner agrees, **copy** each new `node.py`, with the files it imports, to `<Feature>/nodes/<name>/`, and its weights to `models/<name>/`. Copy the new `pipeline.json` over the old one, and change `use` and `run` to these names.
-3. Run the app on the same cases and confirm that it gives the same results.
+1. **Copy** each new `node.py`, with the files it imports, to `<Feature>/nodes/<name>/`, and its weights to `models/<name>/`. Copy the new `pipeline.json` over the old one, and change `use` and `run` to these names.
+2. Run the app on the same cases and confirm that it gives the same results.
 
 ## Web showcase
 

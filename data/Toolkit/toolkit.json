@@ -88,9 +88,9 @@
         "zh-Hans": "TODO.md"
       },
       "summary": {
-        "en": "A backlog for unfinished tasks, decisions, and acceptance criteria.",
-        "zh-Hant": "追蹤未完成任務、待決策事項與可驗收的交付條件。",
-        "zh-Hans": "追踪未完成任务、待决策事项与可验收的交付条件。"
+        "en": "A backlog where each task states why it matters, what will be delivered, and how it will be judged.",
+        "zh-Hant": "追蹤未完成的工作，先寫清楚背景、要交付什麼和怎樣算通過。",
+        "zh-Hans": "追踪未完成的工作，先写清楚背景、要交付什么和怎样算通过。"
       },
       "source": "data/Toolkit/resources/project-todo-template.md",
       "reference": "Ludwig",
@@ -273,9 +273,9 @@
         "zh-Hans": "REVIEW.md"
       },
       "summary": {
-        "en": "A queue for completed work awaiting human review, with results and review focus.",
-        "zh-Hant": "集中已完成、待作者驗收的工作，記錄成果與審閱重點。",
-        "zh-Hans": "集中已完成、待作者验收的工作，记录成果与审阅重点。"
+        "en": "Completed work awaiting human review, with each promised deliverable next to its actual result.",
+        "zh-Hant": "集中已完成、待作者驗收的工作，逐項對照原本要交付的和實際成果。",
+        "zh-Hans": "集中已完成、待作者验收的工作，逐项对照原本要交付的和实际成果。"
       },
       "source": "data/Toolkit/resources/project-review-template.md",
       "reference": "Ludwig",
@@ -496,9 +496,9 @@
         "zh-Hans": "项目组织框架（Project Organizer）"
       },
       "summary": {
-        "en": "A lightweight Markdown project organizer folder to drop into any repo for human-agent collaboration. Every goal and subgoal keeps its own schedule, facts, and open questions, alongside shared facts, observations about the user and AI models, playbooks, and agent policy.",
-        "zh-Hant": "可注入任何 repo 的輕量 Markdown 專案組織框架，方便與 Agent 持續協作。每個目標和子目標都有自己的排程、事實和未解問題，另有共用事實、對使用者和模型的觀察、Playbook 與 Agent 政策。",
-        "zh-Hans": "可注入任何 repo 的轻量 Markdown 项目组织框架，便于与 Agent 持续协作。每个目标和子目标都有自己的排期、事实和未解问题，另有共用事实、对用户和模型的观察、Playbook 与 Agent 策略。"
+        "en": "A lightweight Markdown project organizer folder to drop into any repo for human-agent collaboration. Every goal and subgoal keeps its own schedule, tasks, reviews, facts, and open questions, alongside shared facts, observations about the user and AI models, playbooks, and agent policy.",
+        "zh-Hant": "可注入任何 repo 的輕量 Markdown 專案組織框架，方便與 Agent 持續協作。每個目標和子目標都有自己的排程、待辦、驗收、事實和未解問題，另有共用事實、對使用者和模型的觀察、Playbook 與 Agent 政策。",
+        "zh-Hans": "可注入任何 repo 的轻量 Markdown 项目组织框架，便于与 Agent 持续协作。每个目标和子目标都有自己的排期、待办、验收、事实和未解问题，另有共用事实、对用户和模型的观察、Playbook 与 Agent 策略。"
       },
       "source": "data/Toolkit/resources/project-organizer/README.md",
       "reference": "Ludwig",
@@ -515,6 +515,14 @@
         {
           "path": "goals/goal-template/goal.md",
           "label": "goals/goal-template/goal.md"
+        },
+        {
+          "path": "goals/goal-template/TODO.md",
+          "label": "goals/goal-template/TODO.md"
+        },
+        {
+          "path": "goals/goal-template/REVIEW.md",
+          "label": "goals/goal-template/REVIEW.md"
         },
         {
           "path": "goals/goal-template/UNKNOWN.md",
@@ -772,9 +780,9 @@
         "zh-Hans": "应用框架"
       },
       "summary": {
-        "en": "A self-contained base for an app with several features: each feature has its own pipeline, and all of them share one core. Runs with Python alone and pairs with Experiment Framework.",
-        "zh-Hant": "一個應用、多個功能的完整架構：每個功能有自己的鏈路，並共用同一個核心。只需要 Python 就能執行，也可以搭配實驗框架。",
-        "zh-Hans": "一个应用、多个功能的完整架构：每个功能有自己的链路，并共用同一个核心。只需要 Python 就能运行，也可以搭配实验框架。"
+        "en": "A self-contained base for the app people use, with several features: each runs one chosen pipeline, and all of them share one core. No training or experiments; those belong in Experiment Framework. Runs with Python alone.",
+        "zh-Hant": "給使用者用的應用架構，可以有多個功能：每個功能執行一條選定的鏈路，並共用同一個核心。不含訓練與實驗，那些放在實驗框架。只需要 Python 就能執行。",
+        "zh-Hans": "给使用者用的应用架构，可以有多个功能：每个功能运行一条选定的链路，并共用同一个核心。不含训练与实验，那些放在实验框架。只需要 Python 就能运行。"
       },
       "source": "data/Toolkit/resources/app/README.md",
       "reference": "Ludwig",

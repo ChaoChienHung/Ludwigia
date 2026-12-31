@@ -10,8 +10,10 @@
 
 ## Task rules
 
-- Write one task per checkbox with a clear outcome and acceptance criteria.
-- Record scope and dependencies only when they affect implementation.
+- Write one task per checkbox. Before starting, write its context, deliverables, and acceptance, so that anyone can tell why it matters and what they will get.
+- Give each task the next free `T-001` number and keep it when the task moves to `REVIEW.md`. The two files share one sequence.
+- Record scope and dependencies (`Depends on`) only when they affect implementation.
+- When the work is done, move the whole entry to `REVIEW.md` and fill in what was actually delivered. Do not rewrite what was promised.
 - Keep long-term ideas here until they are accepted, rejected, or completed.
 - A task may be a broad direction with optional sub-items nested two spaces under it (`  - [ ]`). Put acceptance on the parent when the sub-items are steps toward it, or on each sub-item when they ship separately.
 - Check a parent only after every sub-item is checked or removed; `python3 tools/check_docs.py` flags a checked item with an unchecked sub-item.
@@ -25,21 +27,25 @@
 
 ## Agent-friendly
 
-- [ ] [Task title]
-  - **Context:** [problem or reason]
-  - **Scope:** [affected feature or files]
-  - **Acceptance:** [observable result or check]
+- [ ] T-001 [P0–P4] [Task title]
+  - **Context:** [What problem this solves, and why it matters now.]
+  - **Scope:** [Affected feature or files. Leave out if obvious.]
+  - **Acceptance:** [How to tell that it works.]
+  - **Deliverables:**
+    - [ ] [Something the reader can open, run, or see when this is done.]
+    - [ ] [Another one.]
 
-- [ ] [Broad direction]
+- [ ] T-002 [Broad direction]
   - **Acceptance:** [what is true once every sub-item is done]
   - [ ] [Optional sub-item: one concrete step]
   - [ ] [Optional sub-item: another step]
 
 ## Author-driven
 
-- [ ] [Task title requiring a product, writing, or design decision]
-  - **Decision needed:** [specific choice]
-  - **Acceptance:** [how the result will be judged]
+- [ ] T-003 [P0–P4] [Task that needs your decision]
+  - **Context:** [Why this decision is needed now.]
+  - **Decision needed:** [The specific choice, with your recommended option.]
+  - **Acceptance:** [How the result will be judged.]
 
 ## Discussion
 

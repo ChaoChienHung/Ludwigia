@@ -10,6 +10,18 @@
 
 ## 待作者驗收（Awaiting review）
 
+- [ ] 2026-12-31 TODO.md、REVIEW.md 範本改成可以逐項對照，並放進每個目標
+    - 背景與動機：驗收時看不到原本說好要交付什麼，也不知道為什麼要做，得翻好幾份檔案。
+    - 驗收：先在 `TODO.md` 寫好背景、交付內容和驗收；做完整筆移到 `REVIEW.md`，在同一筆就能對照承諾與成果。
+    - 交付內容：
+        - [x] 獨立的 `TODO.md`、`REVIEW.md` 範本 — `data/Toolkit/resources/project-todo-template.md`、`project-review-template.md`
+        - [x] 每個目標各一份，格式相同 — `project-organizer/goals/goal-template/`；`goal.md` 不再另寫下一步
+        - [x] dashboard 工具列出等你確認和要你決定的工作 — `project-organizer/tools/dashboard.py`
+        - [x] 應用框架只留「執行選定的做法」 — 評測與挑選的說明移到實驗框架
+    - 驗證：`tests.test_organizer_dashboard`、`tests.test_toolkit_data`、`tests.test_doc_templates`、`tests.test_project_templates`。
+    - 未驗證：只有 Orbit 換成新格式，其他專案的 `TODO.md` 與 `REVIEW.md` 沒有動。
+    - 驗收重點：欄位會不會太多；應用框架與實驗框架的界線是否清楚。
+
 - [ ] 2026-12-31 Toolkit Project Organizer 改為每個目標一個資料夾
     - 已完成：目標和子目標共用 `goals/goal-template/`，各有 `goal.md`（含開始日、期限、前置目標）、`UNKNOWN.md` 與 `facts/index.md`，子目標可以再往下拆。兩個以上目標會用到的事實移到最上層 `facts/`，由各目標的 `index.md` 指過去。里程碑併入 `goal.md`，移除 `goals/milestones/` 與最上層 `unknown/`。不放手寫的 dashboard，改由 `tools/dashboard.py` 從各目標整理出來，預設只顯示，加 `--write` 才輸出 `dashboard.md`（不覆蓋手寫的檔案），也依三個分類列出未知，並指出互相衝突的日期。另加 `model/observations.md`，讓不同 Agent 共用對各模型能力、習慣和偏好的觀察，格式與 `user/` 一致。
     - 驗證：`tests.test_organizer_dashboard`、Toolkit 資料、下載與文件檢查；瀏覽器檢查範本的檔案樹。
@@ -51,7 +63,7 @@
     - 已完成：
         - [x] `blueprints/markdown-viewer/implementations/typescript/`：Mandatory 與三項 Optional 都有實作；Mentorion 與 Nexus 已採用。
         - [x] `bm25-search`、`tfidf-search`、`hybrid-search` 三份藍圖與 Python 實作；輸入、輸出與斷詞相同。
-        - [x] Toolkit 種類 `script` 改為 `blueprint`；文件檢查器移到 `blueprints/docs-checker/`（取代下方「Reference 改為 Script」一項）。
+        - [x] Toolkit 種類 `script` 改為 `blueprint`；文件檢查器移到 `blueprints/docs-checker/`。
         - [x] 因果鏈寫作規則：`->` 只用在對作者說明，文章用完整句子或 SVG；寫入寫作指南、`docs/agents/persona.md` 與 Toolkit 範本。
     - 驗證：各藍圖案例由 `tests.test_blueprints` 執行；完整測試；瀏覽器檢查示範頁（桌機、375px、深淺色）。
     - 未驗證：真的手機觸控；Hybrid 只用測試用的向量函式，沒有接真的模型。
@@ -66,13 +78,6 @@
     - 驗證：`tests.test_blueprints`、`tests.test_code_highlight`、完整測試；瀏覽器檢查桌機與手機。
     - Review 重點：Mandatory 與 Optional 的分界；使用者畫的重點和原文分開儲存；HTML 圖預設停用腳本；連結卡片預設不抓外站資料。
 
-- [ ] 2026-12-23 Toolkit 種類 Reference 改為 Script
-    - 已完成：
-        - [x] 沒有任何條目的 `reference` 種類換成 `script`（可直接執行的檔案），`check_docs.py` 由 Template 移入，標題改為「文件檢查器」；檔名不變，因為多個 repo 都在使用。
-        - [x] 同步 `README.md`、`docs/specs/system-spec.md`、`docs/design/labs-and-toolkit-design.md`、`docs/guide/toolkit-authoring-guide.md` 與測試。
-    - 驗證：完整測試、瀏覽器檢查 Script 篩選與條目。
-    - Review 重點：條目的來源欄位仍叫 `reference`，與種類無關，沒有改動。
-
 - [ ] 2026-12-23 Toolkit「實驗框架」與「應用框架」
     - 已完成：
         - [x] 原本的「實驗與應用專案範本」拆成 `data/Toolkit/resources/experiments/` 與 `data/Toolkit/resources/app/`，各自上架、可單獨使用；推薦系統的名稱全部換成 `Feature`、`ModuleA`、`Family`。
@@ -82,14 +87,6 @@
         - [x] 階段（Stage）改稱模組（Module），避免誤以為只能串行；範例改成兩個平行模組再合併。
     - 驗證：範本測試、完整測試、瀏覽器檢查兩個條目。
     - Review 重點：通用名稱與兩份 README 是否好懂；結構已套用到 Kuriyo、Aletheia、Karen、Baymax、Latent、Scriba、Mneme 七個 repo，它們保留自己的實際名稱。
-
-- [ ] 2026-12-22 Toolkit「Project Organizer」範本對齊 Orbit
-    - 已完成：
-        - [x] `model/user-context.md` 改為 `user/observations.md`，專記 Agent 對使用者的觀察，並分開 Agent 觀察與使用者自己寫的內容。
-        - [x] `frameworks/framework-template.md` 改為 `playbooks/playbook-template.md`，欄位與章節採 Phronesis 的 Playbook 契約。
-        - [x] 同步套組內的引用、README、`agent/policy.md` 與 `toolkit.json` 的三語摘要和檔案清單；修正「與 Orbit 一對一對應」的說法。
-    - 驗證：`tests.test_toolkit_data`、`tests.test_toolkit_archive`、`tools/check_docs.py`。
-    - Review 重點：觀察紀錄的欄位是否合用；輕量版仍保留單檔紀錄與 milestones，和獨立版 Orbit 不同。
 
 - [ ] 2026-12-14 task-orchestrator skill、AGENTS 觸發表與 repo 健檢
     - 已完成：

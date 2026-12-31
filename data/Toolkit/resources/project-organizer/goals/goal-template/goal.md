@@ -36,10 +36,6 @@ playbooks: [] # playbook ids, e.g. ["reading-a-paper"]
 | --- | --- | --- |
 | `YYYY-MM-DD` | [What is true by then] | [Evidence] |
 
-## Next Step
-
-- [ ] [The next concrete action. If this goal has subgoals, name the one to work on.]
-
 ## Decision Log
 
 - `YYYY-MM-DD`: [What was decided, why, and what was rejected.]
