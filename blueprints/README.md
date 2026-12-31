@@ -42,9 +42,15 @@ blueprints/<name>/
 - **AI**
   - [three-track-ai](three-track-ai/DESCRIPTION.md): runs one AI feature by copied prompt, local model, or cloud API. Spec only.
 
+- **Passwords** (same rules and safety core; to choose, see [login](login/DESCRIPTION.md#which-one-to-choose))
+  - [login](login/DESCRIPTION.md): several accounts, each with a name and a password. Includes a Python server part and a TypeScript page.
+  - [unlock](unlock/DESCRIPTION.md): one password opens an app with a single owner. Includes a Python server part and a TypeScript page.
+
 - **Checks**
   - [docs-checker](docs-checker/DESCRIPTION.md): checks documentation links, template leftovers, sizes, and task lists. Includes a Python implementation.
 
 After adding or removing files, update the file list in `data/Toolkit/toolkit.json`; every Blueprint appears in the Toolkit.
 
 The three search blueprints each carry an identical `search_text.py`, so any folder can be copied and used alone. Change all copies together; a test checks that they match.
+
+Login and unlock share `auth_core.py`, `auth_http.py`, `aes_gcm.py`, `core_cases.py`, `page.ts`, and `page.css` in the same way.

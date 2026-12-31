@@ -240,6 +240,78 @@
       "replaced_by": null
     },
     {
+      "id": "login",
+      "kind": "blueprint",
+      "category": "site-building",
+      "title": {
+        "en": "Login",
+        "zh-Hant": "登入",
+        "zh-Hans": "登录"
+      },
+      "summary": {
+        "en": "Let several people use one app, each with a name, a password, and their own content. Encryption and email reset are optional. Python server part and framework-free page.",
+        "zh-Hant": "讓多人使用同一個 App，每個人有自己的帳號、密碼和內容；可以選擇加密或用 email 重設密碼。附 Python 後端與不綁框架的登入畫面。",
+        "zh-Hans": "让多人使用同一个 App，每个人有自己的账号、密码和内容；可以选择加密或用 email 重设密码。附 Python 后端与不绑框架的登录页面。"
+      },
+      "source": "blueprints/login/DESCRIPTION.md",
+      "files": [
+        "DESCRIPTION.md",
+        "implementations/python/aes_gcm.py",
+        "implementations/python/auth_core.py",
+        "implementations/python/auth_http.py",
+        "implementations/python/core_cases.py",
+        "implementations/python/login.py",
+        "implementations/python/login_http.py",
+        "implementations/python/test_cases.py",
+        "implementations/typescript/cases.test.ts",
+        "implementations/typescript/login.ts",
+        "implementations/typescript/page.css",
+        "implementations/typescript/page.ts",
+        "implementations/typescript/screen.ts"
+      ],
+      "reference": "Ludwig",
+      "verified_with": null,
+      "verified_at": null,
+      "status": "active",
+      "replaced_by": null
+    },
+    {
+      "id": "unlock",
+      "kind": "blueprint",
+      "category": "site-building",
+      "title": {
+        "en": "Unlock",
+        "zh-Hant": "解鎖",
+        "zh-Hans": "解锁"
+      },
+      "summary": {
+        "en": "Ask for one password before an app with a single owner opens. No accounts. Encryption and locking when away are optional. Python server part and framework-free page.",
+        "zh-Hant": "只有自己用的 App，打開前輸入一個密碼，沒有帳號；可以選擇加密，或離開後自動上鎖。附 Python 後端與不綁框架的解鎖畫面。",
+        "zh-Hans": "只有自己用的 App，打开前输入一个密码，没有账号；可以选择加密，或离开后自动上锁。附 Python 后端与不绑框架的解锁页面。"
+      },
+      "source": "blueprints/unlock/DESCRIPTION.md",
+      "files": [
+        "DESCRIPTION.md",
+        "implementations/python/aes_gcm.py",
+        "implementations/python/auth_core.py",
+        "implementations/python/auth_http.py",
+        "implementations/python/core_cases.py",
+        "implementations/python/test_cases.py",
+        "implementations/python/unlock.py",
+        "implementations/python/unlock_http.py",
+        "implementations/typescript/away.ts",
+        "implementations/typescript/cases.test.ts",
+        "implementations/typescript/page.css",
+        "implementations/typescript/page.ts",
+        "implementations/typescript/unlock.ts"
+      ],
+      "reference": "Ludwig",
+      "verified_with": null,
+      "verified_at": null,
+      "status": "active",
+      "replaced_by": null
+    },
+    {
       "id": "three-track-ai",
       "kind": "blueprint",
       "category": "site-building",

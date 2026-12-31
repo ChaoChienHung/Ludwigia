@@ -42,11 +42,15 @@ class TestBlueprints(unittest.TestCase):
                     prose = re.sub(r"`[^`\n]*`", "", FENCE.sub("", path.read_text(encoding="utf-8")))
                     self.assertEqual([line for line in prose.splitlines() if chinese.search(line)], [])
 
-    def test_shared_search_code_is_identical(self):
-        # Each search blueprint carries its own copy so its folder works alone.
-        for name in ("search_text.py", "bm25_search.py"):
-            copies = {p.read_bytes() for p in (ROOT / "blueprints").glob(f"*/implementations/python/{name}")}
-            self.assertEqual(len(copies), 1, f"copy {name} to every search blueprint")
+    def test_shared_code_is_identical(self):
+        # Blueprints that share code each carry their own copy, so any folder works alone.
+        shared = {"python": ("search_text.py", "bm25_search.py", "auth_core.py", "auth_http.py", "aes_gcm.py", "core_cases.py"),
+                  "typescript": ("page.ts", "page.css")}
+        for language, names in shared.items():
+            for name in names:
+                copies = [p.read_bytes() for p in (ROOT / "blueprints").glob(f"*/implementations/{language}/{name}")]
+                self.assertGreater(len(copies), 1, name)
+                self.assertEqual(len(set(copies)), 1, f"copy {name} to every blueprint that has it")
 
     def test_implementations_pass_their_cases(self):
         runs = [([sys.executable, "-B", "-m", "unittest", p.stem], p.parent)
