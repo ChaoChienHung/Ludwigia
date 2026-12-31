@@ -48,6 +48,7 @@ It runs fully offline and needs no model, index file, or database. [TF-IDF Searc
 | ID | Feature | Enable when | Expected behavior |
 | --- | --- | --- | --- |
 | O1 | Default search scope | The same folders are searched every time | Place `search.json` next to the program, containing `{"paths": ["../docs"]}`; paths are relative to that file; missing paths are skipped with a notice |
+| O2 | Put some files first | One kind of file should lead when it fits about as well as the others | Add `"boost": {"type": {"synthesis": 1.2}}` to `search.json`: scores of files with `type: synthesis` in their frontmatter are multiplied by 1.2. Try a few factors on real questions; a large one hides better matches. With Hybrid Search the merged scores are close together, so use a factor near 1 |
 
 **Tokenizing (M2)**:
 
@@ -141,7 +142,7 @@ Expected:
 
 - The first document appears at most twice, and the second is also in the results.
 
-### C06 — Command line (M6, O1)
+### C06 — Command line (M6, O1, O2)
 
 Input: run a normal search, a search with no results, a blank question, and a scope that does not exist.
 
@@ -150,6 +151,7 @@ Expected:
 - `--json` output parses directly; no results gives an empty list.
 - A blank question and a missing scope print the reason and exit non-zero.
 - With no scope given, `search.json` is used; a missing path in it only prints a notice and does not affect the others.
+- Of two files with the same text, the one matching `boost` comes first (O2).
 
 ### C07 — Files that must not be read (S1, S2)
 

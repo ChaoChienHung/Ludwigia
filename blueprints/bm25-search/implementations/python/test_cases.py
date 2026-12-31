@@ -76,6 +76,13 @@ class Cases(unittest.TestCase):
                 self.assertNotIn('Traceback', result.stderr)
             self.assertEqual(sorted(map(str, docs.rglob('*'))), before)
 
+            for name, kind in (('m.md', 'source'), ('n.md', 'synthesis')):
+                (docs / name).write_text(f'---\ntype: {kind}\n---\n# Same\nzebra\n', encoding='utf-8')
+            first = lambda: json.loads(run('zebra', '--json').stdout)[0]['location'].split(':')[0]
+            self.assertEqual(first(), 'repo/docs/m.md')
+            (tools / 'search.json').write_text('{"paths": ["../docs"], "boost": {"type": {"synthesis": 1.2}}}', encoding='utf-8')
+            self.assertEqual(first(), 'repo/docs/n.md')
+
 
 if __name__ == '__main__':
     unittest.main()
