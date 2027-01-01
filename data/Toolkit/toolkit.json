@@ -360,6 +360,30 @@
       "replaced_by": null
     },
     {
+      "id": "agent-session-tracker",
+      "kind": "blueprint",
+      "category": "workflow",
+      "title": {
+        "en": "Agent Session Tracker",
+        "zh-Hant": "Agent 對話追蹤",
+        "zh-Hans": "Agent 对话追踪"
+      },
+      "summary": {
+        "en": "List every Claude Code, Codex and Antigravity conversation on your computer by repo, with its state, decisions and next step. Draft; spec and test cases only.",
+        "zh-Hant": "依 repo 列出電腦上所有 Claude Code、Codex 和 Antigravity 的對話，看到狀態、決定和下一步。草稿；只有規格與測試案例，不附程式。",
+        "zh-Hans": "按 repo 列出电脑上所有 Claude Code、Codex 和 Antigravity 的对话，看到状态、决定和下一步。草稿；只有规格与测试案例，不附程序。"
+      },
+      "source": "blueprints/agent-session-tracker/DESCRIPTION.md",
+      "files": [
+        "DESCRIPTION.md"
+      ],
+      "reference": "Ludwig",
+      "verified_with": null,
+      "verified_at": null,
+      "status": "active",
+      "replaced_by": null
+    },
+    {
       "id": "project-review-template",
       "kind": "template",
       "category": "workflow",

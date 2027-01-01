@@ -55,6 +55,9 @@ blueprints/<name>/
 - **AI**
   - [three-track-ai](three-track-ai/DESCRIPTION.md): runs one AI feature by copied prompt, local model, or cloud API. Spec only.
 
+- **Agents**
+  - [agent-session-tracker](agent-session-tracker/DESCRIPTION.md): lists the conversations of every coding agent on a computer by repo, with what each one decided. Spec only.
+
 - **Apps**
   - [companion-app](companion-app/DESCRIPTION.md): a phone app that works alone and syncs with the main program on a computer. Spec only.
 
