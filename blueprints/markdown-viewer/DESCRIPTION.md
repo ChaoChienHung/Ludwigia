@@ -675,7 +675,7 @@ Expected:
 
 ## Field Notes
 
-- `2027-01-01`: Added `cornerZoom` and `renderSummary`, after pictures in Mentorion's quiz options and question lists. `labels` has three new names (`summaryImage`, `summaryTable`, `summaryCode`); a project that types its labels in full must add them when it copies this version. Nexus still has the version before this.
+- `2027-01-01`: Added `cornerZoom` and `renderSummary`, after pictures in Mentorion's quiz options and question lists. `labels` has three new names (`summaryImage`, `summaryTable`, `summaryCode`); a project that types its labels in full must add them when it copies this version. Nexus has this version too, but uses neither of the two yet.
 - `2026-12-31`: Added indents, heading numbers (O5), and bold by readers (O1), after using the Viewer in Mentorion. Nexus uses the indents and heading numbers; it does not use O1.
 - `2026-12-28`: Added image rows, the outline, `joinQuotes`, and the `img/` folder layout, after using the Viewer in Mentorion. Mentorion and Nexus both use O3, O4, and `joinQuotes`.
 - `2026-12-26`: Default labels changed from Chinese to English. The copies in Mentorion and Nexus still have the Chinese defaults and pass no `labels`; before copying a newer version, pass Chinese `labels` there or their interface text turns English.
