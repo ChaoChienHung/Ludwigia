@@ -77,6 +77,10 @@ If the topic suits, add:
 - A comparison table or list
 - `Key Takeaways`
 
+### 6) Review the wording after the structure holds
+
+Use Humanizer when available. For each suspect phrase, identify the cost to the reader and try the smallest change. Keep purposeful pauses and real contrasts. Compare the result with the source for changes in attribution, certainty or meaning before handing it to the author to read aloud. Keep review notes out of draft-only output.
+
 ## Style principles
 
 - Keep the user's original ideas; do not invent opinions for the author

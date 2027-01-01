@@ -19,7 +19,9 @@ Original to this site. `core/search-core.js` (SearchCore) defines search and fil
 
 - [article-structure-extractor](./article-structure-extractor/SKILL.md): reverse-engineers a good article into its skeleton, the purpose and details of each section, and a reusable template.
 - [article-structure-writer](./article-structure-writer/SKILL.md): turns a given structure, per-section details, and material into a full article.
+- [humanizer](./humanizer/SKILL.md): reviews a finished draft for formulaic wording while protecting evidence, voice and the pauses readers need.
 - [nus-soc-slurm](./nus-soc-slurm/SKILL.md): submits, monitors, and troubleshoots GPU jobs on the NUS SoC Slurm cluster, including node failures, exchanging logs through Git, and running several jobs at once.
+- [note-builder](./note-builder/SKILL.md): turns sources into study notes, uses Humanizer for wording and checks the result against the originals.
 - [task-orchestrator](./task-orchestrator/SKILL.md): orchestrates within one session: sets a contract, splits a large task into a dependency graph, dispatches subagents in parallel, and integrates after checking the evidence itself.
 
 ## Imported Skills

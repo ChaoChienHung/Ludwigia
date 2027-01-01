@@ -10,11 +10,11 @@
 
 ### Background
 
-Toolkit AGENTS.md 調整首次使用順序與專案特有規則的位置。
+Toolkit 新增整理型筆記。Note Builder 負責整理與核對來源，Humanizer 只審句子。
 
 ### Status
 
-2026-12-29 範本和本站根指引採八個章節，已補章節順序與體積測試。詳見 REVIEW.md。
+兩份技能可分開使用。整理後先修語句，再核對來源。
 
 ## In-progress work
 

@@ -1501,6 +1501,54 @@
       "replaced_by": null
     },
     {
+      "id": "note-builder",
+      "kind": "skill",
+      "category": "writing",
+      "title": {
+        "en": "Note Builder",
+        "zh-Hant": "Note Builder（整理型筆記）",
+        "zh-Hans": "Note Builder（整理型笔记）"
+      },
+      "summary": {
+        "en": "Draft and check each section twice before assembling the notes and checking the whole against the source.",
+        "zh-Hant": "每節整理後對照原文補兩輪，再整合、潤稿，最後核對全文。",
+        "zh-Hans": "每节整理后对照原文补两轮，再整合、润稿，最后核对全文。"
+      },
+      "source": "skills/note-builder/SKILL.md",
+      "files": [
+        "SKILL.md"
+      ],
+      "reference": "Ludwig",
+      "verified_with": null,
+      "verified_at": null,
+      "status": "active",
+      "replaced_by": null
+    },
+    {
+      "id": "humanizer",
+      "kind": "skill",
+      "category": "writing",
+      "title": {
+        "en": "Humanizer",
+        "zh-Hant": "Humanizer",
+        "zh-Hans": "Humanizer"
+      },
+      "summary": {
+        "en": "Flag empty phrasing and forced contrasts while preserving voice, evidence and pauses.",
+        "zh-Hant": "找出套話和刻意對立，保留作者語氣、證據與必要的停頓。",
+        "zh-Hans": "找出套话和刻意对立，保留作者语气、证据与必要的停顿。"
+      },
+      "source": "skills/humanizer/SKILL.md",
+      "files": [
+        "SKILL.md"
+      ],
+      "reference": "https://api.skillhub.cn/api/v1/skills/humanizer?namespace=clawhub_biostartechnology",
+      "verified_with": null,
+      "verified_at": null,
+      "status": "active",
+      "replaced_by": null
+    },
+    {
       "id": "article-structure-writer",
       "kind": "skill",
       "category": "writing",
