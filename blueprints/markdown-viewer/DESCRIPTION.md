@@ -96,11 +96,17 @@ Names may follow language conventions, but their meaning must not change.
 | `resolveUrl` | in | no | Turns a relative path into the project's own URL, such as an image API; the result must still pass the URL check |
 | `renderMath` | in | no | Project function that renders formulas; without it, the formula source is shown |
 | `resolveWikiLink` | in | O3 | Turns an internal name into a title and URL |
+| `cornerZoom` | in | no | Puts a small enlarge button on the corner of a picture instead of making the whole picture the button; for content inside the project's own button, such as an answer option. Off by default |
 | `joinQuotes` | in | no | Joins quotes that have only blank lines between them into one; off by default, as in standard Markdown |
 | `numberHeadings` | in | O5 | Turns on heading numbers |
 | `highlights` | in | O1 | Current list of highlights |
 | `onHighlightsChange` | out | O1 | The full list after adding, recoloring, or deleting, plus the lost ones |
 | `onSourceChange` | out | O2 | The edited Markdown |
+
+**Inside lists and buttons**: a full view does not fit everywhere, so there are two smaller forms.
+
+- `renderInlineMarkdown(source)`: one line of text without a paragraph around it, for labels and short answers.
+- `renderSummary(source)`: one line for a list row. Text and formulas stay; a picture, table, or code block becomes a word such as `[Image: caption]`, `[Table]`, or `[Code]`. It contains no links or buttons, so the whole row can be one button.
 
 Highlight data format:
 
@@ -596,13 +602,61 @@ Expected:
 - The word is bold, then bold and yellow, then only yellow.
 - `source` is unchanged.
 
+### C31 — A picture inside the project's button (M10)
+
+Input:
+
+```markdown
+![Flow](flow.svg)
+```
+
+Steps: show it with `cornerZoom` inside a button of the project, click the picture, then click the small button in its corner.
+
+Expected:
+
+- The first click only triggers the project's button; the second only opens the enlarged view.
+- Without `cornerZoom`, the whole picture opens the enlarged view.
+
+### C32 — One-line summary (M1)
+
+Input:
+
+````markdown
+Read **this** $x^2$
+
+![Flow](flow.svg)
+
+| A | B |
+| --- | --- |
+| 1 | 2 |
+
+```js
+let a
+```
+
+```svg preview
+<svg></svg>
+```
+
+$$y$$
+
+[the docs](https://example.com)
+````
+
+Expected:
+
+- `renderSummary` gives one line: Read **this** and the formula, `[Image: Flow] [Table] [Code] [Image]`, the second formula, and "the docs" as plain text.
+- It contains no picture, table, link, or button.
+
 ## Watchouts
 
+- **Clicking a picture in an answer option enlarges it instead of choosing it**: the picture is a button inside the option's button → turn on `cornerZoom`, which leaves only a small corner for enlarging.
+- **A list row cut to two lines cuts a picture or table in half** → use `renderSummary` for the closed row and the full view once it is open.
 - **Long notes with many formulas open slowly**: each formula is hundreds of elements, all laid out at once → let the host set `content-visibility: auto` on blocks that contain formulas; the Viewer measures them only when they come near the screen, and jumping to a heading is instant, because a smooth scroll would miss while heights change. Leave room for list numbers, which would otherwise be cut off.
 
 - **A table widens the whole page**: the page slides sideways on phones → let the table's wrapper scroll, and allow its parent to shrink.
 - **One long formula widens the whole page**: inline formulas cannot wrap → let only the formula that is too wide scroll; keep the formula package's hidden accessibility text inside the scroll area too.
-- **SVG shows at zero width**: an SVG with a `viewBox` but no width shrinks with its container → make the container fill the available width.
+- **SVG shows at zero width**: an SVG with a `viewBox` but no width shrinks with its container → make the container fill the available width. In a line of text there is no such width, so set the image's own width once it has loaded.
 - **`\|` in table formulas has two meanings**: an escaped pipe or a norm symbol → treat it as a pipe by default; projects that often write norms change the setting.
 - **`x==1` treated as a highlight**: comparison operators look like `==text==` → require the equals signs to touch the text and come in pairs.
 - **SVG unreadable in dark themes**: an SVG inside an image cannot read the page's colors → give diagrams a fixed background; do not insert the SVG into the page to recolor it.
@@ -617,10 +671,11 @@ Expected:
 
 | Language | Location | Optional features | Cases passed |
 | --- | --- | --- | --- |
-| TypeScript, no framework; the project passes in KaTeX for formulas | [implementations/typescript/](implementations/typescript/render.ts) | O1, O2, O3, O4, O5 | 29 of 30; touch in C14 has not been checked on a real phone |
+| TypeScript, no framework; the project passes in KaTeX for formulas | [implementations/typescript/](implementations/typescript/render.ts) | O1, O2, O3, O4, O5 | 31 of 32; touch in C14 has not been checked on a real phone |
 
 ## Field Notes
 
+- `2027-01-01`: Added `cornerZoom` and `renderSummary`, after pictures in Mentorion's quiz options and question lists. `labels` has three new names (`summaryImage`, `summaryTable`, `summaryCode`); a project that types its labels in full must add them when it copies this version. Nexus still has the version before this.
 - `2026-12-31`: Added indents, heading numbers (O5), and bold by readers (O1), after using the Viewer in Mentorion. Nexus uses the indents and heading numbers; it does not use O1.
 - `2026-12-28`: Added image rows, the outline, `joinQuotes`, and the `img/` folder layout, after using the Viewer in Mentorion. Mentorion and Nexus both use O3, O4, and `joinQuotes`.
 - `2026-12-26`: Default labels changed from Chinese to English. The copies in Mentorion and Nexus still have the Chinese defaults and pass no `labels`; before copying a newer version, pass Chinese `labels` there or their interface text turns English.

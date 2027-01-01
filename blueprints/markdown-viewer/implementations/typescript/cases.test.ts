@@ -9,7 +9,7 @@ import test from 'node:test';
 import { parseMarkdown, type Block } from './parse.ts';
 import { tokenLines } from './highlight.ts';
 import { locate } from './highlights.ts';
-import { renderInlineMarkdown, renderMarkdown, type RenderOptions } from './render.ts';
+import { renderInlineMarkdown, renderMarkdown, renderSummary, type RenderOptions } from './render.ts';
 
 const spec = readFileSync(new URL('../../DESCRIPTION.md', import.meta.url), 'utf8');
 /** The exact input written in the spec, so spec and test cannot drift apart. */
@@ -165,6 +165,19 @@ test('C29 heading numbers', () => {
   assert.deepEqual(numbers('## 2022 in review\n#### Deep\n## 3D'), ['1. 2022 in review', '1.1. Deep', '2. 3D']);
   assert.deepEqual(numbers('# Title\n## Only'), ['Title', 'Only']);
   assert.doesNotMatch(html(input('C29')), /data-mdv/);
+});
+test('C31 picture inside a button of the host', () => {
+  const out = html(input('C31'), { cornerZoom: true });
+  assert.match(out, /<span class="mdv-corner"><img [^>]*><button [^>]*class="mdv-zoom mdv-zoom-corner"/);
+  assert.doesNotMatch(out, /<button[^>]*><img/);
+  assert.match(html(input('C31')), /<button[^>]*class="mdv-zoom"[^>]*><img/);
+  assert.match(html('![x](https://x.test/a.png)', { cornerZoom: true, allowRemoteImages: false }), /data-mdv-corner/);
+});
+test('C32 one-line summary', () => {
+  const out = renderSummary(input('C32'), { renderMath: fakeMath });
+  assert.equal(out, 'Read <strong>this</strong> <math>3</math> [Image: Flow] [Table] [Code] [Image] <math>1</math> the docs');
+  assert.equal(renderSummary('![](a.png)', { labels: { summaryImage: '圖' } }), '[圖]');
+  assert.equal(renderSummary('<b>x</b>'), '&lt;b&gt;x&lt;/b&gt;');
 });
 test('more syntax', () => {
   assert.equal(html('***a*** 2 * 3 * 4 snake_case_name __b__'), '<p><strong><em>a</em></strong> 2 * 3 * 4 snake_case_name <strong>b</strong></p>');
