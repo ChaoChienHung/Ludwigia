@@ -12,11 +12,12 @@
 
 ## 撰寫規則（Task rules）
 
-- 每個 task 至少包含一行 `交付條件：...`（可驗收、可勾選、可重現）
+- 格式照 Toolkit 範本 [project-todo-template.md](data/Toolkit/resources/project-todo-template.md)：一個勾選框一項工作，欄位用 `背景與動機`、`範圍`、`依賴`、`驗收`、`交付內容`；「Author-driven」另寫 `需要決定`。開始前先寫好背景與動機、交付內容和驗收。
+- **編號**：`T-001` 起，和 `REVIEW.md` 共用一組，不重複使用；移到 `REVIEW.md` 時編號不變。`P0`–`P4` 寫在編號後面。
 - 優先寫「行為」與「影響範圍」（哪些入口頁/哪些工作流）
-- 若變更影響 index/schema，交付條件必須包含「search-index.{json,js} 已更新並納入版本控制」
-- 若變更影響使用方式/約定/寫作語法，交付條件必須包含「文件同步」（依 `README.md` Repository Map 與 `docs/README.md` 功能導覽找受影響文件）
-- 一個任務可以是大方向，底下再縮排兩格列出選填子項（`  - [ ]`）；子項是朝父項推進的步驟時，`交付條件` 寫在父項，子項各自交付時寫在子項。
+- 若變更影響 index/schema，驗收必須包含「search-index.{json,js} 已更新並納入版本控制」
+- 若變更影響使用方式/約定/寫作語法，驗收必須包含「文件同步」（依 `README.md` Repository Map 與 `docs/README.md` 功能導覽找受影響文件）
+- 一個任務可以是大方向，底下再縮排兩格列出選填子項（`  - [ ]`）；子項是朝父項推進的步驟時，`驗收` 寫在父項，子項各自交付時寫在子項。
 - 子項全部勾選或刪除後才勾父項；`python3 tools/check_docs.py` 會標出「父項已勾、子項未勾」。
 
 ## 任務分類（Task classification）
@@ -32,42 +33,55 @@
 
 ## Agent-friendly
 
-- [ ] 修復 Copy Markdown／Download Markdown 遺失 reviewkit 內 takeaways
-    - 影響範圍：`tools/content_contract.py` 的 `extract_core_markdown` 與 source-driven 內容頁 Markdown 導出；現有 note 已可重現，不是 MTP 內容新增的 parser 變更。
-    - 交付條件：`reviewkit` 內 `<takeaways>` 在純 Markdown 導出保留為 `## Key Takeaways` 加標準清單；繼續忽略 qprompt／qquiz UI 骨架，加入容器內與獨立 takeaways 的回歸驗證，確認一般正文／清單未退化；若修改語法或工作流，依 `docs/README.md` 功能導覽同步受影響文件並重建必要生成物。
+- [ ] T-001 修復 Copy Markdown／Download Markdown 遺失 reviewkit 內 takeaways
+  - **背景與動機：** `reviewkit` 內的 `<takeaways>` 在純 Markdown 導出時遺失；現有 note 已可重現，不是 MTP 內容新增的 parser 變更。
+  - **範圍：** `tools/content_contract.py` 的 `extract_core_markdown` 與 source-driven 內容頁 Markdown 導出。
+  - **驗收：** `reviewkit` 內 `<takeaways>` 在純 Markdown 導出保留為 `## Key Takeaways` 加標準清單；繼續忽略 qprompt／qquiz UI 骨架，加入容器內與獨立 takeaways 的回歸驗證，確認一般正文／清單未退化；若修改語法或工作流，依 `docs/README.md` 功能導覽同步受影響文件並重建必要生成物。
+  - **交付內容：**
+    - [ ] `extract_core_markdown` 把 takeaways 輸出成 `## Key Takeaways` 加標準清單
+    - [ ] 容器內與獨立 takeaways 的回歸測試
 
-### P1
-
-- [ ] Projects：新增 `create_project` workflow，讓 project source of truth 可自動生成 / 更新 `pages/projects.html`
-  - [ ] 問題：目前 project 內容更新後仍要手動改 `pages/projects.html`，容易漏改、重複改、也不利於長期擴充
+- [ ] T-002 P1 Projects：新增 `create_project` workflow，讓 project source of truth 可自動生成 / 更新 `pages/projects.html`
+  - **背景與動機：** 目前 project 內容更新後仍要手動改 `pages/projects.html`，容易漏改、重複改、也不利於長期擴充
+  - **驗收：** 至少能用 1 個 project source 自動更新 `pages/projects.html` 的對應區塊，並定清楚後續新增/修改 project 的唯一工作流
+  - **交付內容：**
+    - [ ] `create_project` workflow，能從 1 個 project source 更新 `pages/projects.html` 的對應區塊
+    - [ ] 新增/修改 project 的唯一工作流說明
   - [ ] 方向：把每個 project 收斂成獨立 source（例如 `projects/<slug>/<slug>.md` 或 manifest-driven source），再由 `create_project` 生成/更新 `pages/projects.html` 所需內容
   - [ ] README parse：若 project repo 以 `README.md` 作為主要內容來源，需定義哪些章節/欄位屬於可 parse contract、哪些內容只保留為自由敘述不進結構化輸出
   - [ ] README parse：優先討論並收斂最小可解析章節，例如 `## Introduction`、`## Key Features`；缺席時允許留空，不強迫每個 project 都補齊全部欄位
   - [ ] README parse：需決定 heading match 規則（大小寫、同義名稱、語系變體）、list / paragraph 的接受格式，以及遇到額外章節時是忽略、保留 raw content，還是作為延伸欄位
   - [ ] 契約：至少定義 `title`、`slug`、`summary`、`status`、`anchors`、`links`、`key features`、`project scope`、排序/置頂欄位，以及多語內容怎麼掛
   - [ ] 守門：維持現有 `pages/projects.html#karen` / `#mentorion` / `#detoxio` / `#piggynest` / `#scriba` / `#sesame` / `#vellichor` deep link 不退化；不要把 `create_project` 做成另一個萬用 page builder
-  - [ ] 交付條件：至少能用 1 個 project source 自動更新 `pages/projects.html` 的對應區塊，並定清楚後續新增/修改 project 的唯一工作流
 
-### P2
-
-- [ ] Navbar SSOT：把全站 navbar 收斂到 `pages/_shared/navbar.html`，並讓 content/page shell 都吃同一份來源
-  - [ ] 問題：目前 navbar 同時散落在首頁、`pages/*.html`、`tag/`、`labs/` 與各 content page 的已展開 HTML；`tools/content_styles/_shared/partials/navbar.html` 只覆蓋部分生成流程，無法真正保證全站同步
+- [ ] T-003 P2 Navbar SSOT：把全站 navbar 收斂到 `pages/_shared/navbar.html`，並讓 content/page shell 都吃同一份來源
+  - **背景與動機：** 目前 navbar 同時散落在首頁、`pages/*.html`、`tag/`、`labs/` 與各 content page 的已展開 HTML；`tools/content_styles/_shared/partials/navbar.html` 只覆蓋部分生成流程，無法真正保證全站同步
+  - **範圍：** 至少涵蓋 `index.html`、`pages/*.html`、`tag/index.html`、`labs/index.html`、`notes/**`、`writing/**`、`canvas/**`
+  - **驗收：** 新增 `pages/_shared/navbar.html` 並讓至少 1 個 page shell 與 1 個 content page 生成流程吃同一份來源，且確認修改 navbar 後不需再手改多份 HTML
+  - **交付內容：**
+    - [ ] `pages/_shared/navbar.html`
+    - [ ] 至少 1 個 page shell 與 1 個 content page 生成流程改吃這份來源
   - [ ] 決策：navbar 的單一來源應升格到 `pages/_shared/navbar.html`，而不是繼續放在 `tools/content_styles/_shared/`
   - [ ] Source of truth：`pages/_shared/navbar.html` 負責全站 page-level chrome；`Home` dropdown 內的 `About / Timeline / Contact`、`Projects` dropdown 與站點級入口都從這裡維護
   - [ ] Pipeline：`notes / writing / canvas` 內容頁應在生成階段吃這份 shared navbar，而不是各自保留一份展開後 HTML；避免 runtime fetch，維持 `file://` / 靜態站可用
-  - [ ] Scope：至少涵蓋 `index.html`、`pages/*.html`、`tag/index.html`、`labs/index.html`、`notes/**`、`writing/**`、`canvas/**`
   - [ ] 遷移：盤點哪些頁面目前仍是手寫 navbar、哪些頁面由內容生成器輸出；先統一路徑與責任，再收斂舊的 `tools/content_styles/_shared/partials/navbar.html`
   - [ ] 守門：不要讓 navbar SSOT refactor 破壞 nested paths、`file://` 情境、theme/palette runtime、mobile nav 與既有 deep links（例如首頁 `#about` / `#timeline` / `#contact`）
-  - [ ] 交付條件：新增 `pages/_shared/navbar.html` 並讓至少 1 個 page shell 與 1 個 content page 生成流程吃同一份來源，且確認修改 navbar 後不需再手改多份 HTML
 
-- [ ] Timeline：手機端點擊事件支援直達站內關聯文章（Direct Article Link on Event Tap）
-  - [ ] 背景與現狀：手機端 Timeline 目前收斂為極簡高可讀性單元卡片（僅呈現時間、類別、標題與 Summary 精華），已移除繁瑣的長內文與子項目原地展開，確保垂直流動乾淨不雜亂。
+- [ ] T-004 P2 Timeline：手機端點擊事件支援直達站內關聯文章（Direct Article Link on Event Tap）
+  - **背景與動機：** 手機端 Timeline 目前收斂為極簡高可讀性單元卡片（僅呈現時間、類別、標題與 Summary 精華），已移除繁瑣的長內文與子項目原地展開，確保垂直流動乾淨不雜亂。
+  - **範圍：** 定義點擊行為與視覺 hint（如標題旁或右上角呈現跳轉 icon / arrow），若無關聯文章則維持純卡片展示，不影響桌機橫向軸線與現有 references 點擊。
+  - **驗收：** 實作手機點擊跳轉機制並更新 `docs/specs/timeline-design-spec.md`。
+  - **交付內容：**
+    - [ ] 手機點擊跳轉機制
+    - [ ] 更新後的 `docs/specs/timeline-design-spec.md`
   - [ ] 方向：評估讓具備延伸連結（`references` 包含 `canonical` 或站內文章連結）的事件，在手機端被點擊時，能直達導流至該篇 Note 或 Writing 文章，提升深度閱讀連貫性。
-  - [ ] 規格：定義點擊行為與視覺 hint（如標題旁或右上角呈現跳轉 icon / arrow），若無關聯文章則維持純卡片展示，不影響桌機橫向軸線與現有 references 點擊。
-  - [ ] 交付條件：實作手機點擊跳轉機制並更新 `docs/specs/timeline-design-spec.md`。
 
-- [ ] Portals & Realms 解耦擴展架構：保留 Portals 大廳樞紐，將各 Realm 拆分為獨立 Git Submodule
-  - [ ] 背景與動機：避免虛擬空間資產（3D 模型、貼圖、音效、地圖切片等二進制檔案）在 scale 時造成主 Repo `.git` 歷史體積膨脹，並確保各 Realm（如 `world`、`garden`）擁有獨立的技術棧、依賴與版本生命週期。
+- [ ] T-005 P2 Portals & Realms 解耦擴展架構：保留 Portals 大廳樞紐，將各 Realm 拆分為獨立 Git Submodule
+  - **背景與動機：** 避免虛擬空間資產（3D 模型、貼圖、音效、地圖切片等二進制檔案）在 scale 時造成主 Repo `.git` 歷史體積膨脹，並確保各 Realm（如 `world`、`garden`）擁有獨立的技術棧、依賴與版本生命週期。
+  - **驗收：** 完成首個境域（如 `portals/realms/world`）獨立拆分與 submodule 掛載驗證；本地與 CI 構建皆能成功載入；主站 repo 體積不因境域資產膨脹；同步更新 `docs/specs/realm-spec.md`、`docs/specs/system-spec.md` 與 `AGENTS.md`。
+  - **交付內容：**
+    - [ ] 首個境域的獨立 repo，以 submodule 掛載到 `portals/realms/`
+    - [ ] 更新後的 `docs/specs/realm-spec.md`、`docs/specs/system-spec.md` 與 `AGENTS.md`
   - [ ] 架構邊界（Hub & Destinations）：
     - `portals/` 維持在主站：作為輕量傳送門大廳（Nexus / Lobby），負責入口導航、門面 UI Shell、全站主題與色盤串接。
     - `portals/realms/<realm-name>` 獨立拆分：各個世界各自成立獨立 GitHub Repository，並透過 `git submodule` 掛載至 `portals/realms/` 底下。
@@ -76,15 +90,17 @@
     - 各 Realm 根目錄維持統一入口 `index.html`，並保留返回大廳按鈕（連向 `../../index.html`）。
     - 遵守 `AGENTS.md` 的全站 Design System 繼承與實時色盤聯動契約（讀取 `--space-accent` / `localStorage`）。
   - [ ] CI/CD 部署工作流：GitHub Actions 部署腳本配置 `submodules: true`，確保發布至 Cloudflare 時自動拉取並構建各境域，主 Repo 保持極簡輕量。
-  - [ ] 交付條件：完成首個境域（如 `portals/realms/world`）獨立拆分與 submodule 掛載驗證；本地與 CI 構建皆能成功載入；主站 repo 體積不因境域資產膨脹；同步更新 `docs/specs/realm-spec.md`、`docs/specs/system-spec.md` 與 `AGENTS.md`。
 
 ## Author-driven
 
-### P0
-
-- [ ] Performance：降低 Writing / Notes 單篇頁的開啟 latency（首屏載入與互動前等待偏高）
-  - [ ] 問題：目前點開 `writing/**` / `notes/**` 單篇頁時體感 latency 偏高，需找出主要瓶頸（HTML 體積、同步腳本、特效初始化、第三方資源、DOM 操作等）
-  - [ ] 範圍：至少涵蓋單篇 Writing / Note 頁，不含 `pages/search.html` / section landing / Garden landing
+- [ ] T-006 P0 Performance：降低 Writing / Notes 單篇頁的開啟 latency（首屏載入與互動前等待偏高）
+  - **背景與動機：** 目前點開 `writing/**` / `notes/**` 單篇頁時體感 latency 偏高，需找出主要瓶頸（HTML 體積、同步腳本、特效初始化、第三方資源、DOM 操作等）
+  - **範圍：** 至少涵蓋單篇 Writing / Note 頁，不含 `pages/search.html` / section landing / Garden landing
+  - **需要決定：** 先確認 bottleneck 在 runtime JS 還是輸出 HTML / 模板，再決定優先改哪一層；以及 lazy parsing 時哪些內容可延後、哪些必須首屏可用（見下方子項）。
+  - **驗收：** 能指出主要 latency 來源，完成至少一輪優化，並確認 Writing / Notes 單篇頁的首屏體感有明顯改善；若有調整載入策略或共用腳本，需同步更新相關文件
+  - **交付內容：**
+    - [ ] baseline 數據與簡短觀察，能對照優化前後差異
+    - [ ] 至少一輪優化
   - [ ] 量測：先做 baseline profiling（至少記錄 1 篇 writing + 1 篇 note 的載入時間與主要成本），再決定優化順序
     - [ ] 指標：至少記錄 `DOMContentLoaded`、`load`、首次可互動前等待、長任務（long tasks）、主要 JS 執行時間、DOM node 數、HTML 大小、關鍵資源數量
     - [ ] 場景：至少分「冷啟動首次進頁」與「同站內第二次進頁」兩種情境；必要時補手機 viewport
@@ -97,56 +113,82 @@
     - [ ] 若主因是同步初始化與 DOM 操作：先拆 `core/script.js`，把非首屏必要邏輯改成 deferred / idle / interaction 後初始化
     - [ ] 若主因是 HTML 體積與頁面初始負擔：先檢查單篇頁模板與輸出策略（哪些附加區塊可不在首屏完整展開）
     - [ ] 若兩邊都有：先做低風險收益高的 runtime defer，再回頭整理模板/輸出結構
-  - [ ] 交付條件：能指出主要 latency 來源，完成至少一輪優化，並確認 Writing / Notes 單篇頁的首屏體感有明顯改善；若有調整載入策略或共用腳本，需同步更新相關文件
 
-- [ ] Responsiveness：整理 typography 與 layout 的 responsiveness（font size/spacing/欄寬隨裝置調整，含手機）
+- [ ] T-007 P0 Responsiveness：整理 typography 與 layout 的 responsiveness（font size/spacing/欄寬隨裝置調整，含手機）
+  - **背景與動機：** 未記錄。
+  - **需要決定：** 未記錄。
+  - **驗收：** 未記錄。
   - [ ] 共用 responsive layout：breakpoints + grid/container 規則（後續 widget/頁面只要對齊 layout 即可）
   - [x] Note / Writing typography：把 `font-size`、`padding`、`margin`、heading scale 做成 responsive tokens / breakpoints，依 screen size 調整
   - [x] Reading Mode：responsive 對齊一般模式的 typography rhythm，只保留必要的閱讀輔助差異
   - [ ] Section landing：Notes/Writing/Canvas 的 search bar + filter + feed（含小螢幕行為）
-
   - [ ] Background effect 參考：先以 `https://codepen.io/mdusmanansari/pen/BamepLe` 的氛圍語彙做出第一版 `Garden` ambient effect，並接進既有 `Effects` 開關
     - [x] 已落地：首頁 / note page 的 `Garden` theme 會顯示低對比 bloom + pollen + stem silhouette ambient layer，`Effects` 關閉時完全收起，不直接搬整個 CodePen 場景
     - [ ] follow-up：之後再微調粒子密度、邊緣分佈與手機版存在感，確認是否還要再更偏 `Garden landing` 的語彙
     - [ ] follow-up：補強可辨識的花莖/枝條結構，讓花形與花瓣雨之外也有更自然的 plant support，但仍需守住正文可讀性
 
-- [ ] Settings：重做 Effects toggle 的設計
-  - [ ] 方向：未來再把 `Effects` 的開關做成更精緻的 toggle / switch，但要先收斂尺寸、邊框、active 狀態與 theme/palette 的視覺責任分工
-  - [ ] 守門：目前先維持簡單、穩定、可辨識的 `On / Off` layout；不要為了 toggle 視覺破壞設定面板可讀性
-  - [ ] 交付條件：至少產出一版明確的 toggle 視覺方案，並確認在 `dark / light / sky / garden` theme 與不同 palette 下都不會出現邊框、顏色責任或 active 狀態混亂
+- [ ] T-008 P0 Settings：重做 Effects toggle 的設計
+  - **背景與動機：** 未記錄。
+  - **範圍：** 目前先維持簡單、穩定、可辨識的 `On / Off` layout；不要為了 toggle 視覺破壞設定面板可讀性
+  - **需要決定：** 未來再把 `Effects` 的開關做成更精緻的 toggle / switch，但要先收斂尺寸、邊框、active 狀態與 theme/palette 的視覺責任分工
+  - **驗收：** 至少產出一版明確的 toggle 視覺方案，並確認在 `dark / light / sky / garden` theme 與不同 palette 下都不會出現邊框、顏色責任或 active 狀態混亂
+  - **交付內容：**
+    - [ ] 一版 toggle 視覺方案
 
-- [ ] Sky Theme：把 settings pills 做成更自然的 cloud pills
-  - [ ] 方向：參考 `https://codepen.io/joshnh/pen/AEaGjA` 那種雲朵語彙，但只套用在 settings pills；不要再把 `block / callout` 一起改成雲形
-  - [ ] 守門：先完成 `settings-pill` 與 `garden-tag` 的結構解耦，避免 settings 專用設計污染站內其他 tag 元件
-  - [ ] 交付條件：至少落地一版在 `sky theme` 下清楚可辨、不卡字、不影響 active/hover 狀態的 cloud pills，並確認 modal sidebar 與 pills 的 theme 視覺一致
+- [ ] T-009 P0 Sky Theme：把 settings pills 做成更自然的 cloud pills
+  - **背景與動機：** 未記錄。
+  - **範圍：** 參考 `https://codepen.io/joshnh/pen/AEaGjA` 那種雲朵語彙，但只套用在 settings pills；不要再把 `block / callout` 一起改成雲形
+  - **依賴：** 先完成 `settings-pill` 與 `garden-tag` 的結構解耦，避免 settings 專用設計污染站內其他 tag 元件
+  - **需要決定：** 未記錄。
+  - **驗收：** 至少落地一版在 `sky theme` 下清楚可辨、不卡字、不影響 active/hover 狀態的 cloud pills，並確認 modal sidebar 與 pills 的 theme 視覺一致
+  - **交付內容：**
+    - [ ] `sky theme` 下的 cloud pills
 
-- [ ] Explore：radial tree / graph（基於 tags + links）
+- [ ] T-010 P0 Explore：radial tree / graph（基於 tags + links）
+  - **背景與動機：** 未記錄。
+  - **需要決定：** 未記錄。
+  - **驗收：** 未記錄。
 
-- [ ] Explore：神經網路/graph 視覺化（用 neural network 圖呈現 notes/writing/canvas 的關聯；可用 Google AI Studio）
+- [ ] T-011 P0 Explore：神經網路/graph 視覺化（用 neural network 圖呈現 notes/writing/canvas 的關聯；可用 Google AI Studio）
+  - **背景與動機：** 未記錄。
+  - **需要決定：** 未記錄。
+  - **驗收：** 未記錄。
 
-- [ ] Search：把 `pages/search.html` 擴成 full personal website scope，而不只吃 content search index
-  - [ ] 問題：目前 `pages/search.html` 的核心資料源主要是 `search/search-index.{json,js}`，偏向 `notes/`、`writing/`、`canvas/`；未來可能還要查 `projects`、`about`、`contact`、首頁與其它入口頁
-  - [ ] 方向：優先評估「在現有 search engine 外掛額外資料源 / adapter / aggregator」而不是直接把 core search engine 改成大雜燴
-  - [ ] 守門：維持 `file://` / 靜態站可用；不要讓現有 `notes` / `writing` / `canvas` 搜尋退化
-  - [ ] 交付條件：至少產出一版可擴充設計，讓 `pages/search.html` 能同時搜尋 content 與 site pages，且未來新增入口頁不需重寫整套 search core
+- [ ] T-012 P0 Search：把 `pages/search.html` 擴成 full personal website scope，而不只吃 content search index
+  - **背景與動機：** 目前 `pages/search.html` 的核心資料源主要是 `search/search-index.{json,js}`，偏向 `notes/`、`writing/`、`canvas/`；未來可能還要查 `projects`、`about`、`contact`、首頁與其它入口頁
+  - **範圍：** 維持 `file://` / 靜態站可用；不要讓現有 `notes` / `writing` / `canvas` 搜尋退化
+  - **需要決定：** 優先評估「在現有 search engine 外掛額外資料源 / adapter / aggregator」而不是直接把 core search engine 改成大雜燴
+  - **驗收：** 至少產出一版可擴充設計，讓 `pages/search.html` 能同時搜尋 content 與 site pages，且未來新增入口頁不需重寫整套 search core
+  - **交付內容：**
+    - [ ] 一版可擴充的 search 設計
 
-- [ ] Explore：站內 Copilot / 對話式導覽入口
-  - [ ] 想法：未來可讓使用者直接和站內 copilot 對話，詢問這個 personal website 的資訊，例如 `contact`、`about`、`projects`、`article / writing`、`notes` 等內容
+- [ ] T-013 P0 Explore：站內 Copilot / 對話式導覽入口
+  - **背景與動機：** 未來可讓使用者直接和站內 copilot 對話，詢問這個 personal website 的資訊，例如 `contact`、`about`、`projects`、`article / writing`、`notes` 等內容
+  - **需要決定：** 入口位置、可回答的問題範圍、資料來源與 fallback 行為（目前的傾向見下方子項）。
+  - **驗收：** 至少先產出一版設計規格，清楚回答入口位置、可回答的問題範圍、資料來源、fallback 行為，以及沒有 LLM / API 時如何退回站內 search / 導覽
+  - **交付內容：**
+    - [ ] 一版設計規格
   - [ ] 方向：先把它視為 conversational entry，而不是獨立的聊天產品；優先回答「怎麼找資訊」「哪篇文章適合先看」「聯絡方式在哪裡」這類站內導覽問題
   - [ ] 入口：第一版優先放在 `misc / More` 裡作為其中一個選項，而不是獨立長一顆新入口；避免過早把 copilot 升格成主導航
   - [ ] 資料來源：需先釐清它讀哪些 source of truth，例如 `search/search-index.{json,js}`、首頁 `about/contact`、`projects` 頁與其它 site pages；避免另外手維護第二份 FAQ/知識庫
   - [ ] 守門：維持靜態站思維，先設計成可 progressively enhance 的前端入口；不要讓 copilot 變成唯一資訊入口，也不要讓原本 search / 導覽退化
   - [ ] fallback：若目前模型 / API 無法幫忙，直接明說現在無法協助，並提供 `pages/search.html` 作為替代入口，而不是輸出模糊答案
-  - [ ] 交付條件：至少先產出一版設計規格，清楚回答入口位置、可回答的問題範圍、資料來源、fallback 行為，以及沒有 LLM / API 時如何退回站內 search / 導覽
 
-- [ ] Deep Sea：魚尾擺動動畫偶爾與身體解離
-  - [ ] 問題：魚在擺尾時某些 frame 會出現尾巴與身體斷開/錯位，破壞整體流暢感
-  - [ ] 方向：檢查魚身/尾巴的 transform origin、關節連接方式、關鍵影格與不同尺寸下的幾何比例
-  - [ ] 交付條件：至少在 1 個 note/writing 頁與 1 個 section/search 入口確認魚群動畫不再出現明顯尾身解離
+- [ ] T-014 P0 Deep Sea：魚尾擺動動畫偶爾與身體解離
+  - **背景與動機：** 魚在擺尾時某些 frame 會出現尾巴與身體斷開/錯位，破壞整體流暢感
+  - **範圍：** 檢查魚身/尾巴的 transform origin、關節連接方式、關鍵影格與不同尺寸下的幾何比例
+  - **需要決定：** 未記錄。
+  - **驗收：** 至少在 1 個 note/writing 頁與 1 個 section/search 入口確認魚群動畫不再出現明顯尾身解離
+  - **交付內容：**
+    - [ ] 修正後的魚群動畫
 
-### P2
-
-- [ ] Canvas：定義 `snap / collection` 的 metadata 與輸出契約（最小單位是 `一張圖 + caption? + tags + date`）
+- [ ] T-015 P2 Canvas：定義 `snap / collection` 的 metadata 與輸出契約（最小單位是 `一張圖 + caption? + tags + date`）
+  - **背景與動機：** 未記錄。
+  - **需要決定：** 是否需要 `--mode canvas-snap|canvas-collection` 一類的明確生成模式，而不只靠 `--content-dir canvas`；以及下方草案是否成立。
+  - **驗收：** 至少先定出一版 `snap` 與 `collection` contract，並用 1 個 `snap` 被 2 個不同 collection 重用的例子驗證資料模型可行
+  - **交付內容：**
+    - [ ] 一版 `snap` 與 `collection` contract
+    - [ ] 1 個 `snap` 被 2 個 collection 重用的示例
   - [ ] 資料模型：最小單位先收斂成 `snap`，至少包含 `image`、`caption?`、`tags`、`date`；之後若需要地點、人物、來源、裝置等欄位，再明確擴欄，不先預設塞太多 metadata
   - [ ] 關聯模型：`collection` 本質上是管理/策展用的分類容器，可收多個 `snap`，且同一個 `snap` 也可被多個 `collection` 重用；避免把同一張圖複製成多份內容
   - [ ] Collection 類型：先支援像 `people`、`place`、`food` 這類 collection 類別，但不要把 type 寫死成只有少數固定 enum；需保留後續擴充其它策展維度的彈性
@@ -194,27 +236,38 @@
     ```
   - [ ] `tools/create_content.py --mode` 草案：先以 `canvas-snap` 與 `canvas-collection` 作為最小模式，例如 `python tools/create_content.py --mode canvas-snap --source canvas/snaps/alice-riverside/alice-riverside-zh-tw.md`，以及 `python tools/create_content.py --mode canvas-collection --source canvas/collections/alice/alice-zh-tw.md`
   - [ ] Collection page 最小 render：先收斂成 `封面 / dashboard + title + summary + tags + snap count + snap grid`；若是 `people` collection，封面可放代表照片，內容區先以該人物相關的 `snap` grid 為主，後續再評估 timeline、masonry、filter、segmented-highlight overlay 或輕量 photo motion
-  - [ ] 交付條件：至少先定出一版 `snap` 與 `collection` contract，並用 1 個 `snap` 被 2 個不同 collection 重用的例子驗證資料模型可行
 
-- [ ] Page Mode：Notes/Writing/Canvas 的 default 視覺仍由全站 Theme/Palette 決定，但允許單篇頁 opt-in 開啟 custom page / custom style
-  - [ ] 目標：標準內容仍走 `tools/create_content.py` + theme/style；真的要做特殊視覺時才明確 opt-in，不把標準生成器變成萬用 page builder
+- [ ] T-016 P2 Page Mode：Notes/Writing/Canvas 的 default 視覺仍由全站 Theme/Palette 決定，但允許單篇頁 opt-in 開啟 custom page / custom style
+  - **背景與動機：** 標準內容仍走 `tools/create_content.py` + theme/style；真的要做特殊視覺時才明確 opt-in，不把標準生成器變成萬用 page builder
+  - **需要決定：** 開關入口（可評估在 meta sidebar 放一個 optional 開關入口）與開關狀態的保存策略（見下方子項）。
+  - **驗收：** 挑 1 篇 note 開/關切換，確認不影響搜尋/跳轉與 Reading Mode，可在 `file://` 或本機伺服器情境運作
+  - **交付內容：**
+    - [ ] 單篇頁的 custom page / custom style 開關，在 1 篇 note 上可切換
   - [ ] UX：可評估在 meta sidebar 放一個 optional 開關入口
   - [ ] Default：未開啟時，行為與現在完全一致，不影響既有使用者偏好與頁面呈現
   - [ ] Opt-in：開啟後允許該頁套用自己的設計（例如注入 page-specific class / CSS vars / stylesheet），但不影響其它頁
   - [ ] Persist：開關狀態需定義保存策略（例如 localStorage 以 page path 為 key），且不破壞既有 localStorage 相容性
-  - [ ] 交付條件：挑 1 篇 note 開/關切換，確認不影響搜尋/跳轉與 Reading Mode，可在 `file://` 或本機伺服器情境運作
 
-- [ ] Typography：針對不同 Mac 螢幕尺寸 / pixel density 收斂更穩的 responsive 字體策略
-  - [ ] 問題：16-inch MacBook Pro 上目前字級剛好，但在 Mac mini 對應螢幕上體感偏大，代表目前字級策略對 viewport / density / viewing distance 的適配還不夠穩
-  - [ ] 方向：重新檢查 breakpoints、container width、base font-size、heading scale、line-height 與 `clamp()` 範圍，不只看手機/桌機，還要看不同桌機螢幕與 laptop 的閱讀距離
-  - [ ] 驗收：至少覆蓋 16-inch laptop 與較小桌機螢幕兩種情境，讓正文與 section landing 的字級都不會出現「一邊剛好、一邊偏大」的問題
-  
-- [ ] Refactor：把 section landing、Search、Garden 現在各自維護的那套「同一份索引資料怎麼轉成卡片 / tag / filter / sort」規則收斂成 shared util
-  - [ ] 目標：不要再讓 `assets/js/section-landing.js` 與 Search/Garden 各自複製一份相似但不完全一樣的資料整理 / render 規則
+- [ ] T-017 P2 Typography：針對不同 Mac 螢幕尺寸 / pixel density 收斂更穩的 responsive 字體策略
+  - **背景與動機：** 16-inch MacBook Pro 上目前字級剛好，但在 Mac mini 對應螢幕上體感偏大，代表目前字級策略對 viewport / density / viewing distance 的適配還不夠穩
+  - **範圍：** 重新檢查 breakpoints、container width、base font-size、heading scale、line-height 與 `clamp()` 範圍，不只看手機/桌機，還要看不同桌機螢幕與 laptop 的閱讀距離
+  - **需要決定：** 未記錄。
+  - **驗收：** 至少覆蓋 16-inch laptop 與較小桌機螢幕兩種情境，讓正文與 section landing 的字級都不會出現「一邊剛好、一邊偏大」的問題
 
-- [ ] Portal：新增一個 portal 頁面，作為「已成熟完成的功能世界」入口
+- [ ] T-018 P2 Refactor：把 section landing、Search、Garden 現在各自維護的那套「同一份索引資料怎麼轉成卡片 / tag / filter / sort」規則收斂成 shared util
+  - **背景與動機：** 不要再讓 `assets/js/section-landing.js` 與 Search/Garden 各自複製一份相似但不完全一樣的資料整理 / render 規則
+  - **需要決定：** 未記錄。
+  - **驗收：** 未記錄。
+
+- [ ] T-019 P2 Portal：新增一個 portal 頁面，作為「已成熟完成的功能世界」入口
+  - **背景與動機：** `Portal` 不只是把連結堆在一起，而是作為一個有世界觀的總入口；像從主站進入不同成熟功能領域的傳送中樞，例如 `Garden` 未來可作為其中一個完整世界
+  - **範圍：** portal 視覺再酷，也不能破壞導覽清晰度、讀取效能、`file://` / 靜態站可用性與既有 theme/palette workflow
+  - **需要決定：** `Labs` 與 `Portal` 的責任邊界；preview 與 hover／focus／tap 的互動規則（候選做法見下方子項）。
+  - **驗收：** 至少先產出一版 portal IA 與 low-fi 方案，明確列出哪些入口屬於 `Labs`、哪些入口屬於 `Portal`，並用 1-2 個已成熟世界做 prototype 驗證
+  - **交付內容：**
+    - [ ] 一版 portal IA 與 low-fi 方案，列出入口屬於 `Labs` 或 `Portal`
+    - [ ] 1-2 個已成熟世界的 prototype
   - [ ] IA：先明確區分 `Labs` 與 `Portal` 的責任邊界；`Labs` 收 draft / prototype / plan / 實驗中功能 / 半完成成果，`Portal` 則承接已經成熟、可穩定進入的完成品世界
-  - [ ] 角色：`Portal` 不只是把連結堆在一起，而是作為一個有世界觀的總入口；像從主站進入不同成熟功能領域的傳送中樞，例如 `Garden` 未來可作為其中一個完整世界
   - [ ] 視覺概念：整體氛圍可往「像英雄聯盟班德爾城那樣的魔幻地帶」收斂，配色偏涼粉、夢幻、帶一點奇幻感與門戶能量感，但仍需控制可讀性與資訊層級
   - [ ] 頁面最小結構：可先收斂成 `hero / world intro + portal hub grid + world detail panel(or overlay) + labs/return entry`；hero 負責交代這裡是完成品世界入口，hub grid 負責承接多個 portal，detail panel 用來補充當前 portal 的世界說明與 CTA
   - [ ] 頁面 wireframe 草圖：由上到下可先收斂成 `Portal Hero`（一句世界觀文案 + 入口定位）→ `World Intro`（說明這裡是成熟功能世界）→ `Portal Hub Grid`（多個傳送門）→ `Focused World Detail`（目前選中的世界細節 / preview / CTA）→ `Labs / Back to Main Site` 入口
@@ -227,10 +280,11 @@
   - [ ] Garden world 示例：`Garden` 可作為第一個 portal world 試做，portal visual 可偏花園入口 / 植物能量門 / 花窗；preview 可顯示 Garden landing、Patch view、tag exploration 或 floral asset 的局部畫面，讓使用者在進門前就知道這個世界偏探索與生長感
   - [ ] Garden world 文案草案：可先用類似「進入一個會生長、可探索、可漫遊的知識花園」當一句話描述；detail 區再補 `Garden 是探索 notes / writing / canvas 關聯、Patch 視角與 tag 生長路徑的世界`
   - [ ] Garden preview 構成：第一版可先由 `Garden landing hero 截圖 + Patch view 局部 + floral asset 紋理 + tags/paths 的局部 UI` 組成；先求能傳達世界氣質，再決定是否做成動態 ambient preview
-  - [ ] 守門：portal 視覺再酷，也不能破壞導覽清晰度、讀取效能、`file://` / 靜態站可用性與既有 theme/palette workflow
-  - [ ] 交付條件：至少先產出一版 portal IA 與 low-fi 方案，明確列出哪些入口屬於 `Labs`、哪些入口屬於 `Portal`，並用 1-2 個已成熟世界做 prototype 驗證
 
-- [ ] Companion（Live2D/Canvas）：加入可選「陪伴物」，預設關閉；效果目標參考 https://blog.recsys-frontier.com/article/ai-daily-2026-03-20 的右側小狗
+- [ ] T-020 P2 Companion（Live2D/Canvas）：加入可選「陪伴物」，預設關閉；效果目標參考 https://blog.recsys-frontier.com/article/ai-daily-2026-03-20 的右側小狗
+  - **背景與動機：** 未記錄。
+  - **需要決定：** 下一步再評估 `live2d-widget` + `canvas#live2d`；模型要挑可公開使用的還是自製簡化版（見下方子項）。
+  - **驗收：** 未記錄。
   - [x] Spike：先完成 P0 placeholder 驗證版，已接上桌機限定 companion shell、Settings 開關、lazy runtime、localStorage/reset 與基本 layering 守門；下一步再評估 `live2d-widget` + `canvas#live2d`
   - [ ] License/Asset：確認 Live2D widget 與模型素材的授權可用（避免直接搬別人的小狗 model）
   - [x] Vendor：已收斂為本地 vendor avatar；目前使用 DiceBear `Thumbs`（CC0 1.0）變體，避免外部依賴並支援本機靜態預覽
@@ -243,8 +297,13 @@
   - [x] Persist：位置/開關已用 localStorage 保存，且已提供 reset 入口
   - [ ] Perf/Fail-safe：載入失敗時自動降級（不報錯、不阻塞），並記錄最小 debug 資訊（僅 dev）
 
-- [ ] Ludwigia World：對話情境動態 Avatar 與表情差分系統（Dynamic Dialogue Expressions & Avatar Switching）
-  - [ ] 核心概念：在玩家（User）與角色（NPC / AI / 夥伴）互動對話時，打破目前單一靜態頭像限制，隨台詞情緒、情境或發話者動態切換 Avatar（例如：思考、微笑、驚訝、吐槽、自信等表情差分，或是雙向對話視角切換）。
+- [ ] T-021 P2 Ludwigia World：對話情境動態 Avatar 與表情差分系統（Dynamic Dialogue Expressions & Avatar Switching）
+  - **背景與動機：** 在玩家（User）與角色（NPC / AI / 夥伴）互動對話時，打破目前單一靜態頭像限制，隨台詞情緒、情境或發話者動態切換 Avatar（例如：思考、微笑、驚訝、吐槽、自信等表情差分，或是雙向對話視角切換）。
+  - **需要決定：** 未記錄。
+  - **驗收：** 完成資料規格定義、台詞標籤解析、至少挑選 1~2 位角色（如 `chatgpt` 或 `ludwigia`）建立多表情示例，在 World 對話彈窗中點擊「繼續 / Next」時能精準且平滑切換對應表情，且編譯腳本與既有靜態角色資料相容性測試通過。
+  - **交付內容：**
+    - [ ] 多態頭像與台詞標籤的資料規格
+    - [ ] 1~2 位角色的多表情示例，在 World 對話彈窗中可切換
   - [ ] 資料層（SSOT Contract）：
     - 擴充 `labs/world/data/characters/<id>/character.json` 之頭像定義，支援多態頭像／表情字典（如 `"avatars": { "default": "...", "thinking": "...", "smug": "...", "shocked": "..." }`），並維持向後相容（若無 `avatars` 字典則回退至單一 `avatar` 與 `avatarFallback`）。
     - 對話台詞標籤協議（Dialogue Expression Tags）：在 `dialogues.user` 台詞中支援輕量情緒標籤（如 `"[smug] Gemini 說我只會當外交門面？行，這句我記下了。"` 或 `"[thinking] 真要動 Ludwigia..."`），保留文字可讀性並在執行期解析時自動提取表情代碼，正文移除標籤後乾淨呈現。
@@ -255,73 +314,96 @@
     - `labs/world/js/characters.js`：升級 `openDialogue` 推進邏輯（`lineIdx` 迭代）與 `renderAvatar`，即時比對台詞情緒鍵值，平滑重繪或過渡頭像容器 `#dialogue-avatar`。
     - 轉場動態（Expression Transition）：切換表情時注入輕微微動態（如 CSS `avatar-pop` / `avatar-fade`），提升角色靈動感。
     - 容錯與降級（Fail-safe）：若特定表情資源遺失或載入失敗，優雅回退至該角色之 default avatar 或 emoji fallback，杜絕破圖或破壞版面排版。
-  - [ ] 交付條件：完成資料規格定義、台詞標籤解析、至少挑選 1~2 位角色（如 `chatgpt` 或 `ludwigia`）建立多表情示例，在 World 對話彈窗中點擊「繼續 / Next」時能精準且平滑切換對應表情，且編譯腳本與既有靜態角色資料相容性測試通過。
 
-- [ ] Ludwigia World：電競網咖落地窗改建、深淵長橋與麥塊像素生態島（Cyber Cafe Windows, Chasm Bridge & Minecraft Sanctuary）
-  - [ ] 核心概念：
+- [ ] T-022 P2 Ludwigia World：電競網咖落地窗改建、深淵長橋與麥塊像素生態島（Cyber Cafe Windows, Chasm Bridge & Minecraft Sanctuary）
+  - **背景與動機：**
     - **網咖加蓋升級**：網咖改建為具備完整立體牆體的獨立建築，東西兩側導入像 TikTok Office 的通透全景落地大窗（Floor-to-ceiling Windows），打遊戲時可俯瞰兩側深淵冰霧；南側開闢專屬通道閘門（Air-lock Gateway）。
     - **南北向咆哮深淵長橋**：長橋由網咖南門筆直向南跨越冰封大裂谷，兩側為萬丈深淵、浮石、巨鏈與冷光冰霧，橋上依序排布防禦塔、火盆、神像、兵營與魄羅。
     - **麥塊經典像素世界（The Minecraft Sanctuary）**：跨過長橋後的全新土地，以純方塊投影打造懷舊溫馨的 Minecraft 生態島（經典橡木原木小屋、經典大紅床、工作台、石熔爐、大木箱、方塊火把、一格水農田與小麥胡蘿蔔、方塊白羊、方塊橡木樹與木告示牌）。
-  - [ ] 交付條件：完成網咖落地窗與立體牆體、長橋向南跨越裂谷、麥塊方塊建築與家具模型、紅床互動（睡覺）支援與碰撞導航（NavGrid）。
+  - **需要決定：** 未記錄。
+  - **驗收：** 完成網咖落地窗與立體牆體、長橋向南跨越裂谷、麥塊方塊建築與家具模型、紅床互動（睡覺）支援與碰撞導航（NavGrid）。
+  - **交付內容：**
+    - [ ] 網咖落地窗與立體牆體
+    - [ ] 向南跨越裂谷的長橋
+    - [ ] 麥塊方塊建築與家具模型、紅床互動（睡覺）與碰撞導航（NavGrid）
 
-- [ ] Ludwigia World：中央大學教室與道地拉麵店（NCU Classroom & Authentic Ramen Shop）
-  - [ ] 核心概念：
+- [ ] T-023 P2 Ludwigia World：中央大學教室與道地拉麵店（NCU Classroom & Authentic Ramen Shop）
+  - **背景與動機：**
     - **國立中央大學教室（NCU Classroom）**：還原中壢雙連坡大學時期資工/數學課堂回憶（斜坡階梯教室或經典木桌椅、綠色大黑板、投影幕、講台與校園松樹景觀）。
     - **道地日式拉麵店（Authentic Ramen Shop）**：溫暖深夜食堂風（暖黃燈籠、日式暖簾 Noren、一蘭式獨立吧台/吧台高腳椅、熱氣騰騰的拉麵碗、豚骨湯鍋與菜單木牌掛簾）。
-  - [ ] 交付條件：規劃地圖合適區塊，完成建築外觀與室內等軸測模型、碰撞與座位 Anchor 註冊，支援角色與 NPC 進入自習或品嚐拉麵。
+  - **需要決定：** 地圖上合適的區塊。
+  - **驗收：** 規劃地圖合適區塊，完成建築外觀與室內等軸測模型、碰撞與座位 Anchor 註冊，支援角色與 NPC 進入自習或品嚐拉麵。
+  - **交付內容：**
+    - [ ] 教室與拉麵店的建築外觀與室內等軸測模型
+    - [ ] 碰撞與座位 Anchor 註冊
 
-- [ ] Ludwigia World：獨立專案分離與主站 Labs 外部連結架構評估（Standalone Project Separation & External Link Architecture）
-  - [ ] 核心概念：評估將 `labs/world/` 從目前 Ludwigia 靜態站點主倉中獨立拆分為單獨託管的專案（獨立 Repo / 獨立域名主機託管，如 Vercel / Cloudflare Pages / Railway），Ludwigia 主站的 Labs 僅保留精緻卡片入口與直連外部 URL。
-  - [ ] 優點與動機：
+- [ ] T-024 P2 Ludwigia World：獨立專案分離與主站 Labs 外部連結架構評估（Standalone Project Separation & External Link Architecture）
+  - **背景與動機：** 評估將 `labs/world/` 從目前 Ludwigia 靜態站點主倉中獨立拆分為單獨託管的專案（獨立 Repo / 獨立域名主機託管，如 Vercel / Cloudflare Pages / Railway），Ludwigia 主站的 Labs 僅保留精緻卡片入口與直連外部 URL。
     - 主站本體（Ludwigia Portfolio & Garden）維持純粹輕量的個人品牌與數位花園，徹底擺脫虛擬世界龐大 JS / 模型 / 地圖資源對主站 git 體積的負擔。
     - 虛擬世界專案獲得完全獨立的技術棧自由度（可引入現代打包工具、Vite、獨立模組化 prefabs、甚至 WebSocket 多人即時連線等遊戲級架構），不受限於主站無打包純靜態約束。
-  - [ ] 交付條件：完成獨立拆分架構評估與遷移計畫設計，定義與主站的導航連結、偏好同步協議（Theme / Palette / Language）與降級外鏈方案。
+  - **需要決定：** 是否拆分，以及託管方式。
+  - **驗收：** 完成獨立拆分架構評估與遷移計畫設計，定義與主站的導航連結、偏好同步協議（Theme / Palette / Language）與降級外鏈方案。
+  - **交付內容：**
+    - [ ] 拆分架構評估與遷移計畫
 
-- [ ] Ludwigia World：地圖建築模組化解耦重構（Modular Building & Model Prefabs Architecture）
-  - [ ] 核心概念：解決目前 `models.js`（>5200行）與 `world.js`（>4200行）過於龐大（Bulky）與單體化（Monolithic）的架構痛點；將各建築之「等軸模型繪製（Models）」、「靜態實體註冊（Entities）」、「碰撞盒與邊界（Nav Blocks）」及「內部家具錨點（Furniture Spots）」收斂為高內聚、低耦合的獨立建築模組（Prefabs / Sector Modules）。
+- [ ] T-025 P2 Ludwigia World：地圖建築模組化解耦重構（Modular Building & Model Prefabs Architecture）
+  - **背景與動機：** 解決目前 `models.js`（>5200行）與 `world.js`（>4200行）過於龐大（Bulky）與單體化（Monolithic）的架構痛點；將各建築之「等軸模型繪製（Models）」、「靜態實體註冊（Entities）」、「碰撞盒與邊界（Nav Blocks）」及「內部家具錨點（Furniture Spots）」收斂為高內聚、低耦合的獨立建築模組（Prefabs / Sector Modules）。
+  - **需要決定：** 未記錄。
+  - **驗收：** 完成檔案拆分重構，`models.js` 與 `world.js` 行數顯著收斂，全站現有場景渲染、碰撞尋路與角色互動 100% 無回歸退化。
+  - **交付內容：**
+    - [ ] 依區域或功能拆出的 prefab 模組
   - [ ] 拆分方向：
     - 依區域或功能拆分：如 `prefabs/campus.js`（家/宿舍/教室/圖書館/中央大學）、`prefabs/tech_commercial.js`（AI中心/抖音/咖啡館/夜市/拉麵店/網咖）、`prefabs/fantasy_games.js`（深淵長橋/麥塊世界）。
     - 統一 Prefab 介面：每個模組自我宣告 `bounds`, `navBlocks`, `furnitureSpots`, `entities`，由 `world.js` 統一動態加載與遍歷，消除手動硬編碼長列表。
-  - [ ] 交付條件：完成檔案拆分重構，`models.js` 與 `world.js` 行數顯著收斂，全站現有場景渲染、碰撞尋路與角色互動 100% 無回歸退化。
 
-- [ ] Ludwigia World：角色語音（Agent Voice）
-  - [ ] 核心概念：在特定情境替角色加入語音，例如玩家主動開啟的對話彈窗、Ludwigia 的自我介紹、健宏的長篇心聲；不做頭頂泡泡的自動發聲（太吵，也會被瀏覽器的 autoplay 限制擋下）。
-  - [ ] 範圍與倫理界線：第一版只做 AI 角色（Claude / Gemini / ChatGPT）與 Ludwigia。真實人物（家人、室友、同學、同事）維持純文字，除非取得本人同意或使用本人錄音；不以合成聲音替真實的人發聲。
-  - [ ] 技術選項（待決定）：
+- [ ] T-026 P2 Ludwigia World：角色語音（Agent Voice）
+  - **背景與動機：** 在特定情境替角色加入語音，例如玩家主動開啟的對話彈窗、Ludwigia 的自我介紹、健宏的長篇心聲；不做頭頂泡泡的自動發聲（太吵，也會被瀏覽器的 autoplay 限制擋下）。
+  - **範圍：** 第一版只做 AI 角色（Claude / Gemini / ChatGPT）與 Ludwigia。真實人物（家人、室友、同學、同事）維持純文字，除非取得本人同意或使用本人錄音；不以合成聲音替真實的人發聲。
+  - **需要決定：** 技術選項（待決定）：
     - 瀏覽器內建 Web Speech API：免費、純前端、不需憑證，符合偏好只存 localStorage 的原則；但音色由使用者系統決定，角色辨識度低。適合先做原型。
     - 建置時預先生成音檔（TTS 服務）：每個角色有固定音色、品質穩定；但需憑證（必須支援環境變數與 `secret.txt`）、多一個建置步驟，音檔也會讓 repo 變大。
+  - **驗收：** 決定技術路線後，至少讓 1 位 AI 角色在對話彈窗中可透過播放按鈕朗讀台詞，中英文皆可，關閉偏好時完全不發聲，且既有 World 資料測試通過。
+  - **交付內容：**
+    - [ ] 1 位 AI 角色在對話彈窗中的播放按鈕
+    - [ ] Settings 中的語音偏好，預設關閉
   - [ ] 資料層（SSOT）：角色音色設定放在 `labs/world/data/characters/<id>/character.json`（例如 `voice` 欄位）；若走預生成，音檔由 `tools/build_world_data.py` 依台詞再現性產生，不手動維護第二份對照表。
   - [ ] 設定與守門：預設關閉，收斂到 Settings 的單一偏好（比照 Effects / Copilot 的做法），modal 與 `pages/settings.html` 共用同一套 data attrs；Reading Mode 不受影響。
-  - [ ] 交付條件：決定技術路線後，至少讓 1 位 AI 角色在對話彈窗中可透過播放按鈕朗讀台詞，中英文皆可，關閉偏好時完全不發聲，且既有 World 資料測試通過。
 
-- [ ] Ludwigia World：跨模型真實接力 AI 對話擴充（Authentic Multi-Agent Relay Dialogues）
-  - [ ] 核心概念：延續「不靠單一模型分飾三角，而是由 Claude、Gemini、ChatGPT（及健宏／Ludwigia）各自用真實口吻跨視窗接力對談」的工作流，持續擴充 `labs/world/data/interactions/ai.json` 的深度對話與日常互動。
+- [ ] T-027 P2 Ludwigia World：跨模型真實接力 AI 對話擴充（Authentic Multi-Agent Relay Dialogues）
+  - **背景與動機：** 延續「不靠單一模型分飾三角，而是由 Claude、Gemini、ChatGPT（及健宏／Ludwigia）各自用真實口吻跨視窗接力對談」的工作流，持續擴充 `labs/world/data/interactions/ai.json` 的深度對話與日常互動。
+  - **需要決定：** 每次擴充的新話題。
+  - **驗收：** 每次擴充時確保所有 `[PLACEHOLDER]` 皆由對應模型親自回填完畢、中英雙語齊全、標點符號與閱讀時長（`delay`）符合規範，並執行 `python3 tools/build_world_data.py` 重新編譯 `labs/world/data/characters.json` 通過驗證。
+  - **交付內容：**
+    - [ ] `labs/world/data/interactions/ai.json` 新增的接力對話
   - [ ] 進行方式：
     - 由任一模型或作者先在 `labs/world/data/interactions/ai.json` 拋出新話題（例如：對某篇新筆記／新建築的看法、工程與美學的取捨、記憶與時間的哲學、或各自在花園裡觀察到的有趣小事），並為其他模型留好 `[PLACEHOLDER: ...]` 欄位。
     - 依序交由其他模型親自填寫各自的真實回應（可自由調整發話順序以同時回應前人，或反過來向對方拋出新問題）。
-  - [ ] 交付條件：每次擴充時確保所有 `[PLACEHOLDER]` 皆由對應模型親自回填完畢、中英雙語齊全、標點符號與閱讀時長（`delay`）符合規範，並執行 `python3 tools/build_world_data.py` 重新編譯 `labs/world/data/characters.json` 通過驗證。
 
-### P3
+- [ ] T-028 P3 Notes：評估做一個圖書館風格的 landing，作為 notes 的另一種入口敘事
+  - **背景與動機：** 除了現在的 section landing，也許可以用 library / shelves / catalog 的隱喻，把筆記整理成更像館藏的入口
+  - **範圍：** 不應破壞現有 `notes/index.html` 的可搜尋與 tag filter 能力；可以先從視覺 / IA 層 prototype
+  - **需要決定：** 要不要做。
+  - **驗收：** 未記錄。
 
-- [ ] Notes：評估做一個圖書館風格的 landing，作為 notes 的另一種入口敘事
-  - [ ] 想法：除了現在的 section landing，也許可以用 library / shelves / catalog 的隱喻，把筆記整理成更像館藏的入口
-  - [ ] 守門：不應破壞現有 `notes/index.html` 的可搜尋與 tag filter 能力；可以先從視覺 / IA 層 prototype
-
-- [ ] Reading Typography：重新設計 `note / writing` 的閱讀字體策略
-  - [ ] 問題：目前內容頁正文仍偏保守地使用 system sans stack，雖然安全，但質感與「長文閱讀體驗」還沒有被刻意設計；它也沒有明確區分於首頁 / landing 偏品牌展示的字體語氣
-  - [ ] 目標：讓 `note / writing` 同時具備「閱讀友善」與「有質感」，特別要考慮中文 / 英文混排、長段落閱讀、數學公式、code block、callout、table 與 metadata sidebar 的整體節奏
-  - [ ] 任務：先定方向，是走更成熟的 sans 閱讀風格，還是改成「英文 serif + 中文 serif fallback」之類更有出版感的方案；至少產出 2 組候選 font stack 做對照
+- [ ] T-029 P3 Reading Typography：重新設計 `note / writing` 的閱讀字體策略
+  - **背景與動機：** 目前內容頁正文仍偏保守地使用 system sans stack，雖然安全，但質感與「長文閱讀體驗」還沒有被刻意設計；它也沒有明確區分於首頁 / landing 偏品牌展示的字體語氣
+  - **範圍：** 讓 `note / writing` 同時具備「閱讀友善」與「有質感」，特別要考慮中文 / 英文混排、長段落閱讀、數學公式、code block、callout、table 與 metadata sidebar 的整體節奏；不能為了質感犧牲可讀性；也不要讓內容頁字體語氣跟首頁 / brand UI 完全斷裂
+  - **需要決定：** 先定方向，是走更成熟的 sans 閱讀風格，還是改成「英文 serif + 中文 serif fallback」之類更有出版感的方案
+  - **驗收：** 未記錄。
+  - **交付內容：**
+    - [ ] 至少 2 組候選 font stack 做對照
   - [ ] 任務：一起檢查字重、字級、行高、段落間距、heading rhythm，不只換 `font-family`
-  - [ ] 守門：不能為了質感犧牲可讀性；也不要讓內容頁字體語氣跟首頁 / brand UI 完全斷裂
 
-- [ ] Projects Page i18n：讓 `pages/projects.html` 支援多語言文案
-  - [ ] 問題：目前 `pages/projects.html` 的 hero、navbar dropdown、project card title/description/section labels 仍主要是英文內容；未來若全站支援多語言，projects 不能成為孤島
-  - [ ] 方向：先盤點哪些是共用 UI 文案、哪些是專案內容文案；共用 UI 優先接 runtime i18n，專案描述再決定要走 page bundle、字典檔，還是獨立多語內容結構
-  - [ ] 任務：至少覆蓋 `Project Showcase`、`Key Features`、`Project Scope`、navbar / footer / carousel caption 與各 project card 的主要描述
-  - [ ] 驗收：在 `site language = zh-Hant` 與 `en` 之間切換時，`pages/projects.html` 的共用 UI 與 project 文案都能跟著切換，且不破壞既有 anchor / deep link
-  - [ ] 守門：不要讓多語 refactor 破壞 `pages/projects.html#karen` / `#mentorion` / `#detoxio` / `#piggynest` / `#scriba` / `#sesame` / `#vellichor` 等現有連結
+- [ ] T-030 P3 Projects Page i18n：讓 `pages/projects.html` 支援多語言文案
+  - **背景與動機：** 目前 `pages/projects.html` 的 hero、navbar dropdown、project card title/description/section labels 仍主要是英文內容；未來若全站支援多語言，projects 不能成為孤島
+  - **範圍：** 至少覆蓋 `Project Showcase`、`Key Features`、`Project Scope`、navbar / footer / carousel caption 與各 project card 的主要描述；不要讓多語 refactor 破壞 `pages/projects.html#karen` / `#mentorion` / `#detoxio` / `#piggynest` / `#scriba` / `#sesame` / `#vellichor` 等現有連結
+  - **需要決定：** 先盤點哪些是共用 UI 文案、哪些是專案內容文案；共用 UI 優先接 runtime i18n，專案描述再決定要走 page bundle、字典檔，還是獨立多語內容結構
+  - **驗收：** 在 `site language = zh-Hant` 與 `en` 之間切換時，`pages/projects.html` 的共用 UI 與 project 文案都能跟著切換，且不破壞既有 anchor / deep link
 
-- [ ] Timeline Data Contract：把首頁的 `Timeline` 收斂成獨立 section 的 source-driven data 機制
+- [ ] T-031 P3 Timeline Data Contract：把首頁的 `Timeline` 收斂成獨立 section 的 source-driven data 機制
+  - **背景與動機：** 未記錄。
+  - **需要決定：** 載入策略：確認要直接 fetch JSON，還是額外生成 JS preload / inline preload 以兼容 `file://`
+  - **驗收：** 未記錄。
   - [ ] IA：維持它是首頁上的獨立 section，與 `About Me` 並列但分工清楚，不互相吞沒
   - [ ] Source of truth：把 timeline event 從前端 JS 常數搬到獨立 data file（規劃為 `data/Timeline/timeline.json`）
   - [ ] Runtime 分層：timeline JS 只負責 `load / validate / normalize / project / render`，不要再兼任 authoring data 本體
@@ -334,19 +416,25 @@
   - [ ] 多語：localized text contract 要能支援 `zh-Hant / en / zh-Hans`，避免 timeline 又長成單語孤島
   - [ ] 遷移：把目前 hard-coded timeline data 全部搬出 JS，並保留既有 desktop / mobile UI skeleton
 
-- [ ] Question Bank：把 note 題目從 inline `qquiz` 逐步收斂成每個 note folder 內的獨立 JSON 題庫
-  - [ ] 問題：目前題目直接寫在 source `.md`；但 Reading Mode、`Copy Markdown` / `Download Markdown`、search index 的 core markdown 都不把題目當正文核心內容，導致 article SSOT 與 exam asset 混在一起
+- [ ] T-032 P3 Question Bank：把 note 題目從 inline `qquiz` 逐步收斂成每個 note folder 內的獨立 JSON 題庫
+  - **背景與動機：** 目前題目直接寫在 source `.md`；但 Reading Mode、`Copy Markdown` / `Download Markdown`、search index 的 core markdown 都不把題目當正文核心內容，導致 article SSOT 與 exam asset 混在一起
+  - **範圍：** 不能破壞現有 `reviewkit / qquiz / qprompt` contract；第一版應先支援 external bank 與 inline quiz 並存，再評估 migration，而不是一次把舊內容語法全部拔掉
+  - **需要決定：** 未記錄。
+  - **驗收：** 至少定出一版 `questions.<lang>.json` schema、`canonical_id + local question_id` 的聚合規則，以及 1 篇 note 的最小示例，能證明同 folder 題庫、題目聚合與 concept-based 搜索可行
+  - **交付內容：**
+    - [ ] 一版 `questions.<lang>.json` schema 與聚合規則
+    - [ ] 1 篇 note 的最小題庫示例
   - [ ] 方向：每個 `notes/<slug>/` 先允許放一份或多份 `questions.<lang>.json`；題目來源先以「本站自己的 note 內容出題」為主，不急著處理外部網站題庫匯入
   - [ ] ID 規則：`note-level id` 直接沿用 note 的 `canonical_id`；每份 question bank 內只要求 `question-level local id` 唯一；聚合時再組成 `global question id = ${canonical_id}::${question_id}`
   - [ ] 最小 schema：先收斂成 `question_id`、`lang`、`question_type`、`prompt`、`choices?`、`answer`、`explanation?`、`difficulty`、`tag_concepts`、`review_status`、`last_review_date`
   - [ ] note contract：source `.md` 不再直接承載完整題目正文；後續改成只 reference 對應的 question bank / selector，讓 article content 與 question asset 的責任分離
   - [ ] 聚合：先定一版掃描規則，讓系統能從 `notes/**/questions*.json` 自然回推它屬於哪篇 note，並沿用該 note 的 `canonical_id` / `tag_concepts` 做整理
-  - [ ] 守門：不能破壞現有 `reviewkit / qquiz / qprompt` contract；第一版應先支援 external bank 與 inline quiz 並存，再評估 migration，而不是一次把舊內容語法全部拔掉
-  - [ ] 交付條件：至少定出一版 `questions.<lang>.json` schema、`canonical_id + local question_id` 的聚合規則，以及 1 篇 note 的最小示例，能證明同 folder 題庫、題目聚合與 concept-based 搜索可行
 
-- [ ] Labs：作為 draft / prototype / future plan / experimental feature 的集中入口；其中可包含 Earth 入口頁（Companion selector），讓使用者選擇不同陪伴物（動物/人物/物品）陪伴瀏覽
-  - [ ] 角色：`Labs` 應偏向「還在長、還能變、可以試」的區域，承接未來想法草稿、實驗功能、半成品與已做出但尚未升格成正式世界的東西
-  - [ ] 與 Portal 分工：當某個實驗方向已經成熟、穩定、可長期作為站內完整入口存在時，再從 `Labs` 升格進 `Portal`
+- [ ] T-033 P3 Labs：作為 draft / prototype / future plan / experimental feature 的集中入口；其中可包含 Earth 入口頁（Companion selector），讓使用者選擇不同陪伴物（動物/人物/物品）陪伴瀏覽
+  - **背景與動機：** `Labs` 應偏向「還在長、還能變、可以試」的區域，承接未來想法草稿、實驗功能、半成品與已做出但尚未升格成正式世界的東西
+  - **範圍：** 與 Portal 分工：當某個實驗方向已經成熟、穩定、可長期作為站內完整入口存在時，再從 `Labs` 升格進 `Portal`
+  - **需要決定：** 未記錄。
+  - **驗收：** 未記錄。
 
 ## Discussion
 
@@ -374,32 +462,54 @@
 
 ## Future Plan
 
-- [ ] 學期結束後，評估將 fact verifier 發展成個人延伸專案。
-    - 方向：聚焦 evidence reasoning、信心校準與可重現的 verifier 評估；是否加入檢索／controller，等獨立 baseline 完成後再決定。
-    - 起步：另建新 repo，依自己的設計重新實作並重跑需要引用的實驗；先盤點團隊程式、資料、權重與實驗紀錄的授權和貢獻來源，再決定哪些內容能公開。
-    - 交付條件：形成獨立的問題定義、資料與程式來源清單、可重現 baseline，以及公開前的授權檢查結果。
+- [ ] T-034 學期結束後，評估將 fact verifier 發展成個人延伸專案。
+  - **背景與動機：** 聚焦 evidence reasoning、信心校準與可重現的 verifier 評估；是否加入檢索／controller，等獨立 baseline 完成後再決定。
+  - **範圍：** 另建新 repo，依自己的設計重新實作並重跑需要引用的實驗；先盤點團隊程式、資料、權重與實驗紀錄的授權和貢獻來源，再決定哪些內容能公開。
+  - **驗收：** 形成獨立的問題定義、資料與程式來源清單、可重現 baseline，以及公開前的授權檢查結果。
+  - **交付內容：**
+    - [ ] 問題定義
+    - [ ] 資料與程式來源清單
+    - [ ] 可重現 baseline
+    - [ ] 公開前的授權檢查結果
 
-- [ ] 個人心理健康導向的 User-Side 推薦重排系統（Personal Wellbeing-Aware Re-ranker / Algorithmic Sovereignty Layer）。
-    - 問題與目標：針對 Threads 等以互動率（engagement）為唯一最佳化目標的社群平台，建立本機端個人重排層，將排序目標從「挑起情緒互動」轉向「心理健康、實質收穫與理性探索」。
+- [ ] T-035 個人心理健康導向的 User-Side 推薦重排系統（Personal Wellbeing-Aware Re-ranker / Algorithmic Sovereignty Layer）。
+  - **背景與動機：** 針對 Threads 等以互動率（engagement）為唯一最佳化目標的社群平台，建立本機端個人重排層，將排序目標從「挑起情緒互動」轉向「心理健康、實質收穫與理性探索」。
+  - **範圍：**
     - 系統架構（Adapter + Local Core）：以瀏覽器擴充功能／本機 middleware 實作，所有資料僅存於本機（IndexedDB／SQLite）；平台 Adapter（先做 Threads 網頁版回應／DOM 擷取，後續可擴充至 X、Reddit、HN、RSS）輸出統一 schema `{post_id, text, author, timestamp, interaction_type}` 交由與平台解耦的排序核心處理。
     - 候選池與 Bounded Backfill：單批 15–20 篇貼文容易受限於原排序品質上限，採用有上限的補抓機制（Bounded Backfill，每次最多額外補抓 `K = 2–3` 頁並加上 cooldown／rate-limit 控制，避免無限迴圈觸發平台限流或風控，先湊出 40–60 篇候選池）；若候選池仍普遍低品質，採 soft fallback（將高引戰／低價值貼文折疊為可展開條，或溫和提示先休息）。
     - 使用者行為序列與三維內容標註：記錄完整個人互動序列（曝光、按讚、留言內容、被留言文章、自身發文）；超越單維正負情感分析，以本機小模型（Ollama／輕量分類器）標註三維屬性：`Valence`（正／中／負）、`Arousal / Rage-bait`（平靜理性 vs. 引戰焦慮）、`Substance`（有收穫／療癒 vs. 低價值雜訊）。
     - 互動語意消歧（Feedback Disambiguation）：不將「留言／停留」自動視為正向標籤（避免把吵架引戰文誤判為喜歡），結合留言情感分析與極輕量顯性回饋（例如 `舒服 / 有收穫 / 內耗`），對「高互動、低幸福感」內容進行降權。
     - 可控多目標重排與情緒調節：使用可調權重公式 `Score = w_rel * Rel + w_mood * MoodFit + w_val * Substance - w_rage * Rage + w_exp * Explore`；Explore vs. Exploit 以 Contextual Bandit（LinUCB／Thompson Sampling）或 MMR 保留約 15–20% 低引戰探索名額；情緒調節採 Iso-Principle（漸進引導而非強行塞入反差過大的正向內容）與 Constructive Diversity（低引戰的多元觀點）。
     - 分階段 MVP 路線：Phase 1 先做本機觀測與三維標註儀表板（無侵入式紀錄曝光與互動，量化平台 feed 結構並累積個人資料集）；Phase 2 再上線可控重排與折疊干預 UI（同時具備日常個人工具與開源／研究專案潛力）。
-    - 依賴關係：內容三維標註與留言情感消歧模組直接複用共用的 `Multi-Dimensional Sentiment & Stance Engine`。
-    - 交付條件：完成獨立專案 repo 與問題定義、Threads Adapter 最小資料擷取原型、三維標註 prompt／分類器基線與本機資料 schema，並驗證 Phase 1 個人 feed 組成分析報告與 Bounded Backfill 的安全頻率上限。
+  - **依賴：** 內容三維標註與留言情感消歧模組直接複用共用的 `Multi-Dimensional Sentiment & Stance Engine`（T-036）。
+  - **驗收：** 完成獨立專案 repo 與問題定義、Threads Adapter 最小資料擷取原型、三維標註 prompt／分類器基線與本機資料 schema，並驗證 Phase 1 個人 feed 組成分析報告與 Bounded Backfill 的安全頻率上限。
+  - **交付內容：**
+    - [ ] 獨立專案 repo 與問題定義
+    - [ ] Threads Adapter 最小資料擷取原型
+    - [ ] 三維標註 prompt／分類器基線與本機資料 schema
+    - [ ] Phase 1 個人 feed 組成分析報告
 
-- [ ] 共用多維情感與立場分析核心引擎（Multi-Dimensional Sentiment & Stance Engine）。
-    - 對應專案庫：收斂至獨立 repo `Latent`（`main` 分支已完成核心引擎規格與轉型路線整理）。
-    - 定位與依賴：作為底層共用 NLP 模組（library／本機 API service），同時支撐「User-Side 個人推薦重排系統」與「Topic-Based 網路輿情／民調引擎」，避免重複實作並共用評測基準。
+- [ ] T-036 共用多維情感與立場分析核心引擎（Multi-Dimensional Sentiment & Stance Engine）。
+  - **背景與動機：** 作為底層共用 NLP 模組（library／本機 API service），同時支撐「User-Side 個人推薦重排系統」與「Topic-Based 網路輿情／民調引擎」，避免重複實作並共用評測基準。對應專案庫：收斂至獨立 repo `Latent`（`main` 分支已完成核心引擎規格與轉型路線整理）。
+  - **範圍：**
     - 多維輸出定義（區分 Sentiment 與 Stance）：不限於單維正負情感，支援 Target-Aware／Aspect-Based 分析（ABSA + Stance Detection），針對給定目標輸出 `Stance(target)`（支持／反對／中立／無關）、`Valence`（正／中／負）、`Arousal / Toxicity / Rage-bait`（平靜理性 vs. 引戰仇恨）與 `Substance / Aspect`（討論面向與資訊價值），並納入中文社群常見的反諷（sarcasm）處理。
     - 模型與部署策略：支援本機輕量部署（例如小參數微調分類器、DeBERTa／多語 encoder 或 Ollama 本機小模型蒸餾），兼顧單篇即時推論（重排場景）與大批量離線推論（爬蟲輿情場景）。
-    - 交付條件：完成統一輸入／輸出 JSON schema、至少 1 組含反諷與立場區分的繁中／跨語評估集（eval set）、可重現 baseline（含 F1／calibration 指標），以及可供兩個下游專案直接呼叫的 CLI／local API。
+  - **驗收：** 完成統一輸入／輸出 JSON schema、至少 1 組含反諷與立場區分的繁中／跨語評估集（eval set）、可重現 baseline（含 F1／calibration 指標），以及可供兩個下游專案直接呼叫的 CLI／local API。
+  - **交付內容：**
+    - [ ] 統一輸入／輸出 JSON schema
+    - [ ] 至少 1 組繁中／跨語評估集
+    - [ ] 可重現 baseline（含 F1／calibration 指標）
+    - [ ] CLI／local API
 
-- [ ] 基於主題爬蟲與情感立場分析的網路輿情／民調引擎（Topic-Based Sentiment Polling Engine）。
-    - 問題與目標：給定任意主題（topic／產品／議題），自動自網路抓取相關討論，呼叫共用的 `Sentiment & Stance Engine` 產出用戶偏好、立場分布、主要論點聚類與時間趨勢報告。
+- [ ] T-037 基於主題爬蟲與情感立場分析的網路輿情／民調引擎（Topic-Based Sentiment Polling Engine）。
+  - **背景與動機：** 給定任意主題（topic／產品／議題），自動自網路抓取相關討論，呼叫共用的 `Sentiment & Stance Engine` 產出用戶偏好、立場分布、主要論點聚類與時間趨勢報告。
+  - **範圍：**
     - 資料來源分層（Adapter 架構）：採與平台解耦的 crawler adapter 設計；MVP 先接公開、結構化、低阻力的第一梯隊來源（Reddit、Hacker News、YouTube 留言、Bluesky、公開新聞／PTT 網頁版），後續再按需擴充反爬較嚴的社群平台（Threads、X、Dcard）。
     - 去偏差與反失真設計（避免把聲量誤當母體民調）：針對抽樣偏差、同溫層與洗版／網軍干擾，必須同時輸出 `post-level`（總聲量）與 `unique-author`（不重複帳號去重）兩種口徑、提供跨平台對比（cross-platform breakdown）與事件前後時間序列變化曲線，並加入基本洗版／協同異常偵測。
     - 輸出與應用：產出結構化 polling 報告（立場比例、跨平台差異、正反代表性論點摘要與信心區間／樣本限制說明）。
-    - 交付條件：完成至少 2 個第一梯隊平台 adapter、端對端「輸入 topic -> 爬蟲去重 -> 立場與情感標註 -> 產出跨平台趨勢與論點報告」的最小可跑 pipeline，以及 1–2 個真實議題的試跑報告與偏差檢討。
+  - **依賴：** `Sentiment & Stance Engine`（T-036）
+  - **驗收：** 完成至少 2 個第一梯隊平台 adapter、端對端「輸入 topic -> 爬蟲去重 -> 立場與情感標註 -> 產出跨平台趨勢與論點報告」的最小可跑 pipeline，以及 1–2 個真實議題的試跑報告與偏差檢討。
+  - **交付內容：**
+    - [ ] 至少 2 個第一梯隊平台 adapter
+    - [ ] 端對端最小可跑 pipeline
+    - [ ] 1–2 個真實議題的試跑報告與偏差檢討
