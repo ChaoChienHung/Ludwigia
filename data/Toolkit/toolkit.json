@@ -616,9 +616,9 @@
         "zh-Hans": "项目组织框架（Project Organizer）"
       },
       "summary": {
-        "en": "A lightweight Markdown project organizer folder to drop into any repo for human-agent collaboration. Every goal and subgoal keeps its own schedule, facts, and open questions, linked to tasks in the root TODO.md and REVIEW.md, alongside shared facts, observations about the user and AI models, playbooks, and agent policy.",
-        "zh-Hant": "可注入任何 repo 的輕量 Markdown 專案組織框架，方便與 Agent 持續協作。每個目標和子目標都有自己的排程、事實和未解問題，待辦與驗收留在根目錄並連到目標，另有共用事實、對使用者和模型的觀察、Playbook 與 Agent 政策。",
-        "zh-Hans": "可注入任何 repo 的轻量 Markdown 项目组织框架，便于与 Agent 持续协作。每个目标和子目标都有自己的排期、事实和未解问题，待办与验收留在根目录并关联到目标，另有共用事实、对用户和模型的观察、Playbook 与 Agent 策略。"
+        "en": "A ready-to-use Markdown framework to drop into any repo for human-agent collaboration: TODO.md, REVIEW.md, and HANDOFF.md for the root, plus a project-organizer folder. Every goal and subgoal keeps its own schedule, facts, and open questions, linked to those tasks, alongside shared facts, observations about the user and AI models, playbooks, and agent policy.",
+        "zh-Hant": "下載後就能放進任何 repo 的 Markdown 專案框架，方便與 Agent 持續協作。根目錄的 TODO.md、REVIEW.md、HANDOFF.md 管待辦、驗收和交接；project-organizer 資料夾讓每個目標都有自己的排程、事實和未解問題，另有共用事實、對使用者和模型的觀察、Playbook 與 Agent 政策。",
+        "zh-Hans": "下载后就能放进任何 repo 的 Markdown 项目框架，便于与 Agent 持续协作。根目录的 TODO.md、REVIEW.md、HANDOFF.md 管待办、验收和交接；project-organizer 文件夹让每个目标都有自己的排期、事实和未解问题，另有共用事实、对用户和模型的观察、Playbook 与 Agent 策略。"
       },
       "source": "data/Toolkit/resources/project-organizer/README.md",
       "reference": "Ludwig",
@@ -626,51 +626,63 @@
       "verified_at": null,
       "status": "active",
       "replaced_by": null,
-      "root_folder": "project-organizer",
+      "root_folder": "project-framework",
       "files": [
         {
+          "path": "data/Toolkit/resources/project-todo-template.md",
+          "label": "TODO.md"
+        },
+        {
+          "path": "data/Toolkit/resources/project-review-template.md",
+          "label": "REVIEW.md"
+        },
+        {
+          "path": "data/Toolkit/resources/agent-handoff-template.md",
+          "label": "HANDOFF.md"
+        },
+        {
           "path": "README.md",
-          "label": "README.md"
+          "label": "project-organizer/README.md"
         },
         {
           "path": "goals/goal-template/goal.md",
-          "label": "goals/goal-template/goal.md"
+          "label": "project-organizer/goals/goal-template/goal.md"
         },
         {
           "path": "goals/goal-template/UNKNOWN.md",
-          "label": "goals/goal-template/UNKNOWN.md"
+          "label": "project-organizer/goals/goal-template/UNKNOWN.md"
         },
         {
           "path": "goals/goal-template/facts/index.md",
-          "label": "goals/goal-template/facts/index.md"
+          "label": "project-organizer/goals/goal-template/facts/index.md"
         },
         {
           "path": "facts/fact-template.md",
-          "label": "facts/fact-template.md"
+          "label": "project-organizer/facts/fact-template.md"
         },
         {
           "path": "user/observations.md",
-          "label": "user/observations.md"
+          "label": "project-organizer/user/observations.md"
         },
         {
           "path": "model/observations.md",
-          "label": "model/observations.md"
+          "label": "project-organizer/model/observations.md"
         },
         {
           "path": "playbooks/playbook-template.md",
-          "label": "playbooks/playbook-template.md"
+          "label": "project-organizer/playbooks/playbook-template.md"
         },
         {
           "path": "agent/policy.md",
-          "label": "agent/policy.md"
+          "label": "project-organizer/agent/policy.md"
         },
         {
           "path": "tools/README.md",
-          "label": "tools/README.md"
+          "label": "project-organizer/tools/README.md"
         },
         {
           "path": "tools/dashboard.py",
-          "label": "tools/dashboard.py"
+          "label": "project-organizer/tools/dashboard.py"
         }
       ]
     },

@@ -2,15 +2,16 @@
 
 > (Template note — remove before saving `project-organizer/README.md`: Replace bracketed placeholders with your project's details. Remove or simplify sections you do not need, but keep the directory boundaries clear so both you and your agents know where each kind of state lives.)
 
-> (Adoption note — remove after setup: Download the Toolkit folder ZIP and extract `project-organizer/` into your repository root (or any workspace folder). This is the **lightweight injectable edition** built for human-agent collaboration inside an existing repo.)
+> (Adoption note — remove after setup: Download the Toolkit folder ZIP and copy everything inside `project-framework/` (`TODO.md`, `REVIEW.md`, `HANDOFF.md`, and `project-organizer/`) into your repository root. If one of these files already exists, don't overwrite it; merge the template's sections into yours. This is the **lightweight injectable edition** built for human-agent collaboration inside an existing repo.)
 
 An auditable, agentic, and reusable goal-achievement workspace. Each goal keeps its own facts, open questions, and schedule, while tasks stay in the repository's root `TODO.md` and `REVIEW.md`; observations about the user and AI models, reusable playbooks, agent policies, and optional utilities are shared so recurring problem types compound instead of being re-learned from scratch.
 
 ## Host-Repo Integration
 
-When injecting `project-organizer/` into an existing repository that already has an `AGENTS.md` or `docs/`, keep engineering guardrails in the host repo and add these short lines to the host `AGENTS.md`:
+Keep engineering guardrails in the host repository's own `AGENTS.md` and `docs/`, and add these short lines to that `AGENTS.md`:
 
 ```markdown
+- **Tasks and handoff**: Unfinished work is in `TODO.md`, and finished work waiting for the user is in `REVIEW.md`. Read `HANDOFF.md` when resuming, and update it when you stop with work unfinished. Follow the rules at the top of each file.
 - **Project Organizer**: For active goals, domain facts, deferred questions, and agent operating policy in this workspace, start from `project-organizer/README.md` and `project-organizer/agent/policy.md`.
 - **Conversation record**: After a decision, a finished piece of work, a blocker, or before handing off, add a node to `.orbit/sessions/<session-id>.md`. Format: `project-organizer/README.md`, Conversation Records.
 ```
@@ -56,7 +57,7 @@ goals/
 - **Dashboard**: `python3 project-organizer/tools/dashboard.py` builds it from these files: what to do now, what waits for the user, the full schedule, open questions, and dates that conflict. Add a goal's id to see only that goal. Add `--write` to save it as `dashboard.md`; that file is output, so never edit it by hand.
 - **Finish a parent**: Its subgoals are all done or dropped, and its own done conditions are met.
 - **Facts**: Keep a fact in the goal that uses it. When a second goal needs it, move it to the root `facts/` and point both `facts/index.md` files there. Never keep two copies.
-- **Tasks**: They live in the repository root, where any agent looks for them, not in the goal folder. Use the Toolkit's `TODO.md` and `REVIEW.md` templates, and add `- **Goal:** launch-beta` to a task that belongs to a goal. Write the context, deliverables, and acceptance in `TODO.md` before starting. When done, move the whole entry to `REVIEW.md` and write the actual result after each deliverable, so the user can compare the two in one place. The first task with a goal's id is that goal's next step.
+- **Tasks**: They live in the repository root, where any agent looks for them, not in the goal folder. They come with this framework. Add `- **Goal:** launch-beta` to a task that belongs to a goal. Write the context, deliverables, and acceptance in `TODO.md` before starting. When done, move the whole entry to `REVIEW.md` and write the actual result after each deliverable, so the user can compare the two in one place. The first task with a goal's id is that goal's next step.
 - **Unknowns**: Keep a question in the lowest goal it affects. If it affects several subgoals, keep it in their shared parent.
 
 ## Conversation Records
@@ -100,13 +101,13 @@ If your projects live somewhere else, set `ORBIT_PROJECTS_DIR` to the folder tha
 
 ## Core Operating Loop
 
-1. **Orient**: Run `python3 project-organizer/tools/dashboard.py`, then read the root `TODO.md` and `REVIEW.md`, the active goal's `goal.md`, `UNKNOWN.md`, and `facts/index.md`, `user/observations.md`, `model/observations.md`, and `agent/policy.md`.
+1. **Orient**: Run `python3 project-organizer/tools/dashboard.py`, then read the root `HANDOFF.md`, `TODO.md`, and `REVIEW.md`, the active goal's `goal.md`, `UNKNOWN.md`, and `facts/index.md`, `user/observations.md`, `model/observations.md`, and `agent/policy.md`.
 2. **Reuse before reinventing**: Check `playbooks/` for an existing approach to the same kind of problem and the root `facts/` for constraints other goals already verified.
 3. **Execute & record**: Advance the active goal or subgoal. Move finished tasks to the root `REVIEW.md`, and put newly verified facts in the goal's `facts/` and new questions in its `UNKNOWN.md`.
 4. **Reflect & distill**: Update each `goal.md` and run the dashboard again to check for conflicts; log recurring patterns in `user/observations.md` or `model/observations.md` and distill reusable solutions into `playbooks/`.
 
 ## Ecosystem & Graduation Path
 
-- **Lightweight injectable mode (this template)**: Lives inside any host repo as `project-organizer/`, plain Markdown plus one optional Python script with no packages to install.
+- **Lightweight injectable mode (this template)**: Lives inside any host repo as three root files and `project-organizer/`, plain Markdown plus one optional Python script with no packages to install.
 - **Standalone Orbit vault**: Orbit's own workspace for goals across projects. It keeps goals, facts, and unknowns in separate flat folders, so moving there means converting these nested folders. Opening this folder in Orbit does not need any conversion.
 - **Beyond one project**: Verified facts can move to a knowledge base (e.g., **Nexus**), observations to a review system (e.g., **Mentorion**), and playbooks that work across projects to a playbook library (e.g., **Phronesis**).

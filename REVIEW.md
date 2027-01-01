@@ -10,6 +10,15 @@
 
 ## 待作者驗收（Awaiting review）
 
+- [ ] T-053 專案組織框架包含 `TODO.md`、`REVIEW.md`、`HANDOFF.md`（2027-01-01）
+  - **背景與動機：** 框架會用到根目錄的待辦、驗收和交接，但三份範本要分開下載，別人拿到的不是完整的一套。
+  - **驗收：** 下載一個 ZIP、放進 repo 根目錄就能用；範本仍然只有一份。
+  - **交付內容：**
+    - [x] ZIP 解開是 `project-framework/`，裡面有三份範本和 `project-organizer/`
+    - [x] `project-organizer/README.md` — 安裝方式、已有同名檔案時不要覆蓋、要加進 `AGENTS.md` 的規則
+  - **驗證：** 見 `tests/test_toolkit_archive.py`；把 ZIP 放進空的 repo，`dashboard.py` 可以執行。
+  - **請確認：** 套件名稱要不要從「專案組織框架（Project Organizer）」改成 Project Framework。
+
 - [ ] T-052 Agent 對話追蹤藍圖（2027-01-01）
   - **背景與動機：** Orbit 已經能列出各個 Agent 的對話，作者希望其他專案也能做出同樣的能力。
   - **驗收：** 沒看過 Orbit 程式的人，照這份就能做出來；每個功能和安全邊界都有案例。
