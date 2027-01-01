@@ -234,7 +234,8 @@ Labs Toolkit 工具庫（`labs/toolkit/index.html`，密語模式顯示 Grimoire
 - 卡片標題列保持精簡，不重複掛載格式或驗證狀態徽章（僅已停用條目顯示 `已封存 / Archived`）；展開後右側欄固定顯示 `格式 / Format`（說明為 `純文字 / Text` 或 `Artifact`，`verified_at` / `verified_with` 若有填寫仍於側欄記錄最後驗證資訊）；密語模式只改呈現文案，不改資料來源、格式推導或篩選語意
 - 外部 Skill 收錄為 Toolkit 的 Skill 條目，`reference` 指向原始 Skill 網址，保留可公開重用的流程與規範；本地名稱以資料夾為準：`SKILL.md` 的 `name`、標題、呼叫名稱與 Skill 間互相引用都使用本地名稱，上游名稱只留在 `reference` 與 `skills/README.md` 的來源連結
 - 清單每頁 12 項，頁碼寫在 `?page=`；搜尋框與種類、用途同在篩選卡片內（用途標籤下方、撐滿寬度），項數留在清單上方；搜尋比對所有語言的 `title` 與 `summary`（以空白分隔的字詞須全部出現），與種類、用途篩選疊加，結果跨頁計算。改變搜尋或篩選會回到第 1 頁並收合展開的條目。分頁與文字比對由 `assets/js/list-view.js` 提供，與文章列表（`section-landing.js`）共用
-- 守門測試：`tests/test_toolkit_data.py`、`tests/test_list_view.py`
+- `skill`、`template`、`blueprint` 另有「複製 Prompt」（主要按鈕，已封存的條目不顯示）：把檔案內容接在一段說明後面，貼到任何 AI 就能直接做、直接照做或直接填寫，不必下載。說明文字與介面同語言，由 `assets/js/toolkit-prompt.js` 依種類產生，條目不另外寫 Prompt。藍圖只附 `DESCRIPTION.md`，不附實作；二進位檔與超過 12 萬字元上限的檔案不附內容，改在 Prompt 裡列出檔名，並提示要另外下載
+- 守門測試：`tests/test_toolkit_data.py`、`tests/test_list_view.py`、`tests/test_toolkit_prompt.py`
 - `agent-rules-template` 是 `data/Toolkit/resources/agent-rules-template.md` 內可替換的通用範本；目錄文案由 `toolkit.json` 維護，不能另寫一份卡片摘要
 - `agent-handoff-template` 是 `data/Toolkit/resources/agent-handoff-template.md` 內可替換的短期交接範本；根目錄 `HANDOFF.md` 只記 Agent 最近停點，不承接 `TODO.md` 的總體與長期待辦，並由 `.assetsignore` 排除於網站資產之外
 - `description-template` 是 `blueprints/<name>/DESCRIPTION.md` 的範本；藍圖須保留範本的章節，每項功能與安全邊界都有案例，附帶的實作也會執行自己的案例（`tests/test_blueprints.py`）

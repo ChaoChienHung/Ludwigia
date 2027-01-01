@@ -43,6 +43,7 @@
       school: 'School',
       replacedBy: 'Use instead',
       copy: 'Copy text',
+      copyPrompt: 'Copy prompt', promptCopied: 'Copied. Paste it into any AI.', promptOmitted: (n) => `Copied, without ${n} ${n === 1 ? 'file' : 'files'} that can only be downloaded.`,
       copied: 'Copied',
       copiedToast: 'Copied full text to clipboard',
       copyFailed: 'Copy failed',
@@ -95,6 +96,7 @@
       school: '流派',
       replacedBy: '改用',
       copy: '複製全文',
+      copyPrompt: '複製 Prompt', promptCopied: '已複製，貼到任何 AI 就能用', promptOmitted: (n) => `已複製；有 ${n} 個檔案要另外下載`,
       copied: '已複製',
       copiedToast: '已複製全文',
       copyFailed: '複製失敗',
@@ -147,6 +149,7 @@
       school: '流派',
       replacedBy: '改用',
       copy: '复制全文',
+      copyPrompt: '复制 Prompt', promptCopied: '已复制，粘贴到任何 AI 就能用', promptOmitted: (n) => `已复制；有 ${n} 个文件要另外下载`,
       copied: '已复制',
       copiedToast: '已复制全文',
       copyFailed: '复制失败',
@@ -494,6 +497,23 @@
     target.replaceChildren(el('pre', 'toolkit-raw', text));
   }
 
+  async function buildPrompt(item, files, rootFolder) {
+    const picked = window.ToolkitPrompt.filesFor(item.kind, files);
+    const texts = await Promise.all(picked.map(async (file) => ({
+      path: rootFolder ? `${rootFolder}/${file.label}` : file.label,
+      text: window.ToolkitPrompt.isBinary(file.path) ? null : await loadFile(file.path),
+    })));
+    return window.ToolkitPrompt.build({ kind: item.kind, name: localized(item.title), lang: getLang(), files: texts });
+  }
+
+  // Safari only allows copying during the click itself, so the text is handed over as a promise.
+  async function copyLater(text) {
+    if (window.ClipboardItem && navigator.clipboard.write) {
+      const blob = text.then((value) => new Blob([value], { type: 'text/plain' }));
+      await navigator.clipboard.write([new ClipboardItem({ 'text/plain': blob })]);
+    } else await navigator.clipboard.writeText(await text);
+  }
+
   function flash(btn, label) {
     const original = btn.dataset.label || btn.textContent;
     btn.dataset.label = original;
@@ -681,7 +701,8 @@
     }
 
     const actions = el('div', 'toolkit-actions');
-    const copyBtn = actionButton('fa-regular fa-copy', txt.copy, true);
+    const withPrompt = window.ToolkitPrompt.supports(item.kind) && item.status !== 'deprecated';
+    const copyBtn = actionButton('fa-regular fa-copy', txt.copy, !withPrompt);
     const downloadBtn = actionButton('fa-solid fa-download', txt.download, false);
     const sourceLink = el('a', 'toolkit-action');
     sourceLink.target = '_blank';
@@ -689,6 +710,23 @@
     sourceLink.append(icon('fa-solid fa-arrow-up-right-from-square'), el('span', '', txt.source));
     copyBtn.disabled = true;
     downloadBtn.disabled = true;
+    if (withPrompt) {
+      const promptBtn = actionButton('fa-solid fa-wand-magic-sparkles', txt.copyPrompt, true);
+      actions.appendChild(promptBtn);
+      promptBtn.addEventListener('click', async () => {
+        promptBtn.disabled = true;
+        try {
+          const prompt = buildPrompt(item, files, rootFolder);
+          await copyLater(prompt.then((p) => p.text));
+          const { omitted } = await prompt;
+          showToast(omitted.length ? txt.promptOmitted(omitted.length) : txt.promptCopied);
+          flash(promptBtn, txt.copied);
+        } catch (err) {
+          flash(promptBtn, txt.copyFailed);
+          showToast(txt.copyFailed, true);
+        } finally { promptBtn.disabled = false; }
+      });
+    }
     actions.append(copyBtn, downloadBtn, sourceLink);
     if (bundle) {
       const bundleBtn = actionButton('fa-solid fa-file-zipper', txt.downloadBundle, false);
@@ -743,7 +781,7 @@
       scroll.replaceChildren(el('p', 'toolkit-ledger-value', txt.loading));
 
       try {
-        const binary = /\.(?:docx|png|jpe?g|gif|webp|pdf|zip)$/i.test(activeFile.path);
+        const binary = window.ToolkitPrompt.isBinary(activeFile.path);
         if (binary) {
           const response = await fetch(basePath + activeFile.path);
           if (!response.ok) throw new Error(`HTTP ${response.status}`);

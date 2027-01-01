@@ -55,6 +55,9 @@ blueprints/<name>/
 - **AI**
   - [three-track-ai](three-track-ai/DESCRIPTION.md): runs one AI feature by copied prompt, local model, or cloud API. Spec only.
 
+- **Apps**
+  - [companion-app](companion-app/DESCRIPTION.md): a phone app that works alone and syncs with the main program on a computer. Spec only.
+
 - **Passwords** (same rules and safety core; to choose, see [login](login/DESCRIPTION.md#which-one-to-choose))
   - [login](login/DESCRIPTION.md): several accounts, each with a name and a password. Includes a Python server part and a TypeScript page.
   - [unlock](unlock/DESCRIPTION.md): one password opens an app with a single owner. Includes a Python server part and a TypeScript page.

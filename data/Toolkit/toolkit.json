@@ -336,6 +336,30 @@
       "replaced_by": null
     },
     {
+      "id": "companion-app",
+      "kind": "blueprint",
+      "category": "site-building",
+      "title": {
+        "en": "Companion App",
+        "zh-Hant": "手機伴侶 App",
+        "zh-Hans": "手机伴侣 App"
+      },
+      "summary": {
+        "en": "A phone app that works alone and syncs when it reaches the main program on a computer. Draft; spec and test cases only.",
+        "zh-Hant": "主程式在電腦，手機自己也能用，連得到電腦時再同步。草稿；只有規格與測試案例，不附程式。",
+        "zh-Hans": "主程序在电脑，手机自己也能用，连得到电脑时再同步。草稿；只有规格与测试案例，不附程序。"
+      },
+      "source": "blueprints/companion-app/DESCRIPTION.md",
+      "files": [
+        "DESCRIPTION.md"
+      ],
+      "reference": "Ludwig",
+      "verified_with": null,
+      "verified_at": null,
+      "status": "active",
+      "replaced_by": null
+    },
+    {
       "id": "project-review-template",
       "kind": "template",
       "category": "workflow",
@@ -1501,6 +1525,30 @@
       "replaced_by": null
     },
     {
+      "id": "omission-check",
+      "kind": "skill",
+      "category": "writing",
+      "title": {
+        "en": "Omission check",
+        "zh-Hant": "遺漏檢查",
+        "zh-Hans": "遗漏检查"
+      },
+      "summary": {
+        "en": "Has a fresh subagent compare a condensed note with its source and quote every point that was lost or changed.",
+        "zh-Hant": "讓全新的 subagent 對照原文和精簡後的筆記，附原句指出遺漏或意思改變的地方。",
+        "zh-Hans": "让全新的 subagent 对照原文和精简后的笔记，附原句指出遗漏或意思改变的地方。"
+      },
+      "source": "skills/omission-check/SKILL.md",
+      "files": [
+        "SKILL.md"
+      ],
+      "reference": "Ludwig",
+      "verified_with": null,
+      "verified_at": null,
+      "status": "active",
+      "replaced_by": null
+    },
+    {
       "id": "note-builder",
       "kind": "skill",
       "category": "writing",
@@ -1901,6 +1949,32 @@
       "source": "skills/nus-soc-slurm/SKILL.md",
       "files": [
         "SKILL.md"
+      ],
+      "reference": "Ludwig",
+      "verified_with": null,
+      "verified_at": null,
+      "status": "active",
+      "replaced_by": null
+    },
+    {
+      "id": "pattern-refactor",
+      "kind": "skill",
+      "category": "workflow",
+      "title": {
+        "en": "Pattern refactor",
+        "zh-Hant": "設計模式重構",
+        "zh-Hans": "设计模式重构"
+      },
+      "summary": {
+        "en": "Compares code with common design patterns, proves which problems are real, and refactors one at a time without changing behavior.",
+        "zh-Hant": "拿程式和常見的設計模式比對，先證明問題真的存在，再一次改一處，不改變行為。",
+        "zh-Hans": "拿程序和常见的设计模式比对，先证明问题真的存在，再一次改一处，不改变行为。"
+      },
+      "source": "skills/pattern-refactor/SKILL.md",
+      "files": [
+        "SKILL.md",
+        "references/patterns.md",
+        "agents/openai.yaml"
       ],
       "reference": "Ludwig",
       "verified_with": null,

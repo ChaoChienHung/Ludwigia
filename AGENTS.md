@@ -73,6 +73,7 @@ This file holds no task-to-document routes: they live in one place so they can g
 Repo-specific procedures go in `docs/workflows/`; portable, self-contained ones go in `skills/` (placement rules in `docs/README.md`).
 
 - **Capture repeated procedures**: When a similar procedure is performed a second time, check existing workflows and skills first. Reuse or improve the existing home; otherwise document a repo-specific procedure in `docs/workflows/`, or create a portable, independently triggerable skill in `skills/`. Record its trigger, inputs, steps, verification, and boundaries; route it through the existing index. Keep repo-wide invariants and permission boundaries in `AGENTS.md`, and automate deterministic checks where practical.
+- **Ask about repeated corrections**: When the user gives the same correction a second time, or the same habit shows up twice, ask whether to make it a rule. Write it only after they agree, in the narrowest place it applies.
 
 - **Turn repeated mistakes into executable constraints**: On recurring regressions or review feedback, isolate the root cause and repro, tighten data flows/APIs/module boundaries, and add automated tests; reserve prose rules in `AGENTS.md` or subsystem contracts for judgments that cannot be checked reliably.
 - **Targeted exploration & tech-debt control**: Avoid reading the entire repo unnecessarily; narrow scope via `docs/README.md` and adjacent code, then sync affected docs afterward. Flag overly coupled code (`big ball of mud` / `god object`) with reproducible issues and split proposals.
