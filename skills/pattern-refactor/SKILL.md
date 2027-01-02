@@ -1,6 +1,6 @@
 ---
 name: pattern-refactor
-description: Compare a codebase with common design patterns, prove which duplication or coupling causes real trouble, and refactor one confirmed problem at a time without changing behavior. Use when asked to review code for design patterns or SOLID, to check whether code really is a given pattern such as Strategy, or to refactor toward patterns.
+description: Compare a codebase with the 23 Gang of Four (GoF) design patterns, prove which duplication or coupling causes real trouble, and refactor one confirmed problem at a time without changing behavior. Use when asked to review code for design patterns or SOLID, to check whether code really is a given pattern such as Strategy, or to refactor toward patterns.
 ---
 
 # Pattern Refactor
@@ -33,7 +33,9 @@ A long file or a count of `if` statements is a place to look, not evidence.
 
 ### 3) Decide
 
-Open [references/patterns.md](references/patterns.md). For each candidate, answer:
+Open [references/patterns.md](references/patterns.md) for the 23 GoF patterns and related techniques. Start with the source of change. Check creation, structure and behavior before settling on a candidate. Compare close alternatives against the same concrete edit. For a requested full audit, account for all 23, grouping irrelevant patterns by reason. For a focused refactor, report only plausible alternatives.
+
+For each candidate, answer:
 
 1. What varies, and what stays the same?
 2. Which real change, past or planned, does this make hard?

@@ -23,7 +23,7 @@ Original to this site. `core/search-core.js` (SearchCore) defines search and fil
 - [nus-soc-slurm](./nus-soc-slurm/SKILL.md): submits, monitors, and troubleshoots GPU jobs on the NUS SoC Slurm cluster, including node failures, exchanging logs through Git, and running several jobs at once.
 - [note-builder](./note-builder/SKILL.md): turns sources into study notes, uses Humanizer for wording and checks the result against the originals.
 - [omission-check](./omission-check/SKILL.md): has a fresh subagent compare a condensed note with its source and quote what was lost or changed.
-- [pattern-refactor](./pattern-refactor/SKILL.md): compares code with common design patterns, proves which problems are real, and refactors one at a time.
+- [pattern-refactor](./pattern-refactor/SKILL.md): compares code with all 23 Gang of Four design patterns, proves which problems are real, and refactors one at a time.
 - [task-orchestrator](./task-orchestrator/SKILL.md): orchestrates within one session: sets a contract, splits a large task into a dependency graph, dispatches subagents in parallel, and integrates after checking the evidence itself.
 
 ## Imported Skills

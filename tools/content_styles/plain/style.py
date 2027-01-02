@@ -1,4 +1,8 @@
 class PlainStyle:
+    """Baseline block renderer. Variants override spacing and heading behavior."""
+
+    text_class = "page-text"
+
     def before_heading(self, level: int) -> list[str]:
         return []
 
@@ -9,18 +13,20 @@ class PlainStyle:
         return f'<h{level} class="mt-4">{inner_html}</h{level}>'
 
     def paragraph(self, inner_html: str) -> str:
-        return f'<p class="page-text">{inner_html}</p>'
+        return f'<p class="{self.text_class}">{inner_html}</p>'
+
+    def _list(self, tag: str, items: list[str]) -> str:
+        body = "\n".join(f"<li>{item}</li>" for item in items)
+        return f'<{tag} class="{self.text_class}">\n{body}\n</{tag}>'
 
     def ul(self, items: list[str]) -> str:
-        items_html = "\n".join([f"<li>{item}</li>" for item in items])
-        return f"<ul class=\"page-text\">\n{items_html}\n</ul>"
+        return self._list("ul", items)
 
     def ol(self, items: list[str]) -> str:
-        items_html = "\n".join([f"<li>{item}</li>" for item in items])
-        return f"<ol class=\"page-text\">\n{items_html}\n</ol>"
+        return self._list("ol", items)
 
     def blockquote(self, inner_html: str) -> str:
-        return f'<blockquote class="blockquote page-text">{inner_html}</blockquote>'
+        return f'<blockquote class="blockquote {self.text_class}">{inner_html}</blockquote>'
 
     def table(self, headers: list[str], rows: list[list[str]]) -> str:
         thead = "\n".join([f"<th>{cell}</th>" for cell in headers])

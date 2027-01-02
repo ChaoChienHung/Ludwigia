@@ -10,11 +10,11 @@
 
 ### Background
 
-Toolkit 新增整理型筆記。Note Builder 負責整理與核對來源，Humanizer 只審句子。
+T-056 app 範本快取與作者區塊解析。
 
 ### Status
 
-兩份技能可分開使用。整理後先修語句，再核對來源。
+快取讀寫已獨立，生成器共用草稿與錨點區塊擷取。範本 app 測試與內容、封裝相關測試通過。
 
 ## In-progress work
 

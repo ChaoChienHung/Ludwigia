@@ -9,34 +9,10 @@ import math
 import re
 
 from tools import content_contract
-
-
-def _extract_simple_block(source_text: str, tag: str) -> tuple[str, str]:
-    lines = (source_text or "").splitlines()
-    out: list[str] = []
-    block_lines: list[str] = []
-    in_block = False
-    open_tag = f"<{tag}>"
-    close_tag = f"</{tag}>"
-    for line in lines:
-        stripped = line.strip()
-        if not in_block and stripped == open_tag:
-            in_block = True
-            continue
-        if in_block and stripped == close_tag:
-            in_block = False
-            continue
-        if in_block:
-            block_lines.append(line)
-        else:
-            out.append(line)
-    return "\n".join(out), "\n".join(block_lines)
-
-
-def _strip_author_only_blocks(source_text: str) -> str:
-    body = source_text or ""
-    body, _ = _extract_simple_block(body, "draft")
-    return body
+from tools.content_contract import (
+    extract_simple_block as _extract_simple_block,
+    strip_author_only_blocks as _strip_author_only_blocks,
+)
 
 
 def _parse_anchors(block_text: str) -> tuple[dict[str, str], list[tuple[int, str, str]]]:

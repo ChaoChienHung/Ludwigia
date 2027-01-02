@@ -1,7 +1,7 @@
 interface:
   display_name: "Pattern Refactor"
-  short_description: "Find where a design pattern would help, and where not"
-  default_prompt: "Use $pattern-refactor to compare this codebase with common design patterns and report the few changes worth making."
+  short_description: "Assess code against all 23 GoF design patterns"
+  default_prompt: "Use $pattern-refactor to compare this codebase with the 23 GoF design patterns and report the few changes worth making."
 
 policy:
   allow_implicit_invocation: true

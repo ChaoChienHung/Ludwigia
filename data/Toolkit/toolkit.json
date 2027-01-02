@@ -321,9 +321,9 @@
         "zh-Hans": "三轨 AI"
       },
       "summary": {
-        "en": "Run one AI feature three ways: copy a prompt, use a local model, or call a cloud API, all from the same rules. Spec and test cases only.",
-        "zh-Hant": "同一個 AI 功能有三種用法：複製 Prompt、本機模型、雲端 API，三種共用同一套規則。只有規格與測試案例，不附程式。",
-        "zh-Hans": "同一个 AI 功能有三种用法：复制 Prompt、本地模型、云端 API，三种共用同一套规则。只有规格与测试案例，不附程序。"
+        "en": "When a feature needs to ask AI a question, there are three ways to implement it. Build one prompt that users can copy into an AI chat, send to a local model, or submit via a cloud API. Spec and test cases only.",
+        "zh-Hant": "當一個功能需要向 AI 提問時，有三種實作方式。同一份提示詞可以讓使用者複製到 AI 對話框，也可以由程式送給本機模型或透過雲端 API 送出。只附規格與測試案例。",
+        "zh-Hans": "当一个功能需要向 AI 提问时，有三种实现方式。同一份提示词可以让用户复制到 AI 对话框，也可以由程序发送给本地模型或通过云端 API 提交。只附规格与测试用例。"
       },
       "source": "blueprints/three-track-ai/DESCRIPTION.md",
       "files": [
@@ -1541,7 +1541,7 @@
       "kind": "skill",
       "category": "writing",
       "title": {
-        "en": "Article structure extractor",
+        "en": "Article Structure Extractor",
         "zh-Hant": "文章結構拆解",
         "zh-Hans": "文章结构拆解"
       },
@@ -1565,7 +1565,7 @@
       "kind": "skill",
       "category": "writing",
       "title": {
-        "en": "Omission check",
+        "en": "Omission Check",
         "zh-Hant": "遺漏檢查",
         "zh-Hans": "遗漏检查"
       },
@@ -1637,7 +1637,7 @@
       "kind": "skill",
       "category": "writing",
       "title": {
-        "en": "Article structure writer",
+        "en": "Article Structure Writer",
         "zh-Hant": "依結構成文",
         "zh-Hans": "依结构成文"
       },
@@ -1813,7 +1813,7 @@
       "kind": "skill",
       "category": "workflow",
       "title": {
-        "en": "Task orchestrator",
+        "en": "Task Orchestrator",
         "zh-Hant": "任務編排",
         "zh-Hans": "任务编排"
       },
@@ -1973,7 +1973,7 @@
       "kind": "skill",
       "category": "workflow",
       "title": {
-        "en": "NUS SoC Slurm jobs",
+        "en": "NUS SoC Slurm Jobs",
         "zh-Hant": "NUS SoC Slurm 操作",
         "zh-Hans": "NUS SoC Slurm 操作"
       },
@@ -1997,14 +1997,14 @@
       "kind": "skill",
       "category": "workflow",
       "title": {
-        "en": "Pattern refactor",
+        "en": "Pattern Refactor",
         "zh-Hant": "設計模式重構",
         "zh-Hans": "设计模式重构"
       },
       "summary": {
-        "en": "Compares code with common design patterns, proves which problems are real, and refactors one at a time without changing behavior.",
-        "zh-Hant": "拿程式和常見的設計模式比對，先證明問題真的存在，再一次改一處，不改變行為。",
-        "zh-Hans": "拿程序和常见的设计模式比对，先证明问题真的存在，再一次改一处，不改变行为。"
+        "en": "Compares code with all 23 Gang of Four design patterns, proves which problems are real, and refactors one at a time without changing behavior.",
+        "zh-Hant": "對照 GoF 的 23 種設計模式檢視程式碼，先證明問題真的存在，再一次改一處，不改變行為。",
+        "zh-Hans": "对照 GoF 的 23 种设计模式检查代码，先证明问题真的存在，再一次改一处，不改变行为。"
       },
       "source": "skills/pattern-refactor/SKILL.md",
       "files": [

@@ -70,6 +70,20 @@ class CreateContentTests(unittest.TestCase):
             "</reviewkit>\n"
         )
 
+    def test_drafts_do_not_leak_anchors_into_public_body(self) -> None:
+        source = """Intro
+  <draft>
+<anchors>
+private
+</anchors>
+  </draft>
+<anchors>
+public
+</anchors>
+End"""
+        body = create_content._strip_author_only_blocks(source)
+        self.assertEqual(create_content._extract_simple_block(body, "anchors"), ("Intro\nEnd", "public"))
+
     def test_self_test_function(self) -> None:
         create_content._self_test()
 

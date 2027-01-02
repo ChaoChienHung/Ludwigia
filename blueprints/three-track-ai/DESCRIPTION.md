@@ -5,12 +5,12 @@ when: "An app adds a feature that asks an AI model something, and it should also
 status: draft
 tags: [ai, prompt, local-model]
 created: 2026-12-31
-updated: 2026-12-31
+updated: 2027-01-01
 ---
 
 # Three-Track AI
 
-One AI feature, three ways to run it: copy a prompt into any AI, use a model on the user's own computer, or call a cloud API. All three share the same rules and the same input, so a feature works on the first day without a key and gives comparable answers on every track.
+When a feature needs to ask AI a question, build the request once and support three ways to deliver it. Users can copy the prompt into an AI chat, send it to a model on their computer, or call a cloud API. All three use the same rules and input. The first two work without an API key.
 
 ## Scope
 
